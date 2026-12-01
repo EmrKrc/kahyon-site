@@ -118,10 +118,10 @@
   .indi .yuk{animation:indir 2.2s cubic-bezier(.3,.7,.3,1) both}
   .birakti .askida{display:none}
   .birakti #tabela{opacity:1}
-  .vincCalis #araba{animation:vincIlk 2.4s ease-in-out forwards,vincDongu 11s ease-in-out 2.4s infinite}
-  .vincCalis .kanca{animation:kancaDongu 11s ease-in-out 2.4s infinite}
-  .vincCalis .kiris{animation:kirisDongu 11s linear 2.4s infinite}
-  .vincCalis .montaj{animation:montaj 11s ease-out 2.4s infinite}
+  .vincCalis #araba{animation:vincIlk 2.4s ease-in-out forwards,vincDongu 8s ease-in-out 2.4s infinite}
+  .vincCalis .kanca{animation:kancaDongu 8s ease-in-out 2.4s infinite}
+  .vincCalis .kiris{animation:kirisDongu 8s linear 2.4s infinite}
+  .vincCalis .montaj{animation:montaj 8s ease-out 2.4s infinite}
   @keyframes vincIlk{from{transform:none}to{transform:translateX(-265px)}}
   @keyframes vincDongu{0%,30%{transform:translateX(-265px)}50%,80%{transform:translateX(-110px)}100%{transform:translateX(-265px)}}
   @keyframes kancaDongu{0%{transform:none}10%,18%{transform:translateY(398px)}28%,50%{transform:none}60%,68%{transform:translateY(178px)}78%,100%{transform:none}}
@@ -205,6 +205,16 @@
       </g>
       <rect data-p="sur" x="34" y="174" width="44" height="34" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="2"/>
       <rect data-p="sur" x="142" y="176" width="34" height="24" rx="3" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="2"/>
+      <!-- vinç operatörü (kabinde, kolu oynatır) -->
+      <g class="santiye">
+        <rect x="145" y="179" width="28" height="13" rx="2" fill="#70E4C0" opacity=".14"/>
+        <rect x="151" y="192" width="11" height="7" rx="2.5" fill="#3FC0A1"/><rect x="151" y="194.5" width="11" height="1.6" fill="#F2C46B"/>
+        <circle cx="156.5" cy="188" r="3.4" fill="#E9FFF8"/>
+        <path d="M152.2 187.6 A4.3 4.3 0 0 1 160.8 187.6 Z" fill="#F2C46B"/><rect x="151.2" y="187" width="10.6" height="1.5" rx=".7" fill="#F2C46B"/>
+        <g><path d="M160 194 L166 196" stroke="#E9FFF8" stroke-width="2" stroke-linecap="round"/><path d="M166 196 L168 190" stroke="#9FD9C8" stroke-width="1.4" stroke-linecap="round"/>
+          <animateTransform attributeName="transform" type="rotate" values="-10 160 194;12 160 194;-10 160 194" dur="2.4s" repeatCount="indefinite"/></g>
+        <circle cx="170" cy="182" r="1.4" fill="#70E4C0"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle>
+      </g>
       <circle data-p="yak" class="lamba" cx="125" cy="88" r="5" fill="#ff6b5e"/>
 
       <!-- BİNA · 4 KAT (gerçek durum: 1-2 çalışıyor, 3 inşaatta, 4 planlı) -->
@@ -329,8 +339,8 @@
       <!-- kiriş yığını (vincin aldığı yer) -->
       <g data-p="sur"><rect x="176" y="626" width="60" height="7" rx="1" fill="#2B6E70" stroke="#70E4C0" stroke-width="1"/><rect x="180" y="619" width="60" height="7" rx="1" fill="#2B6E70" stroke="#70E4C0" stroke-width="1"/><rect x="178" y="612" width="60" height="7" rx="1" fill="#2B6E70" stroke="#70E4C0" stroke-width="1"/></g>
 
-      <!-- FİRMA -->
-      <g data-p="sur">
+      <!-- FİRMA (zemine oturur, %30 büyük) -->
+      <g transform="translate(800 640) scale(1.3) translate(-800 -640)"><g data-p="sur">
         <rect x="800" y="520" width="130" height="120" fill="#06272D" stroke="#70E4C0" stroke-width="2.4"/>
         <path d="M790 520 H940" stroke="#70E4C0" stroke-width="3"/>
         <rect x="815" y="538" width="24" height="18" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.2"/>
@@ -340,7 +350,7 @@
         <rect x="891" y="572" width="24" height="18" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.2"/>
         <rect x="851" y="604" width="28" height="36" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.4"/>
         <text x="865" y="508" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" letter-spacing="3" fill="#8FB7AF">FİRMA</text>
-      </g>
+      </g></g>
       <g data-p="yak" fill="none" stroke="#3FC0A1" stroke-width="1.4" stroke-dasharray="4 7" opacity=".55"><path d="M800 614 H646"/><path d="M646 530 L800 548"/></g>
 
       <!-- belge akışı (hafif) -->
@@ -525,7 +535,7 @@
     c.bos=false;
     isYap(c,e).then(function(){
       kalan--; if(e.id==='araba') logoIndir();
-      if(kalan===0){ bitir(); imlecler.forEach(dolas); } else calistir(c);
+      if(kalan===0){ bitir(); imlecler.forEach(function(c,i){ if(i<7) dolas(c); else { c.g.style.transition='opacity 1.2s'; c.g.style.opacity='0'; setTimeout(function(){ c.g.remove(); },1300); } }); } else calistir(c);
     });
   }
   // ilk sürü girişi, sonra iş dağıtımı
@@ -535,8 +545,8 @@
   var hedefler=null;
   function dolas(c){
     if(!hedefler) hedefler=parcalar.map(kutu);
-    var KATLAR=[{x:300,y:566,w:300,h:62},{x:300,y:488,w:300,h:62},{x:300,y:410,w:340,h:62},{x:300,y:332,w:340,h:62}];
-    var h=Math.random()<.8?KATLAR[Math.floor(Math.random()*4)]:hedefler[Math.floor(Math.random()*hedefler.length)];
+    var KATLAR=[{x:300,y:566,w:300,h:62},{x:300,y:488,w:300,h:62}];
+    var h=Math.random()<.75?KATLAR[Math.floor(Math.random()*2)]:hedefler[Math.floor(Math.random()*hedefler.length)];
     var x=h.x+Math.random()*Math.max(10,h.w), y=h.y+Math.random()*Math.max(10,h.h);
     git(c,x,y,900+Math.random()*1400).then(function(){ if(Math.random()<.35) tikla(c); setTimeout(function(){ dolas(c); },300+Math.random()*1600); });
   }
