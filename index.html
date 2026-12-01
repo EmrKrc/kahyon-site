@@ -572,8 +572,8 @@
         </g>
         <!-- ofisten firmalara belge akışı -->
         <g data-pg="yak" fill="none" stroke="#3FC0A1" stroke-width="1.3" stroke-dasharray="4 7" opacity=".5">
-          <path id="akisB" d="M646 500 Q850 392 1039 546"/>
-          <path id="akisC" d="M646 520 Q900 420 1129 572"/>
+          <path id="akisB" d="M646 500 Q850 392 1039 566"/>
+          <path id="akisC" d="M646 520 Q900 420 1129 592"/>
         </g>
         <g class="santiye"><use href="#evrak" x="-4" y="-5"/><animateMotion dur="5s" repeatCount="indefinite" rotate="0"><mpath href="#akisB"/></animateMotion></g>
         <g class="santiye"><use href="#evrak" x="-4" y="-5"/><animateMotion dur="6s" begin="2.5s" repeatCount="indefinite" rotate="0"><mpath href="#akisC"/></animateMotion></g>
@@ -617,6 +617,8 @@
   // geniş ekranda giriş, şantiye ve firmalar da imleçlerle kurulur
   var genisAcik=window.matchMedia&&matchMedia('(min-width:560px) and (min-aspect-ratio:4/3)').matches;
   if(genisAcik) [].forEach.call(svg.querySelectorAll('[data-pg]'),function(e){ e.setAttribute('data-p',e.getAttribute('data-pg')); });
+  // geniş sahnede KAHYON harfleri sayfanın ortasına (görünüm merkezi 305, harflerin merkezi 500)
+  if(genisAcik) [].forEach.call(svg.querySelectorAll('text[y="750"]'),function(e){ e.setAttribute('x', (+e.getAttribute('x'))-195); });
   var parcalar=[].slice.call(svg.querySelectorAll('[data-p]'));
 
   function logoIndir(){
