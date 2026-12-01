@@ -127,6 +127,17 @@
   @keyframes kancaDongu{0%{transform:none}10%,18%{transform:translateY(398px)}28%,50%{transform:none}60%,68%{transform:translateY(178px)}78%,100%{transform:none}}
   @keyframes kirisDongu{0%,13%{opacity:0}15%,65%{opacity:1}67%,100%{opacity:0}}
   @keyframes montaj{0%,65%{opacity:0}67%{opacity:.95}80%{opacity:.5}100%{opacity:0}}
+
+  .santiye{opacity:0;transition:opacity 1.2s ease}
+  body.hazir .santiye{opacity:1}
+  /* şantiye: branda ve bayraklar rüzgârda */
+  .branda{transform-box:fill-box;transform-origin:50% 0;animation:branda 3.6s ease-in-out infinite}
+  .branda.b2{animation-delay:-1.8s}
+  @keyframes branda{0%,100%{transform:skewX(0)}35%{transform:skewX(-4deg)}70%{transform:skewX(3deg)}}
+  .bayrak{transform-box:fill-box;transform-origin:0 50%;animation:bayrak 1.4s ease-in-out infinite alternate}
+  .bayrak.b2{animation-delay:-.7s}
+  @keyframes bayrak{from{transform:skewY(-4deg) scaleX(.95)}to{transform:skewY(3deg) scaleX(1.02)}}
+  @media (prefers-reduced-motion:reduce){.branda,.bayrak{animation:none}}
   @keyframes firmaIsik{0%,80%{fill:#0B3B3D}84%,94%{fill:#70E4C0}100%{fill:#0B3B3D}}
 </style>
 </head>
@@ -150,6 +161,13 @@
         <filter id="bulanik" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="24"/></filter>
         <clipPath id="kesit"><rect x="125" y="135" width="1004" height="995" rx="170"/></clipPath>
         <clipPath id="halatAlani"><rect x="0" y="182" width="1000" height="620"/></clipPath>
+        <g id="isci">
+          <rect x="-4" y="-10" width="3.2" height="10" rx="1" fill="#9FD9C8"/><rect x="0.8" y="-10" width="3.2" height="10" rx="1" fill="#9FD9C8"/>
+          <rect x="-5" y="-21" width="10" height="12" rx="2.5" fill="#3FC0A1"/><rect x="-5" y="-16.5" width="10" height="2" fill="#F2C46B"/>
+          <circle cx="0" cy="-25" r="3.6" fill="#E9FFF8"/>
+          <path d="M-4.6 -25.6 A4.6 4.6 0 0 1 4.6 -25.6 Z" fill="#F2C46B"/><rect x="-5.8" y="-26.2" width="11.6" height="1.7" rx=".8" fill="#F2C46B"/>
+        </g>
+        <pattern id="brandaDesen" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#14605C" fill-opacity=".8"/><path d="M0 0 V10 M0 5 H10" stroke="#9CF7DA" stroke-opacity=".35" stroke-width="1"/></pattern>
         <pattern id="tarali" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#3FC0A1" stroke-width="1.2" opacity=".45"/></pattern>
         <g id="insan"><circle cx="0" cy="-30" r="7" fill="#9FE6CF"/><path d="M-11 -4 Q-11 -20 0 -20 Q11 -20 11 -4 Z" fill="#9FE6CF"/></g>
         <g id="masa"><path d="M-22 0 H22 M-18 0 V16 M18 0 V16" stroke="#3FC0A1" stroke-width="2.4" fill="none"/></g>
@@ -200,6 +218,43 @@
       <path data-p="ciz" d="M400 478 V438 M540 478 V450" stroke="#70E4C0" stroke-width="3" fill="none"/>
       <!-- kat 4: planlı -->
       <path data-p="yak" d="M294 400 V328 H646 V400" fill="none" stroke="#3FC0A1" stroke-width="1.4" stroke-dasharray="2 7" opacity=".45"/>
+
+      <!-- iskele brandası (rüzgârda) -->
+      <g class="santiye"><g class="branda"><path d="M260 332 H292 V398 Q276 394 260 398Z" fill="url(#brandaDesen)" stroke="#70E4C0" stroke-width="1" stroke-opacity=".7"/></g></g>
+      <g class="santiye"><g class="branda b2"><path d="M650 332 H682 V398 Q666 394 650 398Z" fill="url(#brandaDesen)" stroke="#70E4C0" stroke-width="1" stroke-opacity=".7"/></g></g>
+      <!-- bayraklar: Türk bayrağı bizimkinden yüksek -->
+      <g class="santiye">
+        <path d="M296 328 V256" stroke="#C9FBEA" stroke-width="2.2"/><circle cx="296" cy="255" r="2" fill="#F2C46B"/>
+        <g class="bayrak">
+          <rect x="297" y="258" width="33" height="22" fill="#E30A17"/>
+          <circle cx="308" cy="269" r="5.5" fill="#fff"/>
+          <circle cx="309.375" cy="269" r="4.4" fill="#E30A17"/>
+          <polygon points="309.60,269.00 311.98,268.23 311.98,265.73 313.45,267.75 315.82,266.98 314.35,269.00 315.82,271.02 313.45,270.25 311.98,272.27 311.98,269.77" fill="#fff"/>
+        </g>
+      </g>
+      <g class="santiye">
+        <path d="M624 328 V276" stroke="#C9FBEA" stroke-width="2.2"/><circle cx="624" cy="275" r="2" fill="#F2C46B"/>
+        <g class="bayrak b2">
+          <rect x="625" y="278" width="30" height="20" fill="#9CF7DA"/>
+          <text x="640" y="293.5" text-anchor="middle" font-family="Montserrat, Segoe UI, sans-serif" font-weight="800" font-size="15" fill="#021219">K</text>
+        </g>
+      </g>
+
+      <!-- küçük vinç: K logosunu tutar -->
+      <g class="santiye">
+        <g fill="none" stroke="#70E4C0" stroke-width="1.5">
+          <path d="M556 400 V204 M566 400 V204"/>
+          <path d="M556 390 L566 372 L556 354 L566 336 L556 318 L566 300 L556 282 L566 264 L556 246 L566 228 L556 210"/>
+          <path d="M561 204 L561 188"/>
+          <path d="M470 206 H596 M470 213 H596"/>
+          <path d="M470 213 L480 206 L490 213 L500 206 L510 213 L520 206 L530 213 L540 206 L550 213 L560 206 L570 213 L580 206 L590 213"/>
+          <path d="M561 188 L478 206 M561 188 L594 206" stroke-width="1"/>
+        </g>
+        <rect x="582" y="214" width="16" height="11" fill="#0B3B3D" stroke="#70E4C0" stroke-width="1.2"/>
+        <rect x="551" y="396" width="20" height="5" fill="#2B6E70" stroke="#70E4C0" stroke-width="1"/>
+        <path d="M470 213 V219" stroke="#9FD9C8" stroke-width="1.6"/>
+        <circle cx="561" cy="187" r="2.2" fill="#FF6B5B"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+      </g>
       <!-- iskele -->
       <g fill="none" stroke="#3FC0A1" stroke-width="1.6" opacity=".6">
         <path data-p="ciz" d="M276 640 V320 M284 640 V320 M276 610 L284 590 L276 570 L284 550 L276 530 L284 510 L276 490 L284 470 L276 450 L284 430 L276 410 L284 390 L276 370 L284 350 L276 330"/>
@@ -229,6 +284,47 @@
       <g data-p="sur"><rect x="448" y="444" width="28" height="18" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.4"/><path d="M448 444 L476 462 M476 444 L448 462" stroke="#3FC0A1" stroke-width="1"/></g>
       <g data-p="sur"><path d="M575 446 L589 470 H561 Z" fill="#F2C46B" opacity=".9"/><rect x="574" y="452" width="2" height="8" fill="#021219"/><rect x="574" y="462" width="2" height="2" fill="#021219"/></g>
       <rect class="montaj" x="330" y="398" width="60" height="7" rx="1" fill="#70E4C0" opacity="0"/>
+
+      <!-- KAT 3 ŞANTİYESİ: baretli işçiler katı yapıyor -->
+      <g class="santiye"><g opacity="0"><rect x="384" y="471" width="15" height="5.4" rx=".6" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/><rect x="400" y="471" width="15" height="5.4" rx=".6" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.08;0.11;.96;1" dur="10s" repeatCount="indefinite"/></g><g opacity="0"><rect x="392" y="465" width="15" height="5.4" rx=".6" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/><rect x="408" y="465" width="15" height="5.4" rx=".6" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.24;0.27;.96;1" dur="10s" repeatCount="indefinite"/></g><g opacity="0"><rect x="384" y="459" width="15" height="5.4" rx=".6" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/><rect x="400" y="459" width="15" height="5.4" rx=".6" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.40;0.43;.96;1" dur="10s" repeatCount="indefinite"/></g><g opacity="0"><rect x="392" y="453" width="15" height="5.4" rx=".6" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/><rect x="408" y="453" width="15" height="5.4" rx=".6" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.56;0.59;.96;1" dur="10s" repeatCount="indefinite"/></g><g opacity="0"><rect x="384" y="447" width="15" height="5.4" rx=".6" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/><rect x="400" y="447" width="15" height="5.4" rx=".6" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.72;0.75;.96;1" dur="10s" repeatCount="indefinite"/></g></g>
+      <g class="santiye" transform="translate(372 477) scale(1.2)">
+        <use href="#isci"/>
+        <g><path d="M2 -18 L9 -14" stroke="#E9FFF8" stroke-width="2.4" stroke-linecap="round"/><path d="M8 -15 l5 1 l-1 2.5z" fill="#C9FBEA"/>
+          <animateTransform attributeName="transform" type="rotate" values="-25 2 -18;20 2 -18;-25 2 -18" dur="1.1s" repeatCount="indefinite"/></g>
+      </g>
+      <g class="santiye"><g>
+        <animateTransform attributeName="transform" type="translate" values="486 477;532 477;486 477" dur="7s" repeatCount="indefinite"/>
+        <g><animateTransform attributeName="transform" type="scale" values="1.2 1.2;-1.2 1.2" keyTimes="0;.5" calcMode="discrete" dur="7s" repeatCount="indefinite"/>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -.9;0 0" dur=".45s" repeatCount="indefinite"/>
+            <use href="#isci"/><rect x="-14" y="-24" width="26" height="2.8" rx=".6" fill="#2B6E70" stroke="#70E4C0" stroke-width=".8"/>
+            <path d="M3 -18 L5 -23" stroke="#E9FFF8" stroke-width="2.2" stroke-linecap="round"/></g></g>
+      </g></g>
+      <g class="santiye" transform="translate(470 399) scale(1.2)">
+        <use href="#isci"/>
+        <g><path d="M2 -18 L9 -13" stroke="#E9FFF8" stroke-width="2.4" stroke-linecap="round"/><path d="M9 -13 L12 -6" stroke="#C9A36B" stroke-width="1.6"/><rect x="9.5" y="-7.5" width="6" height="3.2" rx=".6" fill="#C9FBEA"/>
+          <animateTransform attributeName="transform" type="rotate" values="-55 2 -18;15 2 -18;-55 2 -18" keyTimes="0;.35;1" dur=".8s" repeatCount="indefinite"/></g>
+        <circle cx="14" cy="-1" r="3.2" fill="#F2C46B" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.3;.38;.6;1" dur=".8s" repeatCount="indefinite"/></circle>
+      </g>
+      <g class="santiye"><g>
+        <animateTransform attributeName="transform" type="translate" values="530 399;590 399;530 399" dur="8s" repeatCount="indefinite"/>
+        <g><animateTransform attributeName="transform" type="scale" values="1.2 1.2;-1.2 1.2" keyTimes="0;.5" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+          <use href="#isci"/><path d="M3 -15 L12 -9" stroke="#E9FFF8" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M10 -10 H24 L21 -3 H12Z" fill="#2B6E70" stroke="#70E4C0" stroke-width=".8"/><circle cx="21" cy="-1.6" r="2" fill="none" stroke="#9FD9C8" stroke-width="1.2"/></g>
+      </g></g>
+      <g class="santiye">
+        <rect x="256" y="440" width="40" height="3" fill="#2B6E70" stroke="#70E4C0" stroke-width=".8"/>
+        <path d="M258 443 V478 M294 443 V478 M258 443 L294 478 M294 443 L258 478" stroke="#3FC0A1" stroke-width="1" opacity=".7"/>
+        <g transform="translate(274 440) scale(1.15)"><use href="#isci"/><path d="M3 -17 L13 -15" stroke="#E9FFF8" stroke-width="2.2" stroke-linecap="round"/></g>
+        <circle cx="290" cy="423" r="5" fill="#FFE3A0" opacity=".3"><animate attributeName="opacity" values=".15;.75;.25;.9;.15" dur=".5s" repeatCount="indefinite"/></circle>
+        <g fill="#F2C46B"><circle cx="291" cy="423" r="1.1"><animateTransform attributeName="transform" type="translate" values="0 0;6 8" dur="0.7s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="0.7s" begin="0s" repeatCount="indefinite"/></circle><circle cx="291" cy="423" r="1.1"><animateTransform attributeName="transform" type="translate" values="0 0;-3 10" dur="0.9s" begin="0.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="0.9s" begin="0.2s" repeatCount="indefinite"/></circle><circle cx="291" cy="423" r="1.1"><animateTransform attributeName="transform" type="translate" values="0 0;8 2" dur="0.6s" begin="0.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="0.6s" begin="0.4s" repeatCount="indefinite"/></circle><circle cx="291" cy="423" r="1.1"><animateTransform attributeName="transform" type="translate" values="0 0;3 12" dur="0.8s" begin="0.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="0.8s" begin="0.1s" repeatCount="indefinite"/></circle></g>
+      </g>
+      <g class="santiye">
+        <path d="M666 330 H690 M678 330 V334" stroke="#9FD9C8" stroke-width="1.4"/>
+        <line x1="678" y1="334" x2="678" y2="466" stroke="#9FD9C8" stroke-width="1"><animate attributeName="y2" values="466;404;404;466;466" keyTimes="0;.4;.5;.9;1" dur="8s" repeatCount="indefinite"/></line>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -62;0 -62;0 0;0 0" keyTimes="0;.4;.5;.9;1" dur="8s" repeatCount="indefinite"/>
+          <rect x="669" y="466" width="18" height="11" fill="#0B3B3D" stroke="#70E4C0" stroke-width="1"/>
+          <rect x="671" y="469" width="6" height="3.5" fill="#2B6E70" stroke="#70E4C0" stroke-width=".5"/><rect x="678" y="469" width="6" height="3.5" fill="#2B6E70" stroke="#70E4C0" stroke-width=".5"/><rect x="674.5" y="473" width="6" height="3.5" fill="#2B6E70" stroke="#70E4C0" stroke-width=".5"/></g>
+      </g>
 
       <!-- kiriş yığını (vincin aldığı yer) -->
       <g data-p="sur"><rect x="176" y="626" width="60" height="7" rx="1" fill="#2B6E70" stroke="#70E4C0" stroke-width="1"/><rect x="180" y="619" width="60" height="7" rx="1" fill="#2B6E70" stroke="#70E4C0" stroke-width="1"/><rect x="178" y="612" width="60" height="7" rx="1" fill="#2B6E70" stroke="#70E4C0" stroke-width="1"/></g>
@@ -340,9 +436,10 @@
     if(!svg.classList.contains('indi')) logoIndir(); svg.classList.add('calis'); document.body.classList.add('hazir');
   }
   if(azHareket||durgun){
+    if(azHareket&&svg.pauseAnimations) svg.pauseAnimations();
     parcalar.forEach(function(e){e.style.opacity='';});
     svg.classList.add('birakti'); document.body.classList.add('hazir');
-    document.getElementById('araba').style.transform='translateX(-110px)';
+    document.getElementById('araba').style.transform='translateX(-265px)';
     svg.querySelector('.kanca').style.transform='translateY(50px)'; svg.querySelector('.kiris').setAttribute('opacity','1');
     svg.querySelector('.yuk').style.transform='none';
     if(durgun){
