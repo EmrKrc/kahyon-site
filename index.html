@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Kahyon · Yapım aşamasında</title>
+<meta name="description" content="Kahyon hibrit ofisi kuruluyor.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kahyon">
+<meta property="og:title" content="Kahyon · Yapım aşamasında">
+<meta property="og:description" content="Hibrit ofis kuruluyor. Çok yakında.">
+<meta property="og:url" content="https://kahyon.com.tr/">
+<meta property="og:image" content="https://kahyon.com.tr/kahyon-paylasim.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kahyon hibrit ofis binası inşaat hâlinde">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kahyon.com.tr/kahyon-paylasim.png">
+<link rel="icon" href="kahyon-favicon.ico">
+<link rel="apple-touch-icon" href="kahyon-k-180.png">
+<meta name="theme-color" content="#01171F">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  /* Düzen: mimari pafta. Karanlık ekranda bir sürü imleç belirir; kılavuz çizgileri çeker, vinci, binayı, masaları ve
+     KAHYON harflerini parça parça çizip yerine sürükler. Bitince durmadan çalışmayı sürdürürler. */
+  :root{
+    --bg:#011a21; --bg2:#04303a; --cizgi:rgba(112,228,192,.09); --cizgi2:rgba(112,228,192,.045);
+    --ink:#F4F8F5; --mute:#8FB7AF; --vurgu:#70E4C0; --koyu:#021219;
+    --f-ad:Montserrat,"Segoe UI",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--f-ad);overflow:hidden}
+  .pafta{position:fixed;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 55% 50% at 50% 44%,rgba(63,192,161,.15),transparent 70%),
+      linear-gradient(var(--cizgi) 1px,transparent 1px) 0 0/80px 80px,
+      linear-gradient(90deg,var(--cizgi) 1px,transparent 1px) 0 0/80px 80px,
+      linear-gradient(var(--cizgi2) 1px,transparent 1px) 0 0/16px 16px,
+      linear-gradient(90deg,var(--cizgi2) 1px,transparent 1px) 0 0/16px 16px,
+      radial-gradient(ellipse at 50% 45%,var(--bg2),var(--bg) 78%);}
+  .pafta::after{content:"";position:absolute;inset:14px;border:1px solid rgba(112,228,192,.22);border-radius:4px}
+  .kose{position:fixed;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:rgba(143,183,175,.75);z-index:1;line-height:1.6}
+  .kose.sol{top:calc(26px + env(safe-area-inset-top));left:max(28px,env(safe-area-inset-left))}
+  .kose.sag{top:calc(26px + env(safe-area-inset-top));right:max(28px,env(safe-area-inset-right));text-align:right}
+  main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:44px max(16px,env(safe-area-inset-right)) 118px max(16px,env(safe-area-inset-left))}
+  .sahne{width:min(960px,98vw);max-height:70vh;aspect-ratio:1000/800}
+  .sahne svg{width:100%;height:100%;display:block;overflow:visible}
+  .tur,.durum,.antet{opacity:0;transition:opacity .9s ease}
+  body.hazir .tur,body.hazir .durum,body.hazir .antet{opacity:1}
+  body.hazir .durum{transition-delay:.4s} body.hazir .antet{transition-delay:.7s}
+  .tur{font-family:var(--f-mono);font-size:13px;font-weight:500;letter-spacing:.5em;margin-right:-.5em;color:var(--vurgu);display:flex;align-items:center;gap:14px}
+  .tur::before,.tur::after{content:"";width:34px;height:1px;background:rgba(112,228,192,.5)}
+  .durum{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:center;font-family:var(--f-mono);font-size:13px;color:var(--mute);margin-top:12px}
+  .durum span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .durum i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--vurgu)}
+  .durum .tamam i{background:var(--vurgu)}
+  .durum .suruyor{color:var(--ink)}
+  .durum .suruyor i{background:var(--vurgu);animation:nabiz 1.4s ease-in-out infinite}
+  @keyframes nabiz{0%,100%{box-shadow:0 0 0 0 rgba(112,228,192,.6)}50%{box-shadow:0 0 0 7px rgba(112,228,192,0)}}
+  .serit{position:fixed;left:-20px;right:-20px;bottom:calc(46px + env(safe-area-inset-bottom));height:38px;z-index:2;transform:rotate(-1.2deg);
+    background:repeating-linear-gradient(-45deg,var(--vurgu) 0 18px,var(--koyu) 18px 36px);box-shadow:0 6px 24px rgba(0,0,0,.45);overflow:hidden;
+    border-top:2px solid var(--koyu);border-bottom:2px solid var(--koyu);animation:serit-gel 1s cubic-bezier(.2,.8,.2,1) .2s both}
+  @keyframes serit-gel{from{transform:translateX(-110%) rotate(-1.2deg)}to{transform:translateX(0) rotate(-1.2deg)}}
+  .serit .akis{position:absolute;inset:6px 0;display:flex;width:max-content;animation:akis 26s linear infinite}
+  .serit .akis b{background:var(--koyu);color:var(--vurgu);font-family:var(--f-mono);font-weight:500;font-size:13px;letter-spacing:.3em;padding:0 22px;display:flex;align-items:center;white-space:nowrap;margin-right:60px}
+  @keyframes akis{to{transform:translateX(-50%)}}
+  .antet{position:fixed;right:max(28px,env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));z-index:2;font-family:var(--f-mono);font-size:11px;color:var(--mute);border:1px solid rgba(112,228,192,.35);background:rgba(1,26,33,.78);backdrop-filter:blur(4px);display:grid;grid-template-columns:auto auto}
+  .antet div{padding:5px 10px;border-bottom:1px solid rgba(112,228,192,.18)}
+  .antet div:nth-child(odd){border-right:1px solid rgba(112,228,192,.18);letter-spacing:.12em}
+  .antet div:nth-child(even){color:var(--ink)}
+  .antet div:nth-last-child(-n+2){border-bottom:0}
+  footer{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;z-index:2;text-align:center;font-size:11px;letter-spacing:.16em;color:var(--mute)}
+  @media (max-width:760px){ .antet,.kose.sag{display:none} .sahne{max-height:60vh} main{padding-bottom:128px} .tur{font-size:11px;letter-spacing:.4em} }
+
+  /* SVG */
+  .imlec{pointer-events:none}
+  .kilavuz line{stroke-width:1;stroke-dasharray:3 4}
+  .halka{fill:none;stroke-width:2}
+  .yuk{transform:translateY(-300px)}
+  .indi .yuk{animation:indir 2.2s cubic-bezier(.3,.7,.3,1) both}
+  @keyframes indir{0%{transform:translateY(-300px)}62%{transform:translateY(8px)}74%{transform:translateY(-4px)}86%,100%{transform:none}}
+  .indi .salin{transform-box:view-box;transform-origin:470px 182px;animation:salin 6s ease-in-out 2.4s infinite}
+  @keyframes salin{0%,100%{transform:rotate(0)}50%{transform:rotate(.7deg)}}
+  .hale{animation:hale 4.5s ease-in-out infinite}
+  @keyframes hale{0%,100%{opacity:.3}50%{opacity:.85}}
+  .lamba{animation:lamba 1.2s steps(2,end) infinite}
+  @keyframes lamba{50%{opacity:.15}}
+  .ekran{animation:ekran 2.4s ease-in-out infinite}
+  .ekran.b{animation-delay:.8s}.ekran.c{animation-delay:1.6s}
+  @keyframes ekran{0%,100%{fill:#0E4A4A}50%{fill:#1F7D70}}
+  .yaz{animation:yaz 1.1s steps(3,end) infinite}
+  .yaz.b{animation-delay:.4s}
+  @keyframes yaz{50%{opacity:.25}}
+  /* belge döngüsü */
+  .dongu{animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused;opacity:0}
+  .calis .dongu{animation-play-state:running}
+  .evrakGit{animation-name:evrakGit}
+  @keyframes evrakGit{0%{opacity:0;transform:none}4%{opacity:1}20%{opacity:1;transform:translateX(-148px)}22%,100%{opacity:0;transform:translateX(-148px)}}
+  .asansor{animation-name:asansor;animation-timing-function:ease-in-out;opacity:1}
+  @keyframes asansor{0%,20%{transform:none}34%,62%{transform:translateY(-90px)}78%,100%{transform:none}}
+  .asansorEvrak{animation-name:asansorEvrak}
+  @keyframes asansorEvrak{0%,19%{opacity:0}21%,36%{opacity:1}38%,100%{opacity:0}}
+  .masaEvrak{animation-name:masaEvrak}
+  @keyframes masaEvrak{0%,36%{opacity:0;transform:none}38%{opacity:1}46%{opacity:1;transform:translateX(-58px)}56%{opacity:1;transform:translateX(-58px)}58%,100%{opacity:0;transform:translateX(-58px)}}
+  .tara{animation-name:tara}
+  @keyframes tara{0%,44%{opacity:0;transform:none}45%{opacity:1}55%{opacity:1;transform:translateY(30px)}56%,100%{opacity:0;transform:translateY(30px)}}
+  .onay{animation-name:onay;transform-box:fill-box;transform-origin:center}
+  @keyframes onay{0%,54%{opacity:0;transform:scale(.3)}58%{opacity:1;transform:scale(1.2)}62%,74%{opacity:1;transform:none}78%,100%{opacity:0}}
+  .evrakDon{animation-name:evrakDon}
+  @keyframes evrakDon{0%,60%{opacity:0;transform:none}62%{opacity:1}80%{opacity:1;transform:translate(150px,38px)}82%,100%{opacity:0;transform:translate(150px,38px)}}
+  .firmaIsik{animation-name:firmaIsik;opacity:1}
+  @keyframes firmaIsik{0%,80%{fill:#0B3B3D}84%,94%{fill:#70E4C0}100%{fill:#0B3B3D}}
+</style>
+</head>
+<body>
+<div class="pafta" aria-hidden="true"></div>
+<div class="kose sol" aria-hidden="true">PROJE · KAHYON HİBRİT OFİS<br>PAFTA 01 / 01 · KESİT A-A</div>
+<div class="kose sag" aria-hidden="true">ÖLÇEK 1:100<br>N 40.03° · E 28.40°</div>
+
+<main>
+  <div class="sahne" role="img" aria-label="Bir sürü imleç bir hibrit ofis binasını, vinci ve KAHYON yazısını parça parça kuruyor. Binada insanlar ve dijital masalar yan yana çalışıyor; firmadan gelen belge kontrol edilip firmaya geri dönüyor.">
+    <svg id="sahne" viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="kutu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3D"/><stop offset=".55" stop-color="#04252A"/><stop offset="1" stop-color="#062C30"/></linearGradient>
+        <linearGradient id="govde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E8F8D"/><stop offset="1" stop-color="#2A6464"/></linearGradient>
+        <linearGradient id="bant" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1E7A68"/><stop offset=".45" stop-color="#3FC0A1"/><stop offset="1" stop-color="#70E4C0"/></linearGradient>
+        <linearGradient id="alt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B6E70"/><stop offset="1" stop-color="#1B5055"/></linearGradient>
+        <linearGradient id="vurgu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#70E4C0"/><stop offset="1" stop-color="#3AB199"/></linearGradient>
+        <linearGradient id="tarama" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#70E4C0" stop-opacity="0"/><stop offset="1" stop-color="#70E4C0" stop-opacity=".8"/></linearGradient>
+        <filter id="parla" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="golge" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity=".6"/></filter>
+        <filter id="bulanik" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="24"/></filter>
+        <clipPath id="kesit"><rect x="125" y="135" width="1004" height="995" rx="170"/></clipPath>
+        <clipPath id="halatAlani"><rect x="0" y="182" width="1000" height="620"/></clipPath>
+        <pattern id="tarali" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#3FC0A1" stroke-width="1.2" opacity=".45"/></pattern>
+        <g id="insan"><circle cx="0" cy="-30" r="7" fill="#9FE6CF"/><path d="M-11 -4 Q-11 -20 0 -20 Q11 -20 11 -4 Z" fill="#9FE6CF"/></g>
+        <g id="masa"><path d="M-22 0 H22 M-18 0 V16 M18 0 V16" stroke="#3FC0A1" stroke-width="2.4" fill="none"/></g>
+        <g id="evrak" filter="url(#parla)"><g transform="scale(1.6)"><path d="M-9 -12 H5 L10 -7 V12 H-9 Z" fill="#E9FFF8"/><path d="M5 -12 V-7 H10" fill="#9FE6CF"/><path d="M-5 -4 H5 M-5 1 H5 M-5 6 H2" stroke="#3AB199" stroke-width="1.6"/></g></g>
+        <path id="ok" d="M0 0 L0 18 L4.6 13.6 L7.8 21 L10.6 19.8 L7.4 12.6 L13.6 12.6 Z"/>
+      </defs>
+
+      <!-- zemin -->
+      <path data-p="ciz" d="M10 640 H990" stroke="#3FC0A1" stroke-width="2" fill="none"/>
+      <rect data-p="yak" x="10" y="641" width="980" height="12" fill="url(#tarali)"/>
+
+      <!-- VİNÇ -->
+      <g fill="none" stroke="#3FC0A1" stroke-width="2.2" stroke-linejoin="round" opacity=".85">
+        <path data-p="ciz" d="M110 640 V150 M140 640 V150"/>
+        <path data-p="ciz" d="M110 640 L140 610 L110 580 L140 550 L110 520 L140 490 L110 460 L140 430 L110 400 L140 370 L110 340 L140 310 L110 280 L140 250 L110 220 L140 190 L110 160"/>
+        <path data-p="ciz" d="M30 150 H640 M30 172 H640 M640 150 V172"/>
+        <path data-p="ciz" d="M140 172 L162 150 L184 172 L206 150 L228 172 L250 150 L272 172 L294 150 L316 172 L338 150 L360 172 L382 150 L404 172 L426 150 L448 172 L470 150 L492 172 L514 150 L536 172 L558 150 L580 172 L602 150 L624 172"/>
+        <path data-p="ciz" d="M110 150 L125 92 L140 150 M125 92 L640 150 M125 92 L30 150"/>
+        <path data-p="ciz" d="M80 640 H170 M90 640 L110 620 M160 640 L140 620"/>
+      </g>
+      <rect data-p="sur" x="34" y="174" width="44" height="34" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="2"/>
+      <rect data-p="sur" x="142" y="176" width="34" height="24" rx="3" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="2"/>
+      <circle data-p="yak" class="lamba" cx="125" cy="88" r="5" fill="#ff6b5e"/>
+
+      <!-- BİNA -->
+      <rect data-p="sur" x="290" y="632" width="360" height="8" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.5"/>
+      <rect data-p="sur" x="290" y="544" width="360" height="8" fill="url(#tarali)" stroke="#3FC0A1" stroke-width="1.5"/>
+      <rect data-p="sur" x="290" y="456" width="360" height="8" fill="url(#tarali)" stroke="#3FC0A1" stroke-width="1.5"/>
+      <path data-p="ciz" d="M294 632 V456 M646 632 V456" stroke="#70E4C0" stroke-width="3" fill="none"/>
+      <path data-p="yak" d="M294 456 V370 M646 456 V370 M294 370 H646 M470 456 V370" fill="none" stroke="#3FC0A1" stroke-width="2" stroke-dasharray="6 6" opacity=".75"/>
+      <g fill="none" stroke="#3FC0A1" stroke-width="1.6" opacity=".6">
+        <path data-p="ciz" d="M276 640 V360 M284 640 V360 M276 600 L284 580 L276 560 L284 540 L276 520 L284 500 L276 480 L284 460 L276 440 L284 420 L276 400 L284 380"/>
+        <path data-p="ciz" d="M656 640 V360 M664 640 V360"/>
+        <path data-p="ciz" d="M270 456 H300 M640 456 H670 M270 370 H300 M640 370 H670"/>
+      </g>
+      <path data-p="yak" d="M604 632 V370 M640 632 V370" stroke="#3FC0A1" stroke-width="1.4" stroke-dasharray="3 4" fill="none" opacity=".8"/>
+
+      <g font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" letter-spacing="2" fill="#8FB7AF">
+        <text data-p="yak" x="304" y="574">KAT 01 · BELGE KABUL</text>
+        <text data-p="yak" x="304" y="486">KAT 02 · KONTROL</text>
+        <text data-p="yak" x="304" y="398" fill="#70E4C0">KAT 03 · İNŞAAT</text>
+      </g>
+
+      <!-- masalar -->
+      <g data-p="sur"><use href="#masa" x="335" y="612"/><use href="#insan" x="335" y="612"/></g>
+      <g data-p="sur"><use href="#masa" x="410" y="612"/><rect x="396" y="588" width="28" height="20" rx="2" fill="#0E4A4A" class="ekran" stroke="#70E4C0" stroke-width="1.6"/><rect class="yaz" x="401" y="594" width="10" height="2.5" fill="#E9FFF8"/><rect class="yaz b" x="401" y="600" width="16" height="2.5" fill="#E9FFF8"/></g>
+      <g data-p="sur"><use href="#masa" x="485" y="612"/><use href="#insan" x="485" y="612"/></g>
+      <g data-p="sur"><use href="#masa" x="560" y="612"/><rect x="546" y="588" width="28" height="20" rx="2" fill="#0E4A4A" class="ekran b" stroke="#70E4C0" stroke-width="1.6"/><rect class="yaz b" x="551" y="594" width="14" height="2.5" fill="#E9FFF8"/><rect class="yaz" x="551" y="600" width="9" height="2.5" fill="#E9FFF8"/></g>
+      <g data-p="sur"><use href="#masa" x="345" y="524"/><rect x="318" y="490" width="54" height="30" rx="3" fill="#0E4A4A" class="ekran c" stroke="#70E4C0" stroke-width="1.8"/></g>
+      <g data-p="sur"><use href="#masa" x="430" y="524"/><use href="#insan" x="430" y="524"/></g>
+      <g data-p="sur"><use href="#masa" x="520" y="524"/><rect x="506" y="500" width="28" height="20" rx="2" fill="#0E4A4A" class="ekran" stroke="#70E4C0" stroke-width="1.6"/><rect class="yaz" x="511" y="506" width="12" height="2.5" fill="#E9FFF8"/><rect class="yaz b" x="511" y="512" width="16" height="2.5" fill="#E9FFF8"/></g>
+
+      <!-- FİRMA -->
+      <g data-p="sur">
+        <rect x="800" y="520" width="130" height="120" fill="#06272D" stroke="#70E4C0" stroke-width="2.4"/>
+        <path d="M790 520 H940" stroke="#70E4C0" stroke-width="3"/>
+        <rect x="815" y="538" width="24" height="18" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.2"/>
+        <rect x="853" y="538" width="24" height="18" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.2" class="dongu firmaIsik"/>
+        <rect x="891" y="538" width="24" height="18" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.2"/>
+        <rect x="815" y="572" width="24" height="18" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.2"/>
+        <rect x="891" y="572" width="24" height="18" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.2"/>
+        <rect x="851" y="604" width="28" height="36" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.4"/>
+        <text x="865" y="508" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" letter-spacing="3" fill="#8FB7AF">FİRMA</text>
+      </g>
+      <g data-p="yak" fill="none" stroke="#3FC0A1" stroke-width="1.6" stroke-dasharray="5 6" opacity=".8"><path d="M800 612 H646"/><path d="M646 506 L800 548"/></g>
+
+      <!-- belge döngüsü -->
+      <g class="dongu evrakGit"><use href="#evrak" x="784" y="604"/></g>
+      <g class="dongu asansor" data-p="sur">
+        <rect x="608" y="596" width="28" height="34" rx="2" fill="#0B3B3D" stroke="#70E4C0" stroke-width="1.8"/>
+        <g class="dongu asansorEvrak"><use href="#evrak" x="622" y="613"/></g>
+      </g>
+      <g class="dongu masaEvrak"><use href="#evrak" x="602" y="508"/></g>
+      <rect class="dongu tara" x="318" y="488" width="54" height="4" fill="url(#tarama)"/>
+      <g class="dongu onay" filter="url(#parla)"><circle cx="374" cy="492" r="12" fill="#70E4C0"/><path d="M368 492 l4 4 l8 -9" stroke="#021219" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="dongu evrakDon"><use href="#evrak" x="654" y="506"/><circle cx="664" cy="496" r="7" fill="#70E4C0"/><path d="M661 496 l2 2 l4 -4.5" stroke="#021219" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+
+      <g data-p="yak" stroke="#70E4C0" stroke-width="1.2" fill="#8FB7AF" font-family="IBM Plex Mono, monospace" font-size="12">
+        <path d="M250 640 V370 M243 640 H257 M243 370 H257" fill="none"/>
+        <text x="242" y="510" stroke="none" text-anchor="end">3 KAT</text>
+      </g>
+
+      <!-- vinç arabası + halat + tabela -->
+      <g id="araba" data-p="sur">
+        <rect x="454" y="172" width="32" height="10" rx="2" fill="#0B3B3D" stroke="#70E4C0" stroke-width="2"/>
+        <g clip-path="url(#halatAlani)">
+          <g class="salin"><g class="yuk">
+            <rect x="469" y="-480" width="2" height="704" fill="#9FD9C8"/>
+            <path d="M462 222 h16 v7 a8 8 0 0 1 -16 0z" fill="#70E4C0"/>
+            <path d="M470 231 L415 252 M470 231 L525 252" stroke="#9FD9C8" stroke-width="1.6"/>
+            <svg x="410" y="248" width="120" height="120" viewBox="100 110 1054 1054">
+              <rect class="hale" x="125" y="135" width="1004" height="995" rx="170" fill="none" stroke="#3FC0A1" stroke-width="40" filter="url(#bulanik)" opacity=".4"/>
+              <rect x="125" y="135" width="1004" height="995" rx="170" fill="url(#kutu)"/>
+              <g clip-path="url(#kesit)">
+                <path d="M672 135 A360 360 0 0 0 1129 480 L1129 300 A170 170 0 0 0 960 135Z" fill="#0F4446" opacity=".35"/>
+                <path d="M125 790 Q420 820 600 1130 L295 1130 A170 170 0 0 1 125 960Z" fill="#0F4446" opacity=".35"/>
+              </g>
+              <rect x="125" y="135" width="1004" height="995" rx="170" fill="none" stroke="#A9EFDB" stroke-opacity=".8" stroke-width="8"/>
+              <polygon points="598,500 938,828 758,828 532,612 532,566" fill="url(#alt)"/>
+              <path fill="url(#govde)" fill-rule="evenodd" d="M392,268 532,268 532,828 392,828 392,770 338,770 338,722 392,722 392,682 352,682 352,640 392,640Z M488,338 A26,26 0 1 0 436,338 A26,26 0 1 0 488,338Z"/>
+              <polyline points="392,828 392,268 532,268" fill="none" stroke="#C9FBEA" stroke-opacity=".55" stroke-width="7" filter="url(#parla)"/>
+              <polygon points="532,470 758,268 938,268 612,566 532,566" fill="url(#bant)"/>
+              <polygon points="758,268 800,268 560,486 532,486 532,470" fill="#C9FBEA" opacity=".38"/>
+              <circle cx="462" cy="338" r="31" fill="none" stroke="url(#vurgu)" stroke-width="10" filter="url(#parla)"/>
+            </svg>
+          </g></g>
+        </g>
+      </g>
+
+      <!-- KAHYON harfleri -->
+      <g font-family="Montserrat, Segoe UI, sans-serif" font-weight="300" font-size="72" text-anchor="middle" fill="#F4F8F5">
+        <text data-p="sur" x="300" y="750">K</text>
+        <text data-p="sur" x="380" y="750">A</text>
+        <text data-p="sur" x="460" y="750">H</text>
+        <text data-p="sur" x="540" y="750" fill="#70E4C0">Y</text>
+        <text data-p="sur" x="620" y="750">O</text>
+        <text data-p="sur" x="700" y="750">N</text>
+      </g>
+
+      <g id="kilavuzlar" class="kilavuz"></g>
+      <g id="imlecler"></g>
+    </svg>
+  </div>
+  <div class="tur">HİBRİT OFİS</div>
+  <div class="durum" aria-label="Durum">
+    <span class="tamam"><i></i>Şantiye kuruldu</span>
+    <span class="tamam"><i></i>Temel atıldı</span>
+    <span class="suruyor"><i></i>Ofis kuruluyor</span>
+    <span><i></i>Açılış yakında</span>
+  </div>
+</main>
+
+<div class="antet" aria-hidden="true">
+  <div>PROJE</div><div>KAHYON HİBRİT OFİS</div>
+  <div>ADRES</div><div>kahyon.com.tr</div>
+  <div>DURUM</div><div>Yapım aşamasında</div>
+  <div>TARİH</div><div>2026</div>
+</div>
+
+<div class="serit" aria-hidden="true"><div class="akis">
+  <b>YAPIM AŞAMASINDA</b><b>KAHYON HİBRİT OFİS</b><b>YAPIM AŞAMASINDA</b><b>KAHYON HİBRİT OFİS</b><b>YAPIM AŞAMASINDA</b><b>KAHYON HİBRİT OFİS</b>
+  <b>YAPIM AŞAMASINDA</b><b>KAHYON HİBRİT OFİS</b><b>YAPIM AŞAMASINDA</b><b>KAHYON HİBRİT OFİS</b><b>YAPIM AŞAMASINDA</b><b>KAHYON HİBRİT OFİS</b>
+</div></div>
+<footer>© 2026 KAHYON</footer>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.getElementById('sahne');
+  var katman=document.getElementById('imlecler'), kilavuz=document.getElementById('kilavuzlar');
+  var RENK=['#70E4C0','#5EC8F2','#F2C46B','#FF8F84','#B9A6FF','#E9FFF8','#3FC0A1','#9BF0D6','#7FB8FF','#FFB38A'];
+  var azHareket=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var durgun=/durgun/.test(location.search);
+  var parcalar=[].slice.call(svg.querySelectorAll('[data-p]'));
+
+  function bitir(){
+    svg.classList.add('indi','calis'); document.body.classList.add('hazir');
+  }
+  if(azHareket||durgun){
+    parcalar.forEach(function(e){e.style.opacity='';});
+    if(durgun){ svg.classList.add('indi'); document.body.classList.add('hazir');
+      var y=svg.querySelector('.yuk'); y.style.animation='none'; y.style.transform='none';
+      var konum=[[210,300],[372,420],[560,600],[700,520],[820,470],[430,700],[620,690],[300,230],[890,590],[150,420]];
+      konum.forEach(function(k,i){ imlecYap(i).setAttribute('transform','translate('+k[0]+','+k[1]+') scale(1.4)'); });
+    } else bitir();
+    return;
+  }
+
+  // başlangıç: her parça gizli
+  parcalar.forEach(function(e){
+    var t=e.getAttribute('data-p');
+    if(t==='ciz'){ var L=e.getTotalLength(); e.style.strokeDasharray=L; e.style.strokeDashoffset=L; e.__L=L; }
+    else { e.style.opacity=0; }
+  });
+
+  function imlecYap(i){
+    var g=document.createElementNS(NS,'g'); g.setAttribute('class','imlec');
+    var u=document.createElementNS(NS,'use'); u.setAttribute('href','#ok');
+    u.setAttribute('fill',RENK[i%RENK.length]); u.setAttribute('stroke','#021219'); u.setAttribute('stroke-width','1.2'); u.setAttribute('filter','url(#golge)');
+    g.appendChild(u); katman.appendChild(g); return g;
+  }
+  var SAYI=Math.min(22,parcalar.length);
+  var imlecler=[];
+  for(var i=0;i<SAYI;i++){
+    var kenar=i%4, x=kenar===0?-40:kenar===1?1040:Math.random()*1000, y=kenar===2?-40:kenar===3?840:Math.random()*800;
+    var g=imlecYap(i); imlecler.push({g:g,x:x,y:y,renk:RENK[i%RENK.length],bos:true});
+    g.setAttribute('transform','translate('+x+','+y+')');
+  }
+  function yerles(c){ c.g.setAttribute('transform','translate('+c.x.toFixed(1)+','+c.y.toFixed(1)+') scale(1.4)'); }
+  function yum(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
+  function git(c,x,y,sure,her){
+    return new Promise(function(bit){
+      var x0=c.x,y0=c.y,t0=performance.now();
+      (function ad(n){ var t=Math.min(1,(n-t0)/sure), k=yum(t); c.x=x0+(x-x0)*k; c.y=y0+(y-y0)*k; yerles(c); if(her) her(k); if(t<1) requestAnimationFrame(ad); else bit(); })(t0);
+    });
+  }
+  function tikla(c){
+    var r=document.createElementNS(NS,'circle'); r.setAttribute('class','halka'); r.setAttribute('cx',c.x); r.setAttribute('cy',c.y); r.setAttribute('stroke',c.renk);
+    kilavuz.appendChild(r); var t0=performance.now();
+    (function ad(n){ var t=(n-t0)/450; r.setAttribute('r',4+t*18); r.setAttribute('opacity',1-t); if(t<1) requestAnimationFrame(ad); else r.remove(); })(t0);
+  }
+  function kilavuzCiz(c,kx,ky){
+    var a=document.createElementNS(NS,'line'), b=document.createElementNS(NS,'line');
+    a.setAttribute('x1',0);a.setAttribute('x2',1000);a.setAttribute('y1',ky);a.setAttribute('y2',ky);
+    b.setAttribute('y1',0);b.setAttribute('y2',800);b.setAttribute('x1',kx);b.setAttribute('x2',kx);
+    [a,b].forEach(function(l){l.setAttribute('stroke',c.renk);l.setAttribute('opacity','.55');kilavuz.appendChild(l);});
+    return function(){ var t0=performance.now(); (function ad(n){var t=(n-t0)/400;[a,b].forEach(function(l){l.setAttribute('opacity',(.55*(1-t)).toFixed(2));}); if(t<1) requestAnimationFrame(ad); else {a.remove();b.remove();}})(t0); };
+  }
+  function kutu(e){ var b=e.getBBox(); return {x:b.x,y:b.y,w:b.width,h:b.height,cx:b.x+b.width/2,cy:b.y+b.height/2}; }
+
+  function isYap(c,e){
+    var tur=e.getAttribute('data-p'), b=kutu(e);
+    if(tur==='ciz'){
+      var L=e.__L, p0=e.getPointAtLength(0);
+      return git(c,p0.x,p0.y,380+Math.random()*200).then(function(){
+        tikla(c);
+        return git(c,p0.x,p0.y,Math.min(1300,Math.max(520,L*0.9)),function(k){
+          var p=e.getPointAtLength(L*k); c.x=p.x; c.y=p.y; yerles(c); e.style.strokeDashoffset=(L*(1-k)).toFixed(1);
+        });
+      }).then(function(){ e.style.strokeDasharray=''; e.style.strokeDashoffset=''; });
+    }
+    if(tur==='yak'){
+      return git(c,b.cx,b.cy,380+Math.random()*220).then(function(){
+        tikla(c); var t0=performance.now();
+        return new Promise(function(bit){(function ad(n){var t=Math.min(1,(n-t0)/420); e.style.opacity=t; if(t<1) requestAnimationFrame(ad); else {e.style.opacity=''; bit();}})(t0);});
+      });
+    }
+    // sur: parçayı dışarıdan sürükleyip yerine bırak
+    var aci=Math.random()*Math.PI*2, uz=140+Math.random()*140, dx=Math.cos(aci)*uz, dy=Math.sin(aci)*uz;
+    var tx=b.cx+dx, ty=b.cy+dy;
+    e.style.transform='translate('+dx+'px,'+dy+'px)';
+    return git(c,tx,ty,380+Math.random()*220).then(function(){
+      tikla(c); e.style.opacity=.85; var sil=kilavuzCiz(c,b.cx,b.cy);
+      return git(c,b.cx,b.cy,620+Math.random()*260,function(k){ e.style.transform='translate('+(dx*(1-k)).toFixed(1)+'px,'+(dy*(1-k)).toFixed(1)+'px)'; })
+        .then(function(){ e.style.transform=''; e.style.opacity=''; sil(); tikla(c); });
+    });
+  }
+
+  var sira=parcalar.slice(), kalan=sira.length;
+  function calistir(c){
+    var e=sira.shift(); if(!e){ c.bos=true; return; }
+    c.bos=false;
+    isYap(c,e).then(function(){
+      kalan--; if(e.id==='araba') svg.classList.add('indi');
+      if(kalan===0){ bitir(); imlecler.forEach(dolas); } else calistir(c);
+    });
+  }
+  // ilk sürü girişi, sonra iş dağıtımı
+  setTimeout(function(){ imlecler.forEach(function(c,i){ setTimeout(function(){ calistir(c); }, i*70); }); }, 350);
+
+  // iş bitince durmadan çalışmayı sürdür
+  var hedefler=null;
+  function dolas(c){
+    if(!hedefler) hedefler=parcalar.map(kutu);
+    var h=hedefler[Math.floor(Math.random()*hedefler.length)];
+    var x=h.x+Math.random()*Math.max(10,h.w), y=h.y+Math.random()*Math.max(10,h.h);
+    git(c,x,y,900+Math.random()*1400).then(function(){ if(Math.random()<.35) tikla(c); setTimeout(function(){ dolas(c); },300+Math.random()*1600); });
+  }
+})();
+</script>
+</body>
+</html>
