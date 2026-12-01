@@ -61,12 +61,12 @@
   .durum .suruyor{color:var(--ink)}
   .durum .suruyor i{background:var(--vurgu);animation:nabiz 1.4s ease-in-out infinite}
   @keyframes nabiz{0%,100%{box-shadow:0 0 0 0 rgba(112,228,192,.6)}50%{box-shadow:0 0 0 7px rgba(112,228,192,0)}}
-  .serit{position:fixed;left:-20px;right:-20px;bottom:calc(46px + env(safe-area-inset-bottom));height:38px;z-index:2;transform:rotate(-1.2deg);
+  .serit{position:fixed;left:-20px;right:-20px;bottom:calc(42px + env(safe-area-inset-bottom));height:48px;z-index:2;transform:rotate(-1.2deg);
     background:repeating-linear-gradient(-45deg,var(--vurgu) 0 18px,var(--koyu) 18px 36px);box-shadow:0 6px 24px rgba(0,0,0,.45);overflow:hidden;
     border-top:2px solid var(--koyu);border-bottom:2px solid var(--koyu);animation:serit-gel 1s cubic-bezier(.2,.8,.2,1) .2s both}
   @keyframes serit-gel{from{transform:translateX(-110%) rotate(-1.2deg)}to{transform:translateX(0) rotate(-1.2deg)}}
-  .serit .akis{position:absolute;inset:6px 0;display:flex;width:max-content;animation:akis 26s linear infinite}
-  .serit .akis b{background:var(--koyu);color:var(--vurgu);font-family:var(--f-mono);font-weight:500;font-size:13px;letter-spacing:.3em;padding:0 22px;display:flex;align-items:center;white-space:nowrap;margin-right:60px}
+  .serit .akis{position:absolute;inset:5px 0;display:flex;width:max-content;animation:akis 44s linear infinite}
+  .serit .akis b{background:var(--koyu);color:var(--vurgu);font-family:var(--f-mono);font-weight:600;font-size:16px;letter-spacing:.18em;padding:0 26px;display:flex;align-items:center;white-space:nowrap;margin-right:48px;border-radius:3px;border:1px solid rgba(112,228,192,.55);text-shadow:0 0 8px rgba(112,228,192,.35)}
   @keyframes akis{to{transform:translateX(-50%)}}
   .antet{position:fixed;right:max(28px,env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));z-index:2;font-family:var(--f-mono);font-size:11px;color:var(--mute);border:1px solid rgba(112,228,192,.35);background:rgba(1,26,33,.78);backdrop-filter:blur(4px);display:grid;grid-template-columns:auto auto}
   .antet div{padding:5px 10px;border-bottom:1px solid rgba(112,228,192,.18)}
@@ -74,7 +74,7 @@
   .antet div:nth-child(even){color:var(--ink)}
   .antet div:nth-last-child(-n+2){border-bottom:0}
   footer{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;z-index:2;text-align:center;font-size:11px;letter-spacing:.16em;color:var(--mute)}
-  @media (max-width:760px){ .antet,.kose.sag{display:none} .sahne{max-height:60vh} main{padding-bottom:128px} .tur{font-size:11px;letter-spacing:.4em} }
+  @media (max-width:760px){ .kose.sag{display:none} .antet{position:static;margin-top:14px;font-size:11px} .sahne{max-height:60vh} main{padding-bottom:128px} .tur{font-size:11px;letter-spacing:.4em} }
 
   /* SVG */
   .imlec{pointer-events:none}
@@ -307,14 +307,14 @@
     <span class="suruyor"><i></i>Kat 3 inşaatta</span>
     <span><i></i>Kat 4 ve açılış</span>
   </div>
+  <div class="antet" aria-hidden="true">
+    <div>PROJE</div><div>KAHYON HİBRİT OFİS</div>
+    <div>ADRES</div><div>kahyon.com.tr</div>
+    <div>DURUM</div><div>Kat 3 inşaatta</div>
+    <div>TARİH</div><div>2026</div>
+  </div>
 </main>
 
-<div class="antet" aria-hidden="true">
-  <div>PROJE</div><div>KAHYON HİBRİT OFİS</div>
-  <div>ADRES</div><div>kahyon.com.tr</div>
-  <div>DURUM</div><div>Kat 3 inşaatta</div>
-  <div>TARİH</div><div>2026</div>
-</div>
 
 <div class="serit" aria-hidden="true"><div class="akis">
   <b>YAPIM AŞAMASINDA</b><b>KAHYON HİBRİT OFİS</b><b>YAPIM AŞAMASINDA</b><b>KAHYON HİBRİT OFİS</b><b>YAPIM AŞAMASINDA</b><b>KAHYON HİBRİT OFİS</b>
