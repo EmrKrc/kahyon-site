@@ -47,7 +47,7 @@
   .kose.sol{top:calc(26px + env(safe-area-inset-top));left:max(28px,env(safe-area-inset-left))}
   .kose.sag{top:calc(26px + env(safe-area-inset-top));right:max(28px,env(safe-area-inset-right));text-align:right}
   main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:44px max(16px,env(safe-area-inset-right)) 118px max(16px,env(safe-area-inset-left))}
-  .sahne{width:min(960px,98vw);max-height:70vh;aspect-ratio:1000/800}
+  .sahne{width:min(1500px,98vw);max-height:72vh;aspect-ratio:1000/690}
   .sahne svg{width:100%;height:100%;display:block;overflow:visible}
   .tur,.durum,.antet{opacity:0;transition:opacity .9s ease}
   body.hazir .tur,body.hazir .durum,body.hazir .antet{opacity:1}
@@ -68,7 +68,7 @@
   .serit .akis{position:absolute;inset:5px 0;display:flex;width:max-content;animation:akis 44s linear infinite}
   .serit .akis b{background:var(--koyu);color:var(--vurgu);font-family:var(--f-mono);font-weight:600;font-size:14px;letter-spacing:.18em;padding:0 22px;display:flex;align-items:center;white-space:nowrap;margin-right:48px;border-radius:3px;border:1px solid rgba(112,228,192,.55);text-shadow:0 0 8px rgba(112,228,192,.35)}
   @keyframes akis{to{transform:translateX(-50%)}}
-  .antet{position:fixed;right:max(28px,env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));z-index:2;font-family:var(--f-mono);font-size:11px;color:var(--mute);border:1px solid rgba(112,228,192,.35);background:rgba(1,26,33,.78);backdrop-filter:blur(4px);display:grid;grid-template-columns:auto auto}
+  .antet{position:fixed;right:max(28px,env(safe-area-inset-right));top:calc(86px + env(safe-area-inset-top));z-index:2;font-family:var(--f-mono);font-size:11px;color:var(--mute);border:1px solid rgba(112,228,192,.35);background:rgba(1,26,33,.78);backdrop-filter:blur(4px);display:grid;grid-template-columns:auto auto}
   .antet div{padding:5px 10px;border-bottom:1px solid rgba(112,228,192,.18)}
   .antet div:nth-child(odd){border-right:1px solid rgba(112,228,192,.18);letter-spacing:.12em}
   .antet div:nth-child(even){color:var(--ink)}
@@ -148,7 +148,7 @@
 
 <main>
   <div class="sahne" role="img" aria-label="Bir sürü imleç bir hibrit ofis binasını, vinci ve KAHYON yazısını parça parça kuruyor. Binada insanlar ve dijital masalar yan yana çalışıyor; firmadan gelen belge kontrol edilip firmaya geri dönüyor.">
-    <svg id="sahne" viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg">
+    <svg id="sahne" viewBox="0 72 1000 690" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="kutu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3D"/><stop offset=".55" stop-color="#04252A"/><stop offset="1" stop-color="#062C30"/></linearGradient>
         <linearGradient id="govde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E8F8D"/><stop offset="1" stop-color="#2A6464"/></linearGradient>
