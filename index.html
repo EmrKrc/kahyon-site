@@ -123,8 +123,8 @@
   .vincCalis .kanca{animation:kancaDongu 8s ease-in-out 2.4s infinite}
   .vincCalis .kiris{animation:kirisDongu 8s linear 2.4s infinite}
   .vincCalis .montaj{animation:montaj 8s ease-out 2.4s infinite}
-  @keyframes vincIlk{from{transform:none}to{transform:translateX(-265px)}}
-  @keyframes vincDongu{0%,30%{transform:translateX(-265px)}50%,80%{transform:translateX(-110px)}100%{transform:translateX(-265px)}}
+  @keyframes vincIlk{from{transform:none}to{transform:translateX(-250px)}}
+  @keyframes vincDongu{0%,30%{transform:translateX(-250px)}50%,80%{transform:translateX(-110px)}100%{transform:translateX(-250px)}}
   @keyframes kancaDongu{0%{transform:none}10%,18%{transform:translateY(398px)}28%,50%{transform:none}60%,68%{transform:translateY(178px)}78%,100%{transform:none}}
   @keyframes kirisDongu{0%,13%{opacity:0}15%,65%{opacity:1}67%,100%{opacity:0}}
   @keyframes montaj{0%,65%{opacity:0}67%{opacity:.95}80%{opacity:.5}100%{opacity:0}}
@@ -218,7 +218,7 @@
 
       <!-- VİNÇ: ray üstünde, yüke gidip gelir (kule + kol + kabin + araba birlikte) -->
       <path d="M56 642 H204" stroke="#9FD9C8" stroke-width="2.4"/><path d="M60 646 H200" stroke="#3FC0A1" stroke-width="1" stroke-dasharray="3 5"/>
-      <g><g><animateTransform id="donus3" attributeName="transform" type="translate" values="-12 0;-12 0;12 0;12 0;-12 0" keyTimes="0;.3;.5;.8;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;0 0 1 1;.4 0 .6 1" dur="8s" repeatCount="indefinite" begin="indefinite"/>
+      <g><g><animateTransform class="donusGiris" attributeName="transform" type="translate" values="0 0;0 0;-12 0" keyTimes="0;.4;1" dur="2.4s" fill="freeze" begin="indefinite"/><animateTransform id="donus3" attributeName="transform" type="translate" values="-12 0;-12 0;12 0;12 0;-12 0" keyTimes="0;.3;.5;.8;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;0 0 1 1;.4 0 .6 1" dur="8s" repeatCount="indefinite" begin="indefinite"/>
       <g fill="none" stroke="#3FC0A1" stroke-width="2.2" stroke-linejoin="round" opacity=".85">
         <path data-p="ciz" d="M110 640 V150 M140 640 V150"/>
         <path data-p="ciz" d="M110 640 L140 610 L110 580 L140 550 L110 520 L140 490 L110 460 L140 430 L110 400 L140 370 L110 340 L140 310 L110 280 L140 250 L110 220 L140 190 L110 160"/>
@@ -226,7 +226,7 @@
       </g>
       <circle cx="88" cy="637" r="3.2" fill="#021219" stroke="#9FD9C8" stroke-width="1.4"/><circle cx="162" cy="637" r="3.2" fill="#021219" stroke="#9FD9C8" stroke-width="1.4"/>
       </g></g>
-      <g transform="translate(125 0)"><g><animateTransform id="donus1" attributeName="transform" type="translate" values="-12 0;-12 0;12 0;12 0;-12 0" keyTimes="0;.3;.5;.8;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;0 0 1 1;.4 0 .6 1" dur="8s" repeatCount="indefinite" begin="indefinite"/><g transform="translate(-125 0)">
+      <g transform="translate(125 0)"><g><animateTransform class="donusGiris" attributeName="transform" type="translate" values="0 0;0 0;-12 0" keyTimes="0;.4;1" dur="2.4s" fill="freeze" begin="indefinite"/><animateTransform id="donus1" attributeName="transform" type="translate" values="-12 0;-12 0;12 0;12 0;-12 0" keyTimes="0;.3;.5;.8;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;0 0 1 1;.4 0 .6 1" dur="8s" repeatCount="indefinite" begin="indefinite"/><g transform="translate(-125 0)">
       <g fill="none" stroke="#3FC0A1" stroke-width="2.2" stroke-linejoin="round" opacity=".85">
         <path data-p="ciz" d="M30 150 H640 M30 172 H640 M640 150 V172"/>
         <path data-p="ciz" d="M140 172 L162 150 L184 172 L206 150 L228 172 L250 150 L272 172 L294 150 L316 172 L338 150 L360 172 L382 150 L404 172 L426 150 L448 172 L470 150 L492 172 L514 150 L536 172 L558 150 L580 172 L602 150 L624 172"/>
@@ -245,7 +245,7 @@
         <circle cx="170" cy="182" r="1.4" fill="#70E4C0"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle>
       </g>
       </g></g></g>
-      <g><g><animateTransform id="donus4" attributeName="transform" type="translate" values="-12 0;-12 0;12 0;12 0;-12 0" keyTimes="0;.3;.5;.8;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;0 0 1 1;.4 0 .6 1" dur="8s" repeatCount="indefinite" begin="indefinite"/>
+      <g><g><animateTransform class="donusGiris" attributeName="transform" type="translate" values="0 0;0 0;-12 0" keyTimes="0;.4;1" dur="2.4s" fill="freeze" begin="indefinite"/><animateTransform id="donus4" attributeName="transform" type="translate" values="-12 0;-12 0;12 0;12 0;-12 0" keyTimes="0;.3;.5;.8;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;0 0 1 1;.4 0 .6 1" dur="8s" repeatCount="indefinite" begin="indefinite"/>
       <circle data-p="yak" class="lamba" cx="125" cy="88" r="5" fill="#ff6b5e"/>
       </g></g>
 
@@ -437,7 +437,7 @@
       </g>
 
       <!-- vinç arabası: önce logoyu çatıya indirir, sonra durmadan kiriş taşır -->
-      <g transform="translate(125 0)"><g><animateTransform id="donus2" attributeName="transform" type="translate" values="-12 0;-12 0;12 0;12 0;-12 0" keyTimes="0;.3;.5;.8;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;0 0 1 1;.4 0 .6 1" dur="8s" repeatCount="indefinite" begin="indefinite"/><g transform="translate(-125 0)">
+      <g transform="translate(125 0)"><g><animateTransform class="donusGiris" attributeName="transform" type="translate" values="0 0;0 0;-12 0" keyTimes="0;.4;1" dur="2.4s" fill="freeze" begin="indefinite"/><animateTransform id="donus2" attributeName="transform" type="translate" values="-12 0;-12 0;12 0;12 0;-12 0" keyTimes="0;.3;.5;.8;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;0 0 1 1;.4 0 .6 1" dur="8s" repeatCount="indefinite" begin="indefinite"/><g transform="translate(-125 0)">
       <g id="araba" data-p="sur">
         <rect x="454" y="172" width="32" height="10" rx="2" fill="#0B3B3D" stroke="#70E4C0" stroke-width="2"/>
         <g clip-path="url(#halatAlani)">
@@ -630,7 +630,7 @@
 
   function logoIndir(){
     svg.classList.add('indi');
-    setTimeout(function(){ svg.classList.add('birakti'); setTimeout(function(){ svg.classList.add('vincCalis'); setTimeout(function(){ ['donus1','donus2','donus3','donus4'].forEach(function(id){ var x=document.getElementById(id); if(x&&x.beginElement) x.beginElement(); }); },2400); },700); },2350);
+    setTimeout(function(){ svg.classList.add('birakti'); setTimeout(function(){ svg.classList.add('vincCalis'); [].forEach.call(svg.querySelectorAll('.donusGiris'),function(x){ if(x.beginElement) x.beginElement(); }); setTimeout(function(){ ['donus1','donus2','donus3','donus4'].forEach(function(id){ var x=document.getElementById(id); if(x&&x.beginElement) x.beginElement(); }); },2400); },700); },2350);
   }
   function bitir(){
     if(!svg.classList.contains('indi')) logoIndir(); svg.classList.add('calis'); document.body.classList.add('hazir');
@@ -645,7 +645,7 @@
     if(azHareket&&svg.pauseAnimations) svg.pauseAnimations();
     parcalar.forEach(function(e){e.style.opacity='';});
     svg.classList.add('birakti'); document.body.classList.add('hazir');
-    document.getElementById('araba').style.transform='translateX(-265px)';
+    document.getElementById('araba').style.transform='translateX(-250px)';
     svg.querySelector('.kanca').style.transform='translateY(50px)'; svg.querySelector('.kiris').setAttribute('opacity','1');
     svg.querySelector('.yuk').style.transform='none';
     if(durgun){
