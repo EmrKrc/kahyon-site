@@ -341,11 +341,16 @@
           <animateTransform attributeName="transform" type="rotate" values="-55 2 -18;15 2 -18;-55 2 -18" keyTimes="0;.35;1" dur=".8s" repeatCount="indefinite"/></g>
         <circle cx="14" cy="-1" r="3.2" fill="#F2C46B" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.3;.38;.6;1" dur=".8s" repeatCount="indefinite"/></circle>
       </g>
+      <!-- tavanda harç yükleme yeri (asansör tarafı); el arabası buradan dolu çıkar, ustaya boşaltır -->
+      <g class="santiye">
+        <rect x="596" y="394" width="20" height="5" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/><rect x="598" y="389" width="16" height="5" fill="#2B6E70" stroke="#70E4C0" stroke-width=".7"/>
+        <path d="M594 399 h24" stroke="#9FD9C8" stroke-width="1.2"/>
+      </g>
       <g class="santiye"><g>
         <animateTransform attributeName="transform" type="translate" values="530 399;590 399;530 399" dur="8s" repeatCount="indefinite"/>
         <g><animateTransform attributeName="transform" type="scale" values="1.2 1.2;-1.2 1.2" keyTimes="0;.5" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
           <use href="#isci"/><path d="M3 -15 L12 -9" stroke="#E9FFF8" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M10 -10 H24 L21 -3 H12Z" fill="#2B6E70" stroke="#70E4C0" stroke-width=".8"/><circle cx="21" cy="-1.6" r="2" fill="none" stroke="#9FD9C8" stroke-width="1.2"/></g>
+          <path d="M10 -10 H24 L21 -3 H12Z" fill="#2B6E70" stroke="#70E4C0" stroke-width=".8"/><path d="M11.5 -10 Q17 -15.5 22.5 -10Z" fill="#B8C9C4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.52;.97;1" dur="8s" repeatCount="indefinite"/></path><circle cx="21" cy="-1.6" r="2" fill="none" stroke="#9FD9C8" stroke-width="1.2"/></g>
       </g></g>
       <g class="santiye">
         <rect x="256" y="440" width="40" height="3" fill="#2B6E70" stroke="#70E4C0" stroke-width=".8"/>
