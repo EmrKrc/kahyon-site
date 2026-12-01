@@ -127,6 +127,18 @@
   @keyframes kancaDongu{0%{transform:none}10%,18%{transform:translateY(398px)}28%,50%{transform:none}60%,68%{transform:translateY(178px)}78%,100%{transform:none}}
   @keyframes kirisDongu{0%,13%{opacity:0}15%,65%{opacity:1}67%,100%{opacity:0}}
   @keyframes montaj{0%,65%{opacity:0}67%{opacity:.95}80%{opacity:.5}100%{opacity:0}}
+
+  /* geçici çatı: branda rüzgârda, ikaz lambaları, bayrak */
+  .branda{transform-box:fill-box;transform-origin:50% 0;animation:branda 3.8s ease-in-out infinite}
+  .branda.bR{animation-delay:-1.9s}
+  @keyframes branda{0%,100%{transform:skewX(0) scaleY(1)}30%{transform:skewX(-3deg) scaleY(.97)}60%{transform:skewX(2deg) scaleY(1.02)}}
+  .fener{animation:fener 1.6s steps(1) infinite}
+  .fener.f2{animation-delay:-.8s}
+  @keyframes fener{0%{opacity:1;filter:drop-shadow(0 0 5px #FF6B5B)}50%{opacity:.25;filter:none}}
+  .bayrak{transform-box:fill-box;transform-origin:0 50%;animation:bayrak 1.3s ease-in-out infinite alternate}
+  .bayrak.b2{animation-delay:-.6s}
+  @keyframes bayrak{from{transform:skewY(-4deg) scaleX(.95)}to{transform:skewY(3deg) scaleX(1.02)}}
+  @media (prefers-reduced-motion:reduce){.branda,.fener,.bayrak{animation:none}}
   @keyframes firmaIsik{0%,80%{fill:#0B3B3D}84%,94%{fill:#70E4C0}100%{fill:#0B3B3D}}
 </style>
 </head>
@@ -150,6 +162,7 @@
         <filter id="bulanik" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="24"/></filter>
         <clipPath id="kesit"><rect x="125" y="135" width="1004" height="995" rx="170"/></clipPath>
         <clipPath id="halatAlani"><rect x="0" y="182" width="1000" height="620"/></clipPath>
+        <pattern id="brandaDesen" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#14605C" fill-opacity=".85"/><path d="M0 0 V14" stroke="#9CF7DA" stroke-opacity=".45" stroke-width="1"/><path d="M0 7 H14" stroke="#70E4C0" stroke-opacity=".12" stroke-width="1"/></pattern>
         <pattern id="tarali" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#3FC0A1" stroke-width="1.2" opacity=".45"/></pattern>
         <g id="insan"><circle cx="0" cy="-30" r="7" fill="#9FE6CF"/><path d="M-11 -4 Q-11 -20 0 -20 Q11 -20 11 -4 Z" fill="#9FE6CF"/></g>
         <g id="masa"><path d="M-22 0 H22 M-18 0 V16 M18 0 V16" stroke="#3FC0A1" stroke-width="2.4" fill="none"/></g>
@@ -200,6 +213,35 @@
       <path data-p="ciz" d="M400 478 V438 M540 478 V450" stroke="#70E4C0" stroke-width="3" fill="none"/>
       <!-- kat 4: planlı -->
       <path data-p="yak" d="M294 400 V328 H646 V400" fill="none" stroke="#3FC0A1" stroke-width="1.4" stroke-dasharray="2 7" opacity=".45"/>
+
+      <!-- GEÇİCİ İNŞAAT ÇATISI: çelik makas + rüzgârda dalgalanan branda + ikaz lambaları + bayrak (açılışta gerçek çatı gelir) -->
+      <g data-p="ciz" fill="none" stroke="#70E4C0" stroke-width="2"><path d="M290 318 H650 M290 328 H650"/></g>
+      <path data-p="ciz" d="M294 328 L316 318 L338 328 L360 318 L382 328 L404 318 L426 328 L448 318 L470 328 L492 318 L514 328 L536 318 L558 328 L580 318 L602 328 L624 318 L646 318" fill="none" stroke="#3FC0A1" stroke-width="1.3"/>
+      <g data-p="yak">
+        <g class="branda bL"><path d="M298 348 H404 V398 Q378 392 351 398 Q324 404 298 398Z" fill="url(#brandaDesen)" stroke="#70E4C0" stroke-width="1.2" stroke-opacity=".7"/></g>
+        <g class="branda bR"><path d="M536 348 H642 V398 Q616 392 589 398 Q562 404 536 398Z" fill="url(#brandaDesen)" stroke="#70E4C0" stroke-width="1.2" stroke-opacity=".7"/></g>
+        <path d="M298 348 L404 348 M536 348 L642 348" stroke="#C9FBEA" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+      </g>
+      <g data-p="yak">
+        <circle class="fener" cx="290" cy="314" r="4" fill="#FF6B5B"/>
+        <circle class="fener f2" cx="650" cy="314" r="4" fill="#FF6B5B"/>
+      </g>
+      <g data-p="yak">
+        <path d="M322 318 V275" stroke="#9FD9C8" stroke-width="2"/>
+        <g class="bayrak">
+          <rect x="323" y="277" width="30" height="20" fill="#E30A17"/>
+          <circle cx="333" cy="287" r="5" fill="#fff"/>
+          <circle cx="334.25" cy="287" r="4" fill="#E30A17"/>
+          <polygon points="334.45,287.00 336.61,286.30 336.61,284.03 337.95,285.86 340.11,285.16 338.77,287.00 340.11,288.84 337.95,288.14 336.61,289.97 336.61,287.70" fill="#fff"/>
+        </g>
+      </g>
+      <g data-p="yak">
+        <path d="M612 318 V275" stroke="#9FD9C8" stroke-width="2"/>
+        <g class="bayrak b2">
+          <rect x="613" y="277" width="30" height="20" fill="#0B3B3D" stroke="#9CF7DA" stroke-width="1.2"/>
+          <text x="628" y="292.5" text-anchor="middle" font-family="Montserrat, Segoe UI, sans-serif" font-weight="700" font-size="15" fill="#9CF7DA">K</text>
+        </g>
+      </g>
       <!-- iskele -->
       <g fill="none" stroke="#3FC0A1" stroke-width="1.6" opacity=".6">
         <path data-p="ciz" d="M276 640 V320 M284 640 V320 M276 610 L284 590 L276 570 L284 550 L276 530 L284 510 L276 490 L284 470 L276 450 L284 430 L276 410 L284 390 L276 370 L284 350 L276 330"/>
@@ -233,8 +275,8 @@
       <!-- kiriş yığını (vincin aldığı yer) -->
       <g data-p="sur"><rect x="176" y="626" width="60" height="7" rx="1" fill="#2B6E70" stroke="#70E4C0" stroke-width="1"/><rect x="180" y="619" width="60" height="7" rx="1" fill="#2B6E70" stroke="#70E4C0" stroke-width="1"/><rect x="178" y="612" width="60" height="7" rx="1" fill="#2B6E70" stroke="#70E4C0" stroke-width="1"/></g>
 
-      <!-- FİRMA -->
-      <g data-p="sur">
+      <!-- FİRMA (zemin çizgisine oturur, %25 büyük) -->
+      <g transform="translate(800 640) scale(1.25) translate(-800 -640)"><g data-p="sur">
         <rect x="800" y="520" width="130" height="120" fill="#06272D" stroke="#70E4C0" stroke-width="2.4"/>
         <path d="M790 520 H940" stroke="#70E4C0" stroke-width="3"/>
         <rect x="815" y="538" width="24" height="18" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.2"/>
@@ -244,7 +286,7 @@
         <rect x="891" y="572" width="24" height="18" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.2"/>
         <rect x="851" y="604" width="28" height="36" fill="#0B3B3D" stroke="#3FC0A1" stroke-width="1.4"/>
         <text x="865" y="508" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" letter-spacing="3" fill="#8FB7AF">FİRMA</text>
-      </g>
+      </g></g>
       <g data-p="yak" fill="none" stroke="#3FC0A1" stroke-width="1.4" stroke-dasharray="4 7" opacity=".55"><path d="M800 614 H646"/><path d="M646 530 L800 548"/></g>
 
       <!-- belge akışı (hafif) -->
