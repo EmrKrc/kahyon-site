@@ -681,14 +681,12 @@ var DEPARTMANLAR=[
     panel.innerHTML='<div class="sektor"><ol class="sorunlar">'+s.sorun.map(function(x,k){
         return '<li><button type="button" aria-pressed="false"><span class="sn">0'+(k+1)+'</span><span>'+kac(x)+'</span><span class="bag" aria-hidden="true">'+ik('ok')+'</span></button></li>';}).join('')+
       '</ol><div class="bizyapariz"><div class="bizust"><div class="simge">'+ik(s.ik)+'</div><div><div class="et">BİZ NE YAPARIZ</div><p>'+kac(s.biz)+'</p></div></div>'+
-      '<ol class="sema" aria-label="Adım adım">'+s.adim.map(function(x,k){return '<li><i>'+(k+1)+'</i><span>'+kac(x)+'</span></li>';}).join('')+'</ol>'+
-      '<p class="semanot" aria-live="polite"></p></div></div>';
+      '<ol class="sema" aria-label="Adım adım">'+s.adim.map(function(x,k){return '<li><i>'+(k+1)+'</i><span>'+kac(x)+'</span></li>';}).join('')+'</ol></div></div>';
     panel.setAttribute('aria-labelledby','sekme-'+i);
-    var dugmeler=panel.querySelectorAll('.sorunlar button'), adimlar=panel.querySelectorAll('.sema li'), notu=panel.querySelector('.semanot');
+    var dugmeler=panel.querySelectorAll('.sorunlar button'), adimlar=panel.querySelectorAll('.sema li');
     function yak(k){
       [].forEach.call(dugmeler,function(d,n){d.setAttribute('aria-pressed',n===k?'true':'false');});
       [].forEach.call(adimlar,function(a,n){a.classList.toggle('yan',n===s.es[k]);a.classList.toggle('gecti',n<s.es[k]);});
-      notu.textContent='Sorun 0'+(k+1)+' → '+(s.es[k]+1)+'. adım';
     }
     [].forEach.call(dugmeler,function(d,k){
       d.addEventListener('click',function(){yak(k);});
@@ -698,7 +696,7 @@ var DEPARTMANLAR=[
     yak(0);
   }
   SEKTORLER.forEach(function(s,i){
-    var b=el('button','sekme',ik(s.ik)+kac(s.ad));b.type='button';b.id='sekme-'+i;b.setAttribute('role','tab');
+    var b=el('button','sekme',ik(s.ik)+'<span class="sad">'+kac(s.ad)+'</span>');b.type='button';b.id='sekme-'+i;b.setAttribute('role','tab');
     b.addEventListener('click',function(){sektorGoster(i);});
     sek.appendChild(b);
   });
