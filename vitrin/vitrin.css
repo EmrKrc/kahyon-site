@@ -470,6 +470,13 @@ h1 em{font-style:normal;background:linear-gradient(120deg,var(--acik),var(--vurg
 .rol li{padding-left:18px;position:relative}
 .rol li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--vurgu)}
 .rol b{color:var(--ink);font-weight:620}
+.rol.sc ul{gap:14px}
+.rol.sc li b{display:block;margin-bottom:2px}
+.ogroner{margin-top:16px;padding-left:16px;border-left:3px solid var(--sari);color:var(--ink);max-width:56ch}
+.paylasim{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:20px 24px;border-radius:var(--r);border:1px solid rgba(242,196,107,.5);background:rgba(242,196,107,.07)}
+.paylasim .ik{width:28px;height:28px;color:var(--sari)}
+.paylasim b{display:block;font-size:19px;font-weight:640;color:var(--ink)}
+.paylasim span{display:block;color:var(--yumusak);font-size:16px;margin-top:4px}
 .ogrilke{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 32px;color:var(--ink);font-size:17px}
 .ogrilke li{display:flex;gap:12px;align-items:baseline}
 .ogrilke li::before{content:"";width:12px;height:7px;border-left:2.5px solid var(--sari);border-bottom:2.5px solid var(--sari);transform:rotate(-45deg) translateY(-3px);flex:none}
