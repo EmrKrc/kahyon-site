@@ -51,6 +51,7 @@
   <symbol id="s-ok" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></symbol>
   <symbol id="s-arti" viewBox="0 0 24 24"><path d="M12 6v12 M6 12h12"/></symbol>
   <symbol id="s-tekstil" viewBox="0 0 24 24"><path d="M8.5 3.5l3.5 2 3.5-2 5 4-2.5 3.5-2.5-1.5V20.5H8.5V9.5L6 11 3.500 7.500z"/></symbol>
+  <symbol id="s-yukari" viewBox="0 0 24 24"><path d="M12 19V5 M6 11l6-6 6 6"/></symbol>
   <symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16 M4 12h16 M4 17h16"/></symbol>
   <symbol id="s-takvim" viewBox="0 0 24 24"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"/></symbol>
   <symbol id="s-fabrika" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V5h4v16z M3 21h18"/></symbol>
@@ -159,11 +160,11 @@
         <div class="kagit" style="--x:62;--y:34;--r:-5deg;--tx:68;--ty:8"><small>MAL KABUL</small><b>20 koli</b><i></i><i></i><em class="fark">fark var</em></div>
         <div class="kagit" style="--x:22;--y:40;--r:12deg;--tx:3;--ty:50"><small>FATURA</small><b>bekleniyor</b><i></i><i></i><em class="bekle">gelmedi</em></div>
         <div class="kagit" style="--x:2;--y:58;--r:-4deg;--tx:35.500;--ty:50"><small>TESLİM FİŞİ</small><b>imzalı</b><i></i><i></i><em class="iyi">tamam</em></div>
-        <div class="kagit" style="--x:50;--y:62;--r:9deg;--tx:68;--ty:50"><small>SERTİFİKA</small><b>12 gün kaldı</b><i></i><i></i><em class="fark">yenilenecek</em></div>
+        <div class="kagit" style="--x:50;--y:62;--r:9deg;--tx:68;--ty:50"><small>SERTİFİKA</small><b>12 gün kaldı</b><i></i><i></i><em class="fark">dolacak</em></div>
         <div class="yapiskan" style="left:30%;top:14%;--r:-6deg">Bu kimde kaldı?</div>
         <div class="yapiskan" style="left:70%;top:8%;--r:5deg">Fatura geldi mi?</div>
         <div class="yapiskan" style="left:40%;top:80%;--r:-3deg">Sertifika ne zaman bitiyordu?</div>
-        <div class="dosyacerceve"><span>TEK DOSYA · Tedarikçi teslimi</span></div>
+        <div class="dosyacerceve"><span>TEK DOSYA<i> · Tedarikçi teslimi</i></span></div>
         <svg class="damga" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#021219" stroke="#70E4C0" stroke-width="1"/><path d="M24 9.500 A14.500 14.500 0 0 0 24 38.500" fill="none" stroke="#70E4C0" stroke-width="2.600" stroke-linecap="round"/><g fill="#9CF7DA"><circle cx="29.600" cy="10.600" r="1.500"/><circle cx="34.600" cy="13.800" r="1.500"/><circle cx="37.800" cy="18.700" r="1.500"/><circle cx="38.500" cy="24" r="2.200" fill="#fff"/><circle cx="37.800" cy="29.300" r="1.500"/><circle cx="34.600" cy="34.200" r="1.500"/><circle cx="29.600" cy="37.400" r="1.500"/></g><path d="M19.500 16 V32 M21 24.500 L28.500 16 M23.500 22.500 L29 32" fill="none" stroke="#E9FFF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="masaalt"><span>Sahibi belli</span><span>Sıradaki adım belli</span><span>Eksik ve fark işaretli</span></div>
@@ -281,25 +282,39 @@
     </div>
 
     <div class="yapi">
-      <div class="merdiven gor" role="list" aria-label="Dijital ofisin kademeleri, yukarıdan aşağıya">
-        <div class="merdivenet">DİJİTAL OFİSİN KADEMELERİ <span>· kurucular dışındaki basamaklar insan değil, masadır</span></div>
-        <div class="bas kurucu" role="listitem" style="--i:0"><i>★</i>Kurucular<small>insan · son karar</small></div>
-        <div class="bas" role="listitem" style="--i:1"><i>8</i>Dijital CEO<small>genel gidiş ve risk</small></div>
-        <div class="bas" role="listitem" style="--i:2"><i>7</i>Dijital Genel Müdür<small>plan ve kapasite</small></div>
-        <div class="bas" role="listitem" style="--i:3"><i>6</i>Genel Müdür Yardımcısı<small>günlük koordinasyon</small></div>
-        <div class="bas" role="listitem" style="--i:4"><i>5</i>Direktör<small>hattın sorumlusu</small></div>
-        <div class="bas" role="listitem" style="--i:5"><i>4</i>Hat Koordinatörü<small>akışı açar, vekâlet eder</small></div>
-        <div class="bas" role="listitem" style="--i:6"><i>3</i>Müdür<small>birimin sorumlusu</small></div>
-        <div class="bas" role="listitem" style="--i:7"><i>2</i>Ekip Lideri<small>takımın günlük işi</small></div>
-        <div class="bas" role="listitem" style="--i:8"><i>1</i>Uzman masalar<small>dosyayı hazırlar ve kontrol eder</small></div>
-      </div>
-      <div class="gor" style="--g:.12s">
+      <div class="yapibas gor">
         <h3>Dijital ofisimiz gerçek bir ofis gibi kademelidir.</h3>
         <p class="yapinot">Bu unvanlar bir insanın değil, dijital ofisimizdeki masaların kademeleridir. İnsan tarafında bugün kurucular vardır.</p>
-        <div class="madde"><svg class="ik"><use href="#s-cark"/></svg><div><b>Her işin bir masası var</b><span>Belge kabul, karşılaştırma, kontrol, kapanış. Her masa tek bir işi yapar ve yaptığını kaydeder.</span></div></div>
-        <div class="madde"><svg class="ik"><use href="#s-grafik"/></svg><div><b>Takılan iş yukarı çıkar</b><span>Masa çözemezse ekip lideri, o da çözemezse müdür bakar. Biri yoksa iş beklemez; bir üst kademe devralır.</span></div></div>
-        <div class="madde"><svg class="ik"><use href="#s-buyutec"/></svg><div><b>Bağımsız denetim ayrı durur</b><span>Denetim masaları bu merdivene bağlı değildir. Doğrudan kuruculara rapor verir ve herkesi denetler.</span></div></div>
-        <div class="madde"><svg class="ik"><use href="#s-kisi"/></svg><div><b>Son söz insanda</b><span>Dijital ekip para onaylamaz, imza atmaz, dışarıya kendi başına bir şey göndermez. Bu kararları insan verir: bizde kurucular, sizde yetkiliniz.</span></div></div>
+      </div>
+      <div class="kademe">
+        <div class="merdiven gor" role="list" aria-label="Dijital ofisin kademeleri, yukarıdan aşağıya">
+          <div class="merdivenet">DİJİTAL OFİSİN KADEMELERİ <span>· kurucular dışındaki basamaklar insan değil, masadır</span></div>
+          <div class="bas kurucu" role="listitem" style="--i:0"><i>★</i>Kurucular<small>insan · son karar</small></div>
+          <div class="bas" role="listitem" style="--i:1"><i>8</i>Dijital CEO<small>genel gidiş ve risk</small></div>
+          <div class="bas" role="listitem" style="--i:2"><i>7</i>Dijital Genel Müdür<small>plan ve kapasite</small></div>
+          <div class="bas" role="listitem" style="--i:3"><i>6</i>Genel Müdür Yardımcısı<small>günlük koordinasyon</small></div>
+          <div class="bas" role="listitem" style="--i:4"><i>5</i>Direktör<small>hattın sorumlusu</small></div>
+          <div class="bas" role="listitem" style="--i:5"><i>4</i>Hat Koordinatörü<small>akışı açar, vekâlet eder</small></div>
+          <div class="bas" role="listitem" style="--i:6"><i>3</i>Müdür<small>birimin sorumlusu</small></div>
+          <div class="bas" role="listitem" style="--i:7"><i>2</i>Ekip Lideri<small>takımın günlük işi</small></div>
+          <div class="bas" role="listitem" style="--i:8"><i>1</i>Uzman masalar<small>dosyayı hazırlar ve kontrol eder</small></div>
+        </div>
+        <!-- Bağımsız Denetim: merdivenin içinde değil, yanında ayrı kol. Doğrudan Kurucular'a bağlıdır (CEO'yu atlar). -->
+        <aside class="denetimkol gor" style="--g:.9s" aria-label="Bağımsız Denetim kolu">
+          <div class="dkbas"><svg class="ik"><use href="#s-buyutec"/></svg><div><b>Bağımsız Denetim</b><span>kuruculara bağlı, herkesi denetler</span></div></div>
+          <ol>
+            <li>Başdenetçi</li>
+            <li>Üst denetçiler</li>
+            <li>Denetim masaları</li>
+          </ol>
+          <p>Bu kol merdivene bağlı değildir. Raporunu doğrudan kuruculara verir.</p>
+        </aside>
+      </div>
+      <div class="maddeler">
+        <div class="madde gor"><svg class="ik"><use href="#s-cark"/></svg><div><b>Her işin bir masası var</b><span>Belge kabul, karşılaştırma, kontrol, kapanış. Her masa tek bir işi yapar ve yaptığını kaydeder.</span></div></div>
+        <div class="madde gor" style="--g:.06s"><svg class="ik"><use href="#s-grafik"/></svg><div><b>Takılan iş yukarı çıkar</b><span>Masa çözemezse ekip lideri, o da çözemezse müdür bakar. Biri yoksa iş beklemez; bir üst kademe devralır.</span></div></div>
+        <div class="madde gor" style="--g:.12s"><svg class="ik"><use href="#s-buyutec"/></svg><div><b>Bağımsız denetim ayrı durur</b><span>Denetim kolu bu merdivene bağlı değildir. Doğrudan kuruculara rapor verir ve herkesi denetler.</span></div></div>
+        <div class="madde gor" style="--g:.18s"><svg class="ik"><use href="#s-kisi"/></svg><div><b>Son söz insanda</b><span>Dijital ekip para onaylamaz, imza atmaz, dışarıya kendi başına bir şey göndermez. Bu kararları insan verir: bizde kurucular, sizde yetkiliniz.</span></div></div>
       </div>
     </div>
   </div>
@@ -436,6 +451,8 @@
 
 </main>
 
+<button type="button" class="basadon" id="basadon" aria-label="Sayfanın başına dön"><svg class="ik" aria-hidden="true"><use href="#s-yukari"/></svg></button>
+
 <footer>
   <div class="kap">
     <div class="altust">
@@ -473,54 +490,54 @@
 /* ===== İÇERİK VERİSİ: metinleri buradan güncelleyin ===== */
 var SEKTORLER=[
  /* adim: "Biz ne yaparız" şemasının dört adımı · es: her sorunun şemada yaktığı adım (0'dan sayılır) */
- {ad:'Gıda üretimi',ik:'damla',sorun:[
+ {ad:'Gıda',ik:'damla',sorun:[
    'Zincir marketten itiraz gelir. İmzalı teslim fişi, randevu ve sıcaklık kaydı ayrı yerlerde aranır.',
    'Denetim haftasında formlar, sertifikalar ve analiz sonuçları baştan toplanır.',
    'Tedarikçinin sertifikası dolmuştur. Kimse fark etmemiştir.'],
   biz:'Parti ve teslim kayıtlarını tek dosyada tutarız. Tarihleri takvime alırız.',
   adim:['Sertifika ve parti kaydı','Son kullanma ve sertifika takvimi','Teslim kanıtı tek dosyada','Denetim klasörü hazır'],es:[2,3,1]},
+ {ad:'Tekstil',ik:'tekstil',sorun:[
+   'Alıcı marka sosyal uygunluk denetimine gelir. Puantaj, eğitim ve İSG kayıtları baştan toplanır.',
+   'Kumaş ya da boya tedarikçisinin test raporu eskimiştir. Sevkiyattan hemen önce fark edilir.',
+   'Numune onayı alıcıda mı, sizde mi bekliyor; bilinmez. Kesim başlayamaz.'],
+  biz:'Denetim belgelerini hazır tutarız. Onay sırasını ve belge sürelerini izleriz.',
+  adim:['Tedarikçi test raporları takvimde','Numune onay sırası kayıtlı','Denetim belge paketi hazır','Sevkiyat belgeleri karşılaştırılır'],es:[2,0,1]},
  {ad:'Otomotiv yan sanayi',ik:'cark',sorun:[
    'Ana firma şikâyet bildirir. Cevap süresi işler, belgeler farklı kişilerdedir.',
    'Her ana firmanın tedarikçi portalı ayrı bir belge paketi ister.',
    'Sevk bildirimi, irsaliye ve fatura birbirini tutmaz. İş geri döner.'],
   biz:'Belgeleri tek dosyada toplarız. Cevap süresini hatırlatırız. Raporu siz yazarsınız.',
   adim:['Sevk bildirimi, irsaliye, fatura karşılaştırılır','Şikâyet belgeleri tek dosyada','Cevap süresi hatırlatılır','Müşteri portalı için belge paketi'],es:[2,3,0]},
- {ad:'Lojistik ve depo',ik:'kamyon',sorun:[
-   'Çok sayıda şoför ve araç belgesinin süresi ayrı ayrı dolar.',
-   'Teslimde hasar ya da eksik çıkar. Fotoğraf, imza ve tutanak sonradan aranır.',
-   'İrsaliyede yazan ile depoda sayılan aynı değildir. Fark kimsenin masasında durmaz.'],
-  biz:'Belge sürelerini izleriz. Teslim kanıtını şoförün telefonundan alırız.',
-  adim:['Şoför ve araç belgeleri takvimde','Sefer, irsaliye ve kapıda plaka kaydı','Teslim: fotoğraf, imza, tutanak','Sayım ile irsaliye karşılaştırılır'],es:[0,2,3]},
+ {ad:'Makine ve metal',ik:'anahtar',sorun:[
+   'Kumpasın ya da mastarın kalibrasyon tarihi geçmiştir. Müşteri denetiminde ortaya çıkar.',
+   'Müşteri ölçü raporu ya da malzeme sertifikası ister. Belge sevkiyat günü aranır.',
+   'Arıza kaydı sözlü kalır. Kim baktı, ne zaman kapandı, belli olmaz.'],
+  biz:'Her ekipmana tek kart açarız. Sevkiyat belgelerini siparişle birlikte tutarız.',
+  adim:['Ekipman kartı ve kalibrasyon tarihleri','Arıza kaydı: atama ve fotoğrafla kapanış','Malzeme sertifikası siparişe bağlı','Sevkiyat belge paketi hazır'],es:[0,3,1]},
  {ad:'Mermer ve ihracat',ik:'tas',sorun:[
    'Fatura, çeki listesi ve taşıma belgesinde ağırlık ya da alıcı adı tutmaz. Belge geri döner.',
    'Menşe ve dolaşım belgelerinin tarihleri ayrı ayrı izlenir.',
    'Her ülke ve her alıcı farklı belge ister.'],
   biz:'Belgeleri yola çıkmadan birbiriyle karşılaştırırız. Tarihleri hatırlatırız.',
   adim:['Ülkeye ve alıcıya göre belge listesi','Belgeler birbiriyle karşılaştırılır','Gümrük ve menşe tarihleri takvimde','Sevkiyat dosyası kapanır'],es:[1,2,0]},
+ {ad:'İnşaat ve taahhüt',ik:'vinc',sorun:[
+   'Hakediş dosyasının eki eksik çıkar. Dosya geri döner.',
+   'Taşeron işçisinin sigorta ya da İSG belgesi eksiktir. Şantiye kapısında fark edilir.',
+   'Şantiye günlüğü, tutanak ve fotoğraflar farklı telefonlarda durur.'],
+  biz:'Hakediş evrakının eksiğini listeleriz. Taşeron belgelerini izleriz. Tutar ve onay sizde kalır.',
+  adim:['Taşeron belgeleri takvimde','Şantiye evrakı tek dosyada','Hakediş ekleri: eksik listesi','Kabul tutanağı ve garanti süreleri'],es:[2,0,1]},
+ {ad:'Lojistik ve depo',ik:'kamyon',sorun:[
+   'Çok sayıda şoför ve araç belgesinin süresi ayrı ayrı dolar.',
+   'Teslimde hasar ya da eksik çıkar. Fotoğraf, imza ve tutanak sonradan aranır.',
+   'İrsaliyede yazan ile depoda sayılan aynı değildir. Fark kimsenin masasında durmaz.'],
+  biz:'Belge sürelerini izleriz. Teslim kanıtını şoförün telefonundan alırız.',
+  adim:['Şoför ve araç belgeleri takvimde','Sefer, irsaliye ve kapıda plaka kaydı','Teslim: fotoğraf, imza, tutanak','Sayım ile irsaliye karşılaştırılır'],es:[0,2,3]},
  {ad:'Genel üretim',ik:'fabrika',sorun:[
    'Ay sonunda mali müşavire belge yetiştirmek ayrı bir mesai olur.',
    'Mali mühür, ruhsat, sigorta, periyodik kontrol tarihleri tek kişinin aklındadır.',
    '“Bu iş kimde kaldı?” sorusunun cevabı telefonla aranır.'],
   biz:'Süreli işleri tek takvime alırız. Müşaviriniz için ay sonu paketini hazırlarız.',
-  adim:['Dağınık belgeler tek yerde toplanır','Süreli işler tek takvimde','Ay sonu müşavir paketi','İş kimde, herkes görür'],es:[2,1,3]},
- {ad:'Tekstil ve hazır giyim',ik:'tekstil',sorun:[
-   'Alıcının sosyal uygunluk denetimi gelir. Belge paketi baştan toplanır.',
-   'Kimyasal uyum belgesinin süresi dolmuştur. Sevkiyattan hemen önce fark edilir.',
-   'Numune onayı kimde bekliyor, bilinmez. Üretim başlayamaz.'],
-  biz:'Denetim belgelerini hazır tutarız. Onay sırasını ve belge sürelerini izleriz.',
-  adim:['Uyum belgeleri takvimde','Numune onay sırası kayıtlı','Denetim belge paketi hazır','Sevkiyat belgeleri karşılaştırılır'],es:[2,0,1]},
- {ad:'Makine ve metal işleme',ik:'anahtar',sorun:[
-   'Aynı makinenin bakımı, kalibrasyonu ve periyodik kontrolü ayrı listelerde durur.',
-   'Müşteri ölçü raporu ya da malzeme sertifikası ister. Belge sevkiyat günü aranır.',
-   'Arıza kaydı sözlü kalır. Kim baktı, ne zaman kapandı, belli olmaz.'],
-  biz:'Her ekipmana tek kart açarız. Sevkiyat belgelerini siparişle birlikte tutarız.',
-  adim:['Ekipman kartı ve tarihler','Arıza kaydı: atama ve fotoğrafla kapanış','Malzeme sertifikası siparişe bağlı','Sevkiyat belge paketi hazır'],es:[0,3,1]},
- {ad:'İnşaat ve taahhüt',ik:'vinc',sorun:[
-   'Hakediş dosyasının eki eksik çıkar. Dosya geri döner.',
-   'Taşeron çalışanının belgesi eksiktir. Sahaya girerken fark edilir.',
-   'Şantiye günlüğü, tutanak ve fotoğraflar farklı telefonlarda durur.'],
-  biz:'Hakediş evrakının eksiğini listeleriz. Taşeron belgelerini izleriz. Tutar ve onay sizde kalır.',
-  adim:['Taşeron belgeleri takvimde','Şantiye evrakı tek dosyada','Hakediş ekleri: eksik listesi','Kabul tutanağı ve garanti süreleri'],es:[2,0,1]}
+  adim:['Dağınık belgeler tek yerde toplanır','Süreli işler tek takvimde','Ay sonu müşavir paketi','İş kimde, herkes görür'],es:[2,1,3]}
 ];
 var BIRIMLER=[
  {ad:'Depo',gorur:'Sipariş 22, irsaliye 22, sayılan 20 koli.',yapar:'20 koliyi kabul eder. Eksik 2 koliyi not eder. Fotoğraf dosyada durur.'},
@@ -763,6 +780,12 @@ var DEPARTMANLAR=[
       }
     });},{threshold:[0,.5]}).observe(masa);
 
+  /* ekranda olmayan bölümlerin sonsuz animasyonları durur */
+  if('IntersectionObserver' in window){
+    var dio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('duraklat',!e.isIntersecting);});},{rootMargin:'80px 0px'});
+    [].forEach.call(document.querySelectorAll('.acilis,#akis,#masa'),function(b){dio.observe(b);});
+  }
+
   /* üst menü: çizgi, okuma ilerlemesi, bulunduğun bölüm */
   var ust=document.getElementById('ust'), cubuk=document.getElementById('ilerleme');
   var baglar=[].slice.call(document.querySelectorAll('.menu a')), bolumler=baglar.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
@@ -774,6 +797,7 @@ var DEPARTMANLAR=[
     cubuk.style.transform='scaleX('+(boy>0?Math.min(1,y/boy):0)+')';
     var su=-1; bolumler.forEach(function(b,i){ if(b&&b.getBoundingClientRect().top<window.innerHeight*.4) su=i; });
     baglar.forEach(function(a,i){ if(i===su) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    if(window.__bd) window.__bd();
   }
   window.addEventListener('scroll',function(){ if(!bekleyen){bekleyen=true;requestAnimationFrame(kaydi);} },{passive:true});
   window.addEventListener('resize',kaydi); kaydi();
@@ -784,8 +808,37 @@ var DEPARTMANLAR=[
   document.addEventListener('click',function(e){ if(mm.open&&!mm.contains(e.target)) mm.removeAttribute('open'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&mm.open){mm.removeAttribute('open');mm.querySelector('summary').focus();} });
 
-  /* içerik betikle dolduğu için sayfa #bölüm ile açıldıysa doğru yere yeniden git */
-  if(location.hash.length>1){ var h=document.getElementById(location.hash.slice(1)); if(h) setTimeout(function(){h.scrollIntoView();},80); }
+  /* Konum kuralı: yenilemede (F5) sayfa en baştan açılır. Dışarıdan #bölüm ile gelen ilk açılış o bölüme gider,
+     sonra adresteki #bölüm silinir ki yenileme oraya atlamasın. Menü tıklaması adrese #bölüm bırakmaz. */
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  var gezinme=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+  function adresiTemizle(){ if(location.hash&&history.replaceState) history.replaceState(null,'',location.pathname+location.search); }
+  function bolumeGit(kimlik,yumusak){
+    var h=document.getElementById(kimlik); if(!h) return false;
+    /* hedef bölümün kendisi değil başlığıdır: ayraç ve üst boşluk ekranın üstünde kalır, başlık menünün hemen altına gelir */
+    var hedef=h.querySelector('.ustyazi')||h, ust=document.getElementById('ust').offsetHeight;
+    var y=kimlik==='ust-bolum'?0:Math.max(0,hedef.getBoundingClientRect().top+window.scrollY-ust-28);
+    window.scrollTo({top:y,behavior:(yumusak&&!azHareket)?'smooth':'instant'}); return true;
+  }
+  /* başa dön düğmesi: bir ekran aşağı inince belirir; iletişim kartları ve alt bilgi ekrandayken çekilir */
+  var bd=document.getElementById('basadon'), altta=0;
+  function bdGoster(){ bd.classList.toggle('gorunur',window.scrollY>window.innerHeight*.9&&altta===0); }
+  window.__bd=bdGoster; window.addEventListener('scroll',bdGoster,{passive:true});
+  if('IntersectionObserver' in window){
+    var bio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.__g=e.isIntersecting;});altta=[].filter.call(document.querySelectorAll('.posta,footer'),function(x){return x.__g;}).length;bdGoster();});
+    [].forEach.call(document.querySelectorAll('.posta,footer'),function(x){bio.observe(x);});
+  }
+  bd.addEventListener('click',function(){ window.scrollTo({top:0,behavior:azHareket?'auto':'smooth'}); });
+  if(gezinme==='reload'){ adresiTemizle(); window.scrollTo({top:0,behavior:'instant'}); }
+  else if(location.hash.length>1 && gezinme!=='back_forward'){
+    var ilk=location.hash.slice(1);
+    setTimeout(function(){ bolumeGit(ilk,false); adresiTemizle(); },80);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+    var kimlik=a.getAttribute('href').slice(1); if(!kimlik) return;
+    if(bolumeGit(kimlik,true)){ e.preventDefault(); adresiTemizle(); }
+  });
 })();
 </script>
 </body>
