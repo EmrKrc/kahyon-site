@@ -10,10 +10,10 @@
    durum: 'tamam' (bitti) · 'suruyor' (üzerinde çalışılıyor) · 'sirada' (henüz başlanmadı) · 'planli' (en son)
    ad: binadaki uzun yazı · kisa: telefondaki yazı · alt: sayfanın altındaki durum satırı. Abartı ve kesin tarih yazılmaz. */
 var KAHYON_KATLAR=[
-  {kat:1, ad:'TEMEL',          kisa:'TEMEL',     durum:'tamam',   alt:'Kat 1 · Temel tamam'},
-  {kat:2, ad:'GÜVENLİK',       kisa:'GÜVENLİK',  durum:'suruyor', alt:'Kat 2 · Güvenlik tamamlanıyor'},
-  {kat:3, ad:'DEPARTMANLAR',   kisa:'DEPARTMAN', durum:'sirada',  alt:'Kat 3 · Departmanlar sırada'},
-  {kat:4, ad:'CANLIYA GEÇİŞ',  kisa:'CANLI',     durum:'planli',  alt:'Kat 4 · Canlıya geçiş'}
+  {kat:1, ad:'TEMEL',         kisa:'TEMEL',     durum:'tamam',   alt:'Kat 1 · Temel tamam'},
+  {kat:2, ad:'KONTROL',       kisa:'KONTROL',   durum:'tamam',   alt:'Kat 2 · Kontrol tamam'},
+  {kat:3, ad:'GÜVENLİK',      kisa:'GÜVENLİK',  durum:'suruyor', alt:'Kat 3 · Güvenlik tamamlanıyor'},
+  {kat:4, ad:'DEPARTMANLAR',  kisa:'DEPARTMAN', durum:'sirada',  alt:'Kat 4 · Departmanlar sırada'}
 ];
 var KAHYON_HEDEF='Aralık sonu';   /* yalnız hedef; söz değildir */
 var KAHYON_DURUM_YAZI={tamam:'✓', suruyor:'· TAMAMLANIYOR', sirada:'· SIRADA', planli:'· PLANLI'};
@@ -35,14 +35,13 @@ var KAHYON_DURUM_YAZI={tamam:'✓', suruyor:'· TAMAMLANIYOR', sirada:'· SIRADA
 <link rel="icon" type="image/svg+xml" href="kahyon-favicon.svg?v=5">
 <link rel="apple-touch-icon" href="kahyon-k-180.png?v=5">
 <meta name="theme-color" content="#01171F">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
   /* Düzen: mimari pafta. Karanlık ekranda bir sürü imleç belirir; kılavuz çizgileri çeker, vinci, binayı, masaları ve
      KAHYON harflerini parça parça çizip yerine sürükler. Bitince durmadan çalışmayı sürdürürler. */
   :root{
     --bg:#011a21; --bg2:#04303a; --cizgi:rgba(112,228,192,.09); --cizgi2:rgba(112,228,192,.045);
     --ink:#F4F8F5; --mute:#8FB7AF; --vurgu:#70E4C0; --koyu:#021219;
-    --f-ad:Montserrat,"Segoe UI",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+    --f-ad:Montserrat,"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; --f-mono:"IBM Plex Mono","Cascadia Mono",Consolas,ui-monospace,Menlo,monospace; /* dış yazı tipi isteği yok: cihazdaki yazı tipi kullanılır */
     color-scheme:dark;
   }
   *{box-sizing:border-box}
@@ -179,7 +178,7 @@ var KAHYON_DURUM_YAZI={tamam:'✓', suruyor:'· TAMAMLANIYOR', sirada:'· SIRADA
     .serit{height:30px;bottom:calc(14px + env(safe-area-inset-bottom))}
     .serit .akis b{font-size:12px;padding:0 14px}
   }
-  /* sol üst kısayollar: Öğrenci (/calisma) ve altında Web sitesi önizlemesi (/vitrin) */
+  /* sol üst kısayollar: Öğrenci (/calisma) ve altında Web sitemiz (/vitrin) */
   .kisayol{position:fixed;left:max(28px,env(safe-area-inset-left,0px));top:calc(74px + env(safe-area-inset-top,0px));z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
   .ogrenci{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:999px;background:rgba(1,26,33,.85);border:1px solid rgba(112,228,192,.45);color:#E9FFF8;font:500 14px var(--f-mono);text-decoration:none;backdrop-filter:blur(4px)}
   .ogrenci svg{width:30px;height:30px}
@@ -620,7 +619,7 @@ var KAHYON_DURUM_YAZI={tamam:'✓', suruyor:'· TAMAMLANIYOR', sirada:'· SIRADA
 
 <nav class="kisayol" aria-label="Kısayollar">
 <a class="ogrenci" href="/calisma/" aria-label="Öğrenciler için Çalışma Masası"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0B3B3D" stroke="#4FE3B1" stroke-width="1.5"/><path d="M5 13 L16 8 L27 13 L16 18 Z" fill="#4FE3B1"/><path d="M10 15.5 V20 Q16 24 22 20 V15.5" fill="none" stroke="#4FE3B1" stroke-width="1.8"/><path d="M25 13.5 V19" stroke="#F2C46B" stroke-width="1.5"/><circle cx="25" cy="20" r="1.4" fill="#F2C46B"/></svg>Öğrenci</a>
-<a class="ogrenci" href="/vitrin/" aria-label="Web sitesi önizlemesi"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0B3B3D" stroke="#4FE3B1" stroke-width="1.5"/><rect x="7.5" y="9.5" width="17" height="13" rx="2" fill="none" stroke="#4FE3B1" stroke-width="1.8"/><path d="M7.5 13.5 H24.5" stroke="#4FE3B1" stroke-width="1.8"/><circle cx="10.4" cy="11.5" r=".9" fill="#F2C46B"/><path d="M11 17 H21 M11 19.8 H17" stroke="#9CF7DA" stroke-width="1.5" stroke-linecap="round"/></svg>Web sitesi<em>önizleme</em></a>
+<a class="ogrenci" href="/vitrin/" aria-label="Kahyon web sitesi"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0B3B3D" stroke="#4FE3B1" stroke-width="1.5"/><rect x="7.5" y="9.5" width="17" height="13" rx="2" fill="none" stroke="#4FE3B1" stroke-width="1.8"/><path d="M7.5 13.5 H24.5" stroke="#4FE3B1" stroke-width="1.8"/><circle cx="10.4" cy="11.5" r=".9" fill="#F2C46B"/><path d="M11 17 H21 M11 19.8 H17" stroke="#9CF7DA" stroke-width="1.5" stroke-linecap="round"/></svg>Web sitemiz</a>
 </nav>
 <script>
 /* katları KAHYON_KATLAR dizisinden doldur (dizinin yeri: dosyanın başı) */

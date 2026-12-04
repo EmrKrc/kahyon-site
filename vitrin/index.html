@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Kahyon · Ofis işlerinizi biz hazırlarız, karar sizde kalır (önizleme)</title>
-<meta name="description" content="Kahyon, firmaların evrak, kontrol ve takip işlerini hazırlayan hibrit ofis hizmetidir. Önizleme sayfası.">
+<title>Kahyon · Ofis işlerinizi biz hazırlarız, karar sizde kalır</title>
+<meta name="description" content="Kahyon, firmaların evrak, kontrol ve takip işlerini hazırlayan hibrit ofis hizmetidir.">
 <link rel="icon" href="../kahyon-favicon.ico?v=5" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/svg+xml" href="../kahyon-favicon.svg?v=5">
 <link rel="apple-touch-icon" href="../kahyon-k-180.png?v=5">
@@ -50,13 +50,14 @@
   <symbol id="s-bilgi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7.500v.01"/></symbol>
   <symbol id="s-ok" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></symbol>
   <symbol id="s-arti" viewBox="0 0 24 24"><path d="M12 6v12 M6 12h12"/></symbol>
+  <symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16 M4 12h16 M4 17h16"/></symbol>
   <symbol id="s-takvim" viewBox="0 0 24 24"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"/></symbol>
   <symbol id="s-fabrika" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V5h4v16z M3 21h18"/></symbol>
   <symbol id="s-tas" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4z M4 8l8 4 8-4 M8 6l8 4"/></symbol>
   <symbol id="s-yildiz" viewBox="0 0 24 24"><path d="M12 4l2.400 5 5.600.700-4.100 3.800 1.100 5.500L12 16.300 6.900 19l1.100-5.500L4 9.700 9.600 9z"/></symbol>
 </defs></svg>
 
-<div class="onizleme"><b>Önizleme</b> · Bu site hazırlık aşamasındadır; metinler ve görseller yayından önce değişebilir.</div>
+<div class="ilerleme" id="ilerleme" aria-hidden="true"></div>
 
 <header class="ust" id="ust">
   <div class="kap">
@@ -69,8 +70,17 @@
       <a href="#ekip">Ekip</a>
       <a href="#guven">Güven</a>
       <a href="#baslangic">Nasıl başlarız</a>
+      <a href="#ucret">Ücretlendirme</a>
     </nav>
-    <a class="dugme ana" href="#iletisim">Bize yazın</a>
+    <details class="mobilmenu" id="mobilmenu">
+      <summary aria-label="Bölümler menüsü"><svg class="ik"><use href="#s-menu"/></svg>Menü</summary>
+      <nav aria-label="Bölümler">
+        <a href="#sorun">Sorun</a><a href="#akis">Nasıl çözüyoruz</a><a href="#model">Neler yapıyoruz</a><a href="#sektorler">Sektörler</a>
+        <a href="#departmanlar">Departmanlar</a><a href="#ekip">Ekip</a><a href="#guven">Güven</a><a href="#baslangic">Nasıl başlarız</a>
+        <a href="#ucret">Ücretlendirme</a><a href="#iletisim">İletişim</a>
+      </nav>
+    </details>
+    <a class="dugme ana ustdugme" href="#iletisim">Bize yazın</a>
   </div>
 </header>
 
@@ -80,17 +90,18 @@
 <section class="acilis" id="ust-bolum">
   <div class="kap">
     <div>
-      <div class="rozet"><i></i>Hibrit ofis hizmeti · Türkiye</div>
-      <h1>Ofis işlerinizi biz hazırlarız, <em>karar sizde kalır.</em></h1>
-      <p class="alt">Kahyon, firmanızın evrak işlerini sizin yerinize hazırlar. Belgeleri okur, karşılaştırır, eksiği bulur, tarihleri takip eder. Onay ve karar sizde kalır.</p>
-      <div class="eylem">
+      <div class="rozet gir"><i></i>Hibrit ofis hizmeti · Türkiye</div>
+      <h1 class="gir" style="--s:1">Ofis işlerinizi biz hazırlarız, <em>karar sizde kalır.</em></h1>
+      <p class="alt gir" style="--s:2">Kahyon, firmanızın evrak işlerini sizin yerinize hazırlar. Belgeleri okur, karşılaştırır, eksiği bulur, tarihleri takip eder. Onay ve karar sizde kalır.</p>
+      <div class="eylem gir" style="--s:3">
         <a class="dugme ana" href="#iletisim">Tanışalım <svg class="ik ok"><use href="#s-ok"/></svg></a>
         <a class="dugme ikinci" href="#sorun">Nasıl çalışıyoruz</a>
       </div>
+      <div class="ilkeet">ÇALIŞMA İLKELERİMİZ</div>
       <ul class="uclu">
-        <li><svg class="ik"><use href="#s-konum"/></svg>Veriniz Türkiye'de</li>
-        <li><svg class="ik"><use href="#s-sifre"/></svg>Şifreniz istenmez</li>
-        <li><svg class="ik"><use href="#s-kayit"/></svg>Her adım kayıtlı</li>
+        <li><svg class="ik"><use href="#s-konum"/></svg>Veriniz Türkiye'de kalır</li>
+        <li><svg class="ik"><use href="#s-sifre"/></svg>Şifrenizi istemeyiz</li>
+        <li><svg class="ik"><use href="#s-yildiz"/></svg>Karar sizde kalır</li>
       </ul>
     </div>
 
@@ -134,20 +145,20 @@
         <li><svg class="ik"><use href="#s-takvim"/></svg><span>Muayene, sigorta, sertifika tarihi geçer. Sonradan fark edilir.</span></li>
         <li><svg class="ik"><use href="#s-kisi"/></svg><span>İşi bilen kişi izne çıkar. İş o dönene kadar bekler.</span></li>
       </ul>
-      <p class="sonuc">Kahyon bu dağınıklığı tek dosyada toplar. Düğmeye basın, ikisini karşılaştırın.</p>
+      <p class="sonuc">Kahyon bu dağınıklığı tek dosyada toplar.</p>
     </div>
     <div class="masa gor" id="masa" style="--g:.12s">
       <div class="masaust">
-        <span class="masaad" id="masaad">Bugün: dağınık</span>
-        <button type="button" class="kucukdugme" id="masadugme" aria-pressed="false">Kahyon ile göster</button>
+        <span class="masaad" id="masaad" aria-live="polite">Bugün: dağınık</span>
+        <span class="masaip" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
       <div class="masaic" aria-hidden="true">
-        <div class="kagit" style="--x:4%;--y:10%;--r:-9deg;--tx:3%;--ty:8%"><small>SİPARİŞ</small><b>22 koli</b><i></i><i></i><em class="iyi">tamam</em></div>
-        <div class="kagit" style="--x:44%;--y:2%;--r:7deg;--tx:35.500%;--ty:8%"><small>İRSALİYE</small><b>22 koli</b><i></i><i></i><em class="iyi">tamam</em></div>
-        <div class="kagit" style="--x:62%;--y:34%;--r:-5deg;--tx:68%;--ty:8%"><small>MAL KABUL</small><b>20 koli</b><i></i><i></i><em class="fark">fark var</em></div>
-        <div class="kagit" style="--x:22%;--y:40%;--r:12deg;--tx:3%;--ty:50%"><small>FATURA</small><b>bekleniyor</b><i></i><i></i><em class="bekle">gelmedi</em></div>
-        <div class="kagit" style="--x:2%;--y:58%;--r:-4deg;--tx:35.500%;--ty:50%"><small>TESLİM FİŞİ</small><b>imzalı</b><i></i><i></i><em class="iyi">tamam</em></div>
-        <div class="kagit" style="--x:50%;--y:62%;--r:9deg;--tx:68%;--ty:50%"><small>SERTİFİKA</small><b>12 gün kaldı</b><i></i><i></i><em class="fark">yenilenecek</em></div>
+        <div class="kagit" style="--x:4;--y:10;--r:-9deg;--tx:3;--ty:8"><small>SİPARİŞ</small><b>22 koli</b><i></i><i></i><em class="iyi">tamam</em></div>
+        <div class="kagit" style="--x:44;--y:2;--r:7deg;--tx:35.500;--ty:8"><small>İRSALİYE</small><b>22 koli</b><i></i><i></i><em class="iyi">tamam</em></div>
+        <div class="kagit" style="--x:62;--y:34;--r:-5deg;--tx:68;--ty:8"><small>MAL KABUL</small><b>20 koli</b><i></i><i></i><em class="fark">fark var</em></div>
+        <div class="kagit" style="--x:22;--y:40;--r:12deg;--tx:3;--ty:50"><small>FATURA</small><b>bekleniyor</b><i></i><i></i><em class="bekle">gelmedi</em></div>
+        <div class="kagit" style="--x:2;--y:58;--r:-4deg;--tx:35.500;--ty:50"><small>TESLİM FİŞİ</small><b>imzalı</b><i></i><i></i><em class="iyi">tamam</em></div>
+        <div class="kagit" style="--x:50;--y:62;--r:9deg;--tx:68;--ty:50"><small>SERTİFİKA</small><b>12 gün kaldı</b><i></i><i></i><em class="fark">yenilenecek</em></div>
         <div class="yapiskan" style="left:30%;top:14%;--r:-6deg">Bu kimde kaldı?</div>
         <div class="yapiskan" style="left:70%;top:8%;--r:5deg">Fatura geldi mi?</div>
         <div class="yapiskan" style="left:40%;top:80%;--r:-3deg">Sertifika ne zaman bitiyordu?</div>
@@ -182,7 +193,7 @@
         <p>Bugün bu fark çoğu yerde ay sonunda, fatura gelince fark edilir. Kahyon'da fark o dosyanın içinde durur. Satın alma da, finans da, depo da aynı şeyi görür. Kimse kimseyi aramaz.</p>
         <p>Ne yapılacağına siz karar verirsiniz: eksik teslim mi istenecek, fatura mı düzeltilecek?</p>
       </div>
-      <div class="fark gor" style="--g:.12s" aria-hidden="true">
+      <div class="fark gor" style="--g:.12s">
         <div class="ust"><span>ÖRNEK · TEK DOSYA</span><span>Temsili</span></div>
         <div class="uc">
           <div class="belge"><small>SİPARİŞ</small><b>22</b><em>koli istendi</em></div>
@@ -190,7 +201,8 @@
           <div class="belge eksik"><small>MAL KABUL</small><b>20</b><em>koli sayıldı</em></div>
         </div>
         <div class="farksatir"><svg class="ik"><use href="#s-uyari"/></svg><span><b>Fark: 2 koli.</b> Aynı dosyada, herkes için aynı.</span></div>
-        <div class="gorenler">Gören birimler: <span>Depo</span><span>Satın alma</span><span>Finans</span></div>
+        <div class="gorenler" role="tablist" aria-label="Bu dosyayı gören birimler" id="birimler"><span class="get" aria-hidden="true">Kim ne görür?</span></div>
+        <div class="birimpanel" id="birim-panel" role="tabpanel" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -202,12 +214,12 @@
     <div class="baslik gor">
       <div class="ustyazi">NELER YAPIYORUZ</div>
       <h2>Yazılım satmıyoruz. İşin kendisini yapıyoruz.</h2>
-      <p class="giris">Size yeni bir program öğretmiyoruz. Ofisinizin evrak, kontrol ve takip işlerini biz hazırlıyoruz. Siz sonucu görüyor ve karar veriyorsunuz.</p>
+      <p class="giris">Size yeni bir program öğretmiyoruz. Ofisinizin evrak, kontrol ve takip işlerini biz hazırlarız. Siz sonucu görür ve karar verirsiniz.</p>
     </div>
     <div class="izgara i3">
       <div class="kart gor"><div class="simge"><svg class="ik"><use href="#s-el"/></svg></div><h3>İşi biz yaparız</h3><p>Belgeyi okuruz, kayıtlarla karşılaştırırız, eksiği buluruz. Bir masa hazırlar, başka bir masa kontrol eder.</p></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik"><use href="#s-kapi"/></svg></div><h3>Tek kapalı portal</h3><p>Bütün işleriniz tek yerde durur. Portal herkese açık değildir; yalnız sizin yetkilileriniz ve bizim ekibimiz girer.</p></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik"><use href="#s-konum"/></svg></div><h3>Veriniz Türkiye'de</h3><p>Belgeleriniz Türkiye'deki sunucularda tutulur. Yurt dışındaki bir hizmete gönderilmez.</p></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik"><use href="#s-kapi"/></svg></div><h3>Tek kapalı portal</h3><p>Bütün işleriniz tek bir portalda durur. Portal herkese açık değildir. Yalnız sizin yetkilileriniz ve bizim ekibimiz girer.</p></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik"><use href="#s-konum"/></svg></div><h3>Veriniz Türkiye'de</h3><p>Belgeleriniz Türkiye'deki sunucuda kalır. Yurt dışındaki bir hizmete göndermeyiz.</p></div>
       <div class="kart gor"><div class="simge"><svg class="ik"><use href="#s-gizli"/></svg></div><h3>Tutarlar gizli, şifre yok</h3><p>Para tutarlarını yalnız sizin yetkiliniz görür. Banka, e-devlet ya da başka bir sistemin şifresini sizden istemeyiz.</p></div>
       <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik"><use href="#s-yildiz"/></svg></div><h3>Karar firmanın</h3><p>Onay, ret, ödeme, imza sizde kalır. Biz hazırlığı ve kontrolü yapar, kararı önünüze getiririz.</p></div>
       <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik"><use href="#s-ekran"/></svg></div><h3>Programınız yerinde kalır</h3><p>Kullandığınız muhasebe ya da üretim programı yerinde kalır. Biz onun dışında kalan elle yapılan işleri üstleniriz.</p></div>
@@ -242,7 +254,7 @@
       <p class="giris">Bir karta tıklayın. Ne yaptığımızı ve bir örneği görürsünüz. Hepsine birden başlamanız gerekmez; tek bir işle başlarız.</p>
     </div>
     <div class="arac gor">
-      <p>Örnekler temsilidir. Kapsam her firmayla yazılı olarak belirlenir.</p>
+      <p>Örnekler temsilidir. Bir karta tıklayınca o satırdaki kartlar birlikte açılır.</p>
       <button class="kucukdugme" id="hepsi" type="button" aria-pressed="false">Tümünü aç</button>
     </div>
     <div class="dep" id="dep"></div>
@@ -256,21 +268,22 @@
     <div class="baslik gor">
       <div class="ustyazi">EKİP</div>
       <h2>İnsan ekip ve dijital ekip birlikte çalışır.</h2>
-      <p class="giris">Buna hibrit ofis diyoruz. Logomuz da bunu gösterir: çemberin düz yarısı insan ekip, noktalı yarısı dijital ekiptir. Dijital ekip işi hazırlar. İnsan karar verir.</p>
+      <p class="giris">Buna hibrit ofis diyoruz. Logomuz da bunu gösterir. Çemberin düz yarısı insan ekiptir. Noktalı yarısı dijital ekiptir. Dijital ekip işi hazırlar. İnsan karar verir.</p>
     </div>
 
-    <!-- Kurucular: adlar başkanın 05.12 izniyle. Soyadları başkan onaylayınca tamamlanır. Fotoğraf kullanılmaz. -->
+    <!-- Kurucular: adlar başkanın verdiği biçimde (soyad büyük harf). Fotoğraf kullanılmaz. -->
     <div class="kurucular">
-      <div class="kisi gor"><div class="mono">EK</div><div><b>Emirhan Karaca</b><span>Kurucu · Yönetim Kurulu Başkanı</span></div></div>
-      <div class="kisi gor" style="--g:.08s"><div class="mono">E</div><div><b>Enis</b><span>Kurucu ortak</span></div></div>
-      <div class="kisi gor" style="--g:.16s"><div class="mono">O</div><div><b>Osman</b><span>Kurucu ortak</span></div></div>
+      <div class="kisi gor"><div class="mono">EK</div><div><b>Emirhan KARACA</b><span>Kurucu · Yönetim Kurulu Başkanı</span></div></div>
+      <div class="kisi gor" style="--g:.08s"><div class="mono">ED</div><div><b>Enis DUT</b><span>Kurucu ortak</span></div></div>
+      <div class="kisi gor" style="--g:.16s"><div class="mono">OY</div><div><b>Osman Nuri YÜZBAŞI</b><span>Kurucu ortak</span></div></div>
     </div>
 
     <div class="yapi">
       <div class="merdiven gor" role="list" aria-label="Dijital ofisin kademeleri, yukarıdan aşağıya">
-        <div class="bas kurucu" role="listitem" style="--i:0"><i>★</i>Kurucular<small>son karar</small></div>
-        <div class="bas" role="listitem" style="--i:1"><i>8</i>CEO<small>genel gidiş ve risk</small></div>
-        <div class="bas" role="listitem" style="--i:2"><i>7</i>Genel Müdür<small>plan ve kapasite</small></div>
+        <div class="merdivenet">DİJİTAL OFİSİN KADEMELERİ <span>· kurucular dışındaki basamaklar insan değil, masadır</span></div>
+        <div class="bas kurucu" role="listitem" style="--i:0"><i>★</i>Kurucular<small>insan · son karar</small></div>
+        <div class="bas" role="listitem" style="--i:1"><i>8</i>Dijital CEO<small>genel gidiş ve risk</small></div>
+        <div class="bas" role="listitem" style="--i:2"><i>7</i>Dijital Genel Müdür<small>plan ve kapasite</small></div>
         <div class="bas" role="listitem" style="--i:3"><i>6</i>Genel Müdür Yardımcısı<small>günlük koordinasyon</small></div>
         <div class="bas" role="listitem" style="--i:4"><i>5</i>Direktör<small>hattın sorumlusu</small></div>
         <div class="bas" role="listitem" style="--i:5"><i>4</i>Hat Koordinatörü<small>akışı açar, vekâlet eder</small></div>
@@ -279,7 +292,8 @@
         <div class="bas" role="listitem" style="--i:8"><i>1</i>Uzman masalar<small>dosyayı hazırlar ve kontrol eder</small></div>
       </div>
       <div class="gor" style="--g:.12s">
-        <h3>Dijital ofis, gerçek bir ofis gibi kademelidir.</h3>
+        <h3>Dijital ofisimiz gerçek bir ofis gibi kademelidir.</h3>
+        <p class="yapinot">Bu unvanlar bir insanın değil, dijital ofisimizdeki masaların kademeleridir. İnsan tarafında bugün kurucular vardır.</p>
         <div class="madde"><svg class="ik"><use href="#s-cark"/></svg><div><b>Her işin bir masası var</b><span>Belge kabul, karşılaştırma, kontrol, kapanış. Her masa tek bir işi yapar ve yaptığını kaydeder.</span></div></div>
         <div class="madde"><svg class="ik"><use href="#s-grafik"/></svg><div><b>Takılan iş yukarı çıkar</b><span>Masa çözemezse ekip lideri, o da çözemezse müdür bakar. Biri yoksa iş beklemez; bir üst kademe devralır.</span></div></div>
         <div class="madde"><svg class="ik"><use href="#s-buyutec"/></svg><div><b>Bağımsız denetim ayrı durur</b><span>Denetim masaları bu merdivene bağlı değildir. Doğrudan kuruculara rapor verir ve herkesi denetler.</span></div></div>
@@ -289,22 +303,25 @@
   </div>
 </section>
 
-<!-- GÜVEN -->
+<!-- GÜVEN: Kahyon'da iş böyle yürür. Bu ilkeler hizmet sözleşmesinin parçasıdır (tek satırda söylenir). -->
 <section id="guven">
   <div class="kap">
     <div class="baslik gor">
       <div class="ustyazi">GÜVEN</div>
-      <h2>Belgelerinizi nasıl koruyoruz?</h2>
-      <p class="giris">Altı açık kural.</p>
+      <h2>Belgeleriniz bize emanet. Sekiz kuralımız var.</h2>
+      <p class="giris">Kahyon'da iş böyle yürür. Hangi firma olursanız olun, kurallar aynıdır.</p>
     </div>
     <div class="guven gor">
-      <div class="g"><svg class="ik"><use href="#s-konum"/></svg><h3>Veri Türkiye'de</h3><p>Belgeleriniz Türkiye'deki sunucularda saklanır.</p></div>
-      <div class="g"><svg class="ik"><use href="#s-kapi"/></svg><h3>Tek kapalı portal</h3><p>Herkese açık bir giriş yoktur. Adresi yalnız sözleşmeli firmalar bilir.</p></div>
-      <div class="g"><svg class="ik"><use href="#s-kayit"/></svg><h3>Her adım kayıtlı</h3><p>Kim, neyi, ne zaman yaptı; sonradan değiştirilemeyen bir kayıtta durur.</p></div>
-      <div class="g"><svg class="ik"><use href="#s-gizli"/></svg><h3>Tutar yalnız yetkilide</h3><p>Para tutarları herkese gösterilmez. Yalnız sizin belirlediğiniz yetkili görür.</p></div>
-      <div class="g"><svg class="ik"><use href="#s-sifre"/></svg><h3>Şifre alınmaz</h3><p>Hiçbir sisteminizin şifresini istemeyiz, saklamayız.</p></div>
-      <div class="g"><svg class="ik"><use href="#s-kalkan"/></svg><h3>KVKK</h3><p>Kişisel veriler sözleşmeyle ve yalnız iş için gereken kadar işlenir. <a href="kvkk.html">Aydınlatma metni (taslak)</a></p></div>
+      <div class="g"><svg class="ik"><use href="#s-konum"/></svg><h3>Veri Türkiye'de</h3><p>Belgeleriniz Türkiye'deki sunucuda saklanır. Yurt dışına gönderilmez.</p></div>
+      <div class="g"><svg class="ik"><use href="#s-kapi"/></svg><h3>Tek kapalı portal</h3><p>Portalın herkese açık bir girişi yoktur. Adresini yalnız sözleşmeli firmalar bilir.</p></div>
+      <div class="g"><svg class="ik"><use href="#s-kilit"/></svg><h3>İki adımlı giriş</h3><p>Parola tek başına yetmez. Girişte ikinci bir kod istenir.</p></div>
+      <div class="g"><svg class="ik"><use href="#s-kayit"/></svg><h3>Kayıt değiştirilemez</h3><p>Kim, neyi, ne zaman yaptı; yazılır. Yazılan kayıt sonradan değiştirilemez.</p></div>
+      <div class="g"><svg class="ik"><use href="#s-gizli"/></svg><h3>Tutar yalnız yetkiliye</h3><p>Para tutarlarını herkes görmez. Yalnız sizin belirlediğiniz yetkili görür.</p></div>
+      <div class="g"><svg class="ik"><use href="#s-sifre"/></svg><h3>Şifrenizi istemeyiz</h3><p>Banka, e-devlet ya da başka bir sisteminizin şifresini istemeyiz, saklamayız.</p></div>
+      <div class="g"><svg class="ik"><use href="#s-baret"/></svg><h3>Sağlık verisi yok</h3><p>Sağlık raporu ve benzeri belgeleri almayız, işlemeyiz.</p></div>
+      <div class="g"><svg class="ik"><use href="#s-kalkan"/></svg><h3>Kişisel veriler</h3><p>Yalnız iş için gereken kadarını işleriz. <a href="kvkk.html">Aydınlatma metni (taslak)</a></p></div>
     </div>
+    <p class="not gor"><svg class="ik"><use href="#s-bilgi"/></svg><span>Bu ilkeler hizmet sözleşmemizin parçasıdır.</span></p>
   </div>
 </section>
 
@@ -317,26 +334,69 @@
       <p class="giris">Kurulum yok, program öğrenmek yok. Önce tek bir işi ücretsiz yaparız. Sonucu birlikte görürüz. Devam edip etmemek sizin kararınızdır.</p>
     </div>
     <div class="adimlar">
-      <div class="bkart gor"><div class="et">1. ADIM</div><h3>Ücretsiz kısa pilot</h3><p>Sizi en çok yoran tek bir işi birlikte seçeriz. Kısa bir süre o işi biz yaparız. Ücret alınmaz.</p></div>
-      <div class="bkart gor" style="--g:.08s"><div class="et">2. ADIM</div><h3>Yazılı sözleşme</h3><p>Devam etmek isterseniz kapsamı, gizliliği ve kişisel verilerin korunmasını yazıya dökeriz. Her şey yazılıdır.</p></div>
+      <div class="bkart gor"><div class="et">1. ADIM</div><h3>Ücretsiz kısa pilot</h3><p>Sizi en çok yoran tek bir işi birlikte seçeriz. 2–4 hafta o işi biz yaparız. Ücret almayız. Yazılı pilot ve KVKK sözleşmesiyle başlarız.</p></div>
+      <div class="bkart gor" style="--g:.08s"><div class="et">2. ADIM</div><h3>Yazılı sözleşme</h3><p>Devam etmek isterseniz sözleşme yaparız. İlk iki ay %50 indirimli denemedir. İkinci ayın sonunda gerekçe göstermeden çıkabilirsiniz.</p></div>
       <div class="bkart gor" style="--g:.16s"><div class="et">3. ADIM</div><h3>Aylık hizmet</h3><p>İşleriniz düzenli olarak yürür. Ne yapıldığını portaldan izlersiniz. Yeni bir iş eklemek isterseniz konuşuruz.</p></div>
     </div>
-    <p class="not gor"><svg class="ik"><use href="#s-bilgi"/></svg><span>Fiyatı görüşmede, işinizin kapsamını gördükten sonra konuşuruz. Önceden süre ya da sonuç sözü vermeyiz; pilotun sonunda ölçtüğümüz gerçek sonucu gösteririz.</span></p>
+    <p class="not gor"><svg class="ik"><use href="#s-bilgi"/></svg><span>Önceden süre ya da sonuç sözü vermeyiz. Pilotun sonunda ölçtüğümüz gerçek sonucu gösteririz. Fiyatlar aşağıda açık yazılıdır.</span></p>
+    <p class="not gor"><svg class="ik"><use href="#s-takvim"/></svg><span>Bugün neredeyiz? İlk pilot firmalarımızla çalışmaya hazırlanıyoruz. Henüz paylaşacağımız bir firma görüşü yok. Olduğunda, yalnız firmanın yazılı izniyle burada yer alır.</span></p>
   </div>
 </section>
 
-<!-- PİLOT GÖRÜŞLERİ: bilerek boş. Uydurma firma ya da yorum konmaz. -->
-<section id="gorusler">
+<!-- ÜCRETLENDİRME: tek kaynak başkanın 05.12 listesi. Rakamlar değiştirilmez, yuvarlanmaz. -->
+<section id="ucret">
   <div class="kap">
     <div class="baslik gor">
-      <div class="ustyazi">PİLOT FİRMALAR</div>
-      <h2>Bu bölümü ilk firmalarımız dolduracak.</h2>
+      <div class="ustyazi">ÜCRETLENDİRME</div>
+      <h2>Tek paket. Fiyatı açık.</h2>
+      <p class="giris">Paketin adı Kahyon Ofis. Aylık ücreti, ayda kaç dosya işlediğimiz belirler. Liste fiyatı herkes için aynıdır.</p>
     </div>
-    <div class="bos gor">
-      <svg class="ik"><use href="#s-takvim"/></svg>
-      <b>İlk pilot firmalardan sonra</b>
-      <p>Burada yalnız gerçek firmaların, kendi yazılı izinleriyle verdikleri görüşler yer alacak. O güne kadar boş kalır.</p>
+
+    <div class="kdv gor">Aylık fiyat · KDV hariç</div>
+    <div class="fiyatlar">
+      <div class="fk gor"><h3>Ofis 150</h3><p class="kapsam">Ayda 150 dosyaya kadar</p><p class="tutar"><b>9.900 TL</b><span>aylık · KDV hariç</span></p></div>
+      <div class="fk gor" style="--g:.07s"><h3>Ofis 400</h3><p class="kapsam">Ayda 400 dosyaya kadar</p><p class="tutar"><b>17.900 TL</b><span>aylık · KDV hariç</span></p></div>
+      <div class="fk gor" style="--g:.14s"><h3>Ofis 1000</h3><p class="kapsam">Ayda 1000 dosyaya kadar</p><p class="tutar"><b>32.900 TL</b><span>aylık · KDV hariç</span></p></div>
+      <div class="fk gor" style="--g:.21s"><h3>Kurumsal</h3><p class="kapsam">Ayda 1000 dosyadan fazlası</p><p class="tutar"><b>Teklifle</b><span>yazılı teklif</span></p></div>
     </div>
+
+    <div class="ikili">
+      <div class="kutu gor">
+        <h3>“Dosya” ne demek?</h3>
+        <p>Dosya, sizinle baştan anlaştığımız tek iş birimidir. Örnek: bir sevkiyat, bir sipariş, bir hakediş, bir aylık puantaj.</p>
+        <p>Dosyadaki belge sayısı ücreti değiştirmez.</p>
+      </div>
+      <div class="kutu gor" style="--g:.08s">
+        <h3>Pakete dahil olanlar</h3>
+        <ul class="dahil">
+          <li>Belge kabulü</li><li>Okuma</li><li>Karşılaştırma</li><li>Eksik takibi</li><li>Arşiv</li><li>Departman sabah özeti</li>
+          <li>Aylık karne</li><li>Yasal süre hatırlatmaları</li><li>Müşavir için ay sonu paketi</li><li>Sınırsız kullanıcı</li><li>Kurulum</li><li>Destek</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="izgara i3 kosullar">
+      <div class="kart gor"><div class="simge"><svg class="ik"><use href="#s-grafik"/></svg></div><h3>Dosya sayısını aşarsanız</h3><p>İş durmaz. Tek ay aşımda ek ücret almayız. İki ay üst üste aşılırsa önceden haber veririz ve bir üst kademeye geçeriz.</p></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik"><use href="#s-el"/></svg></div><h3>Başlangıç</h3><p>Önce ücretsiz kısa pilot: 2–4 hafta, tek iş türü. Devam ederseniz ilk iki ay %50 indirimli denemedir. İkinci ayın sonunda gerekçesiz çıkabilirsiniz. Kurumsal teklifte indirim yoktur.</p></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik"><use href="#s-takvim"/></svg></div><h3>Fiyat güvencesi</h3><p>Fiyat Türk lirasıdır. Her yıl Ocak ve Temmuz'da, TÜİK'in son 6 aylık TÜFE oranı kadar güncellenir. 30 gün önceden yazılı haber veririz. Kabul etmezseniz cezasız çıkarsınız.</p></div>
+    </div>
+
+    <div class="ekbas gor">
+      <h3>Ek hizmetler</h3>
+      <p>Ek hizmetler pakete dahil değildir ve kapalı gelir. Yazılı başvurunuz, bir görüşme, Kahyon'un onayı ve sözleşme ekiyle açılır. İstediğiniz an kapatırsınız.</p>
+    </div>
+    <table class="ekt gor">
+      <caption>Ek hizmetler · aylık · KDV hariç</caption>
+      <thead><tr><th scope="col">Ek hizmet</th><th scope="col">Ofis 150</th><th scope="col">Ofis 400</th><th scope="col">Ofis 1000</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><b>Mali kontrol</b><span>Fiyat farkı, cari mutabakat, banka hareketi ile fatura eşleme, IBAN değişikliği uyarısı. Ödeme ve karar sizde kalır. Tutarları yalnız sizin yetkiliniz görür.</span></th><td data-k="Ofis 150">3.900 TL</td><td data-k="Ofis 400">6.900 TL</td><td data-k="Ofis 1000">11.900 TL</td></tr>
+        <tr><th scope="row"><b>Resmî Gönderim · e-Belge (GİB)</b><span>e-Belgelerin resmî gönderimi.</span></th><td data-k="Ofis 150">2.900 TL</td><td data-k="Ofis 400">4.900 TL</td><td data-k="Ofis 1000">7.900 TL</td></tr>
+        <tr><th scope="row"><b>Resmî Gönderim · U-ETDS</b><span>Ayrı açılır. Entegratör ve kontör ücreti firmaya aittir.</span></th><td data-k="Ofis 150">2.900 TL</td><td data-k="Ofis 400">4.900 TL</td><td data-k="Ofis 1000">7.900 TL</td></tr>
+        <tr><th scope="row"><b>Hukuk hatırlatma desteği</b><span>Tebligat, KEP, icra ve ihtarname kaydı; süre hatırlatması. Hukuki yorum ve süre hesabı yapmayız. Avukatın yerine geçmez. Kutularınıza girmeyiz, şifre almayız.</span></th><td data-k="Ofis 150">1.900 TL</td><td data-k="Ofis 400">2.900 TL</td><td data-k="Ofis 1000">4.900 TL</td></tr>
+        <tr><th scope="row"><b>Kamu ihale desteği</b><span>EKAP belge paketinde tamlık ve güncellik kontrolü, son saat hatırlatması. Teklif fiyatı ve şartname yorumu yapmayız.</span></th><td colspan="3" data-k="Her kademede">2.900 TL sabit · ayda 4 ihale. Ek ihale başına 750 TL.</td></tr>
+      </tbody>
+    </table>
+    <p class="not gor"><svg class="ik"><use href="#s-bilgi"/></svg><span>Kesin fiyat yazılı teklifle verilir; teklif 30 gün geçerlidir.</span></p>
   </div>
 </section>
 
@@ -365,16 +425,19 @@
         <a class="marka" href="#ust-bolum"><img src="../kahyon-logo.svg" alt="" width="34" height="34">Kahyon</a>
         <p>Hibrit ofis hizmeti. Hazırlık, kontrol ve takip bizde; karar sizde.</p>
       </div>
-      <!-- Bayrak kuralı: Türk bayrağı her zaman üstte, Kahyon bayrağı ondan aşağıda. -->
-      <svg class="bayraklar" viewBox="0 0 112 84" role="img" aria-label="Türk bayrağı ve onun altında Kahyon bayrağı">
-        <path d="M6 80 V6" stroke="#C9FBEA" stroke-width="2.200"/><circle cx="6" cy="5" r="2" fill="#F2C46B"/>
-        <rect x="7" y="8" width="33" height="22" fill="#E30A17"/>
-        <circle cx="18" cy="19" r="5.500" fill="#fff"/><circle cx="19.375" cy="19" r="4.400" fill="#E30A17"/>
-        <polygon points="19.60,19.00 21.98,18.23 21.98,15.73 23.45,17.75 25.82,16.98 24.35,19.00 25.82,21.02 23.45,20.25 21.98,22.27 21.98,19.77" fill="#fff"/>
-        <path d="M70 80 V30" stroke="#C9FBEA" stroke-width="2.200"/><circle cx="70" cy="29" r="2" fill="#F2C46B"/>
-        <rect x="71" y="32" width="30" height="20" fill="#0B3B3D" stroke="#4FE3B1" stroke-width=".8"/>
-        <image href="../kahyon-logo.svg" x="76.500" y="32.500" width="19" height="19"/>
-        <path d="M0 80 H112" stroke="#3FC0A1" stroke-width="1" opacity=".5"/>
+      <!-- Bayrak kuralı: Türk bayrağı ve Atatürk bayrağı eşit ve üstte; Kahyon bayrağı her zaman onlardan aşağıda. Atatürk bayrağı çizimi kök sayfadakinin aynısıdır. -->
+      <svg class="bayraklar" viewBox="-556 508 190 136" role="img" aria-label="Türk bayrağı ve Atatürk imzalı bayrak eşit yükseklikte; Kahyon bayrağı onlardan aşağıda">
+        <path d="M-546 640 V519" stroke="#C9FBEA" stroke-width="2.2"/><circle cx="-546" cy="517" r="2.6" fill="#F2C46B"/><rect x="-551" y="636" width="10" height="4" fill="#2B6E70"/>
+        <rect x="-545" y="522" width="51" height="34" fill="#E30A17"/>
+        <circle cx="-528" cy="539" r="8.5" fill="#fff"/><circle cx="-525.875" cy="539" r="6.8" fill="#E30A17"/>
+        <polygon points="-524.46,539.00 -521.52,538.05 -521.52,534.96 -519.71,537.46 -516.77,536.50 -518.58,539.00 -516.77,541.50 -519.71,540.54 -521.52,543.04 -521.52,539.95" fill="#fff"/>
+        <path d="M-488 640 V519" stroke="#C9FBEA" stroke-width="2.2"/><circle cx="-488" cy="517" r="2.6" fill="#F2C46B"/><rect x="-493" y="636" width="10" height="4" fill="#2B6E70"/>
+        <rect x="-487" y="522" width="51" height="34" fill="#E30A17"/>
+        <image href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gQ3JlYXRlZCB3aXRoIElua3NjYXBlIChodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy8pIC0tPgo8c3ZnIHZpZXdCb3g9IjAgMCA1NzIgMjA1IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0IgogICB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iCiAgIHhtbG5zOmNjPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9ucyMiCiAgIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyIKICAgeG1sbnM6c3ZnPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICB4bWxuczpzb2RpcG9kaT0iaHR0cDovL3NvZGlwb2RpLnNvdXJjZWZvcmdlLm5ldC9EVEQvc29kaXBvZGktMC5kdGQiCiAgIHhtbG5zOmlua3NjYXBlPSJodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy9uYW1lc3BhY2VzL2lua3NjYXBlIgogICBpZD0ic3ZnMjQ2MyIKICAgc29kaXBvZGk6dmVyc2lvbj0iMC4zMiIKICAgaW5rc2NhcGU6dmVyc2lvbj0iMC40NiIKICAgd2lkdGg9IjU3MiIKICAgaGVpZ2h0PSIyMDUiCiAgIHZlcnNpb249IjEuMCIKICAgc29kaXBvZGk6ZG9jbmFtZT0iU2lnbmF0dXJlIG9mIE11c3RhZmEgS2VtYWwgQXRhdMO8cmsuc3ZnIgogICBpbmtzY2FwZTpvdXRwdXRfZXh0ZW5zaW9uPSJvcmcuaW5rc2NhcGUub3V0cHV0LnN2Zy5pbmtzY2FwZSI+CiAgPG1ldGFkYXRhCiAgICAgaWQ9Im1ldGFkYXRhMjQ2OCI+CiAgICA8cmRmOlJERj4KICAgICAgPGNjOldvcmsKICAgICAgICAgcmRmOmFib3V0PSIiPgogICAgICAgIDxkYzpmb3JtYXQ+aW1hZ2Uvc3ZnK3htbDwvZGM6Zm9ybWF0PgogICAgICAgIDxkYzp0eXBlCiAgICAgICAgICAgcmRmOnJlc291cmNlPSJodHRwOi8vcHVybC5vcmcvZGMvZGNtaXR5cGUvU3RpbGxJbWFnZSIgLz4KICAgICAgPC9jYzpXb3JrPgogICAgPC9yZGY6UkRGPgogIDwvbWV0YWRhdGE+CiAgPGRlZnMKICAgICBpZD0iZGVmczI0NjYiPgogICAgPGlua3NjYXBlOnBlcnNwZWN0aXZlCiAgICAgICBzb2RpcG9kaTp0eXBlPSJpbmtzY2FwZTpwZXJzcDNkIgogICAgICAgaW5rc2NhcGU6dnBfeD0iMCA6IDUyNi4xODEwOSA6IDEiCiAgICAgICBpbmtzY2FwZTp2cF95PSIwIDogMTAwMCA6IDAiCiAgICAgICBpbmtzY2FwZTp2cF96PSI3NDQuMDk0NDggOiA1MjYuMTgxMDkgOiAxIgogICAgICAgaW5rc2NhcGU6cGVyc3AzZC1vcmlnaW49IjM3Mi4wNDcyNCA6IDM1MC43ODczOSA6IDEiCiAgICAgICBpZD0icGVyc3BlY3RpdmUyNDcwIiAvPgogIDwvZGVmcz4KICA8c29kaXBvZGk6bmFtZWR2aWV3CiAgICAgaW5rc2NhcGU6d2luZG93LWhlaWdodD0iNjY3IgogICAgIGlua3NjYXBlOndpbmRvdy13aWR0aD0iNjQwIgogICAgIGlua3NjYXBlOnBhZ2VzaGFkb3c9IjIiCiAgICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAuMCIKICAgICBndWlkZXRvbGVyYW5jZT0iMTAuMCIKICAgICBncmlkdG9sZXJhbmNlPSIxMC4wIgogICAgIG9iamVjdHRvbGVyYW5jZT0iMTAuMCIKICAgICBib3JkZXJvcGFjaXR5PSIxLjAiCiAgICAgYm9yZGVyY29sb3I9IiM2NjY2NjYiCiAgICAgcGFnZWNvbG9yPSIjZmZmZmZmIgogICAgIGlkPSJiYXNlIgogICAgIHNob3dncmlkPSJmYWxzZSIKICAgICBpbmtzY2FwZTp6b29tPSIwLjY3MjQ5MzE2IgogICAgIGlua3NjYXBlOmN4PSI5Ni4wMTc1NTYiCiAgICAgaW5rc2NhcGU6Y3k9IjM5LjQ4ODMyMiIKICAgICBpbmtzY2FwZTp3aW5kb3cteD0iMTMyIgogICAgIGlua3NjYXBlOndpbmRvdy15PSI5OSIKICAgICBpbmtzY2FwZTpjdXJyZW50LWxheWVyPSJzdmcyNDYzIiAvPgogIDxwYXRoCiAgICAgc3R5bGU9ImZpbGw6I0ZGRkZGRjtzdHJva2U6I0ZGRkZGRjtzdHJva2Utd2lkdGg6MTA7c3Ryb2tlLWxpbmVqb2luOnJvdW5kIgogICAgIGQ9Ik0gMTA0LjUsMTk4Ljg4ODAxIEMgOTQuNDAzNTIxLDE5Ny41NzE4OSA5MS42MzkzNTksMTk0LjQ4NDc4IDkzLjg3NTI3MywxODcuMDIxOTYgQyA5NC44MzI0NzEsMTgzLjgyNzEyIDk1LjUyNzEyMSwxODMuMTQ2NzggOTguMjU2NDE5LDE4Mi43MzEwOCBDIDEwMC4wNDAzOSwxODIuNDU5MzcgMTAxLjY1OTc2LDE4Mi4zODA5NyAxMDEuODU1MDEsMTgyLjU1Njg3IEMgMTAyLjA1MDI3LDE4Mi43MzI3OCAxMDAuNTY1MTgsMTg0LjMyMDg5IDk4LjU1NDgxNCwxODYuMDg2MDIgQyA5Ni4xNDIyNzUsMTg4LjIwNDI1IDk1LjAwMTY2LDE5MC4wMDE1NiA5NS4xOTk4LDE5MS4zNzI2NCBDIDk1LjcxNjczNSwxOTQuOTQ5NjggOTkuNjI1MDM4LDE5Ni4xNTEzMSAxMDkuMjE1MjQsMTk1LjY4MTc3IEMgMTE2LjYyNzI1LDE5NS4zMTg4NyAxMTkuMDU2NzIsMTk0LjcyMDIyIDEyNS40NjIwNiwxOTEuNjc4MzMgQyAxMzUuMTU2MywxODcuMDc0NTYgMTQyLjEyODI5LDE4MC4xOTkxNCAxNDYuMTkzMDUsMTcxLjIzNDUgQyAxNDguODM3NjIsMTY1LjQwMjAzIDE0OS4xNzA1NSwxNjMuNzEzNDggMTQ4LjczODEzLDE1OC4zMjYzNyBDIDE0Ny4yMjY4NSwxMzkuNDk5MDkgMTI5LjI0MzIsMTI2LjA4NTQxIDEwNS40MjE1OSwxMjYuMDE3MzYgQyAxMDAuMTc1MjMsMTI2LjAwMjM4IDk3LjY0MjgxNCwxMjYuNzYzMzEgODYuOTIxNTg2LDEzMS41NzYxNyBDIDc0LjcyMjM4MSwxMzcuMDUyNTEgNTkuODY3Nzc0LDE0MiA1NS42MjQ1MjIsMTQyIEMgNTQuMDc0OTE1LDE0MiA0Ny40OTMxNzksMTQ4LjcyMjM2IDMyLjEwNDY2NCwxNjYuMDIyMzkgQyAyMC4zNTIyMDIsMTc5LjIzNDcxIDEwLjM4NzM4NywxOTAuMjYwNTggOS45NjA2MjkyLDE5MC41MjQzMyBDIDkuNTMzODcxOCwxOTAuNzg4MDggOC4yNjk2ODYyLDE5MC42NjUzOSA3LjE1MTMyNzksMTkwLjI1MTY4IEMgNS4zNTg4ODI5LDE4OS41ODg2MSA3LjQzODE0NzksMTg2Ljg5Mjc1IDI0LjY5OTQ0LDE2Ny40OTk3NCBMIDQ0LjI4MDkzMSwxNDUuNSBMIDM4LjA4Nzc5OCwxNDQuODk3MzMgQyAzMS4xMDkxMzMsMTQ0LjIxODIyIDI4Ljk3NDgwNiwxNDIuODg4MTYgMzAuNTg2MTUxLDE0MC4yMjI0OCBDIDMyLjUzODk4LDEzNi45OTE4NyA0NC4wMDAzODcsMTMwLjI3ODA4IDUxLjI1ODAzNCwxMjguMTEzNDQgQyA1NS4yNDExMTUsMTI2LjkyNTQ2IDU5LjYxMTc3OCwxMjUuNjIwMjUgNjAuOTcwNjE5LDEyNS4yMTI5OSBDIDYyLjQzNTY5NywxMjQuNzczODggNjkuNTMzNjQyLDExNy4zNTU2MSA3OC40MTAzMTQsMTA2Ljk4NjI1IEMgOTYuMTQyNTkyLDg2LjI3MjE0MyAxMTIuMjU1ODUsNzAgMTE1LjAzNTQyLDcwIEMgMTE2LjExNTk0LDcwIDExNyw3MC4yMTgzNDUgMTE3LDcwLjQ4NTIxMSBDIDExNyw3MC43NTIwNzcgMTA3LjEsODIuMjQzODYzIDk1LDk2LjAyMjUxMyBDIDgyLjksMTA5LjgwMTE2IDczLDEyMS41MDc4MiA3MywxMjIuMDM3MyBDIDczLDEyMi41OTk0MSA3Ny44NzEyMiwxMjMgODQuNzA2NDYzLDEyMyBMIDk2LjQxMjkyNiwxMjMgTCAxMDUuOTU2NDYsMTE3LjM0Mzg4IEMgMTI2LjQwMjA5LDEwNS4yMjY0NyAxNDkuNDAyODYsODYuOTk1MjQ5IDE1MC40OTAxNCw4Mi4wNDQ5MTIgQyAxNTEuMjE2ODksNzguNzM2MDEgMTUzLDc4LjgyMTQwNSAxNTMsODIuMTY1MTEzIEMgMTUzLDg2Ljg0NjA0MiAxNDcuNTM3NDUsOTEuNTg1MzU0IDExNC41OTU4OSwxMTUuNDg0NTQgQyAxMDkuMjc2OTQsMTE5LjM0MzQ1IDEwNi4yNTcxMywxMjIuMTI0NDUgMTA3LjA5NTg5LDEyMi4zOTE0NCBDIDEwNy44NjgxNSwxMjIuNjM3MjYgMTExLjgwNDM1LDEyMy41NDY3NCAxMTUuODQyOTksMTI0LjQxMjQ5IEMgMTQzLjEwOTY1LDEzMC4yNTc2IDE1Ny4wNjk1NCwxNDkuOTUxIDE1MC4xMzM0NiwxNzIuNzg2NTEgQyAxNDcuMTkzNTIsMTgyLjQ2NTYyIDE0MS41MDYxMywxODguNjY2OSAxMzAuNjYxNDEsMTk0LjAxNzk4IEMgMTIxLjcxNDA2LDE5OC40MzI4NSAxMTMuMTg2MzIsMjAwLjAyMDMyIDEwNC41LDE5OC44ODgwMSB6IE0gNDcuNzEwMDE4LDE0Mi4zODAxNyBDIDQ5Ljk5MDE1MywxNDEuNzY4ODUgNTguMzgyNzIyLDEzMS41NTI1NyA1Ny44MTc3MzIsMTMwLjA3NjA0IEMgNTcuMzQzNzg4LDEyOC44Mzc0NSA0Ny4yNjc1MDEsMTMxLjY1OTQxIDQxLjA1MDYzNSwxMzQuNzcxODIgQyAzNC44NDIzMDEsMTM3Ljg3OTk3IDMyLjY0Mzc5NCwxNDAuNTExMTIgMzUsMTQyLjAxMzE1IEMgMzYuNjY4ODYxLDE0My4wNzcwMiA0NC4yOTAwMzgsMTQzLjI5NzA5IDQ3LjcxMDAxOCwxNDIuMzgwMTcgeiBNIDc0LjA2NjkxNSwxMzMuNzE4NDUgQyA4MS4yNTA1MjMsMTMwLjk5MzUzIDg5LDEyNy4yMzY5OSA4OSwxMjYuNDc5NjggQyA4OSwxMjYuMjE1ODUgODQuMzg3NSwxMjYuMDAzMDYgNzguNzUsMTI2LjAwNjc5IEwgNjguNSwxMjYuMDEzNTggTCA2NC4wMTMxNzIsMTMxLjQ2NzI4IEMgNjEuNTQ1NDE3LDEzNC40NjY4MSA1OS4zODI1NTIsMTM3LjM1MjM0IDU5LjIwNjgwNywxMzcuODc5NTggQyA1OC44NDg0NzEsMTM4Ljk1NDU5IDY0LjI1MTk1NiwxMzcuNDQxNSA3NC4wNjY5MTUsMTMzLjcxODQ1IHogTSAyOTMuMjUsMTg4LjAxMDk2IEMgMjkwLjc3NTM4LDE4Ni41MDIxNiAyOTAsMTg1LjMzMTM2IDI5MCwxODMuMTAzNTkgQyAyOTAsMTc1LjQyMTI4IDMwMy43ODk3MywxNzEuMDY0ODggMzI4LjI1LDE3MS4wMTk4MSBMIDMzOSwxNzEgTCAzMzksMTczLjQ4NDY3IEMgMzM5LDE3NS45MDkxOSAzMzguODYwOCwxNzUuOTU1NDggMzMzLjI1LDE3NS4zOTY4NyBDIDMyMS41Nzk4OCwxNzQuMjM1MDEgMjk1LjUsMTgwLjE1NDAyIDI5NS41LDE4My45NjQ0OSBDIDI5NS41LDE4Ny40NzA3OSAzMDQuNTY2MzMsMTg3LjQ2MDc5IDMzNS40MjcxLDE4My45MjA0OSBDIDM3MS45MDkzOCwxNzkuNzM1MjkgNDEyLjE5ODQ3LDE3MS43MTQxOCA0NjYsMTU3LjkyNDg5IEMgNTE4Ljk4OTgsMTQ0LjM0MzY0IDU0MC41OTYzNiwxMzYuMDM1MDIgNTU0LjI5NzMzLDEyMy45NzA4OSBDIDU2Ni42ODQ2NSwxMTMuMDYzNDkgNTY2Ljk1NjIxLDEwMC44OTM0NCA1NTUuMDc1OTcsODkuMDc1NTY3IEMgNTUwLjYxNDg4LDg0LjYzNzg5OCA1NDcuNjUwMTUsODIuMzk0MjA5IDUzOS41LDc3LjI4Nzc3NSBDIDUzMC4zMzI1Myw3MS41NDM5NCA1MDIuOTA4LDYwLjIyNTUxNSA0OTUuODEwNCw1OS4yNTY1NjMgQyA0ODguNzE1NTYsNTguMjg3OTg3IDQ4Ny41NTg1LDU5LjE4MzA1OSA0ODEuODg3NzksNzAuMDI2Njc3IEMgNDc1Ljk1NDg1LDgxLjM3MTc2NCA0NzMuNDg4MSw4Mi4yNTg2MDUgNDc2LjMzMzcyLDcyLjAyMzQ2OSBDIDQ3Ny43MDA4LDY3LjEwNjM1NiA0NzcuNzgwMTYsNjUuNjIwODQ4IDQ3Ni43NjI4MSw2My45OTE4MDYgQyA0NzUuMjY0ODgsNjEuNTkzMjMzIDQ3Ni40ODE0Miw1OS4xMTU3MzEgNDgwLjA0MzY3LDU3LjMxMDMxMyBDIDQ4MS44MzE5OCw1Ni40MDM5NjMgNDgzLjUwMjk0LDUzLjA2OTcwOSA0ODcuMDU5NzksNDMuMzEwMzEzIEMgNDkzLjY5NTY3LDI1LjEwMjU4OSA0OTMuNzgxNzEsMjQuNzI0ODIgNDkwLjMyNTQ1LDI4Ljk3MjEyNiBDIDQ4OC43NzE0NSwzMC44ODE3OTUgNDgwLjgwNDE5LDQxLjY4MTc5NSA0NzIuNjIwNDMsNTIuOTcyMTI2IEMgNDU1LjEzNTk1LDc3LjA5Mzc0NSA0NTQuMzY0ODcsNzggNDUxLjMyNTY5LDc4IEMgNDQ5LjQ0OTkyLDc4IDQ0OS4wMDQyNSw3Ny40Njc5OTggNDQ5LjAyMTk2LDc1LjI1IEMgNDQ5LjAzNDA0LDczLjczNzUgNDQ5Ljk0MjA0LDcwLjUyMDQ5NyA0NTEuMDM5NzMsNjguMTAxMTA0IEMgNDUyLjEzNzQzLDY1LjY4MTcxMSA0NTIuNzgwOTYsNjMuNDQ3NjI4IDQ1Mi40Njk4MSw2My4xMzY0NzQgQyA0NTEuMjYwNzQsNjEuOTI3NDAzIDQ0OC4yNzA1OSw2NC45ODUyMzEgNDQyLjc1MTc1LDczLjA3NDQ4MyBDIDQzNS4zMjQ4Miw4My45NjA1NCA0MzEuNjM4MjksODcuNDExOTcxIDQyOC45NjU1MSw4NS45ODE1NCBDIDQyNy44ODQ0OCw4NS40MDI5OTEgNDI3LDg0LjA0NTQ2NSA0MjcsODIuOTY0ODE2IEMgNDI3LDc5Ljc1NjkwNSA0MjUuNTYwOSw4MC42NjE1ODkgNDIwLjU4MTE3LDg3IEMgNDE3Ljk4ODU0LDkwLjMgNDE1LjUxNjksOTMgNDE1LjA4ODY0LDkzIEMgNDEzLjQ2ODA5LDkzIDQxMS4yMjc1MSw4OS4zNTYxMzUgNDEwLjU1OTY5LDg1LjYzNDU2NiBMIDQwOS44NjYwNiw4MS43NjkxMzEgTCA0MDEuMDYxOCw5MC4zODQ1NjYgQyAzOTYuMjE5NDYsOTUuMTIzMDU1IDM5MS41MTQ5NCw5OSAzOTAuNjA3MzMsOTkgQyAzODguMjk0NjYsOTkgMzg2LjYyOTQsOTQuNzc4OTMzIDM4Ny4zODI4MSw5MC44MjY1MjYgQyAzODcuNzMxNTYsODguOTk2OTM3IDM5MS44NDU1Nyw3OS42Njk5NyAzOTYuNTI1MDUsNzAuMDk5OTMzIEMgNDAxLjIwNDUzLDYwLjUyOTg5NiA0MDQuODYxNDcsNTIuNTI4MTM1IDQwNC42NTE1OCw1Mi4zMTgyNDIgQyA0MDQuMjc5NTMsNTEuOTQ2MTkzIDM5Ni4yNzQ3NSw2MS45MzgyMTEgMzcyLjQ2MTI4LDkyLjUgQyAzNTcuNjI1MDUsMTExLjU0MDU1IDM1Ny4wMjM3MiwxMTIuMDIzNzIgMzUzLjA3NjA5LDEwOC4wNzYwOSBDIDM1MS4xNzc1NCwxMDYuMTc3NTQgMzUxLjA4MTg3LDEwNi4yMjI0OCAzNDUuODE5MTgsMTExLjQ4NTE3IEMgMzQyLjAxNDYxLDExNS4yODk3NCAzMzkuNDEwMjgsMTE3LjAyMDAxIDMzNi43MzIxMywxMTcuNTIyNDMgQyAzMzEuMTMwNDgsMTE4LjU3MzMxIDMyOS42Mjk3NywxMTYuODc2MTQgMzMwLjMxMjM4LDExMC4yNjIzIEwgMzMwLjg1OTIsMTA0Ljk2NDA3IEwgMzI4LjE3OTYsMTA2LjkxNzM1IEMgMzI2LjcwNTgyLDEwNy45OTE2NiAzMjEuOSwxMTIuMDY3OTUgMzE3LjUsMTE1Ljk3NTc5IEMgMzA2LjkwNDk1LDEyNS4zODU3MiAyOTYuMjY4MTgsMTMyLjY2ODE4IDI5NC45ODgzNiwxMzEuMzg4MzYgQyAyOTIuODkzMzQsMTI5LjI5MzM0IDMwNS41NTU1NCw5Ny4wNTA0MDMgMzEyLjA2MTM1LDg3LjkxMzg0NyBDIDMxNC4zNjI2OSw4NC42ODE5MDcgMzE0LjE1MDYyLDgzLjI1NjcwMiAzMTEuNTgyMjMsODQuNjk0MDQyIEMgMzEwLjcxOTk2LDg1LjE3NjU5NSAyOTkuOTk4NzEsOTcuNDM0MDg2IDI4Ny43NTcyMywxMTEuOTMyOTEgQyAyNjQuOTQ0MjMsMTM4Ljk1MjY2IDI2MC4wNzQyMywxNDMuNTAyOCAyNTcuMTI0OCwxNDAuNTUzMzcgQyAyNTQuNjc1NjQsMTM4LjEwNDIxIDI1NS42NjQ1NywxMzMuNjAyMzQgMjYxLjM0NTY0LDEyMS4zMzg5NyBDIDI2NC4zNjIwOSwxMTQuODI3NTQgMjY2LjY3MTA3LDEwOS4zNDAyNCAyNjYuNDc2NywxMDkuMTQ0OTkgQyAyNjYuMjgyMzMsMTA4Ljk0OTczIDI2NC42MzMwNiwxMTAuNTE2NzggMjYyLjgxMTY1LDExMi42MjczMyBDIDI0Ni4zODUzNSwxMzEuNjYxMTkgMjMxLjc0NywxNDYuMTYzMzggMjE5LjkxNzM2LDE1NS4xMjI2NCBDIDIxMy4yMTczMSwxNjAuMTk2OTcgMjAzLjQxMzU3LDE2NC45OTgxNiAxOTkuNzUsMTY0Ljk5OTIxIEMgMTk0LjIxMzIzLDE2NS4wMDA4IDE5MS4yMDgwMiwxNTguNzE4NzggMTkyLjI2Mzk1LDE0OS4zNTA1NiBDIDE5Mi44OTIyOCwxNDMuNzc2MSAxOTIuNDE1MjcsMTQ0LjI0MjM4IDE4NS45NzMsMTU1LjUgQyAxODMuMTQwMzMsMTYwLjQ1IDE4MS4xNDUxMywxNjMuNiAxODEuNTM5MjMsMTYyLjUgQyAxODguMjU3MjksMTQzLjc0ODc4IDIwMS4wNzA4LDEyMS4yNzY5NSAyMTQuMDQwODIsMTA1LjUgQyAyMjAuNDMxNjUsOTcuNzI2MDg2IDIyNC4wOTgyOSw5NC4xNjIyMDQgMjMxLjUsODguNTMwMDk5IEMgMjM1LjUzMTQzLDg1LjQ2MjUxIDIzNS4wMjAwOSw4Ni4xNTY1MjMgMjI4Ljg2MDM4LDkyLjExMjc1MiBDIDIyMS4zNzQyMiw5OS4zNTE2MTcgMjE2LjAzNDYxLDEwNiAyMTcuNzA2OTMsMTA2IEMgMjE4LjE3MDY1LDEwNiAyMjEuOTEzNzksMTAyLjU3NDg0IDIyNi4wMjUwMyw5OC4zODg1NCBDIDIzOC4yNTg4Miw4NS45MzEzNjQgMjUwLjM0NTc3LDc3LjYyMTEzNCAyNjAuODgxNDgsNzQuNDIzNDIyIEMgMjY3Ljg3ODAyLDcyLjI5OTg5MiAyNzAuNDY1NTgsNzIuNjE5NDI3IDI3My44NzQsNzYuMDI3ODUgQyAyNzYuNDEyOTYsNzguNTY2ODA5IDI3Ni45NTAxNCw3OS45NjUzNjcgMjc3LjIwMDkzLDg0LjY4OTUzMyBMIDI3Ny41LDkwLjMyMzM2NSBMIDI4MS44NDQ2NSw4NC4xMTc3OTUgQyAyODUuMjcxMDUsNzkuMjIzNzg5IDI4Ni40NzM1MSw3OC4xNDgwODYgMjg3LjUzMzk2LDc5LjAyODE4NyBDIDI4OC42Mjc5Myw3OS45MzYwOTcgMjg3Ljk4MzExLDgxLjY2ODc4MiAyODQuMDc1MjUsODguMzIyMDc1IEMgMjYzLjAyMjQyLDEyNC4xNjUzNiAyNjAsMTI5Ljg1NTc3IDI2MCwxMzMuNjQ5MjIgQyAyNjAsMTM2LjM0NDU4IDI2My4yMzU4NCwxMzQuODkwMjggMjY4LjY3NTg0LDEyOS43NSBDIDI3Ny4xNDExOSwxMjEuNzUxMDYgMzAzLDkwLjM3NzM4NiAzMDMsODguMTA1NTg4IEMgMzAzLDg3LjY3OTQxIDMwMC4zMTM5Niw4OC4wMzA1MiAyOTcuMDMxMDMsODguODg1ODMyIEMgMjkxLjY5MTMxLDkwLjI3NzAwNSAyOTAuOTkxODYsOTAuNzYwMzE4IDI5MC4zOTYxNSw5My40NzA0NzMgQyAyODkuNzM3NjYsOTYuNDY2MTkzIDI4OS43MjA0MSw5Ni40NzM0NTMgMjg4Ljg0OTY1LDk0LjEyMTA5MyBDIDI4OC4zMDQwNyw5Mi42NDcxOTIgMjg4LjM1NDczLDkxLjI3NzQ5OSAyODguOTgyODIsOTAuNTIwNzA2IEMgMjg5LjU0MDM3LDg5Ljg0ODg5MSAyOTQuNTY1NDQsODcuNTQ0Mzk5IDMwMC4xNDk2Miw4NS4zOTk2MTIgTCAzMTAuMzAyNjksODEuNSBMIDMyMi45MDEzNSw2Ni41NDIwNzMgQyAzNDUuMTUwMDQsNDAuMTI3MDAxIDM0NS44MDMzMywzOS43OTE4MjIgMzMyLjg5NjcxLDYxLjQxMzgzNCBDIDMyOC4wMDA0LDY5LjYxNjQ0MiAzMjQuMTU3MDYsNzYuNDkwMzkzIDMyNC4zNTU5NSw3Ni42ODkyNzkgQyAzMjQuNTU0ODMsNzYuODg4MTY2IDM0Mi45MzU4Myw3MC40NjAzMTEgMzY1LjIwMjYyLDYyLjQwNTE1NyBMIDQwNS42ODc2Nyw0Ny43NTk0MjQgTCA0MTQuNTkzODQsMzcuMTk2OTkgQyA0MjYuODM2NzksMjIuNjc3MjI1IDQyOS42NDY5MiwyMS45MjIwOSA0MjEuNSwzNS4zNDExNzIgQyA0MTkuMDI1LDM5LjQxNzgzMyA0MTcsNDMuMDAyNjUyIDQxNyw0My4zMDc0MzcgQyA0MTcsNDMuNjEyMjIzIDQyMi4wNjI1LDQyLjA3MTAwMyA0MjguMjUsMzkuODgyNTA0IEMgNDM0LjQzNzUsMzcuNjk0MDA0IDQ1Mi43NjkxMSwzMS4zMTI2NDYgNDY4Ljk4NjkyLDI1LjcwMTcwNyBMIDQ5OC40NzM4MywxNS41IEwgNTAwLjgxMTg0LDExLjI1IEMgNTAzLjI5MTY5LDYuNzQyMTYxNyA1MDYsNS42MTExMjM4IDUwNiw5LjA4MzMzMzMgQyA1MDYsMTAuMjI5MTY3IDUwNi4zNDQwNCwxMS4wMTY2NjcgNTA2Ljc2NDU0LDEwLjgzMzMzMyBDIDUxNy43Mjk4Nyw2LjA1MjU1MzggNTIyLjA0OTg2LDQuNzk2NDkzNiA1MjMuNDcwOTIsNS45NzU4NjcgQyA1MjQuMzExOTEsNi42NzM4MjkzIDUyNSw4LjE3NTc5NzYgNTI1LDkuMzEzNTc0NCBDIDUyNSwxMS4zMDQ2NzcgNTI0Ljk0ODksMTEuMzEyMzc5IDUyMy42Mzc1LDkuNTE4OTI0NSBDIDUyMi4zMjQ0Nyw3LjcyMzI1MzkgNTIxLjk0NDM5LDcuNzc0ODAxMiA1MTMuMTcwNzUsMTAuOTM4NDMyIEMgNTA0LjYwODEyLDE0LjAyNTk3NSA1MDMuODc1OTQsMTQuNTE4MjI5IDUwMC44NjMzOCwxOS4yMTI5MDUgQyA0OTkuMTAxNjYsMjEuOTU4MzAzIDQ5NS41NDU4MSwzMC4xMjEwMTYgNDkyLjk2MTQ4LDM3LjM1MjI2OSBDIDQ4NS45Nzg0LDU2Ljg5MTc4OSA0ODYuMjUwNTMsNTUuMTk0NzMxIDQ5MC4xNjAzOCw1NC44MjAwNDIgQyA0OTMuMTE2Niw1NC41MzY3NDIgNDk0LjQ0ODAyLDUzLjIzNzE2MyA1MDEuNzU3OCw0My41IEMgNTA2Ljc5Mzk3LDM2Ljc5MTQzNiA1MDkuOTE1MDIsMzEuNzE5NzM5IDUwOS43NTc4LDMwLjUgQyA1MDkuNDExNjMsMjcuODE0NDA0IDUwNS4wNTUxNSwyNy4yMDQwOTcgNTAzLjMwNjAzLDI5LjU5NjE2IEMgNTAyLjU4NzcxLDMwLjU3ODUxNSA1MDIsMzAuODcxNzY4IDUwMiwzMC4yNDc4MzQgQyA1MDIsMjguNjQwODUyIDUwNi4wNTUsMjYgNTA4LjUyMjUxLDI2IEMgNTA5LjY2NTEzLDI2IDUxMS4xNCwyNi41NCA1MTEuOCwyNy4yIEMgNTE1LjA0NDQyLDMwLjQ0NDQxOCA1MTEuNzI0NjUsMzcuMTgzOTM1IDUwMC42MDQ2MSw0OS45Mjc5NTcgTCA0OTQuOTk1NzcsNTYuMzU1OTE0IEwgNTA4Ljc0Nzg5LDYwLjk3MDAwOCBDIDUyNi41MTkzNyw2Ni45MzI2NzYgNTM5LjMwMjQzLDczLjI5MzUzIDU1MC40NjIzMyw4MS43MjcxMjEgQyA1NjQuNzM4OSw5Mi41MTU5ODggNTY5Ljc1NTc4LDEwMS41ODcyNSA1NjYuOTg4MzIsMTExLjYwODU0IEMgNTY1LjkzNjcyLDExNS40MTY1MSA1NjQuMTgyNDgsMTE3Ljk1MjU4IDU1OS4wNjg3NSwxMjMuMDU3NzMgQyA1NDguMjc2OSwxMzMuODMxNDkgNTI4LjgzNTExLDE0Mi42MTY1NCA0OTcuNDI1NzIsMTUwLjkxMjA0IEMgNDg5LjIxNjU4LDE1My4wODAxNCA0NzUuMzIzODcsMTU2LjkwNTk2IDQ2Ni41NTMwNSwxNTkuNDEzODYgQyA0MjkuNjU0NDgsMTY5Ljk2NDUgMzgzLjY2Nzk3LDE3OS4xMTg4MyAzMjUuNzMzMjMsMTg3LjQ0NjI0IEMgMzAzLjk0MTYxLDE5MC41Nzg1MiAyOTcuNjQwNzYsMTkwLjY4ODA2IDI5My4yNSwxODguMDEwOTYgeiBNIDIwOC43ODk4NCwxNTkuMDY3NjQgQyAyMTAuODMwNDMsMTU4LjAwNDg0IDIxNS4wNjY0OSwxNTQuOTY3MzQgMjE4LjIwMzMyLDE1Mi4zMTc2NCBDIDIyNi4yNzAyMiwxNDUuNTAzNDcgMjUxLjU5NDQ2LDExOC44OTM4NCAyNTguMzIxMjQsMTEwLjE2MzQ0IEMgMjY1LjU5ODU1LDEwMC43MTg1MyAyNzMuMjAzMzUsODUuNjg4ODY4IDI3Mi43OTg1NCw4MS41NTEzNzcgQyAyNzIuNTA2ODksNzguNTcwNDczIDI3Mi4zODUxNCw3OC41MDQxODEgMjY3LjUyNjkxLDc4LjY4MTAyNyBDIDI2MS4xMjUzNCw3OC45MTQwNTIgMjQ1LjcyNDU0LDg2LjQzNzM2MyAyMzQuNDUwNzQsOTQuODM4NzY4IEMgMjI1LjM1MTU5LDEwMS42MTk2IDIwOC4yMzc2NywxMTguOTc4OTQgMjAzLjg4NDIsMTI1Ljg0MzY1IEMgMTk4LjM3MzE0LDEzNC41MzM2OSAxOTQuMjA0NTMsMTQ5LjEwMTc0IDE5NS41MTc4OCwxNTUuMDgxNDIgQyAxOTYuODU2OTYsMTYxLjE3ODIyIDIwMS44NTUxNywxNjIuNjc5NDIgMjA4Ljc4OTg0LDE1OS4wNjc2NCB6IE0gMzA4Ljg4ODY4LDEyMS41NjU0NSBDIDMxMi41MjQ5MSwxMTguNTc2NDQgMzIyLjU0OTksMTA5LjE4MDM0IDMzMS4xNjY0NCwxMDAuNjg1MjMgQyAzNDUuMzg2NjksODYuNjY1MzggMzQ3LjI5NDQ1LDg1LjEyODg0NCAzNTEuODMzMTQsODQuMDQwMDI4IEMgMzU3Ljg4MzM4LDgyLjU4ODU5OCAzNjEsODMuNzc2OTA3IDM2MSw4Ny41MzUxODQgQyAzNjEsOTAuODcxMDkzIDM2Mi4yMjg2OSw5MC42Mzk1MjggMzYzLjgzOTcxLDg3IEMgMzY0LjU3MDA3LDg1LjM1IDM2NS44MDQ5Miw4NCAzNjYuNTgzODIsODQgQyAzNjguNTIxNDksODQgMzY4LjUxNjY4LDg0LjAxNjc3NCAzNjQsOTMgQyAzNTkuMjQ0OTksMTAyLjQ1NzI1IDM1OC43NzI3MiwxMDUuODQgMzYyLjU3MTE0LDEwMy4yMzQ2OSBDIDM2NC4xNDExOCwxMDIuMTU3OCA0MDEuMjcyODQsNTIuOTM5NTAzIDQwMC44NDEwMSw1Mi41MDc2NzQgQyA0MDAuNjM5NTQsNTIuMzA2MjA0IDM4NS44NTUzOSw1Ny41NDkyNTkgMzY3Ljk4NzM1LDY0LjE1ODkwNyBDIDM1MC4xMTkzMSw3MC43Njg1NTUgMzMyLjEyNSw3Ny40MTY0NDggMzI4LDc4LjkzMjAwMiBMIDMyMC41LDgxLjY4NzU1NiBMIDMxMC4yNSwxMDEuODI2MTQgQyAzMDAuNjc5MzUsMTIwLjYyOTk4IDI5OC4zNzM4MSwxMjcgMzAxLjEzODY4LDEyNyBDIDMwMS43NjQ5NiwxMjcgMzA1LjI1MjQ2LDEyNC41NTQ0NSAzMDguODg4NjgsMTIxLjU2NTQ1IHogTSAzNDQuMDg3MDEsMTA3Ljc1IEMgMzUwLjk0MTY3LDk5LjgxNzIxNCAzNTgsODkuNDY1MzU0IDM1OCw4Ny4zNDQ5NjQgQyAzNTgsODQuODgzMDI4IDM1NC4wNTQwOSw4NS45NTYzMzkgMzUwLjE1NTEzLDg5LjQ3ODgxNCBDIDM0NC43NjUxLDk0LjM0ODM4MSAzMzQsMTA5Ljc3Mzk4IDMzNCwxMTIuNjI3OTMgQyAzMzQsMTE3LjA0NTIzIDMzNy41MzAyLDExNS4zMzgwOCAzNDQuMDg3MDEsMTA3Ljc1IHogTSA0MDYuODYwMTUsODAuNzUgQyA0MTQuMjIyOTksNzMuNDYyNSA0MjAuMDIwMzksNjguNCA0MTkuNzQzMjcsNjkuNSBDIDQxOS40NjYxNSw3MC42IDQxOC4xOTg4NCw3NC45NzU3OTQgNDE2LjkyNzAzLDc5LjIyMzk4NiBDIDQxNS42NTUyMSw4My40NzIxNzkgNDE0Ljk1MTI0LDg3LjI4NDU3NyA0MTUuMzYyNjUsODcuNjk1OTgyIEMgNDE2LjMxNTU2LDg4LjY0ODg4OCA0MjQuNTYyNTIsNzkuNTExNjA5IDQzMC42NTc0NSw3MC43NSBDIDQzMy4yNDAwMiw2Ny4wMzc1IDQzNS43MjM1OSw2NCA0MzYuMTc2NTEsNjQgQyA0MzcuMjkwNiw2NCA0MzcuMzI4MSw2My44NDc3MzUgNDM0LjUsNzAuODA3NzIxIEMgNDI4LjA4MTIzLDg2LjYwNDQyMSA0MzQuMTUxMjcsODUuMjE5MTkxIDQ0My43ODc5NCw2OC42ODgxNDMgQyA0NDguNDQ4OTgsNjAuNjkyNDU3IDQ1Mi42NzMyNyw1Ni4yNzMyNjggNDU0LjE5NzksNTcuNzk3ODk1IEMgNDU0LjY2ODI5LDU4LjI2ODI4NiA0NTUuMzI4ODcsNjAuOTgxMTkyIDQ1NS42NjU4Nyw2My44MjY1NzUgQyA0NTYuMDAyODYsNjYuNjcxOTU5IDQ1Ni42NzE1OCw2OSA0NTcuMTUxOTIsNjkgQyA0NTcuNjMyMjYsNjkgNDY1LjEyMTMzLDU5LjQzNzUgNDczLjc5NDMxLDQ3Ljc1IEMgNDg4Ljk2NzY3LDI3LjMwMjc0NyA0OTQuNzA5NzIsMTkgNDkzLjY3NzM5LDE5IEMgNDkxLjM4Mjk2LDE5IDQxMi4yMTAwMSw0OC43MDE4MzQgNDExLjI3NjM5LDQ5LjkxMjg0NiBDIDQwOS4wNjYsNTIuNzc5OTQ2IDM5MCw5MC45MjU1MDYgMzkwLDkyLjQ4MDc1MSBDIDM5MCw5Ni4xNTY4ODggMzk0LjM1NjMyLDkzLjEyNTg5NyA0MDYuODYwMTUsODAuNzUgeiBNIDQzNiw1NSBDIDQzNiw1My43MTExMTEgNDM2LjUwNjQxLDUzLjAwMjEzNyA0MzcuMjUsNTMuMjUgQyA0MzcuOTM3NSw1My40NzkxNjcgNDM4LjUsNTQuMjY2NjY3IDQzOC41LDU1IEMgNDM4LjUsNTUuNzMzMzMzIDQzNy45Mzc1LDU2LjUyMDgzMyA0MzcuMjUsNTYuNzUgQyA0MzYuNTA2NDEsNTYuOTk3ODYzIDQzNiw1Ni4yODg4ODkgNDM2LDU1IHogTSA0MjguMTY4MTksNTQuMzY1MTY4IEMgNDI4LjM2NTc1LDUzLjMzOTMyNiA0MjguOTcxMjMsNTIuNjEyNSA0MjkuNTEzNyw1Mi43NSBDIDQzMC45NjcxLDUzLjExODM5NiA0MzAuNzEzMSw1NS4yNjIzIDQyOS4xNTQ1LDU1Ljc4MTgzNCBDIDQyOC4yNzgzLDU2LjA3Mzg5OSA0MjcuOTM0MjgsNTUuNTc5NzY2IDQyOC4xNjgxOSw1NC4zNjUxNjggeiBNIDMyMC40NjE0Nyw3Ni4zOTU2NyBDIDMyMi4wMDE0NSw3NC44NTU2OTUgMzI2LjM5MDYsNjcgMzI1LjcxMTA1LDY3IEMgMzI1LjUyOTc3LDY3IDMyMy4yNDQ2OSw2OS40NzUgMzIwLjYzMzEsNzIuNSBDIDMxNy42OTUyNiw3NS45MDI4ODYgMzE2LjQ1MTQyLDc4IDMxNy4zNzA5NCw3OCBDIDMxOC4xODgzNSw3OCAzMTkuNTc5MDksNzcuMjc4MDUyIDMyMC40NjE0Nyw3Ni4zOTU2NyB6IE0gMTYxLDE0OC45NjQ4MiBDIDE2MSwxNDYuMzAyOCAxNjMuODUxMTEsMTQyIDE2NS42MTUwMSwxNDIgQyAxNjcuNDc5MTgsMTQyIDE2Ny4zNzc0MywxNDYuMDE2MTQgMTY1LjQ0MzMsMTQ4Ljc3NzQ5IEMgMTYzLjQ5NTcyLDE1MS41NTgwNSAxNjEsMTUxLjY2MzI3IDE2MSwxNDguOTY0ODIgeiIKICAgICBpZD0icGF0aDI0NzYiIC8+Cjwvc3ZnPgo=" x="-485" y="526" width="47.0" height="26"/>
+        <path d="M-430 640 V531" stroke="#C9FBEA" stroke-width="2.2"/><circle cx="-430" cy="529" r="2.6" fill="#F2C46B"/><rect x="-435" y="636" width="10" height="4" fill="#2B6E70"/>
+        <rect x="-429" y="534" width="51" height="34" fill="#0B3B3D" stroke="#4FE3B1" stroke-width="1"/>
+        <image href="../kahyon-logo.svg" x="-418.5" y="536" width="30" height="30"/>
+        <path d="M-556 640 H-366" stroke="#3FC0A1" stroke-width="1" opacity=".5"/>
       </svg>
     </div>
     <div class="altlink">
@@ -382,7 +445,7 @@
       <a href="gizlilik.html">Gizlilik<span class="taslaket">taslak</span></a>
       <a href="cerez.html">Çerezler<span class="taslaket">taslak</span></a>
       <a href="kullanim.html">Kullanım şartları<span class="taslaket">taslak</span></a>
-      <a href="../">Yapım aşaması sayfası</a>
+      <a href="../">Ana sayfa (yapım aşaması)</a>
       <span class="telif">© 2026 Kahyon</span>
     </div>
   </div>
@@ -391,31 +454,42 @@
 <script>
 /* ===== İÇERİK VERİSİ: metinleri buradan güncelleyin ===== */
 var SEKTORLER=[
+ /* adim: "Biz ne yaparız" şemasının dört adımı · es: her sorunun şemada yaktığı adım (0'dan sayılır) */
  {ad:'Gıda üretimi',ik:'damla',sorun:[
-   'Zincir marketten itiraz geldiğinde imzalı teslim fişi, randevu ve sıcaklık kaydı ayrı yerlerden aranıyor.',
-   'Denetim haftasında formlar, sertifikalar ve analiz sonuçları baştan toplanıyor.',
-   'Tedarikçinin sertifikası dolmuş; kimse fark etmemiş.'],
-  biz:'Teslim kanıtlarını ve kalite kayıtlarını sefer ve parti bazında tek dosyada tutarız. Denetim klasörünü önceden hazırlarız.'},
+   'Zincir marketten itiraz gelir. İmzalı teslim fişi, randevu ve sıcaklık kaydı ayrı yerlerde aranır.',
+   'Denetim haftasında formlar, sertifikalar ve analiz sonuçları baştan toplanır.',
+   'Tedarikçinin sertifikası dolmuştur. Kimse fark etmemiştir.'],
+  biz:'Parti ve teslim kayıtlarını tek dosyada tutarız. Tarihleri takvime alırız.',
+  adim:['Sertifika ve parti kaydı','Son kullanma ve sertifika takvimi','Teslim kanıtı tek dosyada','Denetim klasörü hazır'],es:[2,3,1]},
  {ad:'Otomotiv yan sanayi',ik:'cark',sorun:[
-   'Ana firmanın şikâyetine cevap süresi işliyor; belgeler farklı kişilerde duruyor.',
-   'Her ana firmanın tedarikçi portalı ayrı bir belge paketi istiyor.',
-   'Sevk bildirimi, irsaliye ve fatura birbirini tutmayınca iş geri dönüyor.'],
-  biz:'Belgeleri toplar, müşterinizin verdiği cevap süresini hatırlatırız. İstenen belge paketini hazırlarız; raporu siz yazarsınız.'},
+   'Ana firma şikâyet bildirir. Cevap süresi işler, belgeler farklı kişilerdedir.',
+   'Her ana firmanın tedarikçi portalı ayrı bir belge paketi ister.',
+   'Sevk bildirimi, irsaliye ve fatura birbirini tutmaz. İş geri döner.'],
+  biz:'Belgeleri tek dosyada toplarız. Cevap süresini hatırlatırız. Raporu siz yazarsınız.',
+  adim:['Sevk bildirimi, irsaliye, fatura karşılaştırılır','Şikâyet belgeleri tek dosyada','Cevap süresi hatırlatılır','Müşteri portalı için belge paketi'],es:[2,3,0]},
  {ad:'Lojistik ve depo',ik:'kamyon',sorun:[
-   'Çok sayıda şoför ve araç belgesinin süresi ayrı ayrı doluyor.',
-   'Teslimde hasar ya da eksik çıkınca fotoğraf, imza ve tutanak sonradan aranıyor.',
-   'İrsaliyede yazan ile depoda sayılan aynı değil; fark kimsenin masasında durmuyor.'],
-  biz:'Belge sürelerini izler, teslim kanıtını şoförün telefonundan alırız. İrsaliye ile sayımı karşılaştırır, farkı dosyada gösteririz.'},
+   'Çok sayıda şoför ve araç belgesinin süresi ayrı ayrı dolar.',
+   'Teslimde hasar ya da eksik çıkar. Fotoğraf, imza ve tutanak sonradan aranır.',
+   'İrsaliyede yazan ile depoda sayılan aynı değildir. Fark kimsenin masasında durmaz.'],
+  biz:'Belge sürelerini izleriz. Teslim kanıtını şoförün telefonundan alırız.',
+  adim:['Şoför ve araç belgeleri takvimde','Sefer, irsaliye ve kapıda plaka kaydı','Teslim: fotoğraf, imza, tutanak','Sayım ile irsaliye karşılaştırılır'],es:[0,2,3]},
  {ad:'Mermer ve ihracat',ik:'tas',sorun:[
-   'Fatura, çeki listesi ve taşıma belgesinde ağırlık ya da alıcı adı tutmuyor; belge geri dönüyor.',
-   'Menşe ve dolaşım belgelerinin, banka sunumlarının tarihleri ayrı ayrı izleniyor.',
-   'Her ülke ve her alıcı farklı belge istiyor.'],
-  biz:'Belgeleri yola çıkmadan birbiriyle karşılaştırırız. Ülkeye ve alıcıya göre kontrol listesi tutar, tarihleri hatırlatırız.'},
+   'Fatura, çeki listesi ve taşıma belgesinde ağırlık ya da alıcı adı tutmaz. Belge geri döner.',
+   'Menşe ve dolaşım belgelerinin tarihleri ayrı ayrı izlenir.',
+   'Her ülke ve her alıcı farklı belge ister.'],
+  biz:'Belgeleri yola çıkmadan birbiriyle karşılaştırırız. Tarihleri hatırlatırız.',
+  adim:['Ülkeye ve alıcıya göre belge listesi','Belgeler birbiriyle karşılaştırılır','Gümrük ve menşe tarihleri takvimde','Sevkiyat dosyası kapanır'],es:[1,2,0]},
  {ad:'Genel üretim',ik:'fabrika',sorun:[
-   'Ay sonunda mali müşavire belge yetiştirmek ayrı bir mesai oluyor.',
-   'Mali mühür, ruhsat, sigorta, periyodik kontrol tarihleri tek kişinin aklında duruyor.',
-   '“Bu iş kimde kaldı?” sorusunun cevabı telefonla aranıyor.'],
-  biz:'Süreli işleri tek takvime alır, müşaviriniz için ay sonu paketini hazırlarız. Her işin kimde olduğu görünür.'}
+   'Ay sonunda mali müşavire belge yetiştirmek ayrı bir mesai olur.',
+   'Mali mühür, ruhsat, sigorta, periyodik kontrol tarihleri tek kişinin aklındadır.',
+   '“Bu iş kimde kaldı?” sorusunun cevabı telefonla aranır.'],
+  biz:'Süreli işleri tek takvime alırız. Müşaviriniz için ay sonu paketini hazırlarız.',
+  adim:['Dağınık belgeler tek yerde toplanır','Süreli işler tek takvimde','Ay sonu müşavir paketi','İş kimde, herkes görür'],es:[2,1,3]}
+];
+var BIRIMLER=[
+ {ad:'Depo',gorur:'Sipariş 22, irsaliye 22, sayılan 20 koli.',yapar:'20 koliyi kabul eder. Eksik 2 koliyi not eder. Fotoğraf dosyada durur.'},
+ {ad:'Satın alma',gorur:'Aynı farkı ve depodaki fotoğrafı.',yapar:'Tedarikçiye eksik teslim sorusu hazır gelir. Gönderme kararı sizde.'},
+ {ad:'Finans',gorur:'Bu teslimde 2 koli eksik olduğunu.',yapar:'Fatura 22 koli gelirse fark uyarısı çıkar. Ödemeden önce kontrol edilir.'}
 ];
 
 var DEPARTMANLAR=[
@@ -531,41 +605,83 @@ var DEPARTMANLAR=[
   function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
   function ik(ad){return '<svg class="ik" aria-hidden="true"><use href="#s-'+ad+'"/></svg>';}
   function kac(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  var azHareket=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function oklar(kap,sec){ /* sekme düğmelerinde sağ ve sol ok tuşu */
+    kap.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+      var d=[].slice.call(kap.querySelectorAll('[role=tab]')), i=d.indexOf(document.activeElement); if(i<0)return;
+      e.preventDefault(); i=(i+(e.key==='ArrowRight'?1:d.length-1))%d.length; sec(i); kap.querySelectorAll('[role=tab]')[i].focus();
+    });
+  }
 
-  /* sektör sekmeleri */
+  /* bölüm ayraçları: düz çizgi (insan ekip) · mühür · noktalı çizgi (dijital ekip) */
+  var MUHUR='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#021219" stroke="#70E4C0" stroke-opacity=".5"/><path d="M24 9.5 A14.5 14.5 0 0 0 24 38.5" fill="none" stroke="#70E4C0" stroke-width="2.6" stroke-linecap="round"/><g fill="#9CF7DA"><circle cx="29.6" cy="10.6" r="1.5"/><circle cx="34.6" cy="13.8" r="1.5"/><circle cx="37.8" cy="18.7" r="1.5"/><circle cx="38.5" cy="24" r="2.2" fill="#fff"/><circle cx="37.8" cy="29.3" r="1.5"/><circle cx="34.6" cy="34.2" r="1.5"/><circle cx="29.6" cy="37.4" r="1.5"/></g></svg>';
+  [].forEach.call(document.querySelectorAll('main section:not(.acilis)'),function(b){
+    var a=el('div','ayrac',MUHUR); a.setAttribute('aria-hidden','true'); b.insertBefore(a,b.firstChild);
+  });
+
+  /* sektörler: sorun satırı <-> şema adımı */
   var sek=document.getElementById('sekmeler'), panel=document.getElementById('sektor-panel');
-  function sektorGoster(i,odak){
+  function sektorGoster(i){
     [].forEach.call(sek.children,function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1;});
     var s=SEKTORLER[i];
-    panel.innerHTML='<div class="sektor"><ol class="sorunlar">'+s.sorun.map(function(x){return '<li><span>'+kac(x)+'</span></li>';}).join('')+
-      '</ol><div class="bizyapariz"><div class="simge">'+ik(s.ik)+'</div><div class="et">BİZ NE YAPARIZ</div><p>'+kac(s.biz)+'</p></div></div>';
+    panel.innerHTML='<div class="sektor"><ol class="sorunlar">'+s.sorun.map(function(x,k){
+        return '<li><button type="button" aria-pressed="false"><span class="sn">0'+(k+1)+'</span><span>'+kac(x)+'</span><span class="bag" aria-hidden="true">'+ik('ok')+'</span></button></li>';}).join('')+
+      '</ol><div class="bizyapariz"><div class="bizust"><div class="simge">'+ik(s.ik)+'</div><div><div class="et">BİZ NE YAPARIZ</div><p>'+kac(s.biz)+'</p></div></div>'+
+      '<ol class="sema" aria-label="Adım adım">'+s.adim.map(function(x,k){return '<li><i>'+(k+1)+'</i><span>'+kac(x)+'</span></li>';}).join('')+'</ol>'+
+      '<p class="semanot" aria-live="polite"></p></div></div>';
     panel.setAttribute('aria-labelledby','sekme-'+i);
-    if(odak) sek.children[i].focus();
+    var dugmeler=panel.querySelectorAll('.sorunlar button'), adimlar=panel.querySelectorAll('.sema li'), notu=panel.querySelector('.semanot');
+    function yak(k){
+      [].forEach.call(dugmeler,function(d,n){d.setAttribute('aria-pressed',n===k?'true':'false');});
+      [].forEach.call(adimlar,function(a,n){a.classList.toggle('yan',n===s.es[k]);a.classList.toggle('gecti',n<s.es[k]);});
+      notu.textContent='Sorun 0'+(k+1)+' → '+(s.es[k]+1)+'. adım';
+    }
+    [].forEach.call(dugmeler,function(d,k){
+      d.addEventListener('click',function(){yak(k);});
+      d.addEventListener('mouseenter',function(){yak(k);});
+      d.addEventListener('focus',function(){yak(k);});
+    });
+    yak(0);
   }
   SEKTORLER.forEach(function(s,i){
     var b=el('button','sekme',ik(s.ik)+kac(s.ad));b.type='button';b.id='sekme-'+i;b.setAttribute('role','tab');
     b.addEventListener('click',function(){sektorGoster(i);});
-    b.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=SEKTORLER.length;sektorGoster((i+(e.key==='ArrowRight'?1:n-1))%n,true);}
-    });
     sek.appendChild(b);
   });
+  oklar(sek,sektorGoster);
   sektorGoster(0);
 
-  /* departman kartları */
+  /* somut örnek: hangi birim ne görür */
+  var bk=document.getElementById('birimler'), bp=document.getElementById('birim-panel');
+  function birimGoster(i){
+    [].forEach.call(bk.querySelectorAll('[role=tab]'),function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1;});
+    var x=BIRIMLER[i];
+    bp.innerHTML='<div class="bsatir"><b>NE GÖRÜR</b><span>'+kac(x.gorur)+'</span></div><div class="bsatir"><b>NE OLUR</b><span>'+kac(x.yapar)+'</span></div>';
+    bp.setAttribute('aria-labelledby','birim-'+i);
+  }
+  BIRIMLER.forEach(function(x,i){
+    var b=el('button','birim',kac(x.ad));b.type='button';b.id='birim-'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','birim-panel');
+    b.addEventListener('click',function(){birimGoster(i);});
+    bk.appendChild(b);
+  });
+  oklar(bk,birimGoster);
+  birimGoster(0);
+
+  /* departman kartları: aynı satırdaki kartlar birlikte açılır; bölümler aynı hizada durur */
   var dep=document.getElementById('dep');
   DEPARTMANLAR.forEach(function(d,i){
-    var no=('0'+(i+1)).slice(-2), k=el('article','d gor');
-    k.style.setProperty('--g',(i%4*0.05)+'s');
-    k.innerHTML='<button type="button" aria-expanded="false" aria-controls="dic-'+i+'">'+
-      '<span class="simge">'+ik(d.ik)+'</span><span><span class="no">'+no+'</span><h3>'+kac(d.ad)+'</h3></span><span class="arti">'+ik('arti')+'</span>'+
+    var no=('0'+(i+1)).slice(-2), k=el('article','d');
+    k.innerHTML='<button type="button" aria-expanded="false">'+
+      '<span class="dbas"><span class="simge">'+ik(d.ik)+'</span><span class="dad"><span class="no">'+no+'</span><h3>'+kac(d.ad)+'</h3></span><span class="arti">'+ik('arti')+'</span></span>'+
       '<span class="sorun">'+kac(d.sorun)+'</span></button>'+
-      '<div class="ic" id="dic-'+i+'"><div><div class="pad">'+
       '<div class="satir"><b>BİZ NE YAPARIZ</b>'+kac(d.biz)+'</div>'+
       '<div class="satir or"><b>ÖRNEK</b>'+kac(d.ornek)+'</div>'+
-      '<div class="satir si"><b>SİZDE KALIR</b>'+kac(d.siz)+'</div>'+
-      '</div></div></div>';
-    k.querySelector('button').addEventListener('click',function(){ac(k,!k.classList.contains('genis'));});
+      '<div class="satir si"><b>SİZDE KALIR</b>'+kac(d.siz)+'</div>';
+    k.querySelector('button').addEventListener('click',function(){
+      var durum=!k.classList.contains('genis'), ust=k.offsetTop;
+      [].forEach.call(dep.children,function(o){ if(Math.abs(o.offsetTop-ust)<4) ac(o,durum); });
+    });
     dep.appendChild(k);
   });
   function ac(k,durum){k.classList.toggle('genis',durum);k.querySelector('button').setAttribute('aria-expanded',durum?'true':'false');}
@@ -576,28 +692,56 @@ var DEPARTMANLAR=[
     hepsi.setAttribute('aria-pressed',d?'true':'false');hepsi.textContent=d?'Tümünü kapat':'Tümünü aç';
   });
 
+  /* akış: adımlar sırayla belirir; noktanın yolu çizginin boyu kadardır */
+  var akis=document.querySelector('.akis');
+  [].forEach.call(akis.children,function(d,n){d.style.setProperty('--n',n);});
+  function yolBoyu(){akis.style.setProperty('--yol',Math.round(akis.clientWidth*.8)+'px');}
+  yolBoyu(); window.addEventListener('resize',yolBoyu);
+
   /* kaydırınca görünme */
-  var gorler=document.querySelectorAll('.gor');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('acik');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  var gorler=document.querySelectorAll('.gor,.ayrac');
+  if('IntersectionObserver' in window && !azHareket){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('acik');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:.06});
     [].forEach.call(gorler,function(g){io.observe(g);});
   } else [].forEach.call(gorler,function(g){g.classList.add('acik');});
 
-  /* sorun sahnesi: dağınık masa -> tek dosya */
-  var masa=document.getElementById('masa'), md=document.getElementById('masadugme'), mad=document.getElementById('masaad'), elle=false;
-  function duzen(d){masa.classList.toggle('duzen',d);md.setAttribute('aria-pressed',d?'true':'false');
-    md.textContent=d?'Bugünkü hâli göster':'Kahyon ile göster';mad.textContent=d?'Kahyon ile: tek dosya':'Bugün: dağınık';}
-  md.addEventListener('click',function(){elle=true;duzen(!masa.classList.contains('duzen'));});
-  if('IntersectionObserver' in window){
-    var mo=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){mo.disconnect();setTimeout(function(){if(!elle)duzen(true);},1900);}});},{threshold:.6});
-    mo.observe(masa);
-  }
+  /* sorun sahnesi: kart görününce önce dağınık durur, birkaç saniye sonra kendiliğinden tek dosyaya dizilir ve öyle kalır.
+     Kart ekrandan tamamen çıkınca başa döner; her gelişte yeniden oynar. Azaltılmış harekette doğrudan düzenli. */
+  var masa=document.getElementById('masa'), mad=document.getElementById('masaad'), sayac=null;
+  function duzen(d){masa.classList.toggle('duzen',d);mad.textContent=d?'Kahyon ile: tek dosya':'Bugün: dağınık';}
+  if(azHareket || !('IntersectionObserver' in window)) duzen(true);
+  else new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.intersectionRatio>=.5){
+        if(!sayac&&!masa.classList.contains('duzen')){ masa.classList.add('bekle'); sayac=setTimeout(function(){sayac=null;masa.classList.remove('bekle');duzen(true);},2600); }
+      } else if(e.intersectionRatio===0){
+        clearTimeout(sayac);sayac=null;masa.classList.remove('bekle');
+        masa.classList.add('aninda');duzen(false);void masa.offsetWidth;masa.classList.remove('aninda');
+      }
+    });},{threshold:[0,.5]}).observe(masa);
 
-  /* üst menü çizgisi */
-  var ust=document.getElementById('ust');
-  function kaydi(){ust.classList.toggle('kaydi',window.scrollY>12);}
-  window.addEventListener('scroll',kaydi,{passive:true});kaydi();
+  /* üst menü: çizgi, okuma ilerlemesi, bulunduğun bölüm */
+  var ust=document.getElementById('ust'), cubuk=document.getElementById('ilerleme');
+  var baglar=[].slice.call(document.querySelectorAll('.menu a')), bolumler=baglar.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var bekleyen=false;
+  function kaydi(){
+    bekleyen=false;
+    var y=window.scrollY, boy=document.documentElement.scrollHeight-window.innerHeight;
+    ust.classList.toggle('kaydi',y>12);
+    cubuk.style.transform='scaleX('+(boy>0?Math.min(1,y/boy):0)+')';
+    var su=-1; bolumler.forEach(function(b,i){ if(b&&b.getBoundingClientRect().top<window.innerHeight*.4) su=i; });
+    baglar.forEach(function(a,i){ if(i===su) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll',function(){ if(!bekleyen){bekleyen=true;requestAnimationFrame(kaydi);} },{passive:true});
+  window.addEventListener('resize',kaydi); kaydi();
+
+  /* telefon menüsü: bağlantıya basınca ve dışarı tıklayınca kapanır */
+  var mm=document.getElementById('mobilmenu');
+  mm.addEventListener('click',function(e){ if(e.target.closest('nav a')) mm.removeAttribute('open'); });
+  document.addEventListener('click',function(e){ if(mm.open&&!mm.contains(e.target)) mm.removeAttribute('open'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&mm.open){mm.removeAttribute('open');mm.querySelector('summary').focus();} });
+
+  /* içerik betikle dolduğu için sayfa #bölüm ile açıldıysa doğru yere yeniden git */
+  if(location.hash.length>1){ var h=document.getElementById(location.hash.slice(1)); if(h) setTimeout(function(){h.scrollIntoView();},80); }
 })();
 </script>
 </body>
