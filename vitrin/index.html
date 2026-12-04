@@ -50,6 +50,7 @@
   <symbol id="s-bilgi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7.500v.01"/></symbol>
   <symbol id="s-ok" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></symbol>
   <symbol id="s-arti" viewBox="0 0 24 24"><path d="M12 6v12 M6 12h12"/></symbol>
+  <symbol id="s-tekstil" viewBox="0 0 24 24"><path d="M8.5 3.5l3.5 2 3.5-2 5 4-2.5 3.5-2.5-1.5V20.5H8.5V9.5L6 11 3.500 7.500z"/></symbol>
   <symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16 M4 12h16 M4 17h16"/></symbol>
   <symbol id="s-takvim" viewBox="0 0 24 24"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"/></symbol>
   <symbol id="s-fabrika" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V5h4v16z M3 21h18"/></symbol>
@@ -183,14 +184,14 @@
       <div class="durak"><div class="yuvar"><svg class="ik"><use href="#s-cark"/></svg></div><div class="kim">DİJİTAL EKİP</div><h3>Hazırlanır</h3><p>İlgili masa belgeyi okur, kayıtlarla karşılaştırır.</p></div>
       <div class="durak"><div class="yuvar"><svg class="ik"><use href="#s-buyutec"/></svg></div><div class="kim">KONTROL</div><h3>Kontrol edilir</h3><p>Hazırlayan ile kontrol eden ayrıdır. Fark varsa işaretlenir.</p></div>
       <div class="durak"><div class="yuvar"><svg class="ik"><use href="#s-kayit"/></svg></div><div class="kim">KAHYON</div><h3>Size sunulur</h3><p>Sonuç, kanıtıyla birlikte önünüze gelir.</p></div>
-      <div class="durak"><div class="yuvar"><svg class="ik"><use href="#s-yildiz"/></svg></div><div class="kim">SİZ</div><h3>Karar sizde</h3><p>Onaylar, geri gönderir ya da soru sorarsınız.</p></div>
+      <div class="durak"><div class="yuvar"><svg class="ik yildiz"><use href="#s-yildiz"/></svg></div><div class="kim">SİZ</div><h3>Karar sizde</h3><p>Onaylar, geri gönderir ya da soru sorarsınız.</p></div>
     </div>
 
     <div class="ornek">
       <div class="gor">
         <div class="ustyazi">SOMUT BİR ÖRNEK</div>
         <h3>İrsaliyede 22 koli yazıyor. Depoda 20 sayıldı.</h3>
-        <p>Bugün bu fark çoğu yerde ay sonunda, fatura gelince fark edilir. Kahyon'da fark o dosyanın içinde durur. Satın alma da, finans da, depo da aynı şeyi görür. Kimse kimseyi aramaz.</p>
+        <p>Bugün çoğu yerde bu eksik ay sonunda, fatura gelince anlaşılır. Kahyon'da fark o dosyanın içinde durur. Satın alma da, finans da, depo da aynı şeyi görür. Kimse kimseyi aramaz.</p>
         <p>Ne yapılacağına siz karar verirsiniz: eksik teslim mi istenecek, fatura mı düzeltilecek?</p>
       </div>
       <div class="fark gor" style="--g:.12s">
@@ -222,7 +223,7 @@
       <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik"><use href="#s-konum"/></svg></div><h3>Veriniz Türkiye'de</h3><p>Belgeleriniz Türkiye'deki sunucuda kalır. Yurt dışındaki bir hizmete göndermeyiz.</p></div>
       <div class="kart gor"><div class="simge"><svg class="ik"><use href="#s-gizli"/></svg></div><h3>Tutarlar gizli, şifre yok</h3><p>Para tutarlarını yalnız sizin yetkiliniz görür. Banka, e-devlet ya da başka bir sistemin şifresini sizden istemeyiz.</p></div>
       <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik"><use href="#s-yildiz"/></svg></div><h3>Karar firmanın</h3><p>Onay, ret, ödeme, imza sizde kalır. Biz hazırlığı ve kontrolü yapar, kararı önünüze getiririz.</p></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik"><use href="#s-ekran"/></svg></div><h3>Programınız yerinde kalır</h3><p>Kullandığınız muhasebe ya da üretim programı yerinde kalır. Biz onun dışında kalan elle yapılan işleri üstleniriz.</p></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik"><use href="#s-ekran"/></svg></div><h3>Programınız yerinde kalır</h3><p>Kullandığınız muhasebe ya da üretim programı yerinde kalır. Biz, o programın dışında elle yapılan işleri üstleniriz.</p></div>
     </div>
     <div class="yapmayiz gor">
       <b>Yapmadıklarımız:</b>
@@ -241,7 +242,8 @@
     </div>
     <div class="sekmeler gor" role="tablist" aria-label="Sektörler" id="sekmeler"></div>
     <div id="sektor-panel" role="tabpanel" aria-live="polite"></div>
-    <noscript><p class="giris">Sektör ayrıntıları için tarayıcınızda betik çalıştırmaya izin verin ya da bize yazın: bilgi@kahyon.com.tr</p></noscript>
+    <p class="not gor"><svg class="ik"><use href="#s-bilgi"/></svg><span>Sektörünüz listede yok mu? Evrak ve takip işi olan her işletmede aynı düzen çalışır; bize yazın.</span></p>
+    <noscript><p class="giris">Bu bölüm tarayıcınızda açılamadı. Sektörünüzü bize yazın: bilgi@kahyon.com.tr</p></noscript>
   </div>
 </section>
 
@@ -254,11 +256,11 @@
       <p class="giris">Bir karta tıklayın. Ne yaptığımızı ve bir örneği görürsünüz. Hepsine birden başlamanız gerekmez; tek bir işle başlarız.</p>
     </div>
     <div class="arac gor">
-      <p>Örnekler temsilidir. Bir karta tıklayınca o satırdaki kartlar birlikte açılır.</p>
+      <p>Örnekler temsilidir. Bir karta tıklayın; yalnız o kart açılır.</p>
       <button class="kucukdugme" id="hepsi" type="button" aria-pressed="false">Tümünü aç</button>
     </div>
     <div class="dep" id="dep"></div>
-    <noscript><p class="giris">Departman kartları için tarayıcınızda betik çalıştırmaya izin verin.</p></noscript>
+    <noscript><p class="giris">Bu bölüm tarayıcınızda açılamadı. Departman listesini bize yazarak isteyebilirsiniz: bilgi@kahyon.com.tr</p></noscript>
   </div>
 </section>
 
@@ -297,7 +299,7 @@
         <div class="madde"><svg class="ik"><use href="#s-cark"/></svg><div><b>Her işin bir masası var</b><span>Belge kabul, karşılaştırma, kontrol, kapanış. Her masa tek bir işi yapar ve yaptığını kaydeder.</span></div></div>
         <div class="madde"><svg class="ik"><use href="#s-grafik"/></svg><div><b>Takılan iş yukarı çıkar</b><span>Masa çözemezse ekip lideri, o da çözemezse müdür bakar. Biri yoksa iş beklemez; bir üst kademe devralır.</span></div></div>
         <div class="madde"><svg class="ik"><use href="#s-buyutec"/></svg><div><b>Bağımsız denetim ayrı durur</b><span>Denetim masaları bu merdivene bağlı değildir. Doğrudan kuruculara rapor verir ve herkesi denetler.</span></div></div>
-        <div class="madde"><svg class="ik"><use href="#s-kisi"/></svg><div><b>Son söz insanda</b><span>Dijital ekip para onaylamaz, imza atmaz, dışarıya kendi başına bir şey göndermez. Bunlar kuruculara ve size aittir.</span></div></div>
+        <div class="madde"><svg class="ik"><use href="#s-kisi"/></svg><div><b>Son söz insanda</b><span>Dijital ekip para onaylamaz, imza atmaz, dışarıya kendi başına bir şey göndermez. Bu kararları insan verir: bizde kurucular, sizde yetkiliniz.</span></div></div>
       </div>
     </div>
   </div>
@@ -309,7 +311,7 @@
     <div class="baslik gor">
       <div class="ustyazi">GÜVEN</div>
       <h2>Belgeleriniz bize emanet. Sekiz kuralımız var.</h2>
-      <p class="giris">Kahyon'da iş böyle yürür. Hangi firma olursanız olun, kurallar aynıdır.</p>
+      <p class="giris">Kahyon'da iş böyle yürür. Firmanız büyük de olsa küçük de olsa kurallar aynıdır.</p>
     </div>
     <div class="guven gor">
       <div class="g"><svg class="ik"><use href="#s-konum"/></svg><h3>Veri Türkiye'de</h3><p>Belgeleriniz Türkiye'deki sunucuda saklanır. Yurt dışına gönderilmez.</p></div>
@@ -319,7 +321,7 @@
       <div class="g"><svg class="ik"><use href="#s-gizli"/></svg><h3>Tutar yalnız yetkiliye</h3><p>Para tutarlarını herkes görmez. Yalnız sizin belirlediğiniz yetkili görür.</p></div>
       <div class="g"><svg class="ik"><use href="#s-sifre"/></svg><h3>Şifrenizi istemeyiz</h3><p>Banka, e-devlet ya da başka bir sisteminizin şifresini istemeyiz, saklamayız.</p></div>
       <div class="g"><svg class="ik"><use href="#s-baret"/></svg><h3>Sağlık verisi yok</h3><p>Sağlık raporu ve benzeri belgeleri almayız, işlemeyiz.</p></div>
-      <div class="g"><svg class="ik"><use href="#s-kalkan"/></svg><h3>Kişisel veriler</h3><p>Yalnız iş için gereken kadarını işleriz. <a href="kvkk.html">Aydınlatma metni (taslak)</a></p></div>
+      <div class="g"><svg class="ik"><use href="#s-kalkan"/></svg><h3>Kişisel veriler</h3><p>Kişisel verinin yalnız iş için gereken kadarını işleriz. <a href="kvkk.html">Aydınlatma metni (taslak)</a></p></div>
     </div>
     <p class="not gor"><svg class="ik"><use href="#s-bilgi"/></svg><span>Bu ilkeler hizmet sözleşmemizin parçasıdır.</span></p>
   </div>
@@ -349,15 +351,15 @@
     <div class="baslik gor">
       <div class="ustyazi">ÜCRETLENDİRME</div>
       <h2>Tek paket. Fiyatı açık.</h2>
-      <p class="giris">Paketin adı Kahyon Ofis. Aylık ücreti, ayda kaç dosya işlediğimiz belirler. Liste fiyatı herkes için aynıdır.</p>
+      <p class="giris">Paketin adı Kahyon Ofis. Üç boyu var: küçük, orta, büyük. Hangisinin size uyduğunu, ayda işlenen dosya sayısı belirler. Liste fiyatlarımız herkese açıktır; kesin fiyat yazılı teklifle verilir.</p>
     </div>
 
-    <div class="kdv gor">Aylık fiyat · KDV hariç</div>
+    <div class="kdv gor">Kahyon Ofis paketi · aylık fiyat · KDV hariç</div>
     <div class="fiyatlar">
-      <div class="fk gor"><h3>Ofis 150</h3><p class="kapsam">Ayda 150 dosyaya kadar</p><p class="tutar"><b>9.900 TL</b><span>aylık · KDV hariç</span></p></div>
-      <div class="fk gor" style="--g:.07s"><h3>Ofis 400</h3><p class="kapsam">Ayda 400 dosyaya kadar</p><p class="tutar"><b>17.900 TL</b><span>aylık · KDV hariç</span></p></div>
-      <div class="fk gor" style="--g:.14s"><h3>Ofis 1000</h3><p class="kapsam">Ayda 1000 dosyaya kadar</p><p class="tutar"><b>32.900 TL</b><span>aylık · KDV hariç</span></p></div>
-      <div class="fk gor" style="--g:.21s"><h3>Kurumsal</h3><p class="kapsam">Ayda 1000 dosyadan fazlası</p><p class="tutar"><b>Teklifle</b><span>yazılı teklif</span></p></div>
+      <div class="fk gor"><h3>Küçük Ofis</h3><p class="kapsam">ayda 150 dosyaya kadar</p><p class="tutar"><b>9.900 TL</b><span>aylık · KDV hariç</span></p></div>
+      <div class="fk gor" style="--g:.07s"><h3>Orta Ofis</h3><p class="kapsam">ayda 400 dosyaya kadar</p><p class="tutar"><b>17.900 TL</b><span>aylık · KDV hariç</span></p></div>
+      <div class="fk gor" style="--g:.14s"><h3>Büyük Ofis</h3><p class="kapsam">ayda 1.000 dosyaya kadar</p><p class="tutar"><b>32.900 TL</b><span>aylık · KDV hariç</span></p></div>
+      <div class="fk gor" style="--g:.21s"><h3>Kurumsal</h3><p class="kapsam">daha fazlası</p><p class="tutar"><b>Teklifle</b><span>yazılı teklif</span></p></div>
     </div>
 
     <div class="ikili">
@@ -376,26 +378,42 @@
     </div>
 
     <div class="izgara i3 kosullar">
-      <div class="kart gor"><div class="simge"><svg class="ik"><use href="#s-grafik"/></svg></div><h3>Dosya sayısını aşarsanız</h3><p>İş durmaz. Tek ay aşımda ek ücret almayız. İki ay üst üste aşılırsa önceden haber veririz ve bir üst kademeye geçeriz.</p></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik"><use href="#s-el"/></svg></div><h3>Başlangıç</h3><p>Önce ücretsiz kısa pilot: 2–4 hafta, tek iş türü. Devam ederseniz ilk iki ay %50 indirimli denemedir. İkinci ayın sonunda gerekçesiz çıkabilirsiniz. Kurumsal teklifte indirim yoktur.</p></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik"><use href="#s-takvim"/></svg></div><h3>Fiyat güvencesi</h3><p>Fiyat Türk lirasıdır. Her yıl Ocak ve Temmuz'da, TÜİK'in son 6 aylık TÜFE oranı kadar güncellenir. 30 gün önceden yazılı haber veririz. Kabul etmezseniz cezasız çıkarsınız.</p></div>
+      <div class="kart gor"><div class="simge"><svg class="ik"><use href="#s-grafik"/></svg></div><h3>Dosya sayısını aşarsanız</h3><p>İş durmaz. Bir ay aşarsanız ek ücret almayız. İki ay üst üste aşarsanız önceden haber verir, sizi bir üst pakete geçiririz.</p></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik"><use href="#s-el"/></svg></div><h3>Başlangıç</h3><p>Önce ücretsiz kısa pilot: 2–4 hafta, tek iş türü. Devam ederseniz ilk iki ay %50 indirimli denemedir. İkinci ayın sonunda gerekçe göstermeden çıkabilirsiniz.</p></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik"><use href="#s-takvim"/></svg></div><h3>Fiyat güvencesi</h3><p>Fiyat Türk lirasıdır. Her yıl Ocak ve Temmuz'da, TÜİK'in son 6 aylık TÜFE oranı kadar güncellenir. 30 gün önceden yazılı haber veririz. Kabul etmezseniz ceza ödemeden ayrılırsınız.</p></div>
     </div>
 
     <div class="ekbas gor">
       <h3>Ek hizmetler</h3>
-      <p>Ek hizmetler pakete dahil değildir ve kapalı gelir. Yazılı başvurunuz, bir görüşme, Kahyon'un onayı ve sözleşme ekiyle açılır. İstediğiniz an kapatırsınız.</p>
+      <p>Ek hizmetler pakete dahil değildir; siz istemedikçe kapalı durur. Yazılı başvurunuz, bir görüşme, Kahyon'un onayı ve sözleşme ekiyle açılır. İstediğiniz an kapatırsınız.</p>
+      <p>Ek hizmetin ücreti, kullandığınız Kahyon Ofis paketine göre değişir.</p>
     </div>
     <table class="ekt gor">
       <caption>Ek hizmetler · aylık · KDV hariç</caption>
-      <thead><tr><th scope="col">Ek hizmet</th><th scope="col">Ofis 150</th><th scope="col">Ofis 400</th><th scope="col">Ofis 1000</th></tr></thead>
+      <thead><tr><th scope="col">Ek hizmet</th><th scope="col">Küçük Ofis ile</th><th scope="col">Orta Ofis ile</th><th scope="col">Büyük Ofis ile</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><b>Mali kontrol</b><span>Fiyat farkı, cari mutabakat, banka hareketi ile fatura eşleme, IBAN değişikliği uyarısı. Ödeme ve karar sizde kalır. Tutarları yalnız sizin yetkiliniz görür.</span></th><td data-k="Ofis 150">3.900 TL</td><td data-k="Ofis 400">6.900 TL</td><td data-k="Ofis 1000">11.900 TL</td></tr>
-        <tr><th scope="row"><b>Resmî Gönderim · e-Belge (GİB)</b><span>e-Belgelerin resmî gönderimi.</span></th><td data-k="Ofis 150">2.900 TL</td><td data-k="Ofis 400">4.900 TL</td><td data-k="Ofis 1000">7.900 TL</td></tr>
-        <tr><th scope="row"><b>Resmî Gönderim · U-ETDS</b><span>Ayrı açılır. Entegratör ve kontör ücreti firmaya aittir.</span></th><td data-k="Ofis 150">2.900 TL</td><td data-k="Ofis 400">4.900 TL</td><td data-k="Ofis 1000">7.900 TL</td></tr>
-        <tr><th scope="row"><b>Hukuk hatırlatma desteği</b><span>Tebligat, KEP, icra ve ihtarname kaydı; süre hatırlatması. Hukuki yorum ve süre hesabı yapmayız. Avukatın yerine geçmez. Kutularınıza girmeyiz, şifre almayız.</span></th><td data-k="Ofis 150">1.900 TL</td><td data-k="Ofis 400">2.900 TL</td><td data-k="Ofis 1000">4.900 TL</td></tr>
-        <tr><th scope="row"><b>Kamu ihale desteği</b><span>EKAP belge paketinde tamlık ve güncellik kontrolü, son saat hatırlatması. Teklif fiyatı ve şartname yorumu yapmayız.</span></th><td colspan="3" data-k="Her kademede">2.900 TL sabit · ayda 4 ihale. Ek ihale başına 750 TL.</td></tr>
+        <tr><th scope="row"><b>Mali kontrol</b><span>Fiyat farkı, cari mutabakat, banka hareketi ile fatura eşleme, IBAN değişikliği uyarısı. Ödeme ve karar sizde kalır. Tutarları yalnız sizin yetkiliniz görür.</span></th><td data-k="Küçük Ofis ile">3.900 TL</td><td data-k="Orta Ofis ile">6.900 TL</td><td data-k="Büyük Ofis ile">11.900 TL</td></tr>
+        <tr><th scope="row"><b>Resmî Gönderim · e-Belge (GİB)</b><span>e-Fatura, e-İrsaliye gibi e-Belgelerinizi sizin son onayınızla GİB'e gönderilmeye hazırlarız. Entegratör ve kontör ücreti firmanızındır.</span></th><td data-k="Küçük Ofis ile">2.900 TL</td><td data-k="Orta Ofis ile">4.900 TL</td><td data-k="Büyük Ofis ile">7.900 TL</td></tr>
+        <tr><th scope="row"><b>Resmî Gönderim · U-ETDS</b><span>Ayrı açılır. Entegratör ve kontör ücreti firmanızındır.</span></th><td data-k="Küçük Ofis ile">2.900 TL</td><td data-k="Orta Ofis ile">4.900 TL</td><td data-k="Büyük Ofis ile">7.900 TL</td></tr>
+        <tr><th scope="row"><b>Hukuk hatırlatma desteği</b><span>Tebligat, KEP, icra ve ihtarname kaydı; süre hatırlatması. Hukuki yorum ve süre hesabı yapmayız. Bu hizmet avukatın yerine geçmez. KEP ve tebligat kutularınıza girmeyiz, şifre almayız.</span></th><td data-k="Küçük Ofis ile">1.900 TL</td><td data-k="Orta Ofis ile">2.900 TL</td><td data-k="Büyük Ofis ile">4.900 TL</td></tr>
+        <tr><th scope="row"><b>Kamu ihale desteği</b><span>EKAP belge paketinde tamlık ve güncellik kontrolü, son saat hatırlatması. Teklif fiyatı ve şartname yorumu yapmayız.</span></th><td colspan="3" data-k="Her pakette">2.900 TL sabit · ayda 4 ihale. Ek ihale başına 750 TL.</td></tr>
       </tbody>
     </table>
+
+    <div class="hepsi gor">
+      <div class="hepsiyazi">
+        <div class="ustyazi">HEPSİ BİR ARADA</div>
+        <h3>Kahyon Ofis paketi ve beş ek hizmetin tümü: tek sözleşme, tek fatura, tek sorumlu.</h3>
+        <p>Rakamlar liste fiyatı toplamıdır.</p>
+      </div>
+      <div class="hepsitoplam" role="list" aria-label="Paket ve beş ek hizmetin liste fiyatı toplamı, aylık, KDV hariç">
+        <div role="listitem"><span>Küçük Ofis</span><b>24.400 TL</b></div>
+        <div role="listitem"><span>Orta Ofis</span><b>40.400 TL</b></div>
+        <div role="listitem"><span>Büyük Ofis</span><b>68.400 TL</b></div>
+        <small>liste fiyatı toplamı · aylık · KDV hariç</small>
+      </div>
+      <p class="hepsinot">Her ek hizmet, kendi şartları sağlandıkça açılır (ör. Resmî Gönderim için ikinci yetkili gönderici). Tümünü birlikte isterseniz, size özel yazılı bir teklif hazırlanır.</p>
+    </div>
     <p class="not gor"><svg class="ik"><use href="#s-bilgi"/></svg><span>Kesin fiyat yazılı teklifle verilir; teklif 30 gün geçerlidir.</span></p>
   </div>
 </section>
@@ -484,7 +502,25 @@ var SEKTORLER=[
    'Mali mühür, ruhsat, sigorta, periyodik kontrol tarihleri tek kişinin aklındadır.',
    '“Bu iş kimde kaldı?” sorusunun cevabı telefonla aranır.'],
   biz:'Süreli işleri tek takvime alırız. Müşaviriniz için ay sonu paketini hazırlarız.',
-  adim:['Dağınık belgeler tek yerde toplanır','Süreli işler tek takvimde','Ay sonu müşavir paketi','İş kimde, herkes görür'],es:[2,1,3]}
+  adim:['Dağınık belgeler tek yerde toplanır','Süreli işler tek takvimde','Ay sonu müşavir paketi','İş kimde, herkes görür'],es:[2,1,3]},
+ {ad:'Tekstil ve hazır giyim',ik:'tekstil',sorun:[
+   'Alıcının sosyal uygunluk denetimi gelir. Belge paketi baştan toplanır.',
+   'Kimyasal uyum belgesinin süresi dolmuştur. Sevkiyattan hemen önce fark edilir.',
+   'Numune onayı kimde bekliyor, bilinmez. Üretim başlayamaz.'],
+  biz:'Denetim belgelerini hazır tutarız. Onay sırasını ve belge sürelerini izleriz.',
+  adim:['Uyum belgeleri takvimde','Numune onay sırası kayıtlı','Denetim belge paketi hazır','Sevkiyat belgeleri karşılaştırılır'],es:[2,0,1]},
+ {ad:'Makine ve metal işleme',ik:'anahtar',sorun:[
+   'Aynı makinenin bakımı, kalibrasyonu ve periyodik kontrolü ayrı listelerde durur.',
+   'Müşteri ölçü raporu ya da malzeme sertifikası ister. Belge sevkiyat günü aranır.',
+   'Arıza kaydı sözlü kalır. Kim baktı, ne zaman kapandı, belli olmaz.'],
+  biz:'Her ekipmana tek kart açarız. Sevkiyat belgelerini siparişle birlikte tutarız.',
+  adim:['Ekipman kartı ve tarihler','Arıza kaydı: atama ve fotoğrafla kapanış','Malzeme sertifikası siparişe bağlı','Sevkiyat belge paketi hazır'],es:[0,3,1]},
+ {ad:'İnşaat ve taahhüt',ik:'vinc',sorun:[
+   'Hakediş dosyasının eki eksik çıkar. Dosya geri döner.',
+   'Taşeron çalışanının belgesi eksiktir. Sahaya girerken fark edilir.',
+   'Şantiye günlüğü, tutanak ve fotoğraflar farklı telefonlarda durur.'],
+  biz:'Hakediş evrakının eksiğini listeleriz. Taşeron belgelerini izleriz. Tutar ve onay sizde kalır.',
+  adim:['Taşeron belgeleri takvimde','Şantiye evrakı tek dosyada','Hakediş ekleri: eksik listesi','Kabul tutanağı ve garanti süreleri'],es:[2,0,1]}
 ];
 var BIRIMLER=[
  {ad:'Depo',gorur:'Sipariş 22, irsaliye 22, sayılan 20 koli.',yapar:'20 koliyi kabul eder. Eksik 2 koliyi not eder. Fotoğraf dosyada durur.'},
@@ -615,7 +651,7 @@ var DEPARTMANLAR=[
   }
 
   /* bölüm ayraçları: düz çizgi (insan ekip) · mühür · noktalı çizgi (dijital ekip) */
-  var MUHUR='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#021219" stroke="#70E4C0" stroke-opacity=".5"/><path d="M24 9.5 A14.5 14.5 0 0 0 24 38.5" fill="none" stroke="#70E4C0" stroke-width="2.6" stroke-linecap="round"/><g fill="#9CF7DA"><circle cx="29.6" cy="10.6" r="1.5"/><circle cx="34.6" cy="13.8" r="1.5"/><circle cx="37.8" cy="18.7" r="1.5"/><circle cx="38.5" cy="24" r="2.2" fill="#fff"/><circle cx="37.8" cy="29.3" r="1.5"/><circle cx="34.6" cy="34.2" r="1.5"/><circle cx="29.6" cy="37.4" r="1.5"/></g></svg>';
+  var MUHUR='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#021219" stroke="#70E4C0" stroke-opacity=".5"/><path d="M24 9.5 A14.5 14.5 0 0 0 24 38.5" fill="none" stroke="#70E4C0" stroke-width="2.6" stroke-linecap="round"/><g fill="#9CF7DA"><circle cx="29.6" cy="10.6" r="1.5"/><circle cx="34.6" cy="13.8" r="1.5"/><circle cx="37.8" cy="18.7" r="1.5"/><circle cx="38.5" cy="24" r="2.2" fill="#fff"/><circle cx="37.8" cy="29.3" r="1.5"/><circle cx="34.6" cy="34.2" r="1.5"/><circle cx="29.6" cy="37.4" r="1.5"/></g><path d="M19.5 16 V32 M21 24.5 L28.5 16 M23.5 22.5 L29 32" fill="none" stroke="#E9FFF8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   [].forEach.call(document.querySelectorAll('main section:not(.acilis)'),function(b){
     var a=el('div','ayrac',MUHUR); a.setAttribute('aria-hidden','true'); b.insertBefore(a,b.firstChild);
   });
@@ -668,28 +704,36 @@ var DEPARTMANLAR=[
   oklar(bk,birimGoster);
   birimGoster(0);
 
-  /* departman kartları: aynı satırdaki kartlar birlikte açılır; bölümler aynı hizada durur */
-  var dep=document.getElementById('dep');
+  /* departman kartları: her kart yalnız kendisi açılır ve kapanır; komşu kartlara dokunulmaz */
+  var dep=document.getElementById('dep'), hepsi=document.getElementById('hepsi');
   DEPARTMANLAR.forEach(function(d,i){
     var no=('0'+(i+1)).slice(-2), k=el('article','d');
-    k.innerHTML='<button type="button" aria-expanded="false">'+
+    k.innerHTML='<button type="button" aria-expanded="false" aria-controls="dic-'+i+'">'+
       '<span class="dbas"><span class="simge">'+ik(d.ik)+'</span><span class="dad"><span class="no">'+no+'</span><h3>'+kac(d.ad)+'</h3></span><span class="arti">'+ik('arti')+'</span></span>'+
       '<span class="sorun">'+kac(d.sorun)+'</span></button>'+
+      '<div class="ic" id="dic-'+i+'"><div>'+
       '<div class="satir"><b>BİZ NE YAPARIZ</b>'+kac(d.biz)+'</div>'+
       '<div class="satir or"><b>ÖRNEK</b>'+kac(d.ornek)+'</div>'+
-      '<div class="satir si"><b>SİZDE KALIR</b>'+kac(d.siz)+'</div>';
+      '<div class="satir si"><b>SİZDE KALIR</b>'+kac(d.siz)+'</div>'+
+      '</div></div>';
     k.querySelector('button').addEventListener('click',function(){
-      var durum=!k.classList.contains('genis'), ust=k.offsetTop;
-      [].forEach.call(dep.children,function(o){ if(Math.abs(o.offsetTop-ust)<4) ac(o,durum); });
+      var durum=!k.classList.contains('genis'); ac(k,durum); hepsiYazi();
+      if(durum) setTimeout(function(){ /* açılan kart ekranda kalsın; sayfa zıplamasın */
+        var r=k.getBoundingClientRect();
+        if(r.bottom>window.innerHeight-12) window.scrollBy({top:Math.min(r.bottom-window.innerHeight+24,r.top-96),behavior:azHareket?'auto':'smooth'});
+      },400);
     });
     dep.appendChild(k);
   });
   function ac(k,durum){k.classList.toggle('genis',durum);k.querySelector('button').setAttribute('aria-expanded',durum?'true':'false');}
-  var hepsi=document.getElementById('hepsi');
+  function hepsiYazi(){
+    var tum=dep.querySelectorAll('.d.genis').length===dep.children.length;
+    hepsi.setAttribute('aria-pressed',tum?'true':'false');hepsi.textContent=tum?'Tümünü kapat':'Tümünü aç';
+  }
   hepsi.addEventListener('click',function(){
     var d=hepsi.getAttribute('aria-pressed')!=='true';
     [].forEach.call(dep.children,function(k){ac(k,d);});
-    hepsi.setAttribute('aria-pressed',d?'true':'false');hepsi.textContent=d?'Tümünü kapat':'Tümünü aç';
+    hepsiYazi();
   });
 
   /* akış: adımlar sırayla belirir; noktanın yolu çizginin boyu kadardır */
