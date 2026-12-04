@@ -277,8 +277,8 @@ h1 em{font-style:normal;background:linear-gradient(120deg,var(--acik),var(--vurg
 .sema li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:center;padding:9px 0;position:relative;color:var(--yumusak);font-size:16px;transition:color .3s}
 .sema li::before{content:"";position:absolute;left:16px;top:-50%;height:100%;width:2px;background:var(--cizgi2);transition:background .3s}
 .sema li:first-child::before{display:none}
-.sema i{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--f-mono);font-style:normal;background:var(--zemin3);border:1.5px solid var(--cizgi2);color:var(--yumusak);transition:background .3s,border-color .3s,color .3s}
-.sema i::after{content:"";position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 0 2px rgba(112,228,192,.25),0 0 22px rgba(112,228,192,.55);opacity:0;transition:opacity .35s}
+.sema i{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--f-mono);font-style:normal;background:#083840;border:1.5px solid var(--cizgi2);color:var(--yumusak);transition:background .3s,border-color .3s,color .3s}
+.sema i::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 14px 2px rgba(112,228,192,.5);opacity:0;transition:opacity .35s;pointer-events:none}
 .sema li.gecti::before,.sema li.yan::before{background:var(--vurgu)}
 .sema li.gecti i{border-color:var(--vurgu);color:var(--acik)}
 .sema li.yan{color:var(--ink)}
@@ -295,7 +295,7 @@ h1 em{font-style:normal;background:linear-gradient(120deg,var(--acik),var(--vurg
   border:1px solid var(--cizgi);border-radius:16px;background:var(--kart);transition:border-color .25s,background .25s,border-radius .2s}
 .d>button:hover{border-color:var(--cizgi2);background:rgba(112,228,192,.07)}
 .d>button:focus-visible{outline:2px solid var(--acik);outline-offset:2px}
-.d.genis>button{border-color:var(--vurgu);border-bottom-color:transparent;border-radius:16px 16px 0 0;background:rgba(112,228,192,.08)}
+.d.genis>button{border-color:var(--vurgu);border-bottom:0;padding-bottom:1px;border-radius:16px 16px 0 0;background:rgba(112,228,192,.08)}
 .d .dbas{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
 .d .dad{display:block;min-width:0}
 .d .simge{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(79,227,177,.14);color:var(--acik);border:1px solid var(--cizgi)}
