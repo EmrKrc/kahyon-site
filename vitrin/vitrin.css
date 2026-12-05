@@ -57,6 +57,8 @@ h1,h2,h3,p{margin:0}
 .mobilmenu summary::-webkit-details-marker{display:none}
 .mobilmenu nav{position:absolute;right:0;top:54px;width:min(300px,86vw);display:grid;background:#03222b;border:1px solid var(--cizgi2);border-radius:18px;padding:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);animation:gel .25s ease both}
 .mobilmenu nav a{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:16px}
+.mobilmenu nav a[aria-current]{color:var(--koyu);background:var(--vurgu);font-weight:600}
+.mobilmenu nav a[aria-current]::after{content:"\2713";margin-left:auto;font-weight:700}
 .mobilmenu nav a:hover{background:rgba(112,228,192,.1)}
 
 /* bölümler */
@@ -558,6 +560,18 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .ekt td{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border:0;border-top:1px solid var(--cizgi);text-align:right}
   .ekt td::before{content:attr(data-k);color:var(--sus);font:500 14px var(--f-mono);text-align:left;flex:none}
 }
+/* telefon ve dar ekran: dikey akış çizgisi ve akan nokta; daireler solda, çizgi dairelerin merkezinden iner */
+@media (max-width:720px){
+  .akis::before{display:none}
+  .durak::before{content:"";position:absolute;left:26px;top:54px;bottom:-26px;width:2px;background:linear-gradient(180deg,var(--vurgu3),var(--vurgu));transform-origin:50% 0;z-index:-1}
+  .durak:nth-last-child(2)::before{background:linear-gradient(180deg,var(--vurgu),var(--sari))}
+  .durak:last-child::before{display:none}
+  .js .akis.gor .durak::before{transform:scaleY(0);transition:transform .5s ease-out;transition-delay:calc(var(--n)*.22s + .45s)}
+  .js .akis.gor.acik .durak::before{transform:scaleY(1)}
+  .akis::after{display:block;left:21px;top:21px}
+  .akis.acik::after{animation:yoldik 7s linear 1.4s infinite}
+}
+@keyframes yoldik{0%{transform:translateY(0);opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translateY(var(--yol,300px));opacity:0}}
 @media (max-width:720px){
   body{font-size:16px}
   .kap{width:calc(100% - 36px)}
@@ -565,7 +579,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .acilis{padding:48px 0 64px}
   .i3,.i2,.dep,.guven,.adimlar,.kurucular{grid-template-columns:1fr}
   .akis{grid-template-columns:1fr;gap:26px}
-  .akis::before,.akis::after{display:none}
+  .akis::before{display:none}
   .durak{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;text-align:left;padding:0}
   .durak .yuvar{grid-row:span 3;margin:0;width:54px;height:54px}
   .fark .uc{grid-template-columns:1fr}
@@ -624,7 +638,8 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .js .gir,.js .muhur{opacity:1;transform:none}
   .js .akis.gor::before{transform:none}.js .akis.gor .durak,.js .merdiven.gor .bas{opacity:1;transform:none}
   .ayrac::before{transform:none}.ayrac::after,.ayrac svg{opacity:1;transform:none}
-  .akis::after{display:none}
+  .akis::after,.akis.acik::after{display:none}
+  .js .akis.gor .durak::before{transform:none}
 }
 
 .belgealt{margin-top:40px}

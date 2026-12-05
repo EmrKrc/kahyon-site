@@ -43,6 +43,14 @@
   /* telefon menüsü: bağlantıya basınca ve dışarı tıklayınca kapanır */
   var mm=document.getElementById('mobilmenu');
   mm.addEventListener('click',function(e){ if(e.target.closest('nav a')) mm.removeAttribute('open'); });
+  /* menüden aynı sayfanın bağlantısına basılırsa sayfa yenilenmez: yumuşakça en üste kayar. Başka sayfaya geçince yeni sayfa en üstten açılır. */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.ust nav a[href]'); if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey) return;
+    var u=new URL(a.getAttribute('href'),location.href);
+    if(u.origin===location.origin&&u.pathname===location.pathname&&!u.hash){
+      e.preventDefault(); mm.removeAttribute('open'); window.scrollTo({top:0,behavior:azHareket?'auto':'smooth'});
+    }
+  });
   document.addEventListener('click',function(e){ if(mm.open&&!mm.contains(e.target)) mm.removeAttribute('open'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&mm.open){mm.removeAttribute('open');mm.querySelector('summary').focus();} });
 
@@ -67,6 +75,7 @@
     [].forEach.call(document.querySelectorAll('.posta,footer'),function(x){bio.observe(x);});
   }
   bd.addEventListener('click',function(){ window.scrollTo({top:0,behavior:azHareket?'auto':'smooth'}); });
+  if(gezinme==='navigate'&&!location.hash){ window.scrollTo(0,0); }
   if(gezinme==='reload'){ adresiTemizle(); window.scrollTo({top:0,behavior:'instant'}); }
   else if(location.hash.length>1 && gezinme!=='back_forward'){
     var ilk=location.hash.slice(1);

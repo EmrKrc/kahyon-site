@@ -10,6 +10,7 @@
     /* her dairenin yatay konumu ölçülür: nokta 1,4 sn'de çıkar, 7 sn'de eşit hızla sona varır; daire nokta üstüne gelince yanar */
     var d=[].slice.call(akis.children), ilk=d[0].getBoundingClientRect(), son=d[d.length-1].getBoundingClientRect();
     var x0=ilk.left+ilk.width/2, yol=(son.left+son.width/2)-x0, dikey=Math.abs(yol)<8;
+    if(dikey) akis.style.setProperty('--yol',Math.round(son.top-ilk.top)+'px');
     d.forEach(function(k,n){
       var r=k.getBoundingClientRect(), oran=dikey?n/(d.length-1):((r.left+r.width/2)-x0)/yol;
       k.style.setProperty('--varis',(1.4+7*Math.max(0,Math.min(1,oran))).toFixed(2)+'s');
