@@ -39,7 +39,7 @@ h1,h2,h3,p{margin:0}
 .ust .kap{display:flex;align-items:center;gap:18px;height:68px}
 .marka{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-weight:650;font-size:20px;letter-spacing:.01em}
 .marka img{width:34px;height:34px;border-radius:9px}
-.menu{display:flex;gap:4px;margin-left:auto}
+.menu{display:flex;gap:4px}
 .menu a{color:var(--yumusak);text-decoration:none;font-size:15px;font-weight:500;padding:8px 9px;white-space:nowrap;border-radius:999px;transition:background .2s,color .2s}
 .menu a:hover{background:rgba(112,228,192,.1);color:#fff}
 .menu a[aria-current]{color:var(--koyu);background:var(--vurgu)}
@@ -522,11 +522,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .geri{display:inline-flex;gap:8px;align-items:center;margin-bottom:28px;text-decoration:none;font-size:15px}
 
 /* dar ekranlar */
-@media (max-width:1240px){
-  .menu{display:none}
-  .mobilmenu{display:block}
-  .ust .dugme{margin-left:0}
-}
+
 @media (max-width:1080px){
   .sekmeler{grid-template-columns:repeat(4,minmax(0,1fr))}
   /* tablet ve telefonda üst menüde bulanıklık yok: kaydırmada en pahalı efekt */
@@ -761,3 +757,25 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 /* Kayma önleme: katlar düğmeleri betikle dolar; alan baştan ayrılır */
 .bn-tabs{min-height:44px}
 @media (max-width:620px){.bn-tabs{min-height:96px;align-content:start}}
+
+/* üst menü: masaüstünde menü sayfa genişliğine göre tam ortada (1fr auto 1fr); sığmazsa Menü düğmesi */
+.ust .kap{display:grid;grid-template-columns:1fr auto 1fr}
+.ust .marka{justify-self:start}
+.ust .menu{justify-self:center;gap:6px}
+.ust .ustdugme{justify-self:end}
+.menudugme{display:none!important}
+@media (max-width:1060px){
+  .ust .kap{display:flex;gap:12px}
+  .ust .marka{margin-right:auto}
+  .ust .menu{display:none}
+  .ust .mobilmenu{display:block;margin-left:0}
+}
+@media (max-width:900px){
+  .ust .ustdugme{display:none}
+  .menudugme{display:flex!important}
+  .mobilmenu nav a.menudugme{background:linear-gradient(135deg,var(--vurgu2),#2fc497);color:var(--koyu);font-weight:600;margin-top:6px;justify-content:center}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .ust .kap{height:52px}
+  .mobilmenu nav{max-height:calc(70vh - 52px);overflow-y:auto;overscroll-behavior:contain;top:48px}
+}
