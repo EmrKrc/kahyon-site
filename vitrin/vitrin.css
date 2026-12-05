@@ -742,3 +742,18 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .devam:hover .ok{transform:translateX(3px)}
 #ornek .ornek{margin-top:0}
 .menu a[aria-current="page"]{color:var(--koyu);background:var(--vurgu)}
+
+/* Sık sorulan sorular: açılır sorular (details/summary) */
+.sssliste{display:grid;gap:12px;max-width:860px}
+.sss{border:1px solid var(--cizgi);border-radius:var(--r);background:var(--kart);transition:border-color .2s,background .2s}
+.sss[open]{border-color:var(--cizgi2);background:rgba(112,228,192,.075)}
+.sss summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 20px;cursor:pointer;font-size:18px;font-weight:600;color:var(--ink);border-radius:var(--r)}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary:hover{color:#fff}
+.sss .ok{width:12px;height:12px;flex:none;border-right:2px solid var(--vurgu);border-bottom:2px solid var(--vurgu);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.sss[open] .ok{transform:rotate(-135deg) translate(-2px,-2px)}
+.sss p{padding:0 20px 18px;color:var(--yumusak);font-size:16.5px;max-width:70ch}
+.sssdugme{margin-top:22px}
+.sssdugme .dugme{min-height:44px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sss,.sss .ok{transition:none}}
+@media (max-width:560px){.sss summary{font-size:17px;padding:12px 16px}.sss p{padding:0 16px 16px}}
