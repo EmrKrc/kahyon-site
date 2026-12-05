@@ -757,3 +757,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .sssdugme .dugme{min-height:44px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.sss,.sss .ok{transition:none}}
 @media (max-width:560px){.sss summary{font-size:17px;padding:12px 16px}.sss p{padding:0 16px 16px}}
+
+/* Kayma önleme: katlar düğmeleri betikle dolar; alan baştan ayrılır */
+.bn-tabs{min-height:44px}
+@media (max-width:620px){.bn-tabs{min-height:96px;align-content:start}}
