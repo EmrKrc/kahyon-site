@@ -732,3 +732,13 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 }
 @media (min-width:1101px) and (max-height:820px){.bn-stage{--s:.95}.binabas h2{font-size:28px}.binabas .giris{font-size:16px;margin-top:4px}}
 @media (min-width:1101px) and (min-height:1000px){.bn-stage{--s:1.35}}
+
+/* sayfalara bölünme: ana sayfa özet kartları */
+.ozetler .kart{display:flex;flex-direction:column}
+.ozetler .kart p{flex:1}
+.devam{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;color:var(--acik);font-weight:600;font-size:16px;text-decoration:none}
+.devam:hover{color:#fff}
+.devam .ok{width:18px;height:18px;transition:transform .2s}
+.devam:hover .ok{transform:translateX(3px)}
+#ornek .ornek{margin-top:0}
+.menu a[aria-current="page"]{color:var(--koyu);background:var(--vurgu)}
