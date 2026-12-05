@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="../kahyon-favicon.svg?v=5">
 <link rel="apple-touch-icon" href="../kahyon-k-180.png?v=5">
 <meta name="theme-color" content="#01171F">
-<link rel="stylesheet" href="vitrin.css?v=0512k">
+<link rel="stylesheet" href="vitrin.css?v=0512m">
 <script>document.documentElement.className='js';</script>
 </head>
 <body>
@@ -434,7 +434,7 @@
   </div>
 </section>
 
-<!-- ÖĞRENCİLER: Kahyon Çalışma Masası. Ücret sözü yok. Veli ve öğretmen bölümleri "geliştiriliyor" etiketiyle anlatılır. -->
+<!-- ÖĞRENCİLER: Kahyon Çalışma Masası. Ücret sözü yok. Tam sürüm: öğrenci, veli ve öğretmen ekranları ayrı sayfalardır. -->
 <section class="bant" id="ogrenci">
   <div class="kap">
     <div class="ogr">
@@ -446,7 +446,7 @@
         <div class="eylem">
           <a class="dugme ana" href="../calisma/">Çalışma Masası'nı aç <svg class="ik ok"><use href="#s-ok"/></svg></a>
         </div>
-        <p class="not"><svg class="ik"><use href="#s-bilgi"/></svg><span>Şu an deneme sürümüdür; geliştirmeye devam ediyoruz.</span></p>
+        <p class="not"><svg class="ik"><use href="#s-bilgi"/></svg><span>İnternet yokken de çalışır; telefonda ana ekrana eklenebilir.</span></p>
       </div>
       <div class="ogrsahne gor" style="--g:.12s">
         <!-- sahne: lamba yanar, ilerleme çubuğu dolar, kalem deftere tik atar, yıldız belirir; bir kez oynar ve durur -->
@@ -478,42 +478,48 @@
         <div class="rolbas"><div class="simge"><svg class="ik"><use href="#s-kisi"/></svg></div><h3>Öğrenci</h3></div>
         <ul>
           <li><b>Bugün senin dersin.</b> İhmal edilen derse öncelik verir.</li>
-          <li><b>Konu ve test takibi.</b> Doğru, yanlış ve net tek yerde.</li>
-          <li><b>Deneme grafiği.</b> Denemeler arasındaki değişim görünür.</li>
-          <li><b>Videoda kaldığın yer.</b> Ders videosu kaldığı yerden devam eder.</li>
-          <li><b>Günün sözü ve dinlenme günü.</b> Çalışmak kadar dinlenmek de plana girer.</li>
+          <li><b>Sayaç ve haftalık plan.</b> Çalışma süren kaydedilir; haftalık plan önerilir.</li>
+          <li><b>Konu takibi ve tekrar.</b> Resmî kaynaklara dayalı konu ağacı; tekrar zamanı gelince hatırlatır.</li>
+          <li><b>Test kaydı ve yanlış defteri.</b> Doğru, yanlış, boş ve net tek yerde.</li>
+          <li><b>Deneme grafiği ve zayıf konular.</b> Denemeler arasındaki değişim ve hedef netin görünür.</li>
+          <li><b>Sınav takvimi ve kamu ilanları.</b> ÖSYM ve MEB 2027 takvimi; ilanlar resmî kaynaktan.</li>
+          <li><b>Videoda kaldığın yer, dinlenme günü.</b> Çalışmak kadar dinlenmek de plana girer.</li>
         </ul>
       </article>
       <article class="rol sc gor" style="--g:.08s">
-        <div class="rolbas"><div class="simge"><svg class="ik"><use href="#s-kalkan"/></svg></div><h3>Veli</h3><span class="gelis">geliştiriliyor</span></div>
+        <div class="rolbas"><div class="simge"><svg class="ik"><use href="#s-kalkan"/></svg></div><h3>Veli</h3></div>
         <ul>
-          <li><b>Çocuğum için güvenli mi?</b>Reklam yok, mesajlaşma yok. Kayıtlar çocuğunuzun kendi cihazında kalır.</li>
-          <li><b>Neyi görebilirim?</b>Haftalık çalışma grafiğini, ihmal edilen dersleri ve dinlenme günlerini. Yalnız çocuğunuzun paylaştığı özeti.</li>
+          <li><b>Çocuğum için güvenli mi?</b>Reklam, izleme ve mesajlaşma yok. Kayıtlar çocuğunuzun kendi cihazında kalır.</li>
+          <li><b>Neyi görebilirim?</b>Haftalık süre grafiğini, bir süredir bakılmayan dersleri, deneme gidişini, konu ilerlemesini ve dinlenme günlerini.</li>
           <li><b>Neyi göremem?</b>Çocuğunuzun yazdığı notları ve kişisel ayrıntıyı.</li>
-          <li><b>Nasıl bağlanırım?</b>Çocuğunuzun daveti ve onayıyla. Pazar akşamı kısa bir haftalık özet alırsınız; bildirimleri siz ayarlarsınız.</li>
+          <li><b>Nasıl bağlanırım?</b>Çocuğunuzun kendi ürettiği paylaşım bağlantısıyla. İsterseniz takviminize haftalık hatırlatma eklersiniz.</li>
+          <li><b>Ne yapabilirim?</b>Dinlenme günü önerebilirsiniz; çocuğunuz kabul ederse plana girer.</li>
         </ul>
+        <a class="dugme ikinci rolgit" href="../calisma/veli/">Veli ekranını aç <svg class="ik ok"><use href="#s-ok"/></svg></a>
       </article>
       <article class="rol sc gor" style="--g:.16s">
-        <div class="rolbas"><div class="simge"><svg class="ik"><use href="#s-grafik"/></svg></div><h3>Öğretmen</h3><span class="gelis">geliştiriliyor</span></div>
+        <div class="rolbas"><div class="simge"><svg class="ik"><use href="#s-grafik"/></svg></div><h3>Öğretmen</h3></div>
         <ul>
           <li><b>Sınıfımda nasıl kullanırım?</b>Öğrencilerinize önerirsiniz. Her biri kendi telefonunda ya da bilgisayarında kullanır.</li>
-          <li><b>Sınıfıma nasıl eklerim?</b>Öğrencinin onayıyla. Onay vermeyen öğrenci eklenmez. Dershaneler de aynı yolla kullanır.</li>
+          <li><b>Sınıfıma nasıl eklerim?</b>Öğrencinin paylaşım bağlantısıyla. Onay vermeyen öğrenci eklenmez.</li>
           <li><b>Neyi görürüm?</b>Sınıf özetini, konu ilerlemesini ve deneme gidişini. Yalnız öğrencinin paylaştığını.</li>
           <li><b>Ne yapabilirim?</b>Ödev verir, takibini yaparsınız. Zorlanan öğrenciyi erken fark edersiniz.</li>
+          <li><b>Ücretli mi?</b>Hayır. Öğretmen ekranı da ücretsizdir.</li>
         </ul>
+        <a class="dugme ikinci rolgit" href="../calisma/ogretmen/">Öğretmen ekranını aç <svg class="ik ok"><use href="#s-ok"/></svg></a>
       </article>
     </div>
     <div class="paylasim gor">
       <svg class="ik"><use href="#s-kilit"/></svg>
       <div><b>Veli ve öğretmen, yalnız öğrencinin paylaştığını görür.</b><span>18 yaşından küçük öğrenci paylaşım kararını velisiyle birlikte verir. Paylaşım istendiği an geri alınır.</span></div>
     </div>
-    <p class="not gor"><svg class="ik"><use href="#s-bilgi"/></svg><span>Veli ve öğretmen bölümleri deneme sürümünde örnek ekran olarak yer alır; geliştiriliyor.</span></p>
+    <p class="not gor"><svg class="ik"><use href="#s-bilgi"/></svg><span>Veli ve öğretmen bağlantısı şimdilik öğrencinin paylaşım bağlantısıyla çalışır. Otomatik eşitleme, Türkiye'deki sunucumuzda güvenlik kurulumu tamamlanınca gelecek.</span></p>
 
     <div class="ogrbas ograra gor">İLKELERİMİZ</div>
     <ul class="ogrilke gor">
       <li>Öğrencilere her zaman ücretsizdir, satılmaz.</li>
-      <li>Reklam yoktur, mesajlaşma yoktur.</li>
-      <li>Hesap açmak zorunlu değildir.</li>
+      <li>Reklam, izleme ve mesajlaşma yoktur.</li>
+      <li>Hesap açmak gerekmez.</li>
       <li>Öğrencinin kayıtları kendi cihazında kalır.</li>
       <li>Veli ve öğretmen, yalnız öğrencinin paylaştığını görür.</li>
       <li>Çıkmış sorular için resmî kaynağa yönlendirir.</li>
