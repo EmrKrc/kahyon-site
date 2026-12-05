@@ -9,18 +9,18 @@ var K=[
   ['Okuma','c','Belgedeki alanları okur ve her alanın hangi sayfadan alındığını not eder.'],
   ['Karşılaştırma','b','Okunan bilgiyi bağımsız kaynakla karşılaştırır; uyuşmazlık varsa dosyayı durdurur.'],
   ['Kayıt','c','Kontrolden geçen bilgiyi kayda işler.']]},
- {ad:'Kontrol ve ekip liderleri',ne:'Hazırlanan işin, hazırlayandan ayrı bir gözle kontrol edildiği ve takımların yönetildiği kat.',m:[
+ {ad:'Kontrol ve ekip yönetim masaları',ne:'Hazırlanan işin, hazırlayandan ayrı bir gözle kontrol edildiği ve takımların yönetildiği kat.',m:[
   ['Bağımsız kontrol','c','Hazırlanan işi, hazırlayan masadan ayrı olarak baştan kontrol eder.'],
-  ['Ekip lideri','b','Takımın günlük işini dengeler ve durdurulan dosyanın düzeltmesini takip eder.']]},
- {ad:'Müdürler, hat koordinatörü, direktör',ne:'Birimlerin ve hattın sorumlularının bulunduğu kat. Takılan iş buraya çıkar.',m:[
-  ['Müdür','c','Biriminin sorumlusudur; masa ve ekip lideri çözemezse takılan dosyaya bakar.'],
-  ['Hat koordinatörü','c','Hattaki dosyaların sıradaki masaya gidip gitmediğini izler, sahipsiz iş bırakmaz.'],
-  ['Direktör','b','Hattın sorumlusudur; kapasite ve kaynak kararlarını verir.']]},
+  ['Ekip yönetim masası','b','Takımın günlük işini dengeler ve durdurulan dosyanın düzeltmesini takip eder.']]},
+ {ad:'Hat ve birim yönetim masaları',ne:'Birimlerin ve hattın yönetim masalarının bulunduğu kat. Takılan iş buraya çıkar.',m:[
+  ['Birim yönetim masası','c','Biriminin sorumlusudur; masa ve ekip yönetim masası çözemezse takılan dosyaya bakar.'],
+  ['Hat koordinasyon masası','c','Hattaki dosyaların sıradaki masaya gidip gitmediğini izler, sahipsiz iş bırakmaz.'],
+  ['Hat yönetim masası','b','Hattın sorumlusudur; kapasite ve kaynak kararlarını verir.']]},
  {ad:'Üst yönetim',ne:'İstisna konuların değerlendirildiği kat. Bu masalar öneri hazırlar; son karar sizde kalır.',m:[
-  ['Genel Müdür Yardımcısı','c','Günlük koordinasyonu yürütür; hat sorumlularının işini birbirine bağlar.'],
-  ['Dijital Genel Müdür','c','Takımlar arasındaki iş yükünü dengeler ve istisna dosyaları üste taşır.'],
-  ['Dijital CEO','k','Riskli ve istisna konuları değerlendirir, size öneri olarak sunar; kararı kendisi vermez.']]},
- {ad:'Bağımsız Denetim',ne:'Ayrı kuledir. Kuruculara bağlıdır, Dijital CEO dahil herkesi denetler ve bulgularını doğrudan kuruculara bildirir.',tower:1,m:[
+  ['Günlük koordinasyon masası','c','Günlük koordinasyonu yürütür; hat sorumlularının işini birbirine bağlar.'],
+  ['Planlama ve kapasite masası','c','Takımlar arasındaki iş yükünü dengeler ve istisna dosyaları üste taşır.'],
+  ['Genel takip ve risk masası','k','Riskli ve istisna konuları değerlendirir, size öneri olarak sunar; kararı kendisi vermez.']]},
+ {ad:'Bağımsız Denetim',ne:'Ayrı kuledir. Kuruculara bağlıdır, Genel takip ve risk masası dahil herkesi denetler ve bulgularını doğrudan kuruculara bildirir.',tower:1,m:[
   ['Başdenetçi','c','Denetimin başıdır; önemli bulguyu doğrudan kuruculara bildirir.'],
   ['Üst denetçiler','b','Para, belge ve yetki konularında bağımsız kontrol yapar.'],
   ['Denetim masaları','c','Gecikme, akış ve kalite kayıtlarını tarar, bulguları toplar.']]}
