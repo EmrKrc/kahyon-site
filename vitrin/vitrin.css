@@ -801,3 +801,25 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 /* yasal sayfa altı bağlantılar: bölünmez, 44 px dokunma alanı */
 .belgealt{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
 .belgealt a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+
+/* sorular: Departmanlar kartlarıyla aynı düzen (numaralı kart, yalnız kendisi açılır; komşu kart gerilmez) */
+.sssliste.skizgara{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:0;max-width:none}
+.sk{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0;margin-bottom:16px;min-width:0}
+.sk>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;cursor:pointer;padding:18px 20px;min-width:0;
+  border:1px solid var(--cizgi);border-radius:16px;background:var(--kart);transition:border-color .25s,background .25s,border-radius .2s}
+.sk>button:hover{border-color:var(--cizgi2);background:rgba(112,228,192,.07)}
+.sk>button:focus-visible{outline:2px solid var(--acik);outline-offset:2px}
+.sk.acik>button{border-color:var(--vurgu);border-bottom-color:transparent;border-radius:16px 16px 0 0;background:rgba(112,228,192,.08)}
+.sk .no{font:500 14px var(--f-mono);color:var(--sus);padding-top:3px}
+.sk .q{font-size:17.5px;font-weight:620;line-height:1.35;color:var(--ink)}
+.sk .arti{width:28px;height:28px;border-radius:50%;border:1px solid var(--cizgi2);display:grid;place-items:center;color:var(--acik);transition:transform .3s}
+.sk .arti .ik{width:18px;height:18px}
+.sk.acik .arti{transform:rotate(45deg)}
+.sk .ic{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.3,.8,.3,1);border:1px solid transparent;border-top:0;border-radius:0 0 16px 16px;visibility:hidden}
+.sk.acik .ic{grid-template-rows:1fr;border-color:var(--vurgu);background:rgba(112,228,192,.08);visibility:visible}
+.sk .ic>div{overflow:hidden;min-height:0}
+.sk .ic p{margin:0 20px;padding:12px 0 18px;border-top:1px solid var(--cizgi2);color:var(--yumusak);font-size:16.5px;max-width:none}
+@media (max-width:1100px){.sssliste.skizgara{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sssliste.skizgara{grid-template-columns:1fr}}
+@supports not (grid-template-rows:subgrid){.sssliste.skizgara{align-items:start}.sk{display:block}}
+@media (prefers-reduced-motion:reduce){.sk .ic,.sk .arti,.sk>button{transition:none}}
