@@ -842,7 +842,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
    hiçbir kart ya da kutu sayfa sonunda ikiye bölünmez; soru ve departman kartları tek sütun. */
 @media print{
   @page{margin:14mm 14mm 16mm}
-  :root{--zemin:#fff;--zemin2:#fff;--zemin3:#fff;--koyu:#fff;--ink:#111;--yumusak:#222;--sus:#555;--vurgu:#0b6e55;--vurgu2:#0b6e55;--vurgu3:#0b6e55;--acik:#0b6e55;--sari:#7a5200;--cizgi:#d0d0d0;--cizgi2:#b5b5b5;--kart:#fff}
+  :root{color-scheme:light;--zemin:#fff;--zemin2:#fff;--zemin3:#fff;--koyu:#fff;--ink:#111;--yumusak:#222;--sus:#555;--vurgu:#0b6e55;--vurgu2:#0b6e55;--vurgu3:#0b6e55;--acik:#0b6e55;--sari:#7a5200;--cizgi:#d0d0d0;--cizgi2:#b5b5b5;--kart:#fff}
   html,body{background:#fff!important;color:#111!important}
   *,*::before,*::after{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important}
   body *{color:#111!important;background-color:transparent!important;background-image:none!important;opacity:1!important;transform:none!important;filter:none!important;backdrop-filter:none!important}
