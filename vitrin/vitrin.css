@@ -830,3 +830,4 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .orgu-sutun>.d,.orgu-sutun>.sk{display:block;grid-row:auto;margin-bottom:0}
 .orgu-sutun>.d>button{display:block}
 .orgu-sutun>.d .sorun{padding-bottom:20px}
+.orgu-sutun>.sk>button,.orgu-sutun>.d>button{width:100%}
