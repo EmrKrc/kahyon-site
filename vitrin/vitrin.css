@@ -797,3 +797,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .ust .kap{height:52px}
   .mobilmenu nav{max-height:calc(70vh - 52px);overflow-y:auto;overscroll-behavior:contain;top:48px}
 }
+
+/* yasal sayfa altı bağlantılar: bölünmez, 44 px dokunma alanı */
+.belgealt{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.belgealt a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
