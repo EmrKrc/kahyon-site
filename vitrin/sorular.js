@@ -17,6 +17,7 @@
       liste.replaceChild(k,dt); kartlar.push(k);
     });
     liste.classList.add('skizgara');
+    if(K.orgu) K.orgu(liste,16);
   });
   function ac(k,v){ k.classList.toggle('acik',v); k.firstChild.setAttribute('aria-expanded',v?'true':'false'); }
   function durum(){

@@ -131,14 +131,15 @@ var DEPARTMANLAR=[
     });
     dep.appendChild(k);
   });
+  if(K.orgu) K.orgu(dep,16);
   function ac(k,durum){k.classList.toggle('genis',durum);k.querySelector('button').setAttribute('aria-expanded',durum?'true':'false');}
   function hepsiYazi(){
-    var tum=dep.querySelectorAll('.d.genis').length===dep.children.length;
+    var tum=dep.querySelectorAll('.d.genis').length===dep.querySelectorAll('.d').length;
     hepsi.setAttribute('aria-pressed',tum?'true':'false');hepsi.textContent=tum?'Tümünü kapat':'Tümünü aç';
   }
   hepsi.addEventListener('click',function(){
     var d=hepsi.getAttribute('aria-pressed')!=='true';
-    [].forEach.call(dep.children,function(k){ac(k,d);});
+    [].forEach.call(dep.querySelectorAll('.d'),function(k){ac(k,d);});
     hepsiYazi();
   });
 

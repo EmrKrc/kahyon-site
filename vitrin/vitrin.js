@@ -12,7 +12,26 @@
     });
   }
 
-  window.KV={el:el,ik:ik,kac:kac,oklar:oklar,az:azHareket};
+  /* Örgü yerleşim: kartlar sütunlara sırayla dağıtılır (1. sütun 01-04-07, 2. sütun 02-05-08, 3. sütun 03-06-09).
+     Bir kart açılınca yalnız kendi sütunu kayar; yan kartların altında boşluk kalmaz, numara sırası bozulmaz.
+     Sütun sayısı kabın CSS ızgarasından okunur (ekran genişliğine göre 4/3/2/1); değişince yeniden dağıtılır. */
+  function orgu(kap,ara){
+    var kartlar=[].slice.call(kap.children), n=0;
+    kap.classList.add('orgu'); kap.style.setProperty('--orgu-ara',(ara||16)+'px');
+    function diz(){
+      var m=getComputedStyle(kap).gridTemplateColumns.split(' ').filter(function(x){return x&&x!=='none';}).length||1;
+      if(m===n)return; n=m;
+      while(kap.firstChild)kap.removeChild(kap.firstChild);
+      var S=[]; for(var i=0;i<n;i++){var d=document.createElement('div');d.className='orgu-sutun';S.push(d);kap.appendChild(d);}
+      kartlar.forEach(function(k,i){S[i%n].appendChild(k);});
+    }
+    diz();
+    /* sütun sayısı yerleşim bittikten sonra okunur (boyut değişiminde bir kare bekle) */
+    var bekle=function(){ setTimeout(diz,0); };
+    if(window.ResizeObserver) new ResizeObserver(bekle).observe(kap); else window.addEventListener('resize',bekle);
+  }
+
+  window.KV={el:el,ik:ik,kac:kac,oklar:oklar,az:azHareket,orgu:orgu};
 
   /* bölüm ayraçları: düz çizgi (insan ekip) · mühür · noktalı çizgi (dijital ekip) */
   var MUHUR='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#021219" stroke="#70E4C0" stroke-opacity=".5"/><path d="M24 9.5 A14.5 14.5 0 0 0 24 38.5" fill="none" stroke="#70E4C0" stroke-width="2.6" stroke-linecap="round"/><g fill="#9CF7DA"><circle cx="29.6" cy="10.6" r="1.5"/><circle cx="34.6" cy="13.8" r="1.5"/><circle cx="37.8" cy="18.7" r="1.5"/><circle cx="38.5" cy="24" r="2.2" fill="#fff"/><circle cx="37.8" cy="29.3" r="1.5"/><circle cx="34.6" cy="34.2" r="1.5"/><circle cx="29.6" cy="37.4" r="1.5"/></g><path d="M19.5 16 V32 M21 24.5 L28.5 16 M23.5 22.5 L29 32" fill="none" stroke="#E9FFF8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';

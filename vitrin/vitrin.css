@@ -823,3 +823,10 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 @media (max-width:640px){.sssliste.skizgara{grid-template-columns:1fr}}
 @supports not (grid-template-rows:subgrid){.sssliste.skizgara{align-items:start}.sk{display:block}}
 @media (prefers-reduced-motion:reduce){.sk .ic,.sk .arti,.sk>button{transition:none}}
+
+/* örgü yerleşim (KV.orgu): sütunlar; açılan kart yalnız kendi sütununu iter, numara sırası korunur */
+.orgu{row-gap:0!important;align-items:start}
+.orgu-sutun{display:flex;flex-direction:column;gap:var(--orgu-ara,16px);min-width:0}
+.orgu-sutun>.d,.orgu-sutun>.sk{display:block;grid-row:auto;margin-bottom:0}
+.orgu-sutun>.d>button{display:block}
+.orgu-sutun>.d .sorun{padding-bottom:20px}
