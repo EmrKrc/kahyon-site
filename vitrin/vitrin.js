@@ -25,9 +25,19 @@
       var S=[]; for(var i=0;i<n;i++){var d=document.createElement('div');d.className='orgu-sutun';S.push(d);kap.appendChild(d);}
       kartlar.forEach(function(k,i){S[i%n].appendChild(k);});
     }
-    diz();
+    /* kapalı kartlar eşit boyda: başlık kısımları en uzun olana eşitlenir, satırlar hizalı durur */
+    var sonG=-1;
+    function esitle(){
+      var g=kap.clientWidth; if(g===sonG)return; sonG=g;
+      var B=kartlar.map(function(k){return k.querySelector(':scope > button');}).filter(Boolean);
+      B.forEach(function(b){b.style.minHeight='';});
+      if(n<2)return;
+      var m=0; B.forEach(function(b){m=Math.max(m,b.getBoundingClientRect().height);});
+      B.forEach(function(b){b.style.minHeight=Math.ceil(m)+'px';});
+    }
+    diz(); esitle();
     /* sütun sayısı yerleşim bittikten sonra okunur (boyut değişiminde bir kare bekle) */
-    var bekle=function(){ setTimeout(diz,0); };
+    var bekle=function(){ setTimeout(function(){ diz(); esitle(); },0); };
     if(window.ResizeObserver) new ResizeObserver(bekle).observe(kap); else window.addEventListener('resize',bekle);
   }
 
