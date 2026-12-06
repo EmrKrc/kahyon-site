@@ -12,37 +12,19 @@
     });
   }
 
-  /* Örgü yerleşim: kartlar sütunlara sırayla dağıtılır (1. sütun 01-04-07, 2. sütun 02-05-08, 3. sütun 03-06-09).
-     Bir kart açılınca yalnız kendi sütunu kayar; yan kartların altında boşluk kalmaz, numara sırası bozulmaz.
-     Sütun sayısı kabın CSS ızgarasından okunur (ekran genişliğine göre 4/3/2/1); değişince yeniden dağıtılır. */
-  function orgu(kap,ara){
-    var kartlar=[].slice.call(kap.children), n=0;
-    kap.classList.add('orgu'); kap.style.setProperty('--orgu-ara',(ara||16)+'px');
+  /* Satır hizalı kart ızgarası: kartlar satır satır dizilir (01 02 03 / 04 05 06); alt-ızgara (subgrid) aynı satırdaki
+     kartların başlık ve cevap boylarını eşit tutar. Son satırda tek kart kalmasın diye gerekirse sütun azaltılır. */
+  function orgu(kap){
+    var L=kap.children.length;
     function diz(){
       kap.style.gridTemplateColumns='';
       var m=getComputedStyle(kap).gridTemplateColumns.split(' ').filter(function(x){return x&&x!=='none';}).length||1;
-      /* son satırda tek kart kalmasın: sütun azaltılır (satır sayısı en çok bir artarsa). 4 kart 3+1 değil 2+2 */
-      var L=kartlar.length, c=Math.min(m,Math.max(1,L));
+      var c=Math.min(m,Math.max(1,L));
       if(c===m&&m>2&&L%m===1){ for(var k=m-1;k>=2;k--){ if(L%k!==1&&Math.ceil(L/k)-Math.ceil(L/m)<=1){c=k;break;} } }
       if(c!==m) kap.style.gridTemplateColumns='repeat('+c+',minmax(0,1fr))';
-      if(c===n)return; n=c; m=c;
-      while(kap.firstChild)kap.removeChild(kap.firstChild);
-      var S=[]; for(var i=0;i<n;i++){var d=document.createElement('div');d.className='orgu-sutun';S.push(d);kap.appendChild(d);}
-      kartlar.forEach(function(k,i){S[i%n].appendChild(k);});
     }
-    /* kapalı kartlar eşit boyda: başlık kısımları en uzun olana eşitlenir, satırlar hizalı durur */
-    var sonG=-1;
-    function esitle(){
-      var g=kap.clientWidth; if(g===sonG)return; sonG=g;
-      var B=kartlar.map(function(k){return k.querySelector(':scope > button');}).filter(Boolean);
-      B.forEach(function(b){b.style.minHeight='';});
-      if(n<2)return;
-      var m=0; B.forEach(function(b){m=Math.max(m,b.getBoundingClientRect().height);});
-      B.forEach(function(b){b.style.minHeight=Math.ceil(m)+'px';});
-    }
-    diz(); esitle();
-    /* sütun sayısı yerleşim bittikten sonra okunur (boyut değişiminde bir kare bekle) */
-    var bekle=function(){ setTimeout(function(){ diz(); esitle(); },0); };
+    diz();
+    var bekle=function(){ setTimeout(diz,0); };
     if(window.ResizeObserver) new ResizeObserver(bekle).observe(kap); else window.addEventListener('resize',bekle);
   }
 
