@@ -481,6 +481,9 @@ h1 em{font-style:normal;background:linear-gradient(120deg,var(--acik),var(--vurg
 .paylasim .ik{width:28px;height:28px;color:var(--sari)}
 .paylasim b{display:block;font-size:19px;font-weight:640;color:var(--ink)}
 .paylasim span{display:block;color:var(--yumusak);font-size:16px;margin-top:4px}
+.yk{display:inline-block;font:500 14px var(--f-mono);color:var(--sari);border:1px solid rgba(242,196,107,.55);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:1px;white-space:nowrap}
+.ogrilke li>span{flex:1 1 auto}
+.uckart.ikili{grid-template-columns:repeat(2,1fr)}
 .ogrilke{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 32px;color:var(--ink);font-size:17px}
 .ogrilke li{display:flex;gap:12px;align-items:baseline}
 .ogrilke li::before{content:"";width:12px;height:7px;border-left:2.5px solid var(--sari);border-bottom:2.5px solid var(--sari);transform:rotate(-45deg) translateY(-3px);flex:none}
@@ -544,7 +547,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .adimlar,.kosullar{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:900px){
-  .adimlar,.kosullar,.uckart{grid-template-columns:1fr}
+  .adimlar,.kosullar,.uckart,.uckart.ikili{grid-template-columns:1fr}
   /* tablet dikey: merdiven tam genişlikte, denetim kolu altında ayrı kart */
   .kademe{grid-template-columns:1fr;gap:16px}
   .denetimkol{margin-top:0}
