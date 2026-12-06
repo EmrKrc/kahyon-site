@@ -19,8 +19,13 @@
     var kartlar=[].slice.call(kap.children), n=0;
     kap.classList.add('orgu'); kap.style.setProperty('--orgu-ara',(ara||16)+'px');
     function diz(){
+      kap.style.gridTemplateColumns='';
       var m=getComputedStyle(kap).gridTemplateColumns.split(' ').filter(function(x){return x&&x!=='none';}).length||1;
-      if(m===n)return; n=m;
+      /* son satırda tek kart kalmasın: sütun azaltılır (satır sayısı en çok bir artarsa). 4 kart 3+1 değil 2+2 */
+      var L=kartlar.length, c=Math.min(m,Math.max(1,L));
+      if(c===m&&m>2&&L%m===1){ for(var k=m-1;k>=2;k--){ if(L%k!==1&&Math.ceil(L/k)-Math.ceil(L/m)<=1){c=k;break;} } }
+      if(c!==m) kap.style.gridTemplateColumns='repeat('+c+',minmax(0,1fr))';
+      if(c===n)return; n=c; m=c;
       while(kap.firstChild)kap.removeChild(kap.firstChild);
       var S=[]; for(var i=0;i<n;i++){var d=document.createElement('div');d.className='orgu-sutun';S.push(d);kap.appendChild(d);}
       kartlar.forEach(function(k,i){S[i%n].appendChild(k);});
