@@ -2,137 +2,34 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="/kahyon-favicon.ico?v=5" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/svg+xml" href="/kahyon-favicon.svg?v=5">
-<link rel="apple-touch-icon" href="/kahyon-k-180.png?v=5">
-<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#011a21">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Çalışma Masası">
-<meta name="description" content="Kahyon Çalışma Masası: sınava hazırlanan öğrenciler için her zaman ücretsiz çalışma takibi. Kayıtların bu cihazda kalır, hesap gerekmez.">
-<title>Kahyon Çalışma Masası</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="css/masa.css">
-<link rel="stylesheet" href="css/acilis.css">
-<link rel="stylesheet" href="css/ekran-takip.css">
-<link rel="stylesheet" href="css/ekran-gidisat.css">
-<link rel="stylesheet" href="css/ekran-paylas.css">
-<link rel="stylesheet" href="css/ekran-ilan.css">
-<link rel="stylesheet" href="css/ekran-guclu.css">
-<link rel="stylesheet" href="css/nasil.css">
-<link rel="stylesheet" href="css/karsilama.css">
+<title>Kahyon Çalışma Masası · yeni adres</title>
+<link rel="icon" href="/kahyon-favicon.svg" type="image/svg+xml">
+<style>
+  html,body{margin:0;min-height:100%;background:#011a21;color:#F4F8F5;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  main{max-width:560px;margin:0 auto;padding:56px 22px;display:grid;gap:14px}
+  h1{font-size:24px;line-height:1.3;margin:0}
+  p{margin:0;color:#D3E4DE}
+  a,button{font:inherit}
+  .dugme{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;border:1px solid #70E4C0;background:#70E4C0;color:#021219;font-weight:650;text-decoration:none;cursor:pointer}
+  .dugme.ikinci{background:transparent;color:#F4F8F5}
+  .sira{display:flex;flex-wrap:wrap;gap:10px}
+  b{color:#9CF7DA}
+</style>
 </head>
-<body class="acilista">
-<a class="atla" href="#icerik">İçeriğe geç</a>
-
-<div id="acilis" role="status" aria-label="Çalışma masası hazırlanıyor">
-  <div class="sahne">
-    <svg viewBox="0 0 400 230" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="ekranIsik" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#7FF5D0" stop-opacity="1"/><stop offset=".55" stop-color="#7FF5D0" stop-opacity=".55"/><stop offset="1" stop-color="#7FF5D0" stop-opacity="0"/></radialGradient>
-        <linearGradient id="yuzYansima" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7FF5D0" stop-opacity=".55"/><stop offset=".7" stop-color="#7FF5D0" stop-opacity="0"/></linearGradient>
-        <linearGradient id="kapakArka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3639"/><stop offset="1" stop-color="#1A2326"/></linearGradient>
-        <linearGradient id="lambaIsik" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4C8" stop-opacity=".85"/><stop offset="1" stop-color="#FFF4C8" stop-opacity=".15"/></linearGradient>
-      </defs>
-      <line class="zemin" x1="30" y1="200" x2="370" y2="200" stroke="var(--ac-cizgi)" stroke-width="2"/>
-      <g class="dus" style="--g:0.4"><rect x="80" y="140" width="240" height="10" rx="2" fill="var(--ac-kart)" stroke="var(--ac-yesil)" stroke-width="2"/><rect x="92" y="150" width="8" height="50" fill="var(--ac-yesil)" opacity=".7"/><rect x="300" y="150" width="8" height="50" fill="var(--ac-yesil)" opacity=".7"/></g>
-      <g class="dus" style="--g:1"><path d="M160 140 H244 L238 132 H166Z" fill="var(--ac-kart)" stroke="var(--ac-yesil)" stroke-width="2"/></g>
-      <g class="isik"><path class="isik-koni" d="M259 79 L276 87 L292 140 H238Z" fill="url(#lambaIsik)"/><ellipse cx="265" cy="140" rx="28" ry="2.5" fill="#FFF4C8" opacity=".7"/></g>
-      <g class="dus" style="--g:3.9">
-        <rect x="181" y="66" width="42" height="44" rx="6" fill="var(--ac-kart)" stroke="var(--ac-yesil)" stroke-width="2"/>
-        <path d="M181 94 L165 132" fill="none" stroke="#7FA7D9" stroke-width="5.5" stroke-linecap="round"/>
-        <circle cx="164" cy="135" r="3.4" fill="#E2B98F"/>
-        <g class="sagkol"><path d="M223 94 L239 132" fill="none" stroke="#7FA7D9" stroke-width="5.5" stroke-linecap="round"/><circle cx="240" cy="135" r="3.4" fill="#E2B98F"/></g>
-        <path d="M178 96 Q180 81 202 81 Q224 81 226 96 V110 H178Z" fill="#7FA7D9"/>
-        <rect x="198" y="72" width="8" height="10" rx="2" fill="#E2B98F"/>
-        <circle cx="202" cy="63" r="11" fill="#E2B98F"/>
-        <path d="M191 62 A11 11 0 0 1 213 62 Q209 55 202 56 Q195 56 191 62Z" fill="#3B2F28" stroke="var(--ac-yesil)" stroke-width="1"/>
-        <circle cx="198" cy="64.5" r="1.3" fill="#1A2326"/><circle cx="206" cy="64.5" r="1.3" fill="#1A2326"/>
-        <path d="M199 69 Q202 71.5 205 69" fill="none" stroke="#1A2326" stroke-width="1.2" stroke-linecap="round"/>
-        <circle class="yuzisik" cx="202" cy="63" r="11" fill="url(#yuzYansima)"/><rect class="yuzisik" x="198" y="72" width="8" height="10" fill="#7FF5D0" opacity=".35"/>
-      </g>
-      <ellipse class="yuzisik ekran-isik" cx="202" cy="72" rx="17" ry="15" fill="url(#ekranIsik)"/>
-      <g class="kapak"><rect x="168" y="82" width="68" height="50" rx="4" fill="url(#kapakArka)" stroke="var(--ac-yesil)" stroke-width="2"/><path d="M172 86 H232" stroke="#3A4A4E" stroke-width="1.2" stroke-linecap="round"/><rect x="176" y="129" width="52" height="4" rx="1.5" fill="#0F171A" stroke="var(--ac-yesil)" stroke-width="1"/><path d="M170 84 Q202 76 234 84" fill="none" stroke="#9CF7DA" stroke-width="1.4" opacity=".55"/></g>
-      <g class="belir" style="--g:2.1"><svg x="189" y="94" width="26" height="26" viewBox="2 2 44 44"><rect x="2" y="2" width="44" height="44" rx="11" fill="#4FE3B1"/><path d="M24 9.5 A14.5 14.5 0 0 0 24 38.5" fill="none" stroke="#021219" stroke-width="3.4" stroke-linecap="round"/><g fill="#021219"><circle cx="29.6" cy="10.6" r="1.85"/><circle cx="34.6" cy="13.8" r="1.85"/><circle cx="37.8" cy="18.7" r="1.85"/><circle cx="37.8" cy="29.3" r="1.85"/><circle cx="34.6" cy="34.2" r="1.85"/><circle cx="29.6" cy="37.4" r="1.85"/></g><circle cx="38.5" cy="24" r="2.15" fill="#fff"/><path d="M19.5 16 V32 M21 24.5 L28.5 16 M23.5 22.5 L29 32" fill="none" stroke="#021219" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></g>
-      <g class="dus" style="--g:2.4"><rect x="100" y="128" width="46" height="12" rx="2" fill="#5CCBA4"/></g>
-      <g class="dus" style="--g:2.7"><rect x="104" y="117" width="40" height="11" rx="2" fill="#DDB869"/></g>
-      <g class="dus" style="--g:3"><rect x="98" y="107" width="44" height="10" rx="2" fill="#7FA7D9"/></g>
-      <g class="dus" style="--g:3.3"><path d="M290 140 V100 L276 80" fill="none" stroke="var(--ac-yesil)" stroke-width="3" stroke-linecap="round"/><path d="M262 72 L282 76 L276 90 L256 82Z" fill="var(--ac-yesil)"/><circle cx="276" cy="80" r="2.5" fill="var(--ac-yesil)"/><g class="ipsalla"><g class="ipcek"><path d="M266 86 V104" stroke="var(--ac-ip)" stroke-width="1.2" stroke-linecap="round"/><circle cx="266" cy="106" r="2.3" fill="#DDB869" stroke="#0F171A" stroke-width=".6"/></g></g><rect x="282" y="136" width="18" height="4" rx="2" fill="var(--ac-yesil)"/></g>
-      <g class="dus" style="--g:3.6"><rect x="250" y="122" width="14" height="18" rx="2" fill="var(--ac-kart)" stroke="var(--ac-yesil)" stroke-width="1.5"/><path d="M253 122 L251 110 M257 122 V108 M261 122 L263 111" stroke="var(--ac-soluk)" stroke-width="1.6"/></g>
-      <g id="imlecler" fill="var(--ac-yesil)" stroke="var(--ac-zemin)" stroke-width="1"></g>
-    </svg>
-    <div class="baslik"><div class="kmark">KAH<span>Y</span>ON</div><div class="kalt">ÇALIŞMA MASASI</div></div>
-    <div class="alt2">Masan hazır. Bugün ne çalışacağını birlikte bulalım.</div>
-    <div class="acsoz" id="acSozKutu" hidden><span class="acetiket" id="acSozEtiket"></span><q id="acSoz"></q><span id="acSozKaynak"></span></div>
+<body>
+<main>
+  <h1>Çalışma Masası yeni adresinde: <b>kahyonmasa.com.tr</b></h1>
+  <p id="durum">Yeni adrese geçiliyor…</p>
+  <div id="elle" class="sira" hidden>
+    <button type="button" class="dugme" id="indir">Yedeğimi indir</button>
+    <a class="dugme ikinci" id="gec" href="https://kahyonmasa.com.tr/">Yeni adrese geç →</a>
   </div>
-  <button type="button" class="gec" id="acGec">Masaya geç</button>
-</div>
-
-<div class="kabuk" id="uygulama">
-  <aside class="yan">
-    <a class="marka" href="#/bugun">
-      <svg viewBox="2 2 44 44" aria-hidden="true" focusable="false"><rect x="2" y="2" width="44" height="44" rx="11" fill="#4FE3B1"/><path d="M24 9.5 A14.5 14.5 0 0 0 24 38.5" fill="none" stroke="#021219" stroke-width="3.4" stroke-linecap="round"/><g fill="#021219"><circle cx="29.6" cy="10.6" r="1.85"/><circle cx="34.6" cy="13.8" r="1.85"/><circle cx="37.8" cy="18.7" r="1.85"/><circle cx="37.8" cy="29.3" r="1.85"/><circle cx="34.6" cy="34.2" r="1.85"/><circle cx="29.6" cy="37.4" r="1.85"/></g><circle cx="38.5" cy="24" r="2.15" fill="#fff"/><path d="M19.5 16 V32 M21 24.5 L28.5 16 M23.5 22.5 L29 32" fill="none" stroke="#021219" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="marka-ad">Kahyon<small>Çalışma Masası</small></span>
-    </a>
-    <nav id="yanMenu" class="yan-menu" aria-label="Bölümler"></nav>
-    <p class="yan-alt">Her zaman ücretsiz. Kayıtların bu cihazda kalır.</p>
-    <button type="button" class="dugme sade yan-hakkinda" data-ks-hakkinda="ogrenci">Hakkında</button>
-  </aside>
-  <div class="orta">
-    <header class="ust">
-      <button type="button" id="geriDugme" class="dugme sade simgeli" aria-label="Daha sayfasına dön" hidden><svg class="ik" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
-      <a class="marka kucuk" href="#/bugun" aria-label="Bugün ekranına git">
-        <svg viewBox="2 2 44 44" aria-hidden="true" focusable="false"><rect x="2" y="2" width="44" height="44" rx="11" fill="#4FE3B1"/><path d="M24 9.5 A14.5 14.5 0 0 0 24 38.5" fill="none" stroke="#021219" stroke-width="3.4" stroke-linecap="round"/><g fill="#021219"><circle cx="29.6" cy="10.6" r="1.85"/><circle cx="34.6" cy="13.8" r="1.85"/><circle cx="37.8" cy="18.7" r="1.85"/><circle cx="37.8" cy="29.3" r="1.85"/><circle cx="34.6" cy="34.2" r="1.85"/><circle cx="29.6" cy="37.4" r="1.85"/></g><circle cx="38.5" cy="24" r="2.15" fill="#fff"/><path d="M19.5 16 V32 M21 24.5 L28.5 16 M23.5 22.5 L29 32" fill="none" stroke="#021219" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <h1 id="ekranBaslik" tabindex="-1">Bugün</h1>
-    </header>
-    <div id="surumSerit" class="surum-serit" role="status" hidden></div>
-    <main id="icerik" tabindex="-1"><div id="ekranKap" class="ekran"></div></main>
-  </div>
-  <nav id="altCubuk" class="alt" aria-label="Bölümler"></nav>
-</div>
-
-<noscript><p class="noscript">Çalışma Masası’nın açılması için tarayıcında JavaScript’in açık olması gerekir.</p></noscript>
-
-<script defer src="js/cekirdek/surum.js"></script>
-<script defer src="js/cekirdek/veri.js"></script>
-<script defer src="js/cekirdek/paylasim.js"></script>
-<script defer src="js/cekirdek/sinav.js"></script>
-<script defer src="js/cekirdek/arayuz.js"></script>
-<script defer src="js/cekirdek/qr.js"></script>
-<script defer src="js/cekirdek/ozetciz.js"></script>
-<script defer src="js/cekirdek/karsilama.js"></script>
-<script defer src="js/ogrenci/kabuk.js"></script>
-<script defer src="js/ogrenci/acilis.js"></script>
-<script defer src="js/ogrenci/soz.js"></script>
-<script defer src="js/ogrenci/ilkgun.js"></script>
-<script defer src="js/ogrenci/bugun.js"></script>
-<script defer src="js/ogrenci/plan.js"></script>
-<script defer src="js/ogrenci/konu.js"></script>
-<script defer src="js/ogrenci/tekrar.js"></script>
-<script defer src="js/ogrenci/test.js"></script>
-<script defer src="js/ogrenci/analiz.js"></script>
-<script defer src="js/ogrenci/deneme.js"></script>
-<script defer src="js/ogrenci/hedef.js"></script>
-<script defer src="js/ogrenci/video.js"></script>
-<script defer src="js/ogrenci/notlar.js"></script>
-<script defer src="js/ogrenci/rozet.js"></script>
-<script defer src="js/ogrenci/odev.js"></script>
-<script defer src="js/ogrenci/ilan.js"></script>
-<script defer src="js/ogrenci/cikmis.js"></script>
-<script defer src="js/ogrenci/paylas.js"></script>
-<script defer src="js/ogrenci/destek.js"></script>
-<script defer src="js/ogrenci/ilgi.js"></script>
-<script defer src="js/ogrenci/guclu.js"></script>
-<script defer src="js/ogrenci/vakit.js"></script>
-<script defer src="js/ogrenci/baslangic.js"></script>
-<script defer src="js/ogrenci/sinavhaftasi.js"></script>
-<script defer src="js/ogrenci/takvim.js"></script>
-<script defer src="js/ogrenci/hatirlat.js"></script>
-<script defer src="js/cekirdek/nasil.js"></script>
-<script defer src="js/ogrenci/ayarlar.js"></script>
+  <noscript><p><a class="dugme" href="https://kahyonmasa.com.tr/">Yeni adrese geç →</a></p></noscript>
+  <p>Kayıtların bu cihazda kalır; yeni adreste de seninle gelir. Bundan sonra yer imini ve ana ekrandaki kısayolu yeni adresle yenile.</p>
+</main>
+<script src="/calisma/tasi.js"></script>
 </body>
 </html>
