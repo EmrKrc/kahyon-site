@@ -1,5 +1,5 @@
 /* Eski adresteki hizmet çalışanının yerine geçer: önbelleği siler, kendini kaldırır, açık sayfaları yeniler
-   (böylece eski uygulama bir daha önbellekten açılmaz; sayfa köprüden kahyonedu.com.tr'ye geçer). */
+   (böylece eski uygulama bir daha önbellekten açılmaz; sayfa köprüden kahyonmasa.com.tr'ye geçer). */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil((async function () {

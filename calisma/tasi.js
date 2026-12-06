@@ -1,10 +1,10 @@
-/* Kahyon Çalışma Masası · eski adresten yeni adrese köprü (kahyon.com.tr/calisma → kahyonedu.com.tr).
+/* Kahyon Çalışma Masası · eski adresten yeni adrese köprü (kahyon.com.tr/calisma → kahyonmasa.com.tr).
    Bu cihazda eski adreste kayıt varsa sıkıştırıp adresin # kısmında yeni adrese taşır (# kısmı hiçbir sunucuya gitmez);
    yeni adres kayıtları yalnız orada henüz kayıt yoksa yazar. Kayıt yoksa doğrudan yönlendirir.
    Eski adresteki kayıtlar silinmez. Eski uygulamanın önbelleği ve hizmet çalışanı kaldırılır. */
 (function () {
   'use strict';
-  var YENI = 'https://kahyonedu.com.tr';
+  var YENI = 'https://kahyonmasa.com.tr';
   var yol = window.location.pathname.replace(/^\/calisma(?=\/|$)/, '') || '/';
   var hedef = YENI + yol + window.location.search;
   var hash = window.location.hash || '';
