@@ -348,6 +348,8 @@ h1 em{font-style:normal;background:linear-gradient(120deg,var(--acik),var(--vurg
 .hepsitoplam div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--cizgi)}
 .hepsitoplam span{color:var(--yumusak);font-size:16px}
 .hepsitoplam b{font-size:clamp(22px,2vw,28px);font-weight:680;letter-spacing:-.02em;white-space:nowrap}
+.hepsitoplam div b{margin-left:auto}
+.hepsitoplam s{font:500 15px var(--f-mono);color:var(--yumusak);margin-left:12px;white-space:nowrap}
 .hepsitoplam small{font:500 14px var(--f-mono);color:var(--sus);padding-top:10px;text-align:right}
 .hepsinot{grid-column:1/-1;padding-right:max(0px,calc(100% - 75ch));color:var(--yumusak);font-size:16px;border-top:1px solid var(--cizgi);padding-top:16px}
 .ekt{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--cizgi);border-radius:var(--r);overflow:hidden;background:var(--kart);font-size:16px}
