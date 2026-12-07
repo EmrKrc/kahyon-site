@@ -1,0 +1,80 @@
+/* Kahyon · e-posta bağlantısı yedeği (07.12.2026)
+   Bilgisayarda e-posta uygulaması tanımlı değilse "mailto:" bağlantısı hiçbir şey açmaz ve ziyaretçi "bozuk" sanır.
+   Tıklamadan sonra sayfa odağını kaybetmezse (uygulama açılmadıysa) küçük bir kutu çıkar:
+   adresi kopyala · Gmail'de yaz · Outlook'ta yaz · Kapat. Kendi stilini taşır; her sayfada tek başına çalışır. */
+(function () {
+  'use strict';
+  var kutu = null, son = null;
+  var css = '' +
+    '.kp-kutu{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;' +
+    'width:min(560px,calc(100vw - 24px));background:#06262f;color:#F4F8F5;border:1px solid #2B6E70;border-radius:16px;' +
+    'box-shadow:0 18px 48px rgba(0,0,0,.45);padding:18px 18px 14px;font:16px/1.5 inherit;font-family:inherit}' +
+    '.kp-kutu h2{font-size:18px;line-height:1.3;margin:0 0 4px;color:#F4F8F5;max-width:none;width:auto;letter-spacing:normal;text-wrap:wrap}' +
+    '.kp-kutu p{margin:0 0 12px;color:#C9DCD6;font-size:16px}' +
+    '.kp-kutu b{color:#70E4C0;font-weight:650;overflow-wrap:anywhere}' +
+    '.kp-dugmeler{display:flex;flex-wrap:wrap;gap:8px}' +
+    '.kp-dugmeler a,.kp-dugmeler button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;' +
+    'border-radius:12px;border:1px solid #2B6E70;background:transparent;color:#F4F8F5;font:inherit;font-size:16px;font-weight:600;' +
+    'text-decoration:none;cursor:pointer}' +
+    '.kp-dugmeler .kp-ana{background:#70E4C0;border-color:#70E4C0;color:#01171F}' +
+    '.kp-dugmeler a:hover,.kp-dugmeler button:hover{border-color:#70E4C0}' +
+    '.kp-dugmeler a:focus-visible,.kp-dugmeler button:focus-visible{outline:3px solid #F2C46B;outline-offset:2px}' +
+    '.kp-durum{min-height:24px;margin:10px 0 0 !important;font-size:14px !important;color:#C9DCD6}' +
+    '@media print{.kp-kutu{display:none !important}}' +
+    '@media (prefers-reduced-motion:no-preference){.kp-kutu{animation:kp-gir .18s ease-out}}' +
+    '@keyframes kp-gir{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}';
+
+  function stilEkle() {
+    if (document.getElementById('kp-stil')) return;
+    var s = document.createElement('style'); s.id = 'kp-stil'; s.textContent = css; document.head.appendChild(s);
+  }
+  function el(ad, ozellik, metin) {
+    var e = document.createElement(ad);
+    for (var k in ozellik || {}) e.setAttribute(k, ozellik[k]);
+    if (metin) e.textContent = metin;
+    return e;
+  }
+  function kopyala(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return eski(t); });
+    return Promise.resolve(eski(t));
+  }
+  function eski(t) {
+    try { var a = el('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); var ok = document.execCommand('copy'); a.remove(); return ok; } catch (e) { return false; }
+  }
+  function kapat() { if (kutu) { kutu.remove(); kutu = null; if (son) son.focus(); } }
+  function goster(adres, konu) {
+    kapat(); stilEkle();
+    var gm = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(adres) + (konu ? '&su=' + encodeURIComponent(konu) : '');
+    var ol = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + encodeURIComponent(adres) + (konu ? '&subject=' + encodeURIComponent(konu) : '');
+    kutu = el('div', { class: 'kp-kutu', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'kp-bas' });
+    kutu.appendChild(el('h2', { id: 'kp-bas' }, 'E-posta uygulamanız açılmadı mı?'));
+    var p = el('p'); p.appendChild(document.createTextNode('Kendi e-postanızdan şu adrese yazabilirsiniz: ')); p.appendChild(el('b', null, adres)); kutu.appendChild(p);
+    var d = el('div', { class: 'kp-dugmeler' });
+    var kb = el('button', { type: 'button', class: 'kp-ana' }, 'Adresi kopyala');
+    var g = el('a', { href: gm, target: '_blank', rel: 'noopener noreferrer' }, 'Gmail’de yaz');
+    var o = el('a', { href: ol, target: '_blank', rel: 'noopener noreferrer' }, 'Outlook’ta yaz');
+    var x = el('button', { type: 'button', 'aria-label': 'Kutuyu kapat' }, 'Kapat');
+    d.appendChild(kb); d.appendChild(g); d.appendChild(o); d.appendChild(x); kutu.appendChild(d);
+    var durum = el('p', { class: 'kp-durum', role: 'status', 'aria-live': 'polite' }); kutu.appendChild(durum);
+    kb.addEventListener('click', function () { kopyala(adres).then(function (t) { durum.textContent = t ? 'Adres kopyalandı: ' + adres : 'Kopyalanamadı. Adres: ' + adres; }); });
+    x.addEventListener('click', kapat);
+    document.body.appendChild(kutu);
+    kb.focus();
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && kutu) kapat(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a || e.defaultPrevented) return;
+    var h = a.getAttribute('href'), adres = decodeURIComponent(h.slice(7).split('?')[0]);
+    var m = /[?&]subject=([^&]*)/i.exec(h), konu = m ? decodeURIComponent(m[1]) : '';
+    son = a;
+    var acildi = false;
+    function isaret() { acildi = true; }
+    window.addEventListener('blur', isaret, { once: true });
+    document.addEventListener('visibilitychange', isaret, { once: true });
+    setTimeout(function () {
+      window.removeEventListener('blur', isaret); document.removeEventListener('visibilitychange', isaret);
+      if (!acildi && document.visibilityState === 'visible' && document.hasFocus()) goster(adres, konu);
+    }, 1200);
+  });
+})();
