@@ -232,7 +232,7 @@ h1 em{font-style:normal;background:linear-gradient(120deg,var(--acik),var(--vurg
 .farksatir{margin-top:14px;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;background:rgba(242,196,107,.1);border:1px solid rgba(242,196,107,.45);font-size:16px}
 .farksatir .ik{color:var(--sari)}
 /* sektörler *//* sektörler */
-.sekmeler{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:28px}
+.sekmeler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:28px}
 .sekme{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:16px 8px 12px;min-height:0;border-radius:16px;border:1px solid var(--cizgi);background:transparent;color:var(--yumusak);font:600 15px/1.25 var(--f);text-align:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
 .sekme .ik{width:24px;height:24px}
 .sekme .sad{display:block;min-height:2.5em}
@@ -541,7 +541,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 /* dar ekranlar */
 
 @media (max-width:1080px){
-  .sekmeler{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sekmeler{grid-template-columns:repeat(3,minmax(0,1fr))}
   /* tablet ve telefonda üst menüde bulanıklık yok: kaydırmada en pahalı efekt */
   .ust,.ust.kaydi{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(1,26,33,.97)}
   .menu{display:none}
@@ -599,6 +599,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .durak .yuvar{grid-row:span 3;margin:0;width:54px;height:54px}
   .fark .uc{grid-template-columns:1fr}
   .sekmeler{grid-template-columns:1fr 1fr}
+  .sekmeler>:last-child:nth-child(odd){grid-column:1/-1}
   .sekme{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:10px 12px;text-align:left;border-radius:14px;min-height:52px}
   .sekme .sad{min-height:0}
   .bsatir{grid-template-columns:1fr;gap:2px}
