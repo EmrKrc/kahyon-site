@@ -14,7 +14,7 @@ var K=[
   ['Ekip yönetim masası','b','Takımın günlük işini dengeler ve durdurulan dosyanın düzeltmesini takip eder.']]},
  {ad:'Hat ve birim yönetim masaları',ne:'Birimlerin ve hattın yönetim masalarının bulunduğu kat. Takılan iş buraya çıkar.',m:[
   ['Birim yönetim masası','c','Biriminin sorumlusudur; masa ve ekip yönetim masası çözemezse takılan dosyaya bakar.'],
-  ['Hat koordinasyon masası','c','Hattaki dosyaların sıradaki masaya gidip gitmediğini izler, sahipsiz iş bırakmaz.'],
+  ['Hat koordinasyon masası','c','Hattaki dosyaların sıradaki masaya gidip gitmediğini izler; sahipsiz kalan işi işaretler ve ilgili masaya taşır.'],
   ['Hat yönetim masası','b','Hattın sorumlusudur; kapasite ve kaynak kararlarını verir.']]},
  {ad:'Üst yönetim',ne:'İstisna konuların değerlendirildiği kat. Bu masalar öneri hazırlar; son karar sizde kalır.',m:[
   ['Günlük koordinasyon masası','c','Günlük koordinasyonu yürütür; hat sorumlularının işini birbirine bağlar.'],

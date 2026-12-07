@@ -77,7 +77,7 @@ var DEPARTMANLAR=[
   siz:'İçerik, tasarım ve bütçe.'},
  {ad:'Bilgi İşlem',ik:'ekran',
   sorun:'Mali mühür ya da alan adı süresi dolunca iş duruyor.',
-  biz:'Mali mühür, e-imza, alan adı ve lisans sürelerini tek takvimde tutar, dolmadan hatırlatırız. Aynı firmanın iki kartı açılmışsa ya da kayıtta eksik varsa işaretleriz.',
+  biz:'Mali mühür, e-imza, alan adı ve lisans sürelerini tek takvimde tutar, dolmadan hatırlatırız. Aynı firma için iki ayrı cari kart açılmışsa ya da kayıtta eksik bilgi varsa işaretleriz.',
   ornek:'Mali mührün bitmesine az kaldıysa hatırlatma her gün gelir. Hiçbir şifrenizi istemeyiz.',
   siz:'Sistem kurulumu ve yönetimi.'},
  {ad:'Yönetim ve Raporlama',ik:'grafik',
