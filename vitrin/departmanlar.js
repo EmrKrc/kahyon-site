@@ -12,7 +12,7 @@ var DEPARTMANLAR=[
   siz:'Rota ve araç atama kararı.'},
  {ad:'Depo ve Stok',ik:'depo',
   sorun:'Sayım farkını da son kullanma tarihini de geç fark ediyoruz.',
-  biz:'Sayım tutanağını stok listenizle karşılaştırırız. Parti ve son kullanma takvimini tutarız.',
+  biz:'Sayım tutanağını stok listenizle karşılaştırırız. Parti ve son kullanma takvimini tutarız. “Kaç tane var, nerede?” sorusunu herkes telefondan sorar; bilgi sizin kendi programınızdan gelir, ikinci bir stok tutmayız.',
   ornek:'Eski parti rafta dururken yeni parti sevke ayrılırsa uyarı düşer. Ne yapılacağına depo sorumlunuz karar verir.',
   siz:'Fiziksel sayım ve stok düzeltmesi.'},
  {ad:'Satış ve Sipariş',ik:'siparis',
