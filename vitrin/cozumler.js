@@ -43,7 +43,7 @@ var SEKTORLER=[
    'İrsaliyede yazan ile depoda sayılan aynı değildir. Fark kimsenin masasında durmaz.'],
   biz:'Belge sürelerini izleriz. Teslim kanıtını şoförün telefonundan alırız.',
   adim:['Şoför ve araç belgeleri takvimde','Sefer, irsaliye ve kapıda plaka kaydı','Teslim: fotoğraf, imza, tutanak','Sayım ile irsaliye karşılaştırılır'],es:[0,2,3]},
- {ad:'Perakende ve market',ik:'kutu',sorun:[
+ {ad:'Perakende ve market',ik:'siparis',sorun:[
    'Sistem 50 diyor, rafta 42 var. Farkın nerede başladığı bilinmiyor.',
    'Son kullanma tarihi yaklaşan ürün rafta kalıyor; fire ay sonunda görülüyor.',
    'Şubeler arası transfer ve tedarikçi iadesi kâğıtta kalıyor; belgeler birbirini tutmuyor.'],
