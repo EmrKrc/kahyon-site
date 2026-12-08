@@ -876,6 +876,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 /* Kurucu mektubu (08.12): ortalı, mektup gibi */
 .mektup .baslik{text-align:center;margin-left:auto;margin-right:auto;margin-bottom:36px}
 .mektup .baslik .ustyazi{justify-content:center}
+.mektup .baslik h2,.mektup .baslik .giris{margin-left:auto;margin-right:auto}
 .mektup-kart{max-width:760px;margin:0 auto;padding:44px 48px 36px;border-radius:24px;border:1px solid var(--cizgi2);background:linear-gradient(180deg,rgba(112,228,192,.07),rgba(112,228,192,.02))}
 .mektup-kart p{font-size:18px;line-height:1.75;color:var(--yumusak);margin:0 0 16px}
 .mektup-kart p.ilk{font-size:21px;line-height:1.6;color:var(--ink)}
