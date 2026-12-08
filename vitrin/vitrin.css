@@ -872,3 +872,16 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .d .satir{margin:0!important;padding:3px 0!important;border:0!important}
   footer{border-top:1px solid #cfcfcf;margin-top:16px;padding-top:8px}
 }
+
+/* Kurucu mektubu (08.12): ortalı, mektup gibi */
+.mektup .baslik{text-align:center;margin-left:auto;margin-right:auto;margin-bottom:36px}
+.mektup .baslik .ustyazi{justify-content:center}
+.mektup-kart{max-width:760px;margin:0 auto;padding:44px 48px 36px;border-radius:24px;border:1px solid var(--cizgi2);background:linear-gradient(180deg,rgba(112,228,192,.07),rgba(112,228,192,.02))}
+.mektup-kart p{font-size:18px;line-height:1.75;color:var(--yumusak);margin:0 0 16px}
+.mektup-kart p.ilk{font-size:21px;line-height:1.6;color:var(--ink)}
+.mektup-kart p.vurgu{font-size:20px;line-height:1.6;color:var(--ink);border-left:3px solid var(--vurgu);padding-left:18px;margin:26px 0}
+.mektup-imza{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--cizgi)}
+.mektup-imza img{width:46px;height:46px;flex:none}
+.mektup-imza b{display:block;color:var(--ink);font-size:18px}
+.mektup-imza span{color:var(--sus);font-size:15px}
+@media (max-width:600px){.mektup-kart{padding:28px 22px 24px}.mektup-kart p{font-size:17px}.mektup-kart p.ilk{font-size:19px}.mektup-kart p.vurgu{font-size:18px}}
