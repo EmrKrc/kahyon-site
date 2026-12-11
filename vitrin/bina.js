@@ -517,7 +517,7 @@ var modeTabs=[];
 function setMode(m){
   modeTabs.forEach(function(b,i){b.setAttribute('aria-pressed',i===m)});
   $('bn-kat').hidden=m!==0;$('bn-yol').hidden=m!==1;sec.classList.toggle('yol',m===1);obstacles();
-  if(m===1){stopJ(true);sel=-1;selDesk=-1;fixH();jstep(0,true)}else{stopJ(true);journey=-1;jt=0;jtag=null;if(sel<0)pickClear()}
+  if(m===1){stopJ(true);sel=-1;selDesk=-1;fixH();jstep(0,true);oynat(0)}else{stopJ(true);journey=-1;jt=0;jtag=null;if(sel<0)pickClear()}
 }
 function pickClear(){$('bn-ft').textContent='Bir kat seçin';$('bn-fd').textContent='Binadaki bir kata ya da yukarıdaki düğmelerden birine dokunun. O kattaki masalar burada açılır.';plan.hidden=true;dk.hidden=true;setGoal();redraw()}
 var tabB=[];
@@ -556,7 +556,7 @@ ADIM.forEach(function(a,i){
   var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
   b.innerHTML='<b></b><small></small><span></span><em></em>';
   b.children[0].textContent=(i+1)+'. '+a.t;b.children[1].textContent=a.m;b.children[2].textContent=a.d;b.children[3].textContent='Çıktı: '+a.c;
-  b.onclick=function(){stopJ(true);jstep(i,false)};li.appendChild(b);yl.appendChild(li);jbtn.push(b);
+  b.onclick=function(){if(az){jstep(i,false)}else oynat(i)};li.appendChild(b);yl.appendChild(li);jbtn.push(b);
 });
 /* panel yüksekliği adımdan adıma değişmesin: en uzun açık adıma göre sabitle */
 function fixH(){
@@ -573,12 +573,11 @@ function jstep(i,silent){
     var q,k,t;for(var s0=0;s0<=i;s0++)for(k=0;k<=24;k++){t=k/24;q=pathAt(J[s0].pts,t);trailPush(q,J[s0].amb)}}
   setGoal();redraw();lastInput=TIME
 }
-$('bn-oynat').onclick=function(){
-  if(az){jstep((journey+1)%ADIM.length,false);return}
-  if(jplay){stopJ(true);return}
-  stopJ(true);jplay=true;this.textContent='Durdur';
-  (function go(i){if(!jplay)return;jstep(i,false);jtimer=setTimeout(function(){if(i<ADIM.length-1)go(i+1);else{jplay=false;$('bn-oynat').textContent='Baştan izle'}},ST[i])})(0);
-};
+/* 12.12 başkan: düğme yok, yolculuk hep kendiliğinden döner (son adımdan sonra kısa ara, baştan). Azaltılmış harekette elle "Sonraki adım". */
+function oynat(bas){if(az)return;clearTimeout(jtimer);jplay=true;
+  (function go(i){if(!jplay)return;jstep(i,false);jtimer=setTimeout(function(){go(i<ADIM.length-1?i+1:0)},ST[i]+(i===ADIM.length-1?1600:0))})(bas||0)}
+$('bn-oynat').hidden=!az;
+$('bn-oynat').onclick=function(){jstep((journey+1)%ADIM.length,false)};
 ['Katlar','Dosyanın yolculuğu'].forEach(function(t,i){
   var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',i===0);
   b.onclick=function(){setMode(i)};$('bn-mod').appendChild(b);modeTabs.push(b);
@@ -660,7 +659,7 @@ jbuild();timeUpdate();
 if(az){cam.yaw=goal.yaw=-.52}
 size();marks();setGoal();
 if(window.ResizeObserver)new ResizeObserver(function(){size()}).observe(stage);else addEventListener('resize',size);
-var otoOldu=false,elle=false;stage.addEventListener('pointerdown',function(){elle=true},{once:true});$('bn-mod').addEventListener('click',function(e){if(e.isTrusted)elle=true});function ilkOto(){if(otoOldu||elle||az)return;otoOldu=true;modeTabs[1].onclick();var b=$('bn-oynat');if(b&&!jplay)b.onclick.call(b)}
+var otoOldu=false,elle=false;stage.addEventListener('pointerdown',function(){elle=true},{once:true});$('bn-mod').addEventListener('click',function(e){if(e.isTrusted)elle=true});function ilkOto(){if(otoOldu||elle||az)return;otoOldu=true;modeTabs[1].onclick()}
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sec.classList.toggle('dur',!visible);if(visible){run();ilkOto()}})},{threshold:.45}).observe(stage);else{visible=true;run()}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});
 sec.classList.add('hazir');

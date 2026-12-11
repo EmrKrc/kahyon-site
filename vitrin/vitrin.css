@@ -945,3 +945,16 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .bn-adim li:nth-child(n+3) button[aria-pressed=true] small{color:var(--sari)}
 .binab.yol .bn-star{display:none}
 @media (max-width:620px){.bn-stage{height:420px}}
+
+/* 12.12 · daha minimal bölüm: sahne ve panel küçük, oran korunur, 14 px altı yazı yok */
+.binaizg{grid-template-columns:minmax(0,1fr) 360px;gap:16px}
+.bn-panel{padding:14px}
+.bn-panel h3{font-size:19px}
+.bn-mod{gap:6px;margin-bottom:10px}.bn-mod button{min-height:40px;font-size:14px}
+.bn-yolgiris{font-size:14px;margin:0 0 8px}
+.bn-adim{gap:5px}
+.bn-adim button{min-height:36px;padding:5px 10px}
+.bn-adim button b{font-size:15px}
+.bn-adim button span{font-size:14px;line-height:1.4}
+@media (min-width:1101px){.bn-stage{min-height:clamp(460px,56vh,580px)}}
+@media (min-width:1101px){.bn-yolgiris{display:none}.bn-yolust{margin-bottom:8px}.bn-adim button em{margin-top:2px}}
