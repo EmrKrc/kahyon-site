@@ -44,7 +44,7 @@ var vis=[1,1,1,1,1,1,1],visG=[1,1,1,1,1,1,1];
 var sel=-1,cut=-1,journey=-1,jt=0,jpath=null,jfrom=null;
 var cam={yaw:-.52,pitch:.42,zoom:.8,tx:70,ty:128},goal={yaw:-.52,pitch:.42,zoom:.8,tx:70,ty:128};
 var hits=[],hov=-1,lastInput=-99,drag=null,moved=false;
-var tmode=0,hr=13,lastHr=0,par={x:0,y:0,sx:0,sy:0},trail=[];
+var hr=13,lastHr=0,par={x:0,y:0,sx:0,sy:0},trail=[];
 /* ---------- renk ve ışık ---------- */
 function lerp(a,b,t){return a+(b-a)*t}
 function mix(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}
@@ -292,16 +292,11 @@ function backdrop(){
   ctx.fillStyle=rgb(far);ctx.beginPath();ctx.moveTo(0,H);
   for(x=0;x<=W+8;x+=8){a=cam.yaw+(x-W/2)/pxr;ctx.lineTo(x,yb-ridgeH(a)*sc*.9)}
   ctx.lineTo(W,H);ctx.closePath();ctx.fill();
-  /* Bursa: alçak sıra, minareli cami */
+  /* Bursa: alçak şehir sırası */
   var near=mix(sky.b,[2,24,30],.8);ctx.fillStyle=rgb(near);
   for(i=0;i<CITY.length;i++){var c=CITY[i];for(var m2=-1;m2<=1;m2++){var aa=c.a+m2*6.2832;if(aa<a0||aa>a1)continue;
     var bx=sx(aa),bw=Math.max(3,c.w*pxr),bh=c.h*sc;ctx.fillRect(bx,yb-bh+2,bw,bh+H);
     if(sky.ng>.25&&c.l>.45){ctx.fillStyle='rgba(242,214,150,'+(.8*sky.ng)+')';ctx.fillRect(bx+bw*.3,yb-bh*.6,2,2);if(c.l>.75)ctx.fillRect(bx+bw*.7,yb-bh*.3,2,2);ctx.fillStyle=rgb(near)}}}
-  /* Ulu Cami: iki minare ve kubbe */
-  for(var m3=-1;m3<=1;m3++){var ca=.12+m3*6.2832;if(ca<a0||ca>a1)continue;var cx=sx(ca);
-    ctx.fillStyle=rgb(near);ctx.fillRect(cx-16*sc,yb-18*sc,32*sc,40*sc);
-    ctx.beginPath();ctx.arc(cx,yb-18*sc,12*sc,Math.PI,0);ctx.fill();
-    [-22,22].forEach(function(o){ctx.fillRect(cx+(o-1.6)*sc,yb-40*sc,3.2*sc,50*sc);ctx.beginPath();ctx.moveTo(cx+(o-2.4)*sc,yb-40*sc);ctx.lineTo(cx+o*sc,yb-52*sc);ctx.lineTo(cx+(o+2.4)*sc,yb-40*sc);ctx.fill()})}
   ctx.fillStyle=rgb(near);ctx.fillRect(0,yb+2,W,H);
   /* ufuk buğusu */
   var hz=ctx.createLinearGradient(0,yb-30*sc,0,yb+10);hz.addColorStop(0,rgb(sky.b,1,0));hz.addColorStop(1,rgb(mix(sky.b,[200,220,200],.15),1,.35));ctx.fillStyle=hz;ctx.fillRect(0,yb-30*sc,W,40*sc);
@@ -344,40 +339,14 @@ function shadows(){
   var tt=0;for(i=0;i<3;i++)tt=Math.max(tt,vis[4+i]>.5?ly0(i)+LP:0);
   if(tt>0)shadowOf(TB,tt);
 }
-/* ---------- bayraklar ---------- */
-var FLG={},imgA=null,imgK=null,flagsDirty=true;
-function mkFlag(fn){var c=document.createElement('canvas');c.width=136;c.height=92;fn(c.getContext('2d'),136,92);return c}
-function buildFlags(){
-  function red(x,w,h){x.fillStyle='#E30A17';x.fillRect(0,0,w,h)}
-  FLG.tr=mkFlag(function(x,w,h){red(x,w,h);x.fillStyle='#fff';x.beginPath();x.arc(w*.36,h/2,h*.25,0,6.283);x.fill();x.fillStyle='#E30A17';x.beginPath();x.arc(w*.36+h*.055,h/2,h*.2,0,6.283);x.fill();
-    x.fillStyle='#fff';x.beginPath();for(var i=0;i<10;i++){var r=i%2?h*.05:h*.12,a=-1.5708+i*.6283;x.lineTo(w*.36+h*.23+Math.cos(a)*r+h*.04,h/2+Math.sin(a)*r)}x.closePath();x.fill()});
-  FLG.at=mkFlag(function(x,w,h){red(x,w,h);if(imgA&&imgA.complete&&imgA.naturalWidth){x.drawImage(imgA,w*.04,h*.2,w*.92,h*.6)}});
-  FLG.ky=mkFlag(function(x,w,h){x.fillStyle='#0B3B3D';x.fillRect(0,0,w,h);x.strokeStyle='#4FE3B1';x.lineWidth=3;x.strokeRect(1.5,1.5,w-3,h-3);if(imgK&&imgK.complete&&imgK.naturalWidth)x.drawImage(imgK,w/2-30,h/2-30,60,60)});
-  flagsDirty=false;
-}
-function loadFlagImgs(){
-  var s=document.querySelector('.bayraklar image[href^="data:"]'),k=document.querySelector('.altsol img');
-  if(s){imgA=new Image();imgA.onload=function(){flagsDirty=true;redraw()};imgA.src=s.getAttribute('href')}
-  if(k){imgK=new Image();imgK.onload=function(){flagsDirty=true;redraw()};imgK.src=k.getAttribute('src')}
-}
-function drawFlag(img,x,y,z,h,w,ph){
-  pj(x,y,z);var bx=PX,by=PY,s=PS;pj(x,y+h,z);var tx=PX,ty=PY;
-  ctx.strokeStyle='#C9FBEA';ctx.lineWidth=Math.max(1.6,2*s);ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(tx,ty);ctx.stroke();
-  ctx.fillStyle='#F2C46B';ctx.beginPath();ctx.arc(tx,ty,Math.max(2,2.4*s),0,6.283);ctx.fill();
-  var fw=w*s,fh=fw*92/136,n=8,i,fy=ty+3*s,seg=fw/n;
-  for(i=0;i<n;i++){var o0=az?0:Math.sin(TIME*3.2+ph-i*.7)*1.3*s*(i/n),o1=az?0:Math.sin(TIME*3.2+ph-(i+1)*.7)*1.3*s*((i+1)/n);
-    ctx.save();ctx.beginPath();ctx.moveTo(tx+i*seg,fy+o0);ctx.lineTo(tx+(i+1)*seg+.5,fy+o1);ctx.lineTo(tx+(i+1)*seg+.5,fy+o1+fh);ctx.lineTo(tx+i*seg,fy+o0+fh);ctx.closePath();ctx.clip();
-    ctx.drawImage(img,i*136/n,0,136/n+1,92,tx+i*seg,fy+(o0+o1)/2-.2,seg+.5,fh);ctx.restore()}
-}
 function star(x,y,r,fill){
   ctx.beginPath();for(var i=0;i<10;i++){var a=-1.5708+i*.6283,rr=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath();ctx.fillStyle=fill;ctx.fill()
 }
 var starHit=null;
 function roof(){
   var v=cut<0?vis[3]:0;if(v>.03){
-    ctx.globalAlpha=v;if(flagsDirty)buildFlags();
+    ctx.globalAlpha=v;
     var dy=(1-v)*16;
-    drawFlag(FLG.tr,-100,TOP+dy,0,66,38,0);drawFlag(FLG.at,-72,TOP+dy,0,66,38,1.3);drawFlag(FLG.ky,-44,TOP+dy,0,38,34,2.6);
     box(60,TOP+dy,-34,100,TOP+dy+9,10,[30,90,96],{al:v});
     ctx.globalAlpha=1}
   /* Karar sizde yıldızı */
@@ -524,7 +493,7 @@ var running=false,visible=false,raf=0,last=0,acc=0,pend=false;
 function redraw(){if(az){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;timeUpdate();draw()})}}}
 function timeUpdate(){
   var d=new Date(),h=d.getHours()+d.getMinutes()/60;
-  hr=tmode===1?12.5:tmode===2?23:h;skyAt(hr);
+  hr=h;skyAt(hr);
 }
 function frame(now){
   raf=0;if(!visible||document.hidden){running=false;return}
@@ -581,17 +550,13 @@ stage.addEventListener('keydown',function(e){
   else if(k==='Escape'&&(sel!==-1||journey>=0)){modeTabs[0].onclick();sel=-1;marks();pickClear()}
 });
 /* ışık düğmesi */
-var lb=$('bn-isik');
-function lightLabel(){var n=['otomatik','gündüz','gece'][tmode];lb.setAttribute('aria-label','Işık: '+n+'. Değiştirmek için dokunun.');lb.title='Işık: '+n;lb.dataset.m=tmode}
-lb.onclick=function(){tmode=(tmode+1)%3;lightLabel();timeUpdate();redraw()};
-lightLabel();
 /* ---------- başlangıç ---------- */
-jbuild();timeUpdate();loadFlagImgs();
+jbuild();timeUpdate();
 if(az){cam.yaw=goal.yaw=-.52}
 size();marks();setGoal();
 if(window.ResizeObserver)new ResizeObserver(function(){size()}).observe(stage);else addEventListener('resize',size);
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sec.classList.toggle('dur',!visible);if(visible)run()})}).observe(stage);else{visible=true;run()}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});
 sec.classList.add('hazir');
-window.__bina={cost:function(){var t=performance.now();for(var i=0;i<60;i++)draw();return (performance.now()-t)/60},get fps(){return TIME},sel:function(i){pick(i)},j:function(i){modeTabs[1].onclick();jstep(i)},mode:function(m){tmode=m;timeUpdate();redraw()},yaw:function(y){goal.yaw=y;cam.yaw=y;redraw()}};
+window.__bina={cost:function(){var t=performance.now();for(var i=0;i<60;i++)draw();return (performance.now()-t)/60},get fps(){return TIME},sel:function(i){pick(i)},j:function(i){modeTabs[1].onclick();jstep(i)},yaw:function(y){goal.yaw=y;cam.yaw=y;redraw()}};
 })();
