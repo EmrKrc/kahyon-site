@@ -75,7 +75,7 @@ var ctx=cv.getContext('2d'),W=600,H=440,dpr=1,FONT='600 14px system-ui,sans-seri
 try{var ff=getComputedStyle(document.body).fontFamily;FONT='600 14px '+ff;FONTB='700 14px '+ff}catch(e){}
 /* ---------- geometri ---------- */
 var Y0=6,LH=60,LP=66,FD=800;
-var MB={x0:-125,x1:125,z0:-90,z1:90,n:4},AB={x0:15,x1:125,z0:-90,z1:10,n:1},FB={x0:190,x1:280,z0:-75,z1:15,n:2},DOORZ=-30;
+var MB={x0:-125,x1:125,z0:-90,z1:90,n:4},AB={x0:15,x1:125,z0:-90,z1:10,n:1},FB={x0:245,x1:325,z0:-70,z1:10,n:2},DOORZ=-30;
 var TOP=Y0+4*LP;           /* ana çatı */
 var vis=[1,1,1,1,1,1,1],visG=[1,1,1,1,1,1,1];
 var sel=-1,cut=-1,journey=-1,jt=0,jh=0,jpath=null,jfrom=null,deskTag=null,obst=[],lastPills=[];
@@ -330,7 +330,7 @@ function FDp(){return [FB.x0-2,ly0(0)+22,DOORZ]}
 function FWp(){return [FB.x0-1,ly0(1)+LH*.5,DOORZ]}
 function route(f,t){
   var a,b;
-  if(f==='FIRMA'){a=FDp();b=spos(t);return [a,[150,Math.max(b[1],a[1])+16,DOORZ],[96,b[1]+14,DOORZ],b]}
+  if(f==='FIRMA'){a=FDp();b=spos(t);return [a,[185,Math.max(b[1],a[1])+16,DOORZ],[96,b[1]+14,DOORZ],b]}
   a=spos(f);
   if(t==='FIRMA'){b=FWp();var yt=Math.max(a[1],b[1])+26;return [a,[a[0],yt,a[2]],[110,yt,DOORZ],b]}
   b=spos(t);if(f===t)return [a,a];
