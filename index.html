@@ -214,6 +214,8 @@ var KAHYON_DURUM_YAZI={tamam:'✓', suruyor:'· TAMAMLANIYOR', sirada:'· SIRADA
     .kisayol{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px}
     .aciklama{font-size:14px}
   }
+  /* dikey tablet: sol üst düğmeler sahnenin boş gökyüzüne binmesin */
+  @media (min-width:761px) and (max-aspect-ratio:1/1){ main{padding-top:96px;padding-bottom:104px} }
 </style>
 </head>
 <body>
