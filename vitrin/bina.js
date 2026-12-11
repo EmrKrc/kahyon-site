@@ -487,7 +487,7 @@ modeTabs[0].onclick=function(){modeTabs.forEach(function(b,i){b.setAttribute('ar
 /* ekran okuyucu: düz liste */
 (function(){var ul=$('bn-sr');if(!ul)return;
   K.forEach(function(k,i){var li=document.createElement('li');li.textContent=(k.tower?'Bağımsız Denetim kulesi':'Kat '+(i+1))+' · '+k.ad+': '+k.m.map(function(m){return m[0]+' ('+S[m[1]][1].toLowerCase()+')'}).join(', ')+'.';ul.appendChild(li)});
-  [['Çatıda Türk bayrağı ve Atatürk bayrağı yüksekte, Kahyon bayrağı onların altında durur.'],['Dosya yolculuğu: irsaliye zemin katta girer, kontrol katında 2 koli fark işaretlenir, karar sizde kalır.'],['Gece yalnızca çalışan masaların ışığı yanar. Gösterim temsilidir.']].forEach(function(t){var li=document.createElement('li');li.textContent=t[0];ul.appendChild(li)})})();
+  [['Dosya yolculuğu: irsaliye zemin katta girer, kontrol katında 2 koli fark işaretlenir, karar sizde kalır.'],['Gece yalnızca çalışan masaların ışığı yanar. Gösterim temsilidir.']].forEach(function(t){var li=document.createElement('li');li.textContent=t[0];ul.appendChild(li)})})();
 /* ---------- döngü ---------- */
 var running=false,visible=false,raf=0,last=0,acc=0,pend=false;
 function redraw(){if(az){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;timeUpdate();draw()})}}}
@@ -555,7 +555,8 @@ jbuild();timeUpdate();
 if(az){cam.yaw=goal.yaw=-.52}
 size();marks();setGoal();
 if(window.ResizeObserver)new ResizeObserver(function(){size()}).observe(stage);else addEventListener('resize',size);
-if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sec.classList.toggle('dur',!visible);if(visible)run()})}).observe(stage);else{visible=true;run()}
+var otoOldu=false,elle=false;stage.addEventListener('pointerdown',function(){elle=true},{once:true});$('bn-mod').addEventListener('click',function(e){if(e.isTrusted)elle=true});function ilkOto(){if(otoOldu||elle||az)return;otoOldu=true;modeTabs[1].onclick();var b=$('bn-oynat');if(b&&!jplay)b.onclick.call(b)}
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sec.classList.toggle('dur',!visible);if(visible){run();ilkOto()}})},{threshold:.45}).observe(stage);else{visible=true;run()}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});
 sec.classList.add('hazir');
 window.__bina={cost:function(){var t=performance.now();for(var i=0;i<60;i++)draw();return (performance.now()-t)/60},get fps(){return TIME},sel:function(i){pick(i)},j:function(i){modeTabs[1].onclick();jstep(i)},yaw:function(y){goal.yaw=y;cam.yaw=y;redraw()}};
