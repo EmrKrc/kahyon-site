@@ -886,3 +886,34 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .mektup-imza b{display:block;color:var(--ink);font-size:18px}
 .mektup-imza span{color:var(--sus);font-size:15px}
 @media (max-width:600px){.mektup-kart{padding:28px 22px 24px}.mektup-kart p{font-size:17px}.mektup-kart p.ilk{font-size:19px}.mektup-kart p.vurgu{font-size:18px}}
+
+/* ===== Dijital ofis binası 2. sürüm (canvas) ===== */
+.bn-stage{perspective:none;background:var(--zemin2)}
+.bn-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bn-stage:focus-visible{outline:2px solid var(--acik);outline-offset:2px}
+.bn-sr{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bn-isik{position:absolute;right:12px;top:12px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(1,26,33,.6);border:1px solid var(--cizgi2);color:var(--yumusak);cursor:pointer;padding:0}
+.bn-isik:hover{border-color:var(--vurgu2);color:#fff}
+.bn-isik:focus-visible{outline:2px solid var(--acik);outline-offset:2px}
+.bn-mod{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.bn-mod button,.bn-adim button,.bn-oynat{font:inherit;color:var(--ink);cursor:pointer}
+.bn-mod button{min-height:44px;padding:0 8px;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--cizgi2);background:var(--kart)}
+.bn-mod button[aria-pressed=true]{border-color:var(--vurgu2);color:var(--vurgu2);background:rgba(79,227,177,.1)}
+.bn-yolgiris{color:var(--yumusak);font-size:15px;margin-bottom:10px}
+.bn-adim{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.bn-adim button{width:100%;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--cizgi2);background:var(--kart);min-height:48px}
+.bn-adim button b{display:block;font-weight:650;font-size:16px}
+.bn-adim button span{display:none;font-size:15px;color:var(--yumusak);margin-top:2px}
+.bn-adim button[aria-pressed=true]{border-color:var(--vurgu2);background:rgba(79,227,177,.1)}
+.bn-adim button[aria-pressed=true] span{display:block}
+.bn-adim li:nth-child(3) button[aria-pressed=true],.bn-adim li:nth-child(4) button[aria-pressed=true]{border-color:var(--sari)}
+.bn-oynat{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--vurgu2);background:rgba(79,227,177,.1);font-weight:600;font-size:16px}
+.bn-oynat:hover{background:rgba(79,227,177,.2)}
+.bn-mod button:focus-visible,.bn-adim button:focus-visible,.bn-oynat:focus-visible{outline:2px solid var(--acik);outline-offset:2px}
+.bn-legend{right:auto}
+@media (max-width:1100px){.bn-star{bottom:56px;top:auto}.bn-legend{right:64px}}
+.bn-star{top:auto!important;bottom:12px;left:auto;right:12px;transform:none}
+.bn-hint{text-align:left;left:14px;right:auto;bottom:20px;max-width:55%}
+@media (max-width:1100px){.bn-star{bottom:12px}.bn-hint{bottom:20px}.bn-legend{right:64px}}
+.bn-hint{text-shadow:0 1px 3px #011a21,0 0 8px #011a21}
+.binab.ic .bn-hint{display:none}

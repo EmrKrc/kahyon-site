@@ -148,23 +148,34 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
     <div class="binabas">
       <div class="ustyazi">DİJİTAL OFİS</div>
       <h2 id="bina-bas">Dijital ofisimizi gezin.</h2>
-      <p class="giris">Bir kata dokunun; o katta hangi masaların çalıştığını görün. Bu masalar dijitaldir; son karar sizde kalır.</p>
+      <p class="giris">Bir kata dokunun, içine girin; ya da bir dosyanın yolculuğunu izleyin. Bu masalar dijitaldir; son karar sizde kalır.</p>
     </div>
     <div class="binaizg">
-      <div class="bn-stage" id="bn-stage" role="group" aria-label="Dört katlı dijital ofis binası ve yanındaki Bağımsız Denetim kulesi. Katları sağdaki düğmelerle de seçebilirsiniz.">
+      <div class="bn-stage" id="bn-stage" tabindex="0" role="group" aria-label="Dört katlı dijital ofis binası ve yanındaki Bağımsız Denetim kulesi. Katları sağdaki düğmelerle de seçebilirsiniz. Sol ve sağ ok tuşları binayı çevirir.">
+        <canvas class="bn-cv" id="bn-cv" aria-hidden="true"></canvas>
         <button class="bn-star" id="bn-star" type="button" aria-pressed="false"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F2C46B" d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z"/></svg>Karar sizde</button>
-        <div class="bn-turn" id="bn-turn" aria-hidden="true"><div class="bn-sway" id="bn-bld"><div class="bn-ground"></div></div></div>
+        <button class="bn-isik" id="bn-isik" type="button" aria-label="Işık: otomatik"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
         <div class="bn-legend" aria-label="Durum renkleri"><span><i class="bn-dot c"></i>Çalışıyor</span><span><i class="bn-dot"></i>Bekliyor</span><span><i class="bn-dot k"></i>Kararınız gerekiyor</span></div>
         <div class="bn-hint">Çevirmek için sürükleyin · bir kata dokunun</div>
+        <ul class="bn-sr" id="bn-sr"></ul>
       </div>
       <aside class="bn-panel" aria-live="polite">
-        <div class="bn-tabs" id="bn-tabs" role="group" aria-label="Katlar"></div>
-        <h3 id="bn-ft">Bir kat seçin</h3>
-        <p id="bn-fd">Binadaki bir kata ya da yukarıdaki düğmelerden birine dokunun. O kattaki masalar burada açılır.</p>
-        <div class="bn-plan" id="bn-plan" hidden></div>
-        <div class="bn-desk" id="bn-dk" hidden></div>
+        <div class="bn-mod" id="bn-mod" role="group" aria-label="Görünüm"></div>
+        <div id="bn-kat">
+          <div class="bn-tabs" id="bn-tabs" role="group" aria-label="Katlar"></div>
+          <h3 id="bn-ft">Bir kat seçin</h3>
+          <p id="bn-fd">Binadaki bir kata ya da yukarıdaki düğmelerden birine dokunun. O kattaki masalar burada açılır.</p>
+          <div class="bn-plan" id="bn-plan" hidden></div>
+          <div class="bn-desk" id="bn-dk" hidden></div>
+        </div>
+        <div id="bn-yol" hidden>
+          <h3>Bir dosyanın yolculuğu</h3>
+          <p class="bn-yolgiris">Örnek bir tedarikçi teslimi, binanın içinde baştan sona.</p>
+          <ol class="bn-adim" id="bn-adim"></ol>
+          <button class="bn-oynat" id="bn-oynat" type="button">Baştan izle</button>
+        </div>
         <noscript><p>Katlar: uzman masaları, kontrol ve ekip yönetim masaları, hat ve birim yönetim masaları, üst yönetim; yanında kuruculara bağlı Bağımsız Denetim. Dosyanızla ilgili son karar sizde; Kahyon’un kendi işleyişinde son söz kurucularımızdadır.</p></noscript>
-        <p class="bn-not">Temsili gösterim · canlı veri değildir</p>
+        <p class="bn-not">Temsili gösterim · canlı veri değildir · gece yalnız çalışan masaların ışığı yanar</p>
       </aside>
     </div>
   </div>
@@ -371,7 +382,7 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 
 <script src="vitrin.js?v=0613g" defer></script>
 <script src="anasayfa.js?v=0612v" defer></script>
-<script src="bina.js?v=0812a" defer></script>
+<script src="bina.js?v=1112a" defer></script>
 <script src="posta.js?v=0712a" defer></script>
 </body>
 </html>
