@@ -1,5 +1,5 @@
-/* Kahyon vitrin · dijital ofis binası, 2. sürüm. Temsili gösterim; canlı veri yok. Dış istek yok, kütüphane yok (Canvas 2B).
-   Işık ziyaretçinin saatine göre; azaltılmış harekette tek sabit kare; görünür değilken çizim durur. */
+/* Kahyon vitrin · dijital ofis binası, 3. sürüm (1212f). Temsili gösterim; canlı veri yok. Dış istek yok, kütüphane yok (Canvas 2B).
+   Işık Türkiye saatine göre (Europe/Istanbul, UTC+3; ziyaretçinin saat diliminden bağımsız); azaltılmış harekette tek sabit kare; görünür değilken çizim durur. */
 (function(){
 var sec=document.getElementById('bina');if(!sec)return;
 var cv=document.getElementById('bn-cv');if(!cv||!cv.getContext)return;
@@ -22,26 +22,60 @@ var K=[
   ['Günlük koordinasyon masası','c','Günlük koordinasyonu yürütür; hat sorumlularının işini birbirine bağlar.'],
   ['Planlama ve kapasite masası','c','Takımlar arasındaki iş yükünü dengeler ve istisna dosyaları üste taşır.'],
   ['Genel takip ve risk masası','k','Riskli ve istisna konuları değerlendirir, size öneri olarak sunar; kararı kendisi vermez.']]},
- {ad:'Bağımsız Denetim',ne:'Ayrı kuledir. Kuruculara bağlıdır, Genel takip ve risk masası dahil herkesi denetler ve bulgularını doğrudan kuruculara bildirir.',tower:1,m:[
+ {ad:'Bağımsız Denetim',ne:'Ana binanın çatı katında ayrı işaretli bölme. Kuruculara bağlıdır, Genel takip ve risk masası dahil herkesi denetler; bulgularını doğrudan kuruculara bildirir.',m:[
   ['Başdenetçi','c','Denetimin başıdır; önemli bulguyu doğrudan kuruculara bildirir.'],
   ['Üst denetçiler','b','Para, belge ve yetki konularında bağımsız kontrol yapar.'],
-  ['Denetim masaları','c','Gecikme, akış ve kalite kayıtlarını tarar, bulguları toplar.']]}
+  ['Denetim masaları','c','Gecikme, akış ve kalite kayıtlarını tarar, bulguları toplar.']]},
+ {ad:'Müşteri firma',firm:1,ne:'Belgeler buradan gelir, karar burada verilir.',m:[]}
 ];
-var KISA=[['Belge kabul','Okuma','Karşılaştırma','Kayıt'],['Bağımsız kontrol','Ekip yönetimi'],['Birim yönetimi','Hat koordinasyon','Hat yönetimi'],['Günlük koordinasyon','Planlama','Genel takip ve risk'],['Başdenetçi','Üst denetçiler','Denetim masaları']];
-var ADIM=[
- {t:'Teslim gelir',m:'Kat 1 · Belge kabul masası',d:'Tır kapıda. İrsaliye ve kantar fişinin fotoğrafı ya da PDF’i portala düşer; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 48 koli yazıyor',x:'İrsaliye: 48 koli',k:'Kat 1 · Belge kabul'},
- {t:'Belge okunur',m:'Kat 1 · Okuma masası',d:'İrsaliye, kantar fişi ve sipariş eşlenir. Okuma masası alanları okur ve her alanın hangi sayfadan alındığını not eder.',c:'alanlar ve sayfa kanıtı',x:'Sayfa kanıtıyla okundu',k:'Kat 1 · Okuma'},
- {t:'Karşılaştırma',m:'Kat 1 · Karşılaştırma masası',d:'Sipariş 50, irsaliye 48, depo sayımı 46 koli: üç kaynak yan yana. Fark kehribar renkle işaretlenir.',c:'karşılaştırma tablosu · 2 koli eksik (irsaliye 48 / sayım 46)',x:'50 / 48 / 46 koli',k:'Kat 1 · Karşılaştırma'},
- {t:'Ayrı gözle kontrol',m:'Kat 2 · Bağımsız kontrol masası',d:'Hazırlayandan bağımsız masa aynı belgeleri baştan sayar ve farkı doğrular.',c:'bağımsız kontrol kaydı · fark doğrulandı',x:'Fark doğrulandı',k:'Kat 2 · Bağımsız kontrol'},
- {t:'Ekip lideri ve kalite kapısı',m:'Kat 3 · Hat koordinasyon masası',d:'Dosya tamam mı, kanıtlar ekli mi? Eksik kalırsa dosya geri döner; tamamsa kapıdan geçer.',c:'kapıdan geçti · kanıtlar ekli',x:'Kanıtlar tam',k:'Kat 3 · Hat koordinasyon'},
- {t:'Öneri hazırlanır',m:'Kat 4 · Genel takip ve risk masası',d:'“Tedarikçiden 2 koli için düzeltme faturası ya da eksik tutanağı istensin” önerisi, tutanak taslağı ve fotoğraflarla birlikte hazırlanır.',c:'öneri + tutanak taslağı',x:'Öneri hazır',k:'Kat 4 · Genel takip ve risk'},
- {t:'Karar sizde',m:'En üst · yıldız',d:'Tek ekranda görürsünüz: kabul et, iade et ya da tedarikçiye yaz. Kahyon karar vermez, hazırlar. Sonradan Bağımsız Denetim örnekleyerek kontrol eder; dosyaya dokunmaz.',c:'sizin kararınız',x:'Karar sizde',k:''}];
+var KISA=[['Belge kabul','Okuma','Karşılaştırma','Kayıt'],['Bağımsız kontrol','Ekip yönetimi'],['Birim yönetimi','Hat koordinasyon','Hat yönetimi'],['Günlük koordinasyon','Planlama','Genel takip ve risk'],['Başdenetçi','Üst denetçiler','Denetim masaları'],[]];
+/* senaryolar: her adım f (çıkış) → to (varış); st: g yeşil (yolunda) · y sarı (bekliyor) · r kırmızı (sorun var); fm firma penceresi işareti */
+var LB={FIRMA:'Firma',KABUL:'Kat 1 · Belge kabul',OKUMA:'Kat 1 · Okuma',KARS:'Kat 1 · Karşılaştırma',KAYIT:'Kat 1 · Kayıt',KONTROL:'Kat 2 · Bağımsız kontrol',HAT:'Kat 3 · Hat koordinasyon',RISK:'Kat 4 · Genel takip ve risk',DEN0:'Denetim · Başdenetçi',DEN1:'Denetim · Üst denetçiler',DEN2:'Denetim · Denetim masaları'};
+var SCN=[
+ {ad:'Temiz teslim',kis:'Temiz',ton:'g',steps:[
+  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızdan irsaliye ve kantar fişi gelir; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 50 koli yazıyor',x:'İrsaliye: 50 koli'},
+  {f:'KABUL',to:'OKUMA',t:'Belge okunur',d:'Okuma masası alanları okur ve her alanın hangi sayfadan alındığını not eder.',c:'alanlar ve sayfa kanıtı',x:'Sayfa kanıtıyla okundu'},
+  {f:'OKUMA',to:'KARS',t:'Üç kaynak aynı',d:'Sipariş 50, irsaliye 50, sayım 50 koli: fark yok.',c:'karşılaştırma tablosu · fark yok',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'},
+  {f:'KARS',to:'KONTROL',t:'Bağımsız kontrol onaylar',d:'Hazırlayandan ayrı masa aynı belgeleri baştan sayar ve onaylar.',c:'bağımsız kontrol kaydı · onaylandı',x:'Onaylandı'},
+  {f:'KONTROL',to:'HAT',t:'Kalite kapısı',d:'Dosya tamam, kanıtlar ekli: kapıdan geçer.',c:'kapıdan geçti · kanıtlar ekli',x:'Kanıtlar tam'},
+  {f:'HAT',to:'FIRMA',t:'Dosya kapanır',d:'Dosya kapanır; firmanıza “teslim kayda geçti” bilgisi gider. Karar gerekmez.',c:'teslim kayda geçti · karar gerekmez',x:'Teslim kayda geçti',fm:'ok'}]},
+ {ad:'Eksik koli',kis:'Koli',ton:'r',steps:[
+  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızdan irsaliye ve kantar fişi gelir; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 48 koli yazıyor',x:'İrsaliye: 48 koli'},
+  {f:'KABUL',to:'OKUMA',t:'Belge okunur',d:'Okuma masası alanları okur ve her alanın hangi sayfadan alındığını not eder.',c:'alanlar ve sayfa kanıtı',x:'Sayfa kanıtıyla okundu'},
+  {f:'OKUMA',to:'KARS',t:'Fark bulunur',d:'Sipariş 50, irsaliye 48, sayım 46 koli: fark kırmızıyla işaretlenir.',c:'karşılaştırma tablosu · 2 koli eksik',x:'50 / 48 / 46 koli',cmp:1,bd:'−2',st:'r'},
+  {f:'KARS',to:'KONTROL',t:'Ayrı gözle kontrol',d:'Hazırlayandan bağımsız masa aynı belgeleri baştan sayar ve farkı doğrular.',c:'bağımsız kontrol kaydı · fark doğrulandı',x:'Fark doğrulandı',st:'r'},
+  {f:'KONTROL',to:'HAT',t:'Kalite kapısı',d:'Dosya tamam mı, kanıtlar ekli mi? Tamamsa kapıdan geçer, eksikse geri döner.',c:'kapıdan geçti · kanıtlar ekli',x:'Kanıtlar tam',st:'r'},
+  {f:'HAT',to:'RISK',t:'Öneri hazırlanır',d:'“Tedarikçiden 2 koli için düzeltme faturası ya da eksik tutanağı istensin” önerisi ve tutanak taslağı hazırlanır.',c:'öneri + tutanak taslağı',x:'Öneri hazır',st:'r'},
+  {f:'RISK',to:'FIRMA',t:'Karar sizde',d:'Dosya öneriyle birlikte size döner; kabul, iade ya da tedarikçiye yazmak sizin kararınız.',c:'karar sizde · Bağımsız Denetim sonradan örnekler, dosyaya dokunmaz',x:'Karar sizde',st:'y',fm:'star'}]},
+ {ad:'Eksik belge',kis:'Belge',ton:'y',steps:[
+  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızdan irsaliye gelir; kantar fişi ekte yok.',c:'açılan dosya · kantar fişi eksik',x:'Kantar fişi yok',st:'y'},
+  {f:'KABUL',to:'KABUL',t:'Dosya beklemeye alınır',d:'Dosya “firmadan bekleniyor” durumuna geçer; eksik belge tahmin edilmez.',c:'durum: firmadan bekleniyor',x:'Firmadan bekleniyor',st:'y'},
+  {f:'KABUL',to:'FIRMA',t:'Firmaya tek istek',d:'Firmanıza tek ve net istek gider: kantar fişi gerekli, çünkü koli sayısı onsuz doğrulanamaz.',c:'istek: kantar fişi (nedeniyle birlikte)',x:'Kantar fişi istendi',st:'y',fm:'ask'},
+  {f:'FIRMA',to:'KABUL',t:'Belge gelir',d:'Firmanız kantar fişini gönderir; dosya kaldığı yerden sürer.',c:'dosya yeniden açıldı · eksik tamam',x:'Kantar fişi geldi'},
+  {f:'KABUL',to:'KARS',t:'Okunur ve karşılaştırılır',d:'Belgeler okunur; sipariş, irsaliye ve sayım yan yana konur: fark yok.',c:'karşılaştırma tablosu · fark yok',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'},
+  {f:'KARS',to:'KONTROL',t:'Akış sürer',d:'Bağımsız kontrol onaylar; dosya normal akışla kalite kapısına gider.',c:'bağımsız kontrol kaydı · onaylandı',x:'Onaylandı'}]},
+ {ad:'Okunamayan belge',kis:'Okuma',ton:'r',steps:[
+  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızdan irsaliye fotoğrafı gelir; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye fotoğrafı',x:'İrsaliye fotoğrafı'},
+  {f:'KABUL',to:'OKUMA',t:'Belge okunamaz',d:'Fotoğraf bulanık, ikinci sayfa eksik: okuma masası “okunamadı” der, tahmin etmez.',c:'okunamadı · hiçbir alan doldurulmadı',x:'Okunamadı',bd:'?',st:'r'},
+  {f:'OKUMA',to:'OKUMA',t:'Dosya bekler',d:'Dosya “firmadan bekleniyor” durumuna geçer; kayıt ve karşılaştırma başlamaz.',c:'durum: firmadan bekleniyor',x:'Firmadan bekleniyor',st:'y'},
+  {f:'OKUMA',to:'FIRMA',t:'Yeniden çekim istenir',d:'Firmanıza net istek gider: irsaliyenin iki sayfası da düz ve aydınlık yeniden çekilsin.',c:'istek: irsaliye yeniden çekim',x:'Yeniden çekim istendi',st:'y',fm:'ask'},
+  {f:'FIRMA',to:'OKUMA',t:'Net fotoğraf gelir',d:'Yeni fotoğraf gelir; alanlar okunur ve her alan sayfa kanıtıyla işlenir.',c:'alanlar ve sayfa kanıtı',x:'Okundu'},
+  {f:'OKUMA',to:'KARS',t:'Akış sürer',d:'Karşılaştırma yapılır; fark yoksa dosya bağımsız kontrole ilerler.',c:'karşılaştırma tablosu · fark yok',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'}]},
+ {ad:'Denetim örneklemi',kis:'Denetim',ton:'g',steps:[
+  {f:'FIRMA',to:'KAYIT',t:'Kapanmış teslim',d:'Firmanızın daha önce temiz kapanmış bir teslimi kayıt masasında durur.',c:'kapalı dosya · karar gerekmemişti',x:'Kapalı dosya'},
+  {f:'KAYIT',to:'DEN2',t:'Örnek seçilir',d:'Denetim masaları kapanmış dosyalar arasından örnek seçer; dosyaya dokunmaz, kopyasını okur.',c:'örneklem kaydı',x:'Örneğe alındı'},
+  {f:'DEN2',to:'DEN1',t:'Baştan kontrol',d:'Üst denetçiler sipariş, irsaliye ve sayımı hazırlayandan bağımsız yeniden karşılaştırır.',c:'denetim karşılaştırması',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'},
+  {f:'DEN1',to:'DEN0',t:'Tutarlı çıkar',d:'Üç kaynak tutarlı; bulgu yok. Başdenetçi sonucu onaylar.',c:'bulgu yok',x:'Tutarlı'},
+  {f:'DEN0',to:'DEN0',t:'Kayda geçer',d:'Sonuç denetim kaydına yazılır; kuruculara görünür.',c:'denetim kaydı · tutarlı',x:'Kayda geçti'},
+  {f:'DEN0',to:'FIRMA',t:'Firmaya bilgi',d:'Firmanıza “teslim bağımsız kontrolden de geçti” bilgisi gider; sizden bir şey beklenmez.',c:'bilgi · işlem gerekmez',x:'Denetimden de geçti',fm:'ok'}]}
+];
+var ADIM=SCN[0].steps;
 var $=function(i){return document.getElementById(i)},stage=$('bn-stage'),tabs=$('bn-tabs'),plan=$('bn-plan'),dk=$('bn-dk');
 var ctx=cv.getContext('2d'),W=600,H=440,dpr=1,FONT='600 14px system-ui,sans-serif',FONTB='700 14px system-ui,sans-serif';
 try{var ff=getComputedStyle(document.body).fontFamily;FONT='600 14px '+ff;FONTB='700 14px '+ff}catch(e){}
 /* ---------- geometri ---------- */
 var Y0=6,LH=60,LP=66,FD=800;
-var MB={x0:-125,x1:125,z0:-90,z1:90,n:4},TB={x0:155,x1:265,z0:-55,z1:55,n:3};
+var MB={x0:-125,x1:125,z0:-90,z1:90,n:4},AB={x0:15,x1:125,z0:-90,z1:10,n:1},FB={x0:190,x1:280,z0:-75,z1:15,n:2},DOORZ=-30;
 var TOP=Y0+4*LP;           /* ana çatı */
 var vis=[1,1,1,1,1,1,1],visG=[1,1,1,1,1,1,1];
 var sel=-1,cut=-1,journey=-1,jt=0,jh=0,jpath=null,jfrom=null,deskTag=null,obst=[],lastPills=[];
@@ -138,27 +172,79 @@ function windows(b,y0,kk,i,fc,r){
     poly(p,col,null);
   }
 }
-function drawBuilding(b,base,kBase,levels){
+function drawBuilding(b,base,kBase,levels,yb){
   var i,vi,y,lift;
   for(i=0;i<levels;i++){
     var gi=base+i;vi=vis[gi];if(vi<.03)continue;
-    lift=(1-vi)*16;y=ly0(i)+lift;
-    var kk=kBase+(b===TB?0:i);if(b===TB)kk=4;
-    var alb=[22,82,88];
+    lift=(1-vi)*16;y=yb+i*LP+lift;
+    var kk=kBase+i,alb=b===AB?[26,90,98]:[22,82,88];
     ctx.globalAlpha=1;
     if(gi===cut){drawCut(b,gi,kk,y-lift);continue}
-    var al=vi;
-    var fid=b===TB?4:i,on=(sel===fid);
+    var al=vi,fid=b===AB?4:i,on=(sel===fid);
     var r=box(b.x0,y,b.z0,b.x1,y+LH,b.z1,alb,{al:al,id:fid,edge:on?EDGE2:EDGE,noTop:true});
     if(al>.9){if(r.z0)windows(b,y,kk,i,'z0');if(r.z1)windows(b,y,kk,i,'z1');if(r.x1)windows(b,y,kk,i,'x1');if(r.x0)windows(b,y,kk,i,'x0')}
-    if(on){ctx.globalAlpha=.9;ctx.strokeStyle=EDGE2;ctx.lineWidth=2;
-      ['z0','z1','x1','x0'].forEach(function(k){});ctx.globalAlpha=1}
     /* kat plakası: sundurma gibi dışa taşar, derinlik verir */
     box(b.x0-4,y+LH,b.z0-4,b.x1+4,y+LP,b.z1+4,[40,118,120],{al:al,id:fid,edge:'rgba(156,247,218,.35)'});
-    if(i===0){/* kapı */
-      if(camP[2]<b.z0&&b===MB&&al>.9){var d=quadW([-14,y,b.z0-.6],[-14,y+30,b.z0-.6],[14,y+30,b.z0-.6],[14,y,b.z0-.6]);poly(d,rgb([8,30,36],1),'rgba(242,196,107,.7)')}
+    if(i===0&&b===MB){/* kapı */
+      if(camP[2]<b.z0&&al>.9){var d=quadW([-14,y,b.z0-.6],[-14,y+30,b.z0-.6],[14,y+30,b.z0-.6],[14,y,b.z0-.6]);poly(d,rgb([8,30,36],1),'rgba(242,196,107,.7)')}
     }
   }
+}
+/* ---------- firma binası: Türkiye saatine göre pencere ışığı ---------- */
+function firmRatio(){
+  var h=TR.h,d=TR.dow;if(d===0||d===6)return 0;
+  if(h>=8&&h<8.5)return .3;
+  if(h>=8.5&&h<18.5)return h<9?.55:(h>=12&&h<13.5)?.7:.9;
+  if(h>=18.5&&h<20)return .22;
+  return 0;
+}
+function firmWin(b,y0,i,fc,rat){
+  var len=(fc==='z0'||fc==='z1')?b.x1-b.x0:b.z1-b.z0,n=Math.max(2,Math.round(len/34)),e=.5,j,v0=y0+LH*.22,v1=y0+LH*.78;
+  var f=fc==='z0'?FN.nz:fc==='z1'?FN.pz:fc==='x1'?FN.px:FN.nx;
+  function pt(u,y){
+    if(fc==='z0')return [lerp(b.x0,b.x1,u),y,b.z0-e];if(fc==='z1')return [lerp(b.x0,b.x1,u),y,b.z1+e];
+    if(fc==='x1')return [b.x1+e,y,lerp(b.z0,b.z1,u)];return [b.x0-e,y,lerp(b.z0,b.z1,u)];
+  }
+  for(j=0;j<n;j++){
+    var u0=(j+.14)/n,u1=(j+.86)/n;
+    if(i===0&&fc==='x0'&&Math.abs(lerp(b.z0,b.z1,(u0+u1)/2)-DOORZ)<22)continue;
+    var p=quadW(pt(u0,v0),pt(u0,v1),pt(u1,v1),pt(u1,v0));
+    var lit=rat>0&&hash(j+(fc==='x0'?2:0),i+(fc==='z1'?5:0))<rat;
+    var col=lit?rgb([250,226,160],.9+.1*hash(j,i+3)):rgb(mix([14,58,68],[62,150,150],sky.day*.5),f*1.15+.1);
+    poly(p,col,lit?'rgba(255,240,200,.55)':'rgba(156,247,218,.22)');
+  }
+}
+function firmDoor(b,y0,rat){
+  var d=quadW([b.x0-.7,y0,DOORZ-8],[b.x0-.7,y0+32,DOORZ-8],[b.x0-.7,y0+32,DOORZ+8],[b.x0-.7,y0,DOORZ+8]);
+  poly(d,rat>0?rgb([120,96,52],1):rgb([8,30,36],1),rat>0?'rgba(242,196,107,.8)':'rgba(112,228,192,.4)');
+  if(sky.ng>.3){/* tek güvenlik ışığı */
+    pj(b.x0-1,y0+40,DOORZ);var rr=16*PS,g=ctx.createRadialGradient(PX,PY,0,PX,PY,rr);g.addColorStop(0,'rgba(255,226,160,'+(.55*sky.ng)+')');g.addColorStop(1,'rgba(255,226,160,0)');
+    ctx.fillStyle=g;ctx.fillRect(PX-rr,PY-rr,rr*2,rr*2);ctx.fillStyle='rgba(255,236,190,.95)';ctx.fillRect(PX-1.5,PY-1.5,3,3);
+  }
+}
+function drawFirm(){
+  var b=FB,i,vi,y,lift,rat=firmRatio(),A=[26,92,96];
+  for(i=0;i<2;i++){
+    vi=vis[5+i];if(vi<.03)continue;
+    lift=(1-vi)*16;y=ly0(i)+lift;
+    var r=box(b.x0,y,b.z0,b.x1,y+LH,b.z1,A,{al:vi,id:5,edge:sel===5?EDGE2:EDGE,noTop:true});
+    if(vi>.9){['z0','z1','x1','x0'].forEach(function(f){if(r[f])firmWin(b,y,i,f,rat)})}
+    box(b.x0-3,y+LH,b.z0-3,b.x1+3,y+LP,b.z1+3,[40,118,120],{al:vi,id:5,edge:'rgba(156,247,218,.35)'});
+    if(i===0&&r.x0&&vi>.9)firmDoor(b,y,rat);
+  }
+}
+/* firma penceresinde adım sonucu: yıldız (karar), onay (bilgi), soru işareti (istek) */
+function firmMark(){
+  var js=J[journey];if(!js||!js.fm||!(jt>=1||az)||camP[0]>=FB.x0)return;
+  var a=az?1:Math.min(1,jh/.5),y0=ly0(1),xx=FB.x0-.9,ok=js.fm==='ok';
+  var p=quadW([xx,y0+LH*.22,-48],[xx,y0+LH*.78,-48],[xx,y0+LH*.78,-12],[xx,y0+LH*.22,-12]);
+  ctx.globalAlpha=a;poly(p,ok?'rgba(8,56,46,.96)':'rgba(70,46,6,.96)',ok?'#4FE3B1':'#F2C46B');
+  pj(xx,y0+LH*.5,DOORZ);var sx=PX,sy=PY,r=Math.max(10,Math.min(18,10*PS*1.1)),g=ctx.createRadialGradient(sx,sy,0,sx,sy,r*2.6);
+  g.addColorStop(0,ok?'rgba(79,227,177,.4)':'rgba(242,196,107,.45)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(sx-r*3,sy-r*3,r*6,r*6);
+  if(js.fm==='star')star(sx,sy,r*1.05,'#F2C46B');
+  else if(ok){ctx.strokeStyle='#4FE3B1';ctx.lineWidth=Math.max(2.5,r*.28);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(sx-r*.6,sy+r*.05);ctx.lineTo(sx-r*.15,sy+r*.5);ctx.lineTo(sx+r*.65,sy-r*.5);ctx.stroke()}
+  else{ctx.fillStyle='#F2C46B';ctx.font='700 '+Math.round(Math.max(16,r*1.7))+'px '+(FONT.split('px ')[1]||'sans-serif');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',sx,sy+1);ctx.textAlign='left'}
+  ctx.globalAlpha=1;
 }
 /* ---------- kat içi ---------- */
 function layout(k){
@@ -168,14 +254,14 @@ function layout(k){
   if(n===3)return [[-62,-32],[62,-32],[0,34]];
   return [[-62,-30],[62,-30],[-62,36],[62,36]];
 }
-function dpos(k,j,b,y0){var l=layout(k)[j],cx=(b.x0+b.x1)/2;return [cx+l[0],y0,l[1]]}
+function dpos(k,j,b,y0){var l=layout(k)[j],cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2;return [cx+l[0],y0,cz+l[1]]}
 var selDesk=-1;
 function tokenPos(k,b,y0,t,off){
-  var L=layout(k),cx=(b.x0+b.x1)/2,n=L.length,seg=0,tot=0,i,P=[],T=[];
+  var L=layout(k),cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,n=L.length,seg=0,tot=0,i,P=[],T=[];
   for(i=0;i<n;i++){var a=L[i],c=L[(i+1)%n];var dd=Math.hypot(a[0]-c[0],a[1]-c[1]);T.push(dd/30+.7);tot+=T[i]}
   t=((t+off*tot)%tot+tot)%tot;
-  for(i=0;i<n;i++){if(t<T[i]){var a2=L[i],c2=L[(i+1)%n],u=Math.max(0,(t-.35)/(T[i]-.7));u=Math.min(1,u);u=u*u*(3-2*u);return [cx+lerp(a2[0],c2[0],u),cx+lerp(a2[1],c2[1],u),i,u]}t-=T[i]}
-  return [cx,0]
+  for(i=0;i<n;i++){if(t<T[i]){var a2=L[i],c2=L[(i+1)%n],u=Math.max(0,(t-.35)/(T[i]-.7));u=Math.min(1,u);u=u*u*(3-2*u);return [cx+lerp(a2[0],c2[0],u),cz+lerp(a2[1],c2[1],u),i,u]}t-=T[i]}
+  return [cx,cz]
 }
 var TIME=0;
 function drawCut(b,gi,kk,y0){
@@ -215,12 +301,12 @@ function drawCut(b,gi,kk,y0){
       /* gölge */
       poly(quadW([px-w,y0+.4,pz-d],[px-w,y0+.4,pz+d],[px+w,y0+.4,pz+d],[px+w,y0+.4,pz-d]),'rgba(0,0,0,.22)',null);
       box(px-w,y,pz-d,px+w,y+1.6,pz+d,s2,{edge:'rgba(79,227,177,.7)'});return}
-    var j3=it.j,mm=m[j3],st=mm[1],dx=it.x,dz=it.z,on=(selDesk===j3&&sel===(kk===4?4:kk)),ja=journey>=0&&J[journey]&&J[journey].desk===j3;if(ja){on=true;st=J[journey].amb?'k':'c'}
+    var j3=it.j,mm=m[j3],st=mm[1],dx=it.x,dz=it.z,on=(selDesk===j3&&sel===kk),ja=journey>=0&&J[journey]&&J[journey].sel===kk&&J[journey].desk===j3;if(ja){on=true;st=J[journey].st==='r'?'r':J[journey].st==='y'?'b':'c'}
     var ho=on?'rgba(242,196,107,.95)':'rgba(112,228,192,.4)';
     box(dx-26,y0,dz-14,dx+26,y0+14,dz+14,[34,104,110],{id:'d'+j3,edge:ho});
     box(dx-9,y0+14,dz-2,dx+9,y0+16,dz+2,[30,90,96],{});
-    var on2=st==='c'||st==='k',glow=sky.ng>.4?on2:true,sc=st==='k'?[242,196,107]:st==='c'?[79,227,177]:[70,115,122];
-    if(sky.ng>.5&&st==='b')sc=[24,52,58];
+    var on2=st!=='b'||ja,glow=sky.ng>.4?on2:true,sc=st==='r'?[229,100,90]:(st==='k'||st==='b')?[242,196,107]:[79,227,177];
+    if(sky.ng>.5&&st==='b'&&!ja)sc=[24,52,58];
     box(dx-9,y0+16,dz-1.6,dx+9,y0+30,dz+1.6,sc,{id:'d'+j3,edge:'rgba(0,0,0,.25)'});
     if(on2&&sky.ng>.2){pj(dx,y0+24,dz);var rr=26*PS,g=ctx.createRadialGradient(PX,PY,0,PX,PY,rr);g.addColorStop(0,rgb(sc,1,.30*sky.ng));g.addColorStop(1,rgb(sc,1,0));ctx.fillStyle=g;ctx.fillRect(PX-rr,PY-rr,rr*2,rr*2)}
     pj(dx,y0+34,dz);if(ja)deskTag=[PX,PY-4];lbl.push([PX,PY-6,KISA[kk][j3],on,st])
@@ -237,21 +323,29 @@ function drawCut(b,gi,kk,y0){
 }
 var cutLabels=[];
 /* ---------- yolculuk ---------- */
-var J=[]; /* her adım: yol noktaları (dünya), kat, masa */
+var J=[]; /* geçerli senaryonun adımları: yol noktaları (dünya), kat, masa */
+var STN={KABUL:[0,0],OKUMA:[0,1],KARS:[0,2],KAYIT:[0,3],KONTROL:[1,0],HAT:[2,1],RISK:[3,2],DEN0:[4,0],DEN1:[4,1],DEN2:[4,2]};
+function spos(n){var s=STN[n],p=dpos(s[0],s[1],s[0]===4?AB:MB,ly0(s[0]));return [p[0],p[1]+40,p[2]]}
+function FDp(){return [FB.x0-2,ly0(0)+22,DOORZ]}
+function FWp(){return [FB.x0-1,ly0(1)+LH*.5,DOORZ]}
+function route(f,t){
+  var a,b;
+  if(f==='FIRMA'){a=FDp();b=spos(t);return [a,[150,Math.max(b[1],a[1])+16,DOORZ],[96,b[1]+14,DOORZ],b]}
+  a=spos(f);
+  if(t==='FIRMA'){b=FWp();var yt=Math.max(a[1],b[1])+26;return [a,[a[0],yt,a[2]],[110,yt,DOORZ],b]}
+  b=spos(t);if(f===t)return [a,a];
+  if(Math.abs(a[1]-b[1])<5)return [a,b];
+  return [a,[a[0],b[1]+10,a[2]],b];
+}
 function jbuild(){
-  var y1=ly0(0),y2=ly0(1),y3=ly0(2),y4=ly0(3);
-  function up(p,y){return [p[0],y+40,p[2]]}
-  var tr=[0,34,-186],kp=[0,y1+58,-132],dr=[0,y1+44,-96];
-  var d00=up(dpos(0,0,MB,y1),y1),d01=up(dpos(0,1,MB,y1),y1),d02=up(dpos(0,2,MB,y1),y1);
-  var k20=up(dpos(1,0,MB,y2),y2),k21=up(dpos(1,1,MB,y2),y2),h1=up(dpos(2,1,MB,y3),y3),g2=up(dpos(3,2,MB,y4),y4),star=[45,TOP+70,0];
-  function rise(a,y){return [a[0],y,a[2]]}
-  J=[{pts:[tr,kp,dr,d00],sel:0,desk:0,mv:2.6,truck:1},
-     {pts:[d00,d01],sel:0,desk:1,mv:1.8},
-     {pts:[d01,d02],sel:0,desk:2,mv:1.8,amb:1,cmp:1},
-     {pts:[d02,rise(d02,y2+50),k20],sel:1,desk:0,mv:2.2,amb:1},
-     {pts:[k20,k21,rise(k21,y3+50),h1],sel:2,desk:1,mv:2.6,amb:1},
-     {pts:[h1,rise(h1,y4+50),g2],sel:3,desk:2,mv:2.2,amb:1},
-     {pts:[g2,rise(g2,TOP+40),[45,TOP+36,0]],sel:3,desk:-1,mv:2.8,amb:1,star:1}];
+  SCN.forEach(function(sc){
+    sc.J=sc.steps.map(function(s){
+      var pts=route(s.f,s.to),mv=Math.max(.9,Math.min(3.4,plen(pts)/110)),toF=s.to==='FIRMA',stn=toF?STN[s.f]:STN[s.to],st=s.st||'g';
+      s.m=(s.f===s.to?LB[s.to]:LB[s.f]+' → '+LB[s.to]);s.k=toF?'':LB[s.to];
+      return {pts:pts,sel:stn[0],desk:toF?-1:stn[1],mv:mv,st:st,tc:st==='y'?1:st==='r'?2:0,cmp:s.cmp,bd:s.bd,fm:s.fm,toF:toF};
+    });
+  });
+  J=SCN[0].J;
 }
 function plen(p){var l=0,i;for(i=1;i<p.length;i++)l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]);return l}
 function pathAt(p,t){
@@ -274,40 +368,33 @@ function paper(x,y,w,o){
   for(var i=0;i<4;i++){var ly=y0+h*(.4+i*.14);ctx.moveTo(x0+w*.16,ly);ctx.lineTo(x0+w*(i===3?.5:.84),ly)}
   ctx.stroke();ctx.restore();
 }
-function badge(x,y,text){
+function badge(x,y,text,k){
   ctx.font=FONTB;var w=ctx.measureText(text).width+14,h=22;
-  ctx.fillStyle='#F2C46B';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,11);else ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();
-  ctx.fillStyle='#1A1405';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y+.5);ctx.textAlign='left';
+  ctx.fillStyle=k==='r'?'#B3261E':k==='g'?'#4FE3B1':'#F2C46B';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,11);else ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();
+  ctx.fillStyle=k==='r'?'#FFFFFF':'#1A1405';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y+.5);ctx.textAlign='left';
 }
 var jtag=null,jpap=null;
 function drawJToken(it){
-  var js=J[journey],pw=Math.max(26,Math.min(38,15*SC*1.6)),amb=!!js.amb,fl=amb?'#FFF1D0':'#F4F8F5',ed=amb?'#F2C46B':'#4FE3B1';
+  var js=J[journey],pw=Math.max(26,Math.min(38,15*SC*1.6)),c=js.st,fl=c==='y'?'#FFF6D6':c==='r'?'#FFE6E2':'#F4F8F5',ed=c==='y'?'#F2C46B':c==='r'?'#E5645A':'#4FE3B1';
+  var fold=c==='y'?'#E7C37A':c==='r'?'#E8A59E':'#B9D8CC',ink=c==='y'?'rgba(110,70,0,.55)':c==='r'?'rgba(120,30,25,.55)':'rgba(1,60,70,.5)';
+  var al=js.toF&&jt>=1?(az?0:Math.max(0,1-jh/.6)):1;
   pj(it.x,it.y,it.z);var sx=PX,sy=PY;
-  pj(it.x,it.y-40,it.z);ctx.fillStyle='rgba(0,8,12,.25)';ctx.beginPath();ctx.ellipse(PX,PY,pw*.5,pw*.2,0,0,6.283);ctx.fill();
+  pj(it.x,it.y-40,it.z);ctx.fillStyle='rgba(0,8,12,'+(.25*al)+')';ctx.beginPath();ctx.ellipse(PX,PY,pw*.5,pw*.2,0,0,6.283);ctx.fill();
   if(js.cmp){/* üç kaynak yan yana: sipariş · irsaliye · sayım */
     var a=az?1:Math.min(1,Math.max(0,(jt-.5)*2.4));
-    paper(sx-pw*1.35,sy+3,pw*.9,{al:a,rot:-.12});
-    paper(sx+pw*1.35,sy+3,pw*.9,{al:a,rot:.12,fill:'#FFF1D0',edge:'#F2C46B',fold:'#E7C37A',ink:'rgba(110,70,0,.55)'});
+    paper(sx-pw*1.35,sy+3,pw*.9,{al:a*al,rot:-.12});
+    paper(sx+pw*1.35,sy+3,pw*.9,c==='y'?{al:a*al,rot:.12,fill:fl,edge:ed,fold:fold,ink:ink}:c==='r'?{al:a*al,rot:.12,fill:fl,edge:ed,fold:fold,ink:ink}:{al:a*al,rot:.12});
   }
-  paper(sx,sy,pw,{fill:fl,edge:ed,fold:amb?'#E7C37A':'#B9D8CC',ink:amb?'rgba(110,70,0,.55)':'rgba(1,60,70,.5)'});
-  if(js.amb&&!js.star)badge(sx+pw*.62,sy-pw*.78,'−2');
+  if(al>.02)paper(sx,sy,pw,{al:al,fill:fl,edge:ed,fold:fold,ink:ink});
+  if(js.bd&&al>.5)badge(sx+pw*.62,sy-pw*.78,js.bd,js.bd==='Eşit'?'g':js.st);
   jtag=[sx,sy];jpap=[sx,sy,pw];
-}
-function truck(){
-  /* kapıdaki tır: yalnız ilk adımda */
-  if(journey!==0)return;var y=2;
-  function bx(x0,y0,x1,y1,z0,z1,c){box(x0,y0,z0,x1,y1,z1,c,{edge:'rgba(156,247,218,.45)'})}
-  bx(-11,y,11,y+30,-176,-118,[48,104,112]);
-  bx(-10,y,10,y+22,-200,-178,[40,150,128]);
-  bx(-9,y+14,9,y+21,-201,-199,[170,230,220]);
-  [[-12,-186],[12,-186],[-12,-130],[12,-130]].forEach(function(w){bx(w[0]-1.5,y,w[0]+1.5,y+9,w[1]-6,w[1]+6,[10,24,28])});
 }
 var trailAmb=[];
 function drawTrail(){
   var n=trail.length/3|0;if(n<2||journey<0)return;
   ctx.lineCap='round';ctx.lineWidth=Math.max(2,2.2*SC);
   for(var i=1;i<n;i++){var a=i/n;pj(trail[i*3-3],trail[i*3-2],trail[i*3-1]);var x0=PX,y0=PY;pj(trail[i*3],trail[i*3+1],trail[i*3+2]);
-    ctx.strokeStyle=(trailAmb[i]?'rgba(242,196,107,':'rgba(112,255,208,')+(.12+a*a*.6)+')';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(PX,PY);ctx.stroke()}
+    var tc=trailAmb[i];ctx.strokeStyle=(tc===1?'rgba(242,196,107,':tc===2?'rgba(229,100,90,':'rgba(112,255,208,')+(.12+a*a*.6)+')';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(PX,PY);ctx.stroke()}
 }
 function trailPush(q,amb){var n=trail.length;if(n>=3&&Math.hypot(q[0]-trail[n-3],q[1]-trail[n-2],q[2]-trail[n-1])<5)return;trail.push(q[0],q[1],q[2]);trailAmb[trail.length/3-1]=amb;if(trail.length>900){trail.splice(0,3);trailAmb.shift()}}
 /* ---------- arka plan ---------- */
@@ -360,8 +447,8 @@ function plate(){
   for(i=-300;i<=400;i+=40){pj(i,0,-320);ctx.moveTo(PX,PY);pj(i,0,320);ctx.lineTo(PX,PY)}
   for(i=-320;i<=320;i+=40){pj(-260,0,i);ctx.moveTo(PX,PY);pj(420,0,i);ctx.lineTo(PX,PY)}
   ctx.stroke();
-  /* giriş yolu */
-  poly(quadW([-16,.2,-92],[-16,.2,-330],[16,.2,-330],[16,.2,-92]),'rgba(156,247,218,.07)',null);
+  /* firma ile bina arasındaki yol */
+  poly(quadW([MB.x1,.2,DOORZ-7],[MB.x1,.2,DOORZ+7],[FB.x0,.2,DOORZ+7],[FB.x0,.2,DOORZ-7]),'rgba(156,247,218,.10)',null);
   shadows();
   ctx.restore();
 }
@@ -379,22 +466,19 @@ function shadowOf(b,h){
 function shadows(){
   var ht=0,i;for(i=0;i<4;i++)ht=Math.max(ht,vis[i]>.5?ly0(i)+LP:0);
   if(ht>0)shadowOf(MB,ht*Math.max(.3,vis[0]>.5?1:.3));
-  var tt=0;for(i=0;i<3;i++)tt=Math.max(tt,vis[4+i]>.5?ly0(i)+LP:0);
-  if(tt>0)shadowOf(TB,tt);
+  if(vis[4]>.5)shadowOf(AB,TOP+LP);
+  var tt=0;for(i=0;i<2;i++)tt=Math.max(tt,vis[5+i]>.5?ly0(i)+LP:0);
+  if(tt>0)shadowOf(FB,tt);
 }
 function star(x,y,r,fill){
   ctx.beginPath();for(var i=0;i<10;i++){var a=-1.5708+i*.6283,rr=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath();ctx.fillStyle=fill;ctx.fill()
 }
 var starHit=null;
 function roof(){
-  var v=cut<0?vis[3]:0;if(v>.03){
-    ctx.globalAlpha=v;
-    var dy=(1-v)*16;
-    box(60,TOP+dy,-34,100,TOP+dy+9,10,[30,90,96],{al:v});
-    ctx.globalAlpha=1}
-  /* Karar sizde yıldızı */
-  var bob=az?0:Math.sin(TIME*1.6)*3;pj(45,TOP+70+bob,0);var sx=PX,sy=PY,r=Math.max(10,Math.min(19,11*PS*1.1));
-  var act=(sel===-2||(journey===3&&jt>.5));
+  /* kurucu yıldızı yalnız katlar görünümünde; yolculukta karar işareti firma penceresindedir */
+  if(journey>=0){starHit=null;return}
+  var bob=az?0:Math.sin(TIME*1.6)*3;pj(70,TOP+LP+56+bob,-40);var sx=PX,sy=PY,r=Math.max(10,Math.min(19,11*PS*1.1));
+  var act=sel===-2;
   var g=ctx.createRadialGradient(sx,sy,0,sx,sy,r*(act?3.6:2.6));g.addColorStop(0,'rgba(242,196,107,'+(act?.5:.28)+')');g.addColorStop(1,'rgba(242,196,107,0)');ctx.fillStyle=g;ctx.fillRect(sx-r*4,sy-r*4,r*8,r*8);
   star(sx,sy,r*(act?1.18:1),'#F2C46B');
   starHit=[sx,sy,Math.max(24,r*1.6)];
@@ -424,37 +508,40 @@ function place(text,ax,ay,col,gap){
   placed.push([best[0],best[1],w,h]);lastPills.push([best[0],best[1],w,h,text]);
   drawPill(text,best[0],best[1],w,h,col,1);return best;
 }
+/* bina tabelaları (FİRMA, DENETİM): yapının yazısıdır, etiket sayılmaz; etiketler tabelalardan kaçınır */
+function sign(b,txt,top,id,on){
+  pj((b.x0+b.x1)/2,top+4,(b.z0+b.z1)/2);ctx.font=FONTB;var w=Math.ceil(ctx.measureText(txt).width)+14,h=22,x=PX-w/2,y=PY-h-6;
+  x=Math.max(4,Math.min(W-w-4,x));y=Math.max(4,y);
+  ctx.fillStyle='rgba(1,23,31,.88)';ctx.strokeStyle=on?'#4FE3B1':'rgba(112,228,192,.6)';ctx.lineWidth=1;
+  ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,6);else ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#F4F8F5';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(txt,x+7,y+h/2+.5);
+  placed.push([x,y,w,h]);hits.push([id,[x,y,x+w,y,x+w,y+h,x,y+h]]);
+}
+function signs(){
+  if(vis[5]>.5&&vis[6]>.5)sign(FB,'FİRMA',ly0(1)+LP,5,sel===5);
+  if(vis[4]>.5&&cut!==4)sign(AB,'DENETİM',TOP+LP,4,sel===4);
+}
 var rect=[];
 function labels(){
   placed=obst.slice();lastPills=[];
+  signs();
   if(journey>=0&&J[journey]){
-    var js=J[journey],A=ADIM[journey],col=js.amb?'#F2C46B':'#4FE3B1';
+    var js=J[journey],A=ADIM[journey],col=js.st==='y'?'#F2C46B':js.st==='r'?'#E5645A':'#4FE3B1';
     if(jpap)placed.push([jpap[0]-jpap[2]*(js.cmp?1.9:.7),jpap[1]-jpap[2]*1.1,jpap[2]*(js.cmp?3.8:1.4),jpap[2]*1.7]);
     if(jtag)place(A.x,jtag[0],jtag[1]-jpap[2]*.75,col,8);
-    if(js.desk>=0&&deskTag&&!js.star)place(A.k,deskTag[0],deskTag[1],'rgba(112,228,192,.6)',6);
-    if(js.star&&(jt>=1||az)&&(jh>.5||az)){var tp=towerTop();if(tp)place('Bağımsız Denetim · sonradan örneklem',tp[0],tp[1],'#4FE3B1',10)}
+    if(js.desk>=0&&deskTag)place(A.k,deskTag[0],deskTag[1],'rgba(112,228,192,.6)',6);
     return;
   }
   var overview=cut<0&&journey<0;
   if(cut<0){
     var names=['Kat 1','Kat 2','Kat 3','Kat 4'],i;
-    for(i=0;i<5;i++){var y=i===4?ly0(1)+30:ly0(i)+30,xx=i===4?TB.x1:MB.x0;pj(i===4?TB.x1+6:MB.x0-6,y,0);
-      var lx=i===4?Math.min(W-6,PX+10):Math.max(6,PX-10);
-      var r=pill(i===4?'Denetim':names[i],lx,PY,sel===i?'#4FE3B1':'rgba(112,228,192,.4)',overview?1:.0,i===4?'l':'r');
+    for(i=0;i<4;i++){pj(MB.x0-6,ly0(i)+30,0);
+      var lx=Math.max(6,PX-10);
+      var r=pill(names[i],lx,PY,sel===i?'#4FE3B1':'rgba(112,228,192,.4)',overview?1:.0,'r');
       if(overview)hits.push([i,[r[0],r[1],r[0]+r[2],r[1],r[0]+r[2],r[1]+r[3],r[0],r[1]+r[3]]])}
   }else{
-    cutLabels.slice().sort(function(a,b){return (b[3]?1:0)-(a[3]?1:0)}).forEach(function(l){pill(l[2],l[0],l[1],l[3]?'#F2C46B':(l[4]==='k'?'#F2C46B':'rgba(112,228,192,.5)'),1,'c',true)});
+    cutLabels.slice().sort(function(a,b){return (b[3]?1:0)-(a[3]?1:0)}).forEach(function(l){pill(l[2],l[0],l[1],l[3]?'#F2C46B':(l[4]==='k'||l[4]==='b'?'#F2C46B':'rgba(112,228,192,.5)'),1,'c',true)});
   }
-}
-function towerTop(){pj((TB.x0+TB.x1)/2,ly0(2)+LP,0);return [PX,PY]}
-/* Bağımsız Denetim kulesi: yolculuk sonunda kısa örneklem ışığı (dosyaya dokunmaz) */
-function towerPulse(){
-  var js=J[journey];if(!js||!js.star||!(jt>=1||az))return;
-  var a=az?1:Math.min(1,jh/.6);if(a<=0)return;
-  var cx=(TB.x0+TB.x1)/2,ph=az?.4:(jh*.7)%1,i;
-  for(i=0;i<2;i++){var q=(ph+i*.5)%1,y=ly0(0)+q*(ly0(2)+LP-ly0(0));
-    var p=quadW([TB.x0-6,y,TB.z0-6],[TB.x0-6,y,TB.z1+6],[TB.x1+6,y,TB.z1+6],[TB.x1+6,y,TB.z0-6]);
-    poly(p,'rgba(79,227,177,'+(.16*a*(1-Math.abs(q-.5)))+')','rgba(112,255,208,'+(.7*a*(1-Math.abs(q-.5)))+')')}
 }
 /* ---------- ana çizim ---------- */
 function draw(){
@@ -462,36 +549,32 @@ function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
   backdrop();
   plate();
-  /* sıra: kameraya uzak olan kule önce */
+  /* sıra: kameraya uzak olan firma önce */
   var camOnMain=camP[0]<140;
-  function mainB(){drawBuilding(MB,0,0,4)}
-  function towerB(){drawBuilding(TB,4,4,3)}
-  var gm=vis[0]<1||sel>=0&&sel<4?1:1;
-  if(camOnMain){towerGhost(towerB);mainB()}else{mainB();towerGhost(towerB)}
+  function mainB(){drawBuilding(MB,0,0,4,Y0);drawBuilding(AB,4,4,1,TOP)}
+  if(camOnMain){drawFirm();mainB()}else{mainB();drawFirm()}
   ctx.globalAlpha=1;
-  jtag=jpap=null;truck();
+  jtag=jpap=null;
   roof();
+  firmMark();
   drawTrail();
-  if(journey>=0){var jp=jpos();drawJToken({x:jp[0],y:jp[1],z:jp[2]});towerPulse()}
+  if(journey>=0){var jp=jpos();drawJToken({x:jp[0],y:jp[1],z:jp[2]})}
   labels();
 }
-function towerGhost(fn){fn()}
 /* ---------- kamera hedefleri ---------- */
 function floorZoom(b){var k=Math.min(W/560,H/430),w=b.x1-b.x0;return Math.max(1.2,Math.min(2.9,Math.min(.7*W/(w*k),.62*H/(190*k))))}
-/* yolculukta bütün bina (kule ve yıldız dahil) kadrajda kalır; kamera etkin kata hafifçe kayar */
+/* yolculukta firma ve ana bina birlikte kadrajda kalır; kamera etkin kata hafifçe kayar */
 function fitJourney(o,js){
-  var ex=js.truck?[0,0,-204]:null,pts=[],xs=[MB.x0-6,MB.x1+6],zs=[MB.z0-6,MB.z1+6],i,j,k;
-  for(i=0;i<2;i++)for(j=0;j<2;j++){pts.push([xs[i],0,zs[j]],[xs[i],TOP+10,zs[j]],[i?TB.x1+6:TB.x0-6,0,j?TB.z1:TB.z0],[i?TB.x1+6:TB.x0-6,ly0(2)+LP,j?TB.z1:TB.z0])}
-  pts.push([45,TOP+70+22,0]);if(ex)pts.push(ex);
-  var fy=js.star?TOP+30:ly0(js.sel)+30,cx=70,cy=lerp(165,fy,.3);
-  o.tx=lerp(cx,0,.18);o.ty=cy;o.pitch=.58;
-  var yw=goal.yaw,c=Math.cos(yw),s2=Math.sin(yw),cP=Math.cos(o.pitch),sP=Math.sin(o.pitch),kk=Math.min(W/560,H/430),mTop=H<420?40:46,mBot=H<420?24:30,z=1,n;
+  var pts=[],xs=[MB.x0-6,MB.x1+6],zs=[MB.z0-6,MB.z1+6],fx=[FB.x0-6,FB.x1+6],fz=[FB.z0-6,FB.z1+6],i,j;
+  for(i=0;i<2;i++)for(j=0;j<2;j++){pts.push([xs[i],0,zs[j]],[xs[i],Math.min(TOP+LP+34,ly0(js.sel)+LP*2+8),zs[j]],[fx[i],0,fz[j]],[fx[i],ly0(1)+LP+34,fz[j]])}
+  var fy=ly0(js.sel)+30,cx=80,cy=lerp(175,fy,.3);
+  o.tx=lerp(cx,0,.1);o.ty=cy;o.pitch=.58;
+  var yw=goal.yaw,c=Math.cos(yw),s2=Math.sin(yw),cP=Math.cos(o.pitch),sP=Math.sin(o.pitch),kk=Math.min(W/560,H/430),mTop=H<420?36:40,mBot=H<420?22:26,z=1,n;
   for(n=0;n<3;n++){
     var mx=1,up=1,dn=1;
     pts.forEach(function(p){var dx=p[0]-o.tx,y1=p[1]-o.ty,xr=c*dx+s2*p[2],zr=-s2*dx+c*p[2],u=y1*cP+zr*sP,zc=zr*cP-y1*sP,sc=FD/(FD+zc)*kk;
       mx=Math.max(mx,Math.abs(xr*sc));if(u>0)up=Math.max(up,u*sc);else dn=Math.max(dn,-u*sc)});
-    z=Math.max(.55,Math.min(2.4,Math.min((W/2-14)/mx,(H*.52-mTop)/up,(H*.48-mBot)/dn)));
-    /* üst ve alt boşluğu dengele: hedefi kaydır */
+    z=Math.max(.5,Math.min(2.4,Math.min((W/2-14)/mx,(H*.52-mTop)/up,(H*.48-mBot)/dn)));
     var st=(H*.52-mTop)-up*z,sb=(H*.48-mBot)-dn*z;o.ty-=(st-sb)/2/(cP*kk*z);
   }
   o.zoom=z;
@@ -499,17 +582,17 @@ function fitJourney(o,js){
 function setGoal(){
   var o=goal;
   if(sel>=0&&sel<4){o.tx=0;o.ty=ly0(sel)+26;o.zoom=floorZoom(MB);o.pitch=.62}
-  else if(sel===4){o.tx=210;o.ty=ly0(1)+26;o.zoom=floorZoom(TB);o.pitch=.6}
-  else if(sel===-2){o.tx=40;o.ty=190;o.zoom=.95;o.pitch=.42}
-  else{o.tx=70;o.ty=128;o.zoom=.8;o.pitch=.42}
+  else if(sel===4){o.tx=70;o.ty=TOP+30;o.zoom=floorZoom(AB);o.pitch=.62}
+  else if(sel===5){o.tx=235;o.ty=62;o.zoom=1.5;o.pitch=.5}
+  else if(sel===-2){o.tx=70;o.ty=215;o.zoom=.8;o.pitch=.42}
+  else{o.tx=75;o.ty=168;o.zoom=.72;o.pitch=.42}
   if(journey>=0&&J[journey])fitJourney(o,J[journey]);
   if(az){cam.tx=o.tx;cam.ty=o.ty;cam.zoom=o.zoom;cam.pitch=o.pitch}
-  var vg=[1,1,1,1,1,1,1];
+  var vg=[1,1,1,1,1,1,1],i;
   var cs2=sel;if(journey>=0&&J[journey])cs2=J[journey].sel;
-  if(cs2>=0&&cs2<4){var gh=journey>=0?.2:0;for(var i=0;i<4;i++)vg[i]=i<=cs2?1:gh;vg[4]=vg[5]=vg[6]=journey>=0&&J[journey]&&J[journey].star?.7:.3}
-  else if(cs2===4){vg[5]=1;vg[4]=1;vg[6]=0;for(i=0;i<4;i++)vg[i]=.2}
+  if(cs2>=0&&cs2<=4){var gh=journey>=0?.2:0;for(i=0;i<5;i++)vg[i]=i<=cs2?1:gh}
   visG=vg;
-  cut=cs2>=0&&cs2<4?cs2:cs2===4?5:-1;sec.classList.toggle('ic',cut>=0);
+  cut=cs2>=0&&cs2<=4?cs2:-1;sec.classList.toggle('ic',cut>=0);
   if(az){for(i=0;i<7;i++)vis[i]=vg[i]}
 }
 /* ---------- panel ---------- */
@@ -517,20 +600,22 @@ var modeTabs=[];
 function setMode(m){
   modeTabs.forEach(function(b,i){b.setAttribute('aria-pressed',i===m)});
   $('bn-kat').hidden=m!==0;$('bn-yol').hidden=m!==1;sec.classList.toggle('yol',m===1);obstacles();
-  if(m===1){stopJ(true);sel=-1;selDesk=-1;fixH();jstep(0,true);oynat(0)}else{stopJ(true);journey=-1;jt=0;jtag=null;if(sel<0)pickClear()}
+  if(m===1){stopJ(true);sel=-1;selDesk=-1;useScn(0);fixH();jstep(0,true);oynat(0,0)}else{stopJ(true);journey=-1;jt=0;jtag=null;if(sel<0)pickClear()}
 }
-function pickClear(){$('bn-ft').textContent='Bir kat seçin';$('bn-fd').textContent='Binadaki bir kata ya da yukarıdaki düğmelerden birine dokunun. O kattaki masalar burada açılır.';plan.hidden=true;dk.hidden=true;setGoal();redraw()}
+function pickClear(){$('bn-ft').textContent='Bir kat seçin';$('bn-fd').textContent='Bir kata, Denetim bölümüne ya da firmaya dokunun. Masalar burada açılır.';plan.hidden=true;dk.hidden=true;setGoal();redraw()}
 var tabB=[];
 [3,2,1,0,4].forEach(function(i){
   var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
-  b.textContent=i===4?'Denetim':'Kat '+(i+1);b.onclick=function(){if(sel===i&&false)return;pick(i)};tabs.appendChild(b);tabB[i]=b;
+  b.textContent=i===4?'Denetim':'Kat '+(i+1);b.onclick=function(){pick(i)};tabs.appendChild(b);tabB[i]=b;
 });
 function marks(){tabB.forEach(function(b,i){b.setAttribute('aria-pressed',i===sel)});$('bn-star').setAttribute('aria-pressed',sel===-2)}
 function pick(i){
   if(journey>=0){stopJ(true);journey=-1;jtag=null;modeTabs[0].onclick()}
   sel=i;selDesk=-1;marks();setGoal();redraw();lastInput=TIME;var k=K[i];
-  $('bn-ft').textContent=(i===4?'':'Kat '+(i+1)+' · ')+k.ad;$('bn-fd').textContent=k.ne;
-  plan.hidden=false;plan.innerHTML='';dk.hidden=true;
+  $('bn-ft').textContent=(i<4?'Kat '+(i+1)+' · ':'')+k.ad;$('bn-fd').textContent=k.ne;
+  plan.innerHTML='';
+  if(k.firm){plan.hidden=true;dk.hidden=false;dk.className='bn-desk';dk.innerHTML='<b></b><span></span>';dk.firstChild.textContent='Müşteri firma';dk.lastChild.textContent='Belgeler buradan gelir, karar burada verilir. Dosya hazırlanınca öneriyle birlikte buraya döner.';return}
+  plan.hidden=false;dk.hidden=true;
   k.m.forEach(function(m,j){
     var b=document.createElement('button');b.type='button';b.className=S[m[1]][0];b.setAttribute('aria-pressed','false');
     b.innerHTML='<b></b><small><i class="bn-dot '+S[m[1]][0]+'"></i>'+S[m[1]][1]+'</small>';b.firstChild.textContent=m[0];
@@ -546,38 +631,59 @@ function desk(j){
 function starPick(){
   if(journey>=0){stopJ(true);journey=-1;jtag=null;modeTabs[0].onclick()}
   sel=-2;selDesk=-1;marks();setGoal();redraw();plan.hidden=true;
-  $('bn-ft').textContent='Karar sizde';$('bn-fd').textContent='Bütün katların ve Bağımsız Denetim kulesinin üstünde kurucular, yani insan vardır.';
+  $('bn-ft').textContent='Karar sizde';$('bn-fd').textContent='Bütün katların ve Denetim bölümünün üstünde kurucular, yani insan vardır.';
   dk.hidden=false;dk.className='bn-desk k';dk.innerHTML='<b>Karar sizde</b><span>Dijital ofis hazırlığı yapar ve size sunar; para, imza ve dışarıya gönderim kararı her zaman insandadır.</span>';
 }
 $('bn-star').onclick=starPick;
-/* yolculuk paneli */
-var yl=$('bn-adim'),jbtn=[],jtimer=0,jplay=false,ST=[4600,4600,5200,4600,4600,4800,6800];
-ADIM.forEach(function(a,i){
-  var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
-  b.innerHTML='<b></b><small></small><span></span><em></em>';
-  b.children[0].textContent=(i+1)+'. '+a.t;b.children[1].textContent=a.m;b.children[2].textContent=a.d;b.children[3].textContent='Çıktı: '+a.c;
-  b.onclick=function(){if(az){jstep(i,false)}else oynat(i)};li.appendChild(b);yl.appendChild(li);jbtn.push(b);
+/* senaryo paneli: başlık, senaryo çipleri, adım çipleri, etkin adım kartı */
+var yl=$('bn-adim'),ak=$('bn-ak'),scnc=$('bn-scnc'),jbtn=[],scb=[],jtimer=0,jplay=false,jcur=0,jsc=0,jdue=0,jrem=0,jhold=false,SCI=0;
+var TON={g:'yolunda',y:'bekliyor',r:'sorun var'};
+SCN.forEach(function(sc,i){
+  var b=document.createElement('button');b.type='button';b.textContent=sc.kis;b.setAttribute('aria-pressed','false');b.dataset.t=sc.ton;
+  b.setAttribute('aria-label','Senaryo '+(i+1)+': '+sc.ad);b.onclick=function(){scnPick(i)};scnc.appendChild(b);scb.push(b);
 });
-/* panel yüksekliği adımdan adıma değişmesin: en uzun açık adıma göre sabitle */
-function fixH(){
-  if($('bn-yol').hidden)return;var cur=-1,mx=0;jbtn.forEach(function(b,x){if(b.getAttribute('aria-pressed')==='true')cur=x});
-  yl.style.minHeight='';
-  jbtn.forEach(function(b,x){jbtn.forEach(function(c,y){c.setAttribute('aria-pressed',y===x)});mx=Math.max(mx,yl.offsetHeight)});
-  jbtn.forEach(function(c,y){c.setAttribute('aria-pressed',y===cur)});yl.style.minHeight=mx+'px';
+function useScn(s){
+  SCI=s;ADIM=SCN[s].steps;J=SCN[s].J;
+  $('bn-scnt').textContent='Senaryo '+(s+1)+'/'+SCN.length+' · '+SCN[s].ad;
+  scb.forEach(function(b,i){b.setAttribute('aria-pressed',i===s)});
+  yl.innerHTML='';jbtn=[];yl.style.gridTemplateColumns='repeat('+ADIM.length+',1fr)';
+  ADIM.forEach(function(a,i){
+    var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.dataset.st=J[i].st;
+    b.textContent=String(i+1);b.setAttribute('aria-label',(i+1)+'. adım: '+a.t);
+    b.onclick=function(){if(az){jstep(i,false)}else oynat(SCI,i)};li.appendChild(b);yl.appendChild(li);jbtn.push(b);
+  });
 }
-function stopJ(keep){jplay=false;clearTimeout(jtimer);var p=$('bn-oynat');if(p)p.textContent=az?'Sonraki adım':'Baştan izle'}
+function fillAk(a,i){
+  ak.className='bn-ak '+(J[i]?J[i].st:'g');ak.innerHTML='<b></b><small></small><span></span><em></em>';
+  ak.children[0].textContent=(i+1)+'. '+a.t;ak.children[1].textContent=a.m;ak.children[2].textContent=a.d;ak.children[3].textContent='Çıktı: '+a.c;
+}
+/* kart yüksekliği adımdan adıma değişmesin: bütün senaryoların en uzun adımına göre sabitle */
+function fixH(){
+  if($('bn-yol').hidden)return;var mx=0,cj=J,ci=journey;ak.style.minHeight='';
+  SCN.forEach(function(sc){J=sc.J;sc.steps.forEach(function(a,i){fillAk(a,i);mx=Math.max(mx,ak.offsetHeight)})});
+  J=cj;ak.style.minHeight=mx+'px';if(ci>=0&&ADIM[ci])fillAk(ADIM[ci],ci);
+}
+function stopJ(keep){jplay=false;jhold=false;clearTimeout(jtimer);var p=$('bn-oynat');if(p)p.textContent='Sonraki adım'}
 function jstep(i,silent){
   if(i===0){trail=[];trailAmb=[]}journey=i;jt=az?1:0;jh=az?1:0;sel=-1;selDesk=-1;marks();
   jbtn.forEach(function(b,x){b.setAttribute('aria-pressed',x===i);b.dataset.bitti=x<i?'1':''});
+  fillAk(ADIM[i],i);
   if(az){/* hareket yok: önceki adımların izi ve bu adımın yolu doğrudan çizilir */
-    var q,k,t;for(var s0=0;s0<=i;s0++)for(k=0;k<=24;k++){t=k/24;q=pathAt(J[s0].pts,t);trailPush(q,J[s0].amb)}}
+    var q,k,t;for(var s0=0;s0<=i;s0++)for(k=0;k<=24;k++){t=k/24;q=pathAt(J[s0].pts,t);trailPush(q,J[s0].tc)}}
   setGoal();redraw();lastInput=TIME
 }
-/* 12.12 başkan: düğme yok, yolculuk hep kendiliğinden döner (son adımdan sonra kısa ara, baştan). Azaltılmış harekette elle "Sonraki adım". */
-function oynat(bas){if(az)return;clearTimeout(jtimer);jplay=true;
-  (function go(i){if(!jplay)return;jstep(i,false);jtimer=setTimeout(function(){go(i<ADIM.length-1?i+1:0)},ST[i]+(i===ADIM.length-1?1600:0))})(bas||0)}
+/* 12.12 başkan: düğme yok; senaryolar sırayla kendiliğinden döner. Azaltılmış harekette elle "Sonraki adım". */
+function stepMs(s,i){var n=SCN[s].steps.length;return Math.round(SCN[s].J[i].mv*1000)+2300+(i===n-1?1500:0)}
+function jsched(ms){clearTimeout(jtimer);jdue=Date.now()+ms;jtimer=setTimeout(jnext,ms)}
+function jnext(){if(!jplay)return;var i=jcur+1,s=jsc;if(i>=SCN[s].steps.length){i=0;s=(s+1)%SCN.length}go(s,i)}
+function go(s,i){jsc=s;jcur=i;if(SCI!==s)useScn(s);jstep(i,false);jsched(stepMs(s,i))}
+function oynat(s,i){if(az)return;jplay=true;jhold=false;go(s||0,i||0)}
+/* bölüm görünmezken zamanlayıcı da durur, görününce kaldığı yerden sürer */
+function jpause(){if(!jplay||jhold)return;jhold=true;clearTimeout(jtimer);jrem=Math.max(300,jdue-Date.now())}
+function jresume(){if(!jplay||!jhold)return;jhold=false;jsched(jrem)}
+function scnPick(s){useScn(s);fixH();if(az)jstep(0,false);else oynat(s,0)}
 $('bn-oynat').hidden=!az;
-$('bn-oynat').onclick=function(){jstep((journey+1)%ADIM.length,false)};
+$('bn-oynat').onclick=function(){var i=journey+1;if(i>=ADIM.length){useScn((SCI+1)%SCN.length);i=0}jstep(i,false)};
 ['Katlar','Dosyanın yolculuğu'].forEach(function(t,i){
   var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',i===0);
   b.onclick=function(){setMode(i)};$('bn-mod').appendChild(b);modeTabs.push(b);
@@ -585,14 +691,17 @@ $('bn-oynat').onclick=function(){jstep((journey+1)%ADIM.length,false)};
 modeTabs[0].onclick=function(){modeTabs.forEach(function(b,i){b.setAttribute('aria-pressed',i===0)});$('bn-kat').hidden=false;$('bn-yol').hidden=true;sec.classList.remove('yol');obstacles();journey=-1;jt=0;jtag=null;stopJ(true);if(sel<0)pickClear();else{setGoal();redraw()}};
 /* ekran okuyucu: düz liste */
 (function(){var ul=$('bn-sr');if(!ul)return;
-  K.forEach(function(k,i){var li=document.createElement('li');li.textContent=(k.tower?'Bağımsız Denetim kulesi':'Kat '+(i+1))+' · '+k.ad+': '+k.m.map(function(m){return m[0]+' ('+S[m[1]][1].toLowerCase()+')'}).join(', ')+'.';ul.appendChild(li)});
-  [['Dosya yolculuğu, yedi adım: teslim gelir; belge okunur; sipariş, irsaliye ve sayım karşılaştırılır (2 koli fark); ayrı gözle kontrol edilir; ekip lideri ve kalite kapısından geçer; öneri hazırlanır; karar sizde kalır. Bağımsız Denetim sonradan örneklem kontrolü yapar. Rakamlar temsilidir.'],['Gece yalnızca çalışan masaların ışığı yanar. Gösterim temsilidir.']].forEach(function(t){var li=document.createElement('li');li.textContent=t[0];ul.appendChild(li)})})();
+  K.forEach(function(k,i){var li=document.createElement('li');li.textContent=(i<4?'Kat '+(i+1):i===4?'Bağımsız Denetim bölümü, ana binanın çatı katında':'Müşteri firma binası, yan bina')+' · '+k.ad+(k.m.length?': '+k.m.map(function(m){return m[0]+' ('+S[m[1]][1].toLowerCase()+')'}).join(', '):': '+k.ne)+'.';ul.appendChild(li)});
+  var t1='Dosya yolculuğu, beş senaryo; her biri firmadan başlar ve firmaya döner: '+SCN.map(function(s,i){return (i+1)+') '+s.ad}).join('; ')+'. Temiz teslimde karar gerekmez; eksik koli, eksik belge ve okunamayan belgede firmaya tek ve net istek ya da karar gider; Bağımsız Denetim sonradan örnekleyerek kontrol eder. Rakamlar temsilidir.';
+  [t1,'Pencere ışıkları Türkiye saatine göre yanar: firma hafta içi 08.30–18.30 arası, ofiste gece yalnız çalışan masalar. Gösterim temsilidir.'].forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)})})();
 /* ---------- döngü ---------- */
 var running=false,visible=false,raf=0,last=0,acc=0,pend=false;
 function redraw(){if(az){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;timeUpdate();draw()})}}}
+var TR={h:12,dow:2};
 function timeUpdate(){
-  var d=new Date(),h=d.getHours()+d.getMinutes()/60;
-  hr=h;skyAt(hr);
+  /* Türkiye saati (UTC+3, yaz saati yok); ziyaretçinin saat diliminden bağımsız */
+  var d=new Date(Date.now()+10800000);
+  TR.h=d.getUTCHours()+d.getUTCMinutes()/60;TR.dow=d.getUTCDay();hr=TR.h;skyAt(hr);
 }
 function frame(now){
   raf=0;if(!visible||document.hidden){running=false;return}
@@ -601,7 +710,7 @@ function frame(now){
   var a=1-Math.exp(-dt*(drag?16:5.2)),i;
   for(i in goal)cam[i]+=(goal[i]-cam[i])*a;
   for(i=0;i<7;i++)vis[i]+=(visG[i]-vis[i])*(1-Math.exp(-dt*6));par.sx+=(par.x-par.sx)*(1-Math.exp(-dt*4));par.sy+=(par.y-par.sy)*(1-Math.exp(-dt*4));
-  if(journey>=0&&jt<1){var q=jpos();trailPush(q,J[journey].amb)}
+  if(journey>=0&&jt<1){var q=jpos();trailPush(q,J[journey].tc)}
   if(journey>=0&&jt>=1)jh+=dt;
   if(!drag&&TIME-lastInput>3.5&&sel===-1&&journey<0)goal.yaw+=dt*.06;
   if(journey>=0&&jt<1)jt=Math.min(1,jt+dt/J[journey].mv);
@@ -655,13 +764,13 @@ stage.addEventListener('keydown',function(e){
 });
 /* ışık düğmesi */
 /* ---------- başlangıç ---------- */
-jbuild();timeUpdate();
+jbuild();timeUpdate();useScn(0);
 if(az){cam.yaw=goal.yaw=-.52}
 size();marks();setGoal();
 if(window.ResizeObserver)new ResizeObserver(function(){size()}).observe(stage);else addEventListener('resize',size);
 var otoOldu=false,elle=false;stage.addEventListener('pointerdown',function(){elle=true},{once:true});$('bn-mod').addEventListener('click',function(e){if(e.isTrusted)elle=true});function ilkOto(){if(otoOldu||elle||az)return;otoOldu=true;modeTabs[1].onclick()}
-if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sec.classList.toggle('dur',!visible);if(visible){run();ilkOto()}})},{threshold:.45}).observe(stage);else{visible=true;run()}
-document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sec.classList.toggle('dur',!visible);if(visible){run();ilkOto();if(!document.hidden)jresume()}else jpause()})},{threshold:.45}).observe(stage);else{visible=true;run()}
+document.addEventListener('visibilitychange',function(){if(document.hidden)jpause();else{if(visible)jresume();run()}});
 sec.classList.add('hazir');
-window.__bina={pills:function(){return lastPills},cost:function(){var t=performance.now();for(var i=0;i<60;i++)draw();return (performance.now()-t)/60},get fps(){return TIME},sel:function(i){pick(i)},j:function(i){modeTabs[1].onclick();jstep(i)},yaw:function(y){goal.yaw=y;cam.yaw=y;redraw()}};
+window.__bina={pills:function(){return lastPills},cost:function(){var t=performance.now();for(var i=0;i<60;i++)draw();return (performance.now()-t)/60},get fps(){return TIME},sel:function(i){pick(i)},j:function(sc,i){modeTabs[1].onclick();stopJ(true);useScn(sc);fixH();jstep(i||0)},yaw:function(y){goal.yaw=y;cam.yaw=y;redraw()},state:function(){return {scn:SCI,step:journey,play:jplay,hold:jhold,due:jdue-Date.now()}}};
 })();

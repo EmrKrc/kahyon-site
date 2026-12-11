@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="../kahyon-favicon.svg?v=5">
 <link rel="apple-touch-icon" href="../kahyon-k-180.png?v=5">
 <meta name="theme-color" content="#01171F">
-<link rel="stylesheet" href="vitrin.css?v=1212e">
+<link rel="stylesheet" href="vitrin.css?v=1212f">
 <script>document.documentElement.className='js';</script>
 <script>/* eski #çapa bağlantıları yeni sayfaya gider */
 (function(){var h=location.hash.slice(1),m={model:'cozumler.html#model',ornek:'cozumler.html#ornek',sektorler:'cozumler.html#sektorler',departmanlar:'departmanlar.html',ekip:'ekip.html',guven:'ekip.html#guven',baslangic:'ucretlendirme.html#baslangic',ucret:'ucretlendirme.html#ucret',ogrenci:'ogrenciler.html',ogrenciler:'ogrenciler.html',ucretlendirme:'ucretlendirme.html',cozumler:'cozumler.html',sorular:'sorular.html',sss:'sorular.html'};
@@ -148,19 +148,19 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
     <div class="binabas">
       <div class="ustyazi">DİJİTAL OFİS</div>
       <h2 id="bina-bas">Dijital ofisimizi gezin.</h2>
-      <p class="giris">Bir kata dokunun, içine girin; ya da bir dosyanın yolculuğunu izleyin. Bu masalar dijitaldir; son karar sizde kalır.</p>
+      <p class="giris">Bir kata dokunun ya da dosyaların firmanızdan binaya, binadan firmanıza yolculuğunu izleyin. Son karar sizde kalır.</p>
     </div>
     <div class="binaizg">
-      <div class="bn-stage" id="bn-stage" tabindex="0" role="group" aria-label="Dört katlı dijital ofis binası ve yanındaki Bağımsız Denetim kulesi. Katları sağdaki düğmelerle de seçebilirsiniz. Sol ve sağ ok tuşları binayı çevirir.">
+      <div class="bn-stage" id="bn-stage" tabindex="0" role="group" aria-label="Dört katlı dijital ofis binası, çatı katındaki Bağımsız Denetim bölümü ve yan binadaki müşteri firma. Katları yandaki düğmelerle de seçebilirsiniz. Sol ve sağ ok tuşları binayı çevirir.">
         <canvas class="bn-cv" id="bn-cv" aria-hidden="true"></canvas>
         <button class="bn-star" id="bn-star" type="button" aria-pressed="false"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F2C46B" d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z"/></svg>Karar sizde</button>
-        <div class="bn-legend" aria-label="Durum renkleri"><span><i class="bn-dot c"></i>Çalışıyor</span><span><i class="bn-dot"></i>Bekliyor</span><span><i class="bn-dot k"></i>Kararınız gerekiyor</span></div>
-        <div class="bn-hint">Çevirmek için sürükleyin · bir kata dokunun</div>
+        <div class="bn-legend" aria-label="Durum renkleri"><span><i class="bn-dot c"></i>Yolunda</span><span><i class="bn-dot"></i>Bekliyor</span><span><i class="bn-dot r"></i>Sorun var</span></div>
+        <div class="bn-hint">Çevirmek için sürükleyin · bir kata ya da firmaya dokunun</div>
         <ul class="bn-sr" id="bn-sr"></ul>
       </div>
-      <aside class="bn-panel" aria-live="polite">
+      <aside class="bn-panel">
         <div class="bn-mod" id="bn-mod" role="group" aria-label="Görünüm"></div>
-        <div id="bn-kat">
+        <div id="bn-kat" aria-live="polite">
           <div class="bn-tabs" id="bn-tabs" role="group" aria-label="Katlar"></div>
           <h3 id="bn-ft">Bir kat seçin</h3>
           <p id="bn-fd">Binadaki bir kata ya da yukarıdaki düğmelerden birine dokunun. O kattaki masalar burada açılır.</p>
@@ -168,12 +168,13 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
           <div class="bn-desk" id="bn-dk" hidden></div>
         </div>
         <div id="bn-yol" hidden>
-          <div class="bn-yolust"><h3>Bir dosyanın yolculuğu</h3><button class="bn-oynat" id="bn-oynat" type="button">Baştan izle</button></div>
-          <p class="bn-yolgiris">Örnek bir tedarikçi teslimi (mal kabul), binanın içinde baştan sona.</p>
-          <ol class="bn-adim" id="bn-adim"></ol>
+          <div class="bn-yolust"><h3 id="bn-scnt">Senaryo</h3><button class="bn-oynat" id="bn-oynat" type="button">Sonraki adım</button></div>
+          <div class="bn-scnc" id="bn-scnc" role="group" aria-label="Senaryolar"></div>
+          <ol class="bn-adim" id="bn-adim" aria-label="Adımlar"></ol>
+          <div class="bn-ak" id="bn-ak"></div>
         </div>
-        <noscript><p>Katlar: uzman masaları, kontrol ve ekip yönetim masaları, hat ve birim yönetim masaları, üst yönetim; yanında kuruculara bağlı Bağımsız Denetim. Dosyanızla ilgili son karar sizde; Kahyon’un kendi işleyişinde son söz kurucularımızdadır.</p></noscript>
-        <p class="bn-not">Temsili gösterim · canlı veri değildir · gece yalnız çalışan masaların ışığı yanar</p>
+        <noscript><p>Katlar: uzman masaları, kontrol ve ekip yönetim masaları, hat ve birim yönetim masaları, üst yönetim; çatı katında kuruculara bağlı Bağımsız Denetim bölümü; yan binada müşteri firma. Dosyanızla ilgili son karar sizde; Kahyon’un kendi işleyişinde son söz kurucularımızdadır.</p></noscript>
+        <p class="bn-not">Temsili gösterim · canlı veri değildir · ışıklar Türkiye saatine göre</p>
       </aside>
     </div>
   </div>
@@ -366,7 +367,7 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 
 <script src="vitrin.js?v=0613g" defer></script>
 <script src="anasayfa.js?v=0612v" defer></script>
-<script src="bina.js?v=1212e" defer></script>
+<script src="bina.js?v=1212f" defer></script>
 <script src="posta.js?v=0712a" defer></script>
 </body>
 </html>
