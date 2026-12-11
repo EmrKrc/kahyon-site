@@ -132,14 +132,32 @@ var DEPARTMANLAR=[
     dep.appendChild(k);
   });
   if(K.orgu) K.orgu(dep,16);
+  /* arama ve sektöre göre süzgeç: yalnız gösterilen kartları daraltır, içeriği değiştirmez */
+  var SEKTOR={'Gıda':[0,1,2,3,5,6,7,8,9,11,12,13,18,20],'Tekstil':[0,1,2,3,4,5,6,7,11,12,18,20],'Otomotiv yan sanayi':[0,1,2,3,4,5,6,7,8,11,12,18,19,20],
+   'Makine ve metal':[0,2,3,4,5,6,7,11,12,18,20],'Mermer ve ihracat':[0,1,2,3,4,5,6,7,12,18],'İnşaat ve taahhüt':[0,1,5,6,7,9,10,12,17,18],
+   'Lojistik ve depo':[1,2,3,5,6,7,10,18,20],'Perakende ve market':[0,1,2,3,5,6,7,10,14,20],'Genel üretim':[0,2,3,5,6,7,8,11,12,18,20]};
+  var ara=document.getElementById('ara'), sek=document.getElementById('sek'), say=document.getElementById('bulsay'), yok=document.getElementById('bulyok');
+  Object.keys(SEKTOR).forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;sek.appendChild(o);});
+  function kat(s){return String(s).toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9 ]+/g,' ');}
+  var kartlar=[].slice.call(dep.children), metin=DEPARTMANLAR.map(function(d){return kat([d.ad,d.sorun,d.biz,d.ornek,d.siz].join(' '));});
+  function suz(){
+    var q=kat(ara.value).trim().split(/\s+/).filter(Boolean), s=sek.value, liste=s?SEKTOR[s]:null, n=0;
+    kartlar.forEach(function(k,i){
+      var ok=(!liste||liste.indexOf(i)>=0)&&q.every(function(w){return metin[i].indexOf(w)>=0;});
+      k.hidden=!ok; if(ok)n++;
+    });
+    say.textContent=(q.length||s)?DEPARTMANLAR.length+' departmandan '+n+' tanesi gösteriliyor.':'';
+    yok.hidden=n>0;
+  }
+  ara.addEventListener('input',suz); sek.addEventListener('change',suz);
   function ac(k,durum){k.classList.toggle('genis',durum);k.querySelector('button').setAttribute('aria-expanded',durum?'true':'false');}
   function hepsiYazi(){
-    var tum=dep.querySelectorAll('.d.genis').length===dep.querySelectorAll('.d').length;
+    var tum=dep.querySelectorAll('.d.genis').length===dep.querySelectorAll('.d:not([hidden])').length;
     hepsi.setAttribute('aria-pressed',tum?'true':'false');hepsi.textContent=tum?'Tümünü kapat':'Tümünü aç';
   }
   hepsi.addEventListener('click',function(){
     var d=hepsi.getAttribute('aria-pressed')!=='true';
-    [].forEach.call(dep.querySelectorAll('.d'),function(k){ac(k,d);});
+    [].forEach.call(dep.querySelectorAll('.d:not([hidden])'),function(k){ac(k,d);});
     hepsiYazi();
   });
 

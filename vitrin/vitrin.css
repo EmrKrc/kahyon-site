@@ -917,3 +917,14 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 @media (max-width:1100px){.bn-star{bottom:12px}.bn-hint{bottom:20px}.bn-legend{right:64px}}
 .bn-hint{text-shadow:0 1px 3px #011a21,0 0 8px #011a21}
 .binab.ic .bn-hint{display:none}
+
+/* departmanlar: küçük, sakin arama ve sektör süzgeci */
+.bul{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-bottom:20px}
+.bulalan{display:grid;gap:4px;font-size:14px;color:var(--sus)}
+.bulalan input,.bulalan select{font:500 16px var(--f);color:var(--ink);background:rgba(1,26,33,.7);border:1px solid var(--cizgi2);border-radius:12px;min-height:44px;padding:0 14px;min-width:min(280px,100%)}
+.bulalan input::placeholder{color:var(--sus)}
+.bulalan input:focus-visible,.bulalan select:focus-visible{outline:2px solid var(--acik);outline-offset:2px}
+.bulsay{color:var(--sus);font-size:15px;min-height:24px;align-self:center}
+.bulyok{color:var(--yumusak);font-size:16px;padding:16px 0}
+.dep>.d[hidden]{display:none}
+@media (max-width:620px){.bulalan{width:100%}.bulalan input,.bulalan select{width:100%}}

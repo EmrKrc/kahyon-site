@@ -104,7 +104,13 @@
       <p>Örnekler temsilidir; kartlar tek tek açılır.</p>
       <button class="kucukdugme" id="hepsi" type="button" aria-pressed="false">Tümünü aç</button>
     </div>
+    <div class="bul gor" role="search">
+      <label class="bulalan"><span>Departman ara</span><input id="ara" type="search" placeholder="irsaliye, sertifika" autocomplete="off"></label>
+      <label class="bulalan"><span>Sektörüm</span><select id="sek"><option value="">Hepsini göster</option></select></label>
+      <p class="bulsay" id="bulsay" aria-live="polite"></p>
+    </div>
     <div class="dep" id="dep"></div>
+    <p class="bulyok" id="bulyok" hidden>Bu aramayla eşleşen departman yok. Aramayı kısaltın ya da sektör seçimini kaldırın.</p>
     <noscript><p class="giris">Bu bölüm tarayıcınızda açılamadı. Departman listesini bize yazarak isteyebilirsiniz: bilgi@kahyon.com.tr</p></noscript>
     <div class="baslik gor" style="margin-top:44px">
       <div class="ustyazi">HER DEPARTMANDA ORTAK</div>
@@ -167,6 +173,6 @@
 </footer>
 
 <script src="vitrin.js?v=0613g" defer></script>
-<script src="departmanlar.js?v=0812b" defer></script>
+<script src="departmanlar.js?v=1112a" defer></script>
 </body>
 </html>
