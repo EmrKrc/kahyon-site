@@ -1,5 +1,6 @@
-/* Kahyon vitrin · "Ekibinizde kim, ne görür?" rol seçici. İçerik sayfada düz metin olarak durur (her dilin kendi HTML'inde);
-   bu betik yalnız sekme davranışını ekler: tıklama, ok tuşları, Home/End. Kendiliğinden dönen döngü yok. */
+/* Kahyon vitrin · "Ekibinizde kim, ne görür?" rol seçici. İçerik sayfada düz metin olarak durur (her dilin kendi HTML'inde).
+   Bu betik: sekme davranışı (tıklama, ok tuşları, Home/End) ve "bu dosyayı firma olarak deneyin" düğmeleri.
+   Düğmeler sayfa içinde kalır: yukarıdaki bina bölümüne kaydırır ve bina.js'teki "Firma olarak deneyin" modunu başlatır. Kendiliğinden dönen döngü yok. */
 (function(){
   'use strict';
   var liste=document.getElementById('rs-sekmeler'); if(!liste) return;
@@ -22,4 +23,9 @@
     else if(e.key==='Home') y=0; else if(e.key==='End') y=n-1;
     if(y===null) return; e.preventDefault(); sec(y,true);
   });
+  function dene(){
+    if(window.KahyonBina&&window.KahyonBina.dene){ window.KahyonBina.dene(); return; }
+    var b=document.getElementById('bina'); if(b) b.scrollIntoView({block:'start',behavior:azHareket?'auto':'smooth'});
+  }
+  [].forEach.call(document.querySelectorAll('.rs-ac,.rs-izle'),function(b){ b.addEventListener('click',dene); });
 })();

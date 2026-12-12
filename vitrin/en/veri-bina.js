@@ -68,9 +68,30 @@ var SCN=[
 var U={esit:'Equal',firma:'COMPANY',denetim:'AUDIT',kat:'Floor ',denT:'Audit',pickT:'Choose a floor',pickD:'Tap a floor, the Audit section or the company. The desks open here.',
  firmT:'Customer company',firmD:'Documents come from here, and decisions are made here. When a file is ready, it returns here with a recommendation.',
  karar:'You decide',kararF:'Above all the floors and the Audit section are the founders, that is, people.',kararD:'The digital office prepares the work and presents it to you; the decision on money, signature and anything sent outside is always made by a person.',
- scn:'Scenario ',stepAria:function(n){return 'Step '+n+': '},out:'Output: ',next:'Next step',modes:['Floors','Journey of a file'],
+ scn:'Scenario ',stepAria:function(n){return 'Step '+n+': '},out:'Output: ',next:'Next step',modes:['Floors','Journey of a file','Try it as the company'],
  srDen:'Independent Audit section, on the top floor of the main building',srFirm:'Customer company building, the neighbouring building',
  srT1a:'Journey of a file, five scenarios; each starts at the company and returns to it: ',srT1b:'. In a clean delivery no decision is needed; for missing cartons, a missing document and an unreadable document, a single clear request or a decision goes to the company; Independent Audit checks afterwards by sampling. The numbers are illustrative.',
  srT2:'The window lights change between a day view and a night view. The display is illustrative.'};
-return {S:S,K:K,KISA:KISA,LB:LB,SCN:SCN,U:U,TON:{g:'on track',y:'waiting',r:'problem'}};
+var D={mod:'Try it as the company',tel:'The company phone: sample screen',dosya:'Delivery note · Sample Foods',ted:'Sample Foods Ltd.',
+ adim:'Step ',kimde:'With: ',ilr:'File progress',icerik:'Screen content',arkaBas:'IN THE BUILDING NOW',
+ dur:{g:'Done',y:'Waiting',r:'Problem'},devam:'Continue',yukle:'Upload the delivery note',bastan:'Try again',bas:'Restart',
+ irsB:'DELIVERY NOTE',tarih:'Date',miktar:'Quantity',ted2:'Supplier',urun:'Product',urunD:'Olive oil, 1 L',
+ sip:'ORDER',irs:'NOTE',depo:'STOCK',koli:'cartons',fark:'Difference: 2 cartons.',farkK:'Red: a problem.',ikinci:'The second check saw the same difference.',
+ siparis:'Order: ',irsaliye:'Delivery note: ',depoK:'Warehouse record: ',bildirim:'NOTIFICATION',
+ soru:'There seem to be 2 cartons missing. What should be done?',secAria:'Choose one of the two options',
+ sec:[{id:'ek',ad:'Ask the supplier for a shipment or return',kisa:'Shipment or return requested'},{id:'dz',ad:'Correct the warehouse record',kisa:'Warehouse record corrected'}],
+ logAria:'Audit record',logSon:'Your decision is recorded; audit record:',logKarar:'Decision: ',
+ log:[['Document arrived','Company'],['Read, prepared for the record','Digital team'],['Compared: 2-carton difference','Digital team'],['Independent check: difference confirmed','Review'],['One question put to the company','Kahyon']],siz:'You',
+ x:['Note: 24 cartons','Read with page evidence','24 / 24 / 22 cartons','Difference confirmed','Your decision','Processing decision','File closed'],
+ srT3:'Try it as the company: on the phone you upload the delivery note; at the same time the building moves the file through the reading, comparison and independent review desks. Order 24, delivery note 24, warehouse record 22 cartons; the company gets a single question with two options, and after your choice the file closes and an audit record appears. The numbers are illustrative.',
+ p:[
+  {t:'New delivery note',kim:'Company',r:'y',rm:'Waiting',m:'Upload a photo of the delivery note from the warehouse. The digital team prepares the rest.',a:'The neighbouring building is the company: the document will leave from here. Start from the phone.'},
+  {t:'Document received',kim:'Digital team',r:'y',rm:'Preparing',m:'The note is attached to a file; the digital team is preparing it.',a:'The document left the company and arrived on the first floor of the main building, at the intake desk.'},
+  {t:'Being read',kim:'Digital team',r:'y',rm:'Preparing',m:'The fields are being read; each one is noted with its place in the document.',a:'The reading desk reads the fields and notes which page each one came from.'},
+  {t:'Compared',kim:'Digital team',r:'r',rm:'Problem: a difference',m:'Three records side by side: the note matches the order, the warehouse record is short.',a:'The digital team put the order, the note and the warehouse record side by side and marked the difference in red.'},
+  {t:'Independent check',kim:'Review',r:'r',rm:'Problem confirmed',m:'Another desk counted the same three records again and reached the same result.',a:'A desk other than the one that prepared the file counted again and confirmed the difference.'},
+  {t:'Your decision',kim:'You',r:'y',rm:'Waiting for you',m:'The file is back with you, with a recommendation. The team does not choose for you.',a:'The file returned from the building to the company; a notification reached your phone. The team does not choose.'},
+  {t:'Processing your decision',kim:'Kahyon',r:'y',rm:'Preparing',m:'Your choice is being applied to the file.',a:'The file is processed in the building one last time; your decision is written to the record.'},
+  {t:'File closed',kim:'Kahyon',r:'g',rm:'Done',m:'',a:'The file is closed and back with the company; every step is in the audit record. The decision stayed with you.'}]};
+return {S:S,K:K,KISA:KISA,LB:LB,SCN:SCN,U:U,D:D,TON:{g:'on track',y:'waiting',r:'problem'}};
 })();

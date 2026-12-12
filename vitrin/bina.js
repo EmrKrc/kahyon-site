@@ -9,7 +9,7 @@ var EN=document.documentElement.lang==='en',X=(EN&&window.KV_EN&&window.KV_EN.bi
 var U={esit:'Eşit',firma:'FİRMA',denetim:'DENETİM',kat:'Kat ',denT:'Denetim',pickT:'Bir kat seçin',pickD:'Bir kata, Denetim bölümüne ya da firmaya dokunun. Masalar burada açılır.',
  firmT:'Müşteri firma',firmD:'Belgeler buradan gelir, karar burada verilir. Dosya hazırlanınca öneriyle birlikte buraya döner.',
  karar:'Karar sizde',kararF:'Bütün katların ve Denetim bölümünün üstünde kurucular, yani insan vardır.',kararD:'Dijital ofis hazırlığı yapar ve size sunar; para, imza ve dışarıya gönderim kararı her zaman insandadır.',
- scn:'Senaryo ',stepAria:function(n){return n+'. adım: '},out:'Çıktı: ',next:'Sonraki adım',modes:['Katlar','Dosyanın yolculuğu'],
+ scn:'Senaryo ',stepAria:function(n){return n+'. adım: '},out:'Çıktı: ',next:'Sonraki adım',modes:['Katlar','Dosyanın yolculuğu','Firma olarak deneyin'],
  srDen:'Bağımsız Denetim bölümü, ana binanın en üst katında',srFirm:'Müşteri firma binası, yan bina',
  srT1a:'Dosya yolculuğu, beş senaryo; her biri firmadan başlar ve firmaya döner: ',srT1b:'. Temiz teslimde karar gerekmez; eksik koli, eksik belge ve okunamayan belgede firmaya tek ve net istek ya da karar gider; Bağımsız Denetim sonradan örnekleyerek kontrol eder. Rakamlar temsilidir.',
  srT2:'Pencere ışıkları gündüz ve gece görünümüne göre değişir. Gösterim temsilidir.'};
@@ -625,8 +625,9 @@ function setGoal(){
 var modeTabs=[];
 function setMode(m){
   modeTabs.forEach(function(b,i){b.setAttribute('aria-pressed',i===m)});
-  $('bn-kat').hidden=m!==0;$('bn-yol').hidden=m!==1;sec.classList.toggle('yol',m===1);obstacles();
-  if(m===1){stopJ(true);sel=-1;selDesk=-1;useScn(0);fixH();jstep(0,true);oynat(0,0)}else{stopJ(true);journey=-1;jt=0;jtag=null;if(sel<0)pickClear()}
+  if(m!==2)dleave();
+  $('bn-kat').hidden=m!==0;$('bn-yol').hidden=m!==1;$('bn-dene').hidden=m!==2;sec.classList.toggle('yol',m===1);sec.classList.toggle('dene',m===2);$('bn-arka').hidden=m!==2;obstacles();
+  if(m===2){elle=true;stopJ(true);dmode=true;dsecim=null;dgo(0,false)}else if(m===1){stopJ(true);sel=-1;selDesk=-1;useScn(0);fixH();jstep(0,true);oynat(0,0)}else{stopJ(true);journey=-1;jt=0;jtag=null;if(sel<0)pickClear()}
 }
 function pickClear(){$('bn-ft').textContent=U.pickT;$('bn-fd').textContent=U.pickD;plan.hidden=true;dk.hidden=true;setGoal();redraw()}
 var tabB=[];tabs.style.gridTemplateColumns='repeat(auto-fit,minmax(88px,1fr))';
@@ -636,7 +637,7 @@ var tabB=[];tabs.style.gridTemplateColumns='repeat(auto-fit,minmax(88px,1fr))';
 });
 function marks(){tabB.forEach(function(b,i){b.setAttribute('aria-pressed',i===sel)});$('bn-star').setAttribute('aria-pressed',sel===-2)}
 function pick(i){
-  if(journey>=0){stopJ(true);journey=-1;jtag=null;modeTabs[0].onclick()}
+  if(journey>=0||dmode){stopJ(true);journey=-1;jtag=null;modeTabs[0].onclick()}
   sel=i;selDesk=-1;marks();setGoal();redraw();lastInput=TIME;var k=K[i];
   $('bn-ft').textContent=(i<4?U.kat+(i+1)+' · ':'')+k.ad;$('bn-fd').textContent=k.ne;
   plan.innerHTML='';
@@ -655,12 +656,100 @@ function desk(j){
   dk.firstChild.textContent=m[0];dk.lastChild.textContent=m[2];redraw();
 }
 function starPick(){
-  if(journey>=0){stopJ(true);journey=-1;jtag=null;modeTabs[0].onclick()}
+  if(journey>=0||dmode){stopJ(true);journey=-1;jtag=null;modeTabs[0].onclick()}
   sel=-2;selDesk=-1;marks();setGoal();redraw();plan.hidden=true;
   $('bn-ft').textContent=U.karar;$('bn-fd').textContent=U.kararF;
   dk.hidden=false;dk.className='bn-desk k';dk.innerHTML='<b></b><span></span>';dk.firstChild.textContent=U.karar;dk.lastChild.textContent=U.kararD;
 }
 $('bn-star').onclick=starPick;
+/* ---------- "Firma olarak deneyin": firmanın telefonu + binada eşzamanlı yolculuk ----------
+   Ziyaretçi firma rolündedir. Telefondaki her dokunuş binadaki dosyayı aynı anda hareket ettirir; alt yazı o anda binada olanı anlatır.
+   Adım değişince tek yöntem: odak yeni adımın başlığına gider (aria-live yok). Azaltılmış harekette akış yok, her adımda "Devam". */
+var D={mod:'Firma olarak deneyin',tel:'Firmanın telefonu: örnek ekran',dosya:'İrsaliye · Örnek Gıda',ted:'Örnek Gıda Ltd.',
+ adim:'Adım ',kimde:'Kimde: ',ilr:'Dosya ilerlemesi',icerik:'Ekran içeriği',arkaBas:'BİNADA ŞU AN',
+ dur:{g:'Tamam',y:'Bekliyor',r:'Sorun'},devam:'Devam',yukle:'İrsaliyeyi yükleyin',bastan:'Baştan deneyin',bas:'Baştan',
+ irsB:'İRSALİYE',tarih:'Tarih',miktar:'Miktar',ted2:'Tedarikçi',urun:'Ürün',urunD:'Zeytinyağı, 1 L',
+ sip:'SİPARİŞ',irs:'İRSALİYE',depo:'DEPO',koli:'koli',fark:'Fark: 2 koli.',farkK:'Kırmızı: sorun var.',ikinci:'İkinci kontrol de aynı farkı gördü.',
+ siparis:'Sipariş: ',irsaliye:'İrsaliye: ',depoK:'Depo kaydı: ',bildirim:'BİLDİRİM',
+ soru:'2 koli eksik görünüyor. Ne yapılsın?',secAria:'İki seçenekten birini seçin',
+ sec:[{id:'ek',ad:'Tedarikçiden ek sevk/iade istensin',kisa:'Tedarikçiden ek sevk/iade istendi'},{id:'dz',ad:'Depo kaydı düzeltilsin',kisa:'Depo kaydı düzeltildi'}],
+ logAria:'Denetim kaydı',logSon:'Kararınız kaydedildi; denetim kaydı:',logKarar:'Karar: ',
+ log:[['Belge geldi','Firma'],['Okundu, kayda hazırlandı','Dijital ekip'],['Karşılaştırıldı: 2 koli fark','Dijital ekip'],['Bağımsız kontrol: fark doğrulandı','Kontrol'],['Firmaya tek soru soruldu','Kahyon']],siz:'Siz',
+ x:['İrsaliye: 24 koli','Sayfa kanıtıyla okundu','24 / 24 / 22 koli','Fark doğrulandı','Karar sizde','Karar işleniyor','Dosya kapandı'],
+ srT3:'Firma olarak deneyin: telefonda irsaliyeyi yüklersiniz; bina aynı anda dosyayı okuma, karşılaştırma ve bağımsız kontrol masalarından gezdirir. Sipariş 24, irsaliye 24, depo kaydı 22 koli çıkar; firmaya iki seçenekli tek soru gelir, seçiminizden sonra dosya kapanır ve denetim kaydı görünür. Rakamlar temsilidir.',
+ p:[
+  {t:'Yeni irsaliye',kim:'Firma',r:'y',rm:'Bekliyor',m:'Depodan gelen irsaliyenin fotoğrafını yükleyin. Gerisini dijital ekip hazırlar.',a:'Yan bina firmadır: belge buradan çıkacak. Telefondan başlatın.'},
+  {t:'Belge alındı',kim:'Dijital ekip',r:'y',rm:'Hazırlanıyor',m:'İrsaliye dosyaya bağlandı; dijital ekip hazırlıyor.',a:'Belge firmadan çıkıp ana binanın birinci katına, belge kabul masasına geldi.'},
+  {t:'Okunuyor',kim:'Dijital ekip',r:'y',rm:'Hazırlanıyor',m:'Alanlar okunuyor; her alan belgedeki yeriyle birlikte not ediliyor.',a:'Okuma masası alanları okur ve her alanın hangi sayfadan alındığını not eder.'},
+  {t:'Karşılaştırıldı',kim:'Dijital ekip',r:'r',rm:'Sorun: fark var',m:'Üç kayıt yan yana: irsaliye siparişle aynı, depo kaydı eksik.',a:'Dijital ekip sipariş, irsaliye ve depo kaydını yan yana koydu; farkı kırmızıyla işaretledi.'},
+  {t:'Bağımsız kontrol',kim:'Kontrol',r:'r',rm:'Sorun doğrulandı',m:'Başka bir masa aynı üç kaydı yeniden saydı ve aynı sonuca vardı.',a:'Hazırlayandan farklı bir masa aynı belgeleri baştan saydı ve farkı doğruladı.'},
+  {t:'Karar sizde',kim:'Siz',r:'y',rm:'Sizi bekliyor',m:'Dosya öneriyle birlikte size döndü. Ekip sizin yerinize seçim yapmaz.',a:'Dosya binadan firmaya döndü; bildirim telefonunuza düştü. Seçimi ekip yapmaz.'},
+  {t:'Kararınız işleniyor',kim:'Kahyon',r:'y',rm:'Hazırlanıyor',m:'Seçiminiz dosyaya işleniyor.',a:'Dosya binada son kez işleniyor; kararınız kayda yazılıyor.'},
+  {t:'Dosya kapandı',kim:'Kahyon',r:'g',rm:'Tamam',m:'',a:'Dosya kapandı ve firmaya döndü; her adım denetim kaydında. Karar sizde kaldı.'}]};
+if(X&&X.D)D=X.D;
+var DS={steps:[
+ {f:'FIRMA',to:'KABUL'},{f:'KABUL',to:'OKUMA'},{f:'OKUMA',to:'KARS',cmp:1,bd:'−2',st:'r'},{f:'KARS',to:'KONTROL',st:'r'},
+ {f:'KONTROL',to:'FIRMA',st:'y',fm:'star'},{f:'FIRMA',to:'KAYIT'},{f:'KAYIT',to:'FIRMA',fm:'ok'}]};
+DS.steps.forEach(function(s,i){s.t=D.p[i+1].t;s.x=D.x[i]});
+DS.J=DS.steps.map(function(s){
+  var pts=route(s.f,s.to),mv=Math.max(.9,Math.min(3.4,plen(pts)/110)),toF=s.to==='FIRMA',stn=toF?STN[s.f]:STN[s.to],st=s.st||'g';
+  s.m=LB[s.f]+' → '+LB[s.to];s.k=toF?'':LB[s.to];
+  return {pts:pts,sel:stn[0],desk:toF?-1:stn[1],mv:mv,st:st,tc:st==='y'?1:st==='r'?2:0,cmp:s.cmp,bd:s.bd,fm:s.fm,toF:toF};
+});
+var dmode=false,dp=0,dsecim=null,dtimer=0,ddue=0,dpend=false,dhold=false,drem=0,SEGN=[0,0,1,2,3,4,5,5],den=$('bn-dene'),arka=$('bn-arka');
+function dIc(k){return '<svg class="ik" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(k==='g'?'<path d="M5 12l4 4 10-11"/>':k==='y'?'<circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7.500v.01"/>':'<path d="M12 4l9 16H3z M12 10v4 M12 17v.01"/>')+'</svg>'}
+function dKoli(n){return n+' '+D.koli}
+function dFark(m){return '<p class="dn-fark">'+dIc('r')+'<span>'+m+'</span></p>'}
+function dKutu(a,n,d){return '<div class="dn-kutu" data-d="'+d+'"><small>'+a+'</small><b>'+n+'</b><em>'+D.koli+'</em></div>'}
+function dBody(p){
+  var m=D.p[p].m,h='<p>'+m+'</p>';
+  if(p===0||p===1)h+='<div class="dn-belge"><small>'+D.irsB+'</small><b>'+D.ted+'</b><span>'+dKoli(24)+'</span></div>';
+  else if(p===2)h+='<dl class="dn-alanlar"><div class="dn-alan"><dt>'+D.tarih+'</dt><dd>03.11.2026</dd></div><div class="dn-alan"><dt>'+D.miktar+'</dt><dd>'+dKoli(24)+'</dd></div><div class="dn-alan"><dt>'+D.ted2+'</dt><dd>'+D.ted+'</dd></div><div class="dn-alan"><dt>'+D.urun+'</dt><dd>'+D.urunD+'</dd></div></dl>';
+  else if(p===3)h+='<div class="dn-uc">'+dKutu(D.sip,24,'g')+dKutu(D.irs,24,'g')+dKutu(D.depo,22,'r')+'</div>'+dFark('<b>'+D.fark+'</b> '+D.farkK);
+  else if(p===4)h+='<ul class="dn-liste"><li>'+dIc('g')+D.siparis+dKoli(24)+'</li><li>'+dIc('g')+D.irsaliye+dKoli(24)+'</li><li>'+dIc('r')+D.depoK+dKoli(22)+'</li></ul>'+dFark('<b>'+D.ikinci+'</b>');
+  else if(p===5)h='<blockquote class="dn-soru"><small>'+D.bildirim+'</small>'+D.soru+'</blockquote>';
+  else if(p===7){var ses=D.sec.filter(function(s){return s.id===dsecim})[0],lg=D.log.concat([[D.logKarar+(ses?ses.kisa:''),D.siz]]);
+    h='<p>'+D.logSon+'</p><ol class="dn-log" aria-label="'+D.logAria+'">'+lg.map(function(l,i){return '<li><span class="dn-logno" aria-hidden="true">'+(i+1)+'</span><span class="dn-logmetin">'+l[0]+'<em>'+l[1]+'</em></span></li>'}).join('')+'</ol>'}
+  return h;
+}
+function drender(odak){
+  var P=D.p[dp],inside=den.contains(document.activeElement),k=dp===7?'g':P.r;
+  var h='<div class="dn-tel" role="group" aria-label="'+D.tel+'"><div class="dn-uygust"><b class="dn-uyg">Kahyon</b><span class="dn-dosya">'+D.dosya+'</span></div>'+
+   '<div class="dn-ilr"><span class="dn-seg" aria-hidden="true">';
+  for(var i=0;i<6;i++)h+='<i data-s="'+(dp===7||i<SEGN[dp]?'g':i===SEGN[dp]?'s':'b')+'"></i>';
+  h+='</span><div class="dn-ilr2"><span class="dn-sayac">'+D.adim+(SEGN[dp]+1)+' / 6</span>'+(dp>0?'<button type="button" class="dn-bas-dg" data-dbas="1">'+D.bas+'</button>':'')+'</div></div>'+
+   '<div class="dn-icerik" id="dn-icerik" role="region" tabindex="0" aria-label="'+D.icerik+'"><div class="dn-ust"><span class="dn-kim">'+D.kimde+'<b>'+P.kim+'</b></span>'+
+   '<span class="dn-durum" data-d="'+k+'">'+dIc(k)+(dp===7?D.dur.g:P.rm)+'</span></div><h3 id="dn-bas" tabindex="-1">'+P.t+'</h3>'+dBody(dp)+'</div><div class="dn-alt">';
+  if(dp===0)h+='<button type="button" class="dn-dg ana" data-dyukle="1">'+D.yukle+'</button>';
+  else if(dp===5)h+='<div class="dn-secenek" role="group" aria-label="'+D.secAria+'">'+D.sec.map(function(s){return '<button type="button" class="dn-dg sec" data-dsec="'+s.id+'">'+s.ad+'</button>'}).join('')+'</div>';
+  else if(dp===7)h+='<button type="button" class="dn-dg ana" data-dbas="1">'+D.bastan+'</button>';
+  else h+='<button type="button" class="dn-dg ana" data-ddev="1">'+D.devam+'</button>';
+  den.innerHTML=h+'</div>';
+  arka.setAttribute('data-d',dp===7?'g':P.r);arka.innerHTML='<small>'+D.arkaBas+'</small>';arka.appendChild(document.createTextNode(P.a));
+  if(odak||inside){var b=$('dn-bas');if(b)b.focus({preventScroll:true})}
+}
+function dsched(ms){clearTimeout(dtimer);ddue=Date.now()+ms;dpend=true;dtimer=setTimeout(function(){dpend=false;dgo(dp+1,false)},ms)}
+function dstop(){clearTimeout(dtimer);dpend=false;dhold=false}
+function dgo(p,user){
+  dstop();dp=p;ADIM=DS.steps;J=DS.J;
+  if(p===0){journey=-1;jt=0;jh=0;jtag=null;trail=[];trailAmb=[];sel=-1;selDesk=-1}
+  else{var i=p-1;if(i===0){trail=[];trailAmb=[]}journey=i;jt=az?1:0;jh=az?1:0;sel=-1;selDesk=-1;
+    if(az){var q,k,t;for(var s0=0;s0<=i;s0++)for(k=0;k<=24;k++){t=k/24;q=pathAt(J[s0].pts,t);trailPush(q,J[s0].tc)}}}
+  marks();setGoal();redraw();lastInput=TIME;drender(user);
+  if(!az&&(p===1||p===2||p===6))dsched(J[p-1].mv*1000+2400);
+}
+function dpause(){if(!dmode||!dpend||dhold)return;dhold=true;clearTimeout(dtimer);drem=Math.max(300,ddue-Date.now())}
+function dresume(){if(!dmode||!dhold)return;dhold=false;dsched(drem)}
+function dleave(){
+  if(!dmode)return;dmode=false;dstop();den.hidden=true;arka.hidden=true;den.innerHTML='';sec.classList.remove('dene');
+  ADIM=SCN[SCI].steps;J=SCN[SCI].J;
+}
+den.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b||!den.contains(b))return;
+  if(b.hasAttribute('data-dyukle')||b.hasAttribute('data-ddev')){dgo(Math.min(7,dp+1),true);return}
+  if(b.hasAttribute('data-dsec')){dsecim=b.getAttribute('data-dsec');dgo(6,true);return}
+  if(b.hasAttribute('data-dbas')){dsecim=null;dgo(0,true);return}
+});
 /* senaryo paneli: başlık, senaryo çipleri, adım çipleri, etkin adım kartı */
 var yl=$('bn-adim'),ak=$('bn-ak'),scnc=$('bn-scnc'),jbtn=[],scb=[],jtimer=0,jplay=false,jcur=0,jsc=0,jdue=0,jrem=0,jhold=false,SCI=0;
 var TON=X?X.TON:{g:'yolunda',y:'bekliyor',r:'sorun var'};
@@ -714,12 +803,12 @@ U.modes.forEach(function(t,i){
   var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',i===0);
   b.onclick=function(){setMode(i)};$('bn-mod').appendChild(b);modeTabs.push(b);
 });
-modeTabs[0].onclick=function(){modeTabs.forEach(function(b,i){b.setAttribute('aria-pressed',i===0)});$('bn-kat').hidden=false;$('bn-yol').hidden=true;sec.classList.remove('yol');obstacles();journey=-1;jt=0;jtag=null;stopJ(true);if(sel<0)pickClear();else{setGoal();redraw()}};
+modeTabs[0].onclick=function(){dleave();$('bn-dene').hidden=true;modeTabs.forEach(function(b,i){b.setAttribute('aria-pressed',i===0)});$('bn-kat').hidden=false;$('bn-yol').hidden=true;sec.classList.remove('yol');obstacles();journey=-1;jt=0;jtag=null;stopJ(true);if(sel<0)pickClear();else{setGoal();redraw()}};
 /* ekran okuyucu: düz liste */
 (function(){var ul=$('bn-sr');if(!ul)return;
   K.forEach(function(k,i){var li=document.createElement('li');li.textContent=(i<4?U.kat+(i+1):i===4?U.srDen:U.srFirm)+' · '+k.ad+(k.m.length?': '+k.m.map(function(m){return m[0]+' ('+S[m[1]][1].toLowerCase()+')'}).join(', '):': '+k.ne)+'.';ul.appendChild(li)});
   var t1=U.srT1a+SCN.map(function(s,i){return (i+1)+') '+s.ad}).join('; ')+U.srT1b;
-  [t1,U.srT2].forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)})})();
+  [t1,D.srT3,U.srT2].forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)})})();
 /* ---------- döngü ---------- */
 var running=false,visible=false,raf=0,last=0,acc=0,pend=false;
 function redraw(){if(az){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;timeUpdate();draw()})}}}
@@ -729,10 +818,8 @@ function timeUpdate(){
   var d=new Date(Date.now()+10800000);
   TR.h=d.getUTCHours()+d.getUTCMinutes()/60;TR.dow=d.getUTCDay();hr=TR.h;skyAt(hr);
 }
-function frame(now){
-  raf=0;if(!visible||document.hidden){running=false;return}
-  raf=requestAnimationFrame(frame);
-  var dt=Math.min(.08,(now-last)/1000);if(dt<.022)return;last=now;TIME+=dt;
+function adv(dt){
+  TIME+=dt;
   var a=1-Math.exp(-dt*(drag?16:5.2)),i;
   for(i in goal)cam[i]+=(goal[i]-cam[i])*a;
   for(i=0;i<7;i++)vis[i]+=(visG[i]-vis[i])*(1-Math.exp(-dt*6));par.sx+=(par.x-par.sx)*(1-Math.exp(-dt*4));par.sy+=(par.y-par.sy)*(1-Math.exp(-dt*4));
@@ -741,13 +828,19 @@ function frame(now){
   if(!drag&&TIME-lastInput>3.5&&sel===-1&&journey<0)goal.yaw+=dt*.06;
   if(journey>=0&&jt<1)jt=Math.min(1,jt+dt/J[journey].mv);
   if(Math.floor(TIME)!==lastHr){lastHr=Math.floor(TIME);timeUpdate()}
+}
+function frame(now){
+  raf=0;if(!visible||document.hidden){running=false;return}
+  raf=requestAnimationFrame(frame);
+  var dt=Math.min(.08,(now-last)/1000);if(dt<.022)return;last=now;
+  adv(dt);
   draw();
 }
 function run(){if(az){redraw();return}if(visible&&!document.hidden&&!raf){running=true;last=performance.now();raf=requestAnimationFrame(frame)}}
 /* ---------- boyut ---------- */
 function obstacles(){
   obst=[];var sr=stage.getBoundingClientRect();
-  ['.bn-legend','.bn-star'].forEach(function(q){var e=stage.querySelector(q);if(!e)return;var cs3=getComputedStyle(e);if(cs3.display==='none')return;var r=e.getBoundingClientRect();if(r.width)obst.push([r.left-sr.left,r.top-sr.top,r.width,r.height])});
+  ['.bn-legend','.bn-star','.bn-arka'].forEach(function(q){var e=stage.querySelector(q);if(!e)return;var cs3=getComputedStyle(e);if(cs3.display==='none')return;var r=e.getBoundingClientRect();if(r.width)obst.push([r.left-sr.left,r.top-sr.top,r.width,r.height])});
 }
 function size(){
   var r=stage.getBoundingClientRect();W=Math.max(200,Math.round(r.width));H=Math.max(200,Math.round(r.height));
@@ -777,7 +870,7 @@ stage.addEventListener('pointermove',function(e){
 });
 function endDrag(e){
   if(!drag)return;var d=drag;drag=null;stage.classList.remove('drag');
-  if(!moved){var h=hitAt(d.px,d.py);
+  if(!moved&&!dmode){var h=hitAt(d.px,d.py);
     if(h==='star')starPick();
     else if(typeof h==='number'){if(journey>=0){modeTabs[0].onclick()}pick(h)}
     else if(typeof h==='string'&&h[0]==='d'&&sel>=0)desk(+h.slice(1));
@@ -786,7 +879,7 @@ function endDrag(e){
 stage.addEventListener('pointerleave',function(){par.x=par.y=0});stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',function(){drag=null;stage.classList.remove('drag')});
 stage.addEventListener('keydown',function(e){
   var k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'){goal.yaw+=(k==='ArrowLeft'?-.18:.18);lastInput=TIME;if(az){cam.yaw=goal.yaw;redraw()}e.preventDefault()}
-  else if(k==='Escape'&&(sel!==-1||journey>=0)){modeTabs[0].onclick();sel=-1;marks();pickClear()}
+  else if(k==='Escape'&&(sel!==-1||journey>=0||dmode)){modeTabs[0].onclick();sel=-1;marks();pickClear()}
 });
 /* ışık düğmesi */
 /* ---------- başlangıç ---------- */
@@ -795,8 +888,9 @@ if(az){cam.yaw=goal.yaw=-.52}
 size();marks();setGoal();
 if(window.ResizeObserver)new ResizeObserver(function(){size()}).observe(stage);else addEventListener('resize',size);
 var otoOldu=false,elle=false;stage.addEventListener('pointerdown',function(){elle=true},{once:true});$('bn-mod').addEventListener('click',function(e){if(e.isTrusted)elle=true});function ilkOto(){if(otoOldu||elle||az)return;otoOldu=true;modeTabs[1].onclick()}
-if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sec.classList.toggle('dur',!visible);if(visible){run();ilkOto();if(!document.hidden)jresume()}else jpause()})},{threshold:.45}).observe(stage);else{visible=true;run()}
-document.addEventListener('visibilitychange',function(){if(document.hidden)jpause();else{if(visible)jresume();run()}});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sec.classList.toggle('dur',!visible);if(visible){run();ilkOto();if(!document.hidden){jresume();dresume()}}else{jpause();dpause()}})},{threshold:.45}).observe(stage);else{visible=true;run()}
+document.addEventListener('visibilitychange',function(){if(document.hidden){jpause();dpause()}else{if(visible){jresume();dresume()}run()}});
 sec.classList.add('hazir');
-window.__bina={pills:function(){return lastPills},cost:function(){var t=performance.now();for(var i=0;i<60;i++)draw();return (performance.now()-t)/60},get fps(){return TIME},sel:function(i){pick(i)},j:function(sc,i){modeTabs[1].onclick();stopJ(true);useScn(sc);fixH();jstep(i||0)},yaw:function(y){goal.yaw=y;cam.yaw=y;redraw()},state:function(){return {scn:SCI,step:journey,play:jplay,hold:jhold,due:jdue-Date.now()}}};
+window.KahyonBina={dene:function(){elle=true;var st=$('bn-stage');setMode(2);try{st.scrollIntoView({block:'center',behavior:az?'auto':'smooth'})}catch(e){}var b=$('dn-bas');if(b)b.focus({preventScroll:true})}};
+window.__bina={adv:function(sec){var n=Math.round(sec/.04),k;for(k=0;k<n;k++)adv(.04);draw()},pills:function(){return lastPills},cost:function(){var t=performance.now();for(var i=0;i<60;i++)draw();return (performance.now()-t)/60},get fps(){return TIME},sel:function(i){pick(i)},j:function(sc,i){modeTabs[1].onclick();stopJ(true);useScn(sc);fixH();jstep(i||0)},yaw:function(y){goal.yaw=y;cam.yaw=y;redraw()},state:function(){return {scn:SCI,step:journey,play:jplay,hold:jhold,due:jdue-Date.now()}}};
 })();
