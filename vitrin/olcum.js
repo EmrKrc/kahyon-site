@@ -84,6 +84,15 @@
 
   function yk(h){return h<1?saat(h):t('yaklaşık ','about ')+saat(h);}
   var zaman=null;
+  /* telefonda sonuç formun altında kalır: sonuç görünmüyorken altta küçük bir şerit gösterilir */
+  var mini=document.createElement('a'); mini.className='ol-mini'; mini.href='#ol-sonuc'; mini.hidden=true;
+  document.body.appendChild(mini);
+  var sonucGorunur=true, miniMetin='';
+  function miniGuncel(){ mini.hidden=!miniMetin||sonucGorunur||!window.matchMedia('(max-width:1000px)').matches; }
+  function sonucBak(){ var r=alan('ol-sonuc').getBoundingClientRect(); sonucGorunur=r.top<window.innerHeight*0.8&&r.bottom>90; miniGuncel(); }
+  window.addEventListener('scroll',sonucBak,{passive:true});
+  mini.addEventListener('click',function(e){ e.preventDefault(); var s=alan('ol-sonuc'); s.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); s.setAttribute('tabindex','-1'); s.focus({preventScroll:true}); });
+  window.addEventListener('resize',sonucBak);
   function hesapla(){
     var toplam=0, satirlar=[], bozuk=0, girdi=false;
     TUR.forEach(function(r){
@@ -110,13 +119,15 @@
     var uyar=bozuk?'<p class="ol-uyari"><svg class="ik" aria-hidden="true"><use href="#s-uyari"/></svg><span>'+t(bozuk+' kutudaki değer okunamadı; düzeltilene kadar hesaba katılmadı.',bozuk+(bozuk===1?' field':' fields')+' could not be read; they are left out until corrected.')+'</span></p>':'';
     if(!girdi||toplam<=0){
       cumle.innerHTML='<p class="ol-bos">'+t('Rakamları yazdıkça sonuç burada belirir. Kesin sayıyı bilmiyorsanız tahmini bir sayı yazmanız yeter; sonra düzeltebilirsiniz.','The result appears here as you type. If you do not know the exact number, an estimate is enough; you can correct it later.')+'</p>'+uyar;
-      cubuk.innerHTML=''; return;
+      cubuk.innerHTML=''; miniMetin=''; sonucBak(); return;
     }
     var hs=toplam/60;
     var c='<p class="ol-buyuk">'+(hs<1?t('Ayda ',''):t('Ayda yaklaşık ','About '))+'<b>'+kac(saat(hs))+'</b>'+(EN?' a month':'')+'</p>';
     if(kisi>0) c+='<p class="ol-cumle">'+t('Bu işler ayda '+yk(hs)+', kişi başına '+yk(hs/kisi)+' tutuyor.','This work takes '+yk(hs)+' a month, or '+yk(hs/kisi)+' per person.')+'</p>';
     else c+='<p class="ol-cumle">'+t('Bu işler ayda '+yk(hs)+' tutuyor. Kaç kişinin uğraştığını yazarsanız kişi başına süreyi de gösteririz.','This work takes '+yk(hs)+' a month. If you tell us how many people work on it, we will also show the time per person.')+'</p>';
     cumle.innerHTML=c+uyar;
+    miniMetin=(hs<1?t('Ayda ',''):t('Ayda yaklaşık ','About '))+saat(hs)+(EN?' a month':'');
+    mini.innerHTML='<span>'+kac(miniMetin)+'</span><b>'+t('Sonuca git','See result')+'</b>'; sonucBak();
 
     satirlar.sort(function(x,y){return y.dk-x.dk;});
     var mx=satirlar[0].dk;
