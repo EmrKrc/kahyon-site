@@ -1220,3 +1220,6 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 
 /* Bina · dar ekranda sürükleme ipucu Karar sizde düğmesine değmesin */
 @media (max-width:420px){ .bn-hint{right:auto;max-width:48%;text-align:left;left:14px} }
+
+/* Dar telefonda alt sayfa başlığı: dil düğmesi ve geri düğmesi taşmasın */
+@media (max-width:400px){ .ustsag{min-width:0} .ustsag .dugme.ikinci{padding-left:12px;padding-right:12px;font-size:14px;white-space:normal;line-height:1.2;text-align:center;max-width:132px} .dil a,.dil span{min-width:30px;padding:0 3px} }
