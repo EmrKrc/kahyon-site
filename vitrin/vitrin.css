@@ -1285,3 +1285,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .rs-yan{max-width:none;grid-template-columns:1fr;gap:18px;padding:22px}
   .rs-yan .rs-yok{padding-left:0;padding-top:16px;border-left:0;border-top:1px solid var(--cizgi)}
 }
+
+/* 1212n · Sorular: "Tümünü aç" girişten alındı, ilk soru grubunun hemen üstünde, sağda (soruların yanında dursun) */
+#baslarken .sssdugme{display:flex;justify-content:flex-end;margin:-8px 0 16px}
+@media (max-width:640px){ #baslarken .sssdugme{justify-content:stretch;margin:0 0 14px} #baslarken .sssdugme .dugme{width:100%;justify-content:center} }
