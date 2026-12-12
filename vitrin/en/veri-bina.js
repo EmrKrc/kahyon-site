@@ -19,7 +19,7 @@ var K=[
   ['Daily coordination desk','c','Runs daily coordination; connects the work of the line managers.'],
   ['Planning and capacity desk','c','Balances the workload between teams and takes exceptional files up.'],
   ['General oversight and risk desk','k','Assesses risky and exceptional matters and presents them to you as recommendations; it does not make the decision itself.']]},
- {ad:'Independent Audit',ne:'A separately marked section on the top floor of the main building. It reports to the founders and audits everyone, the General oversight and risk desk included; it reports its findings directly to the founders.',m:[
+ {ad:'Independent Audit',ne:'The top floor of the main building, marked separately with gold-tinted glass. It reports to the founders and audits everyone, the General oversight and risk desk included; it reports its findings directly to the founders.',m:[
   ['Chief auditor','c','Heads the audit; reports an important finding directly to the founders.'],
   ['Senior auditors','b','Carry out independent checks on money, documents and authority.'],
   ['Audit desks','c','Scan delay, flow and quality records and collect findings.']]},
@@ -71,6 +71,6 @@ var U={esit:'Equal',firma:'COMPANY',denetim:'AUDIT',kat:'Floor ',denT:'Audit',pi
  scn:'Scenario ',stepAria:function(n){return 'Step '+n+': '},out:'Output: ',next:'Next step',modes:['Floors','Journey of a file'],
  srDen:'Independent Audit section, on the top floor of the main building',srFirm:'Customer company building, the neighbouring building',
  srT1a:'Journey of a file, five scenarios; each starts at the company and returns to it: ',srT1b:'. In a clean delivery no decision is needed; for missing cartons, a missing document and an unreadable document, a single clear request or a decision goes to the company; Independent Audit checks afterwards by sampling. The numbers are illustrative.',
- srT2:'The window lights follow Türkiye time: the company on weekdays from 08:30 to 18:30, and at night only the desks that are working in the office. The display is illustrative.'};
+ srT2:'The window lights change between a day view and a night view. The display is illustrative.'};
 return {S:S,K:K,KISA:KISA,LB:LB,SCN:SCN,U:U,TON:{g:'on track',y:'waiting',r:'problem'}};
 })();

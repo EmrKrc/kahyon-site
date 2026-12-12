@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="../kahyon-favicon.svg?v=5">
 <link rel="apple-touch-icon" href="../kahyon-k-180.png?v=5">
 <meta name="theme-color" content="#01171F">
-<link rel="stylesheet" href="vitrin.css?v=1212i">
+<link rel="stylesheet" href="vitrin.css?v=1212j">
 <script>document.documentElement.className='js';</script>
 <script>/* eski #çapa bağlantıları yeni sayfaya gider */
 (function(){var h=location.hash.slice(1),m={model:'cozumler.html#model',ornek:'cozumler.html#ornek',sektorler:'cozumler.html#sektorler',departmanlar:'departmanlar.html',ekip:'ekip.html',guven:'ekip.html#guven',baslangic:'ucretlendirme.html#baslangic',ucret:'ucretlendirme.html#ucret',ogrenci:'ogrenciler.html',ogrenciler:'ogrenciler.html',ucretlendirme:'ucretlendirme.html',cozumler:'cozumler.html',sorular:'sorular.html',sss:'sorular.html'};
@@ -177,9 +177,10 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
           <div class="bn-ak" id="bn-ak"></div>
         </div>
         <noscript><p>Katlar: uzman masaları, kontrol ve ekip yönetim masaları, hat ve birim yönetim masaları, üst yönetim; çatı katında kuruculara bağlı Bağımsız Denetim bölümü; yan binada müşteri firma. Dosyanızla ilgili son karar sizde; Kahyon’un kendi işleyişinde son söz kurucularımızdadır.</p></noscript>
-        <p class="bn-not">Temsili gösterim · canlı veri değildir · ışıklar Türkiye saatine göre</p>
+        <p class="bn-not">Temsili gösterim · canlı veri değildir</p>
       </aside>
     </div>
+    <p class="od-bag"><a href="ornek-dosya.html">Bir dosyanın yolculuğunu kendiniz ilerletin: Kendiniz deneyin →</a></p>
   </div>
 </section>
 
@@ -270,6 +271,30 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
       <div class="kart gor"><div class="simge"><svg class="ik"><use href="#s-kisi"/></svg></div><h3>İnsan kaynakları</h3><p><b>Bugün:</b> Süresi dolan belgeler ve izin talepleri e-postalar arasında kaybolur.<br><b>Kahyon'la:</b> Bu hafta dolacak belgeler ve onay bekleyen izinler tek listede, son günden önce.</p></div>
       <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik"><use href="#s-kamyon"/></svg></div><h3>Şoför ve saha</h3><p><b>Bugün:</b> Teslim kanıtı kâğıtta kalır, akşam ofise taşınır.<br><b>Kahyon'la:</b> Teslimde fotoğrafı çeker, imzayı alır; belge ofise o an ulaşır.</p></div>
       <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik"><use href="#s-bina"/></svg></div><h3>İdari işler</h3><p><b>Bugün:</b> Araç muayenesi de malzeme de bittiğinde fark edilir.<br><b>Kahyon'la:</b> Muayene, sigorta ve malzeme talebi bitmeden önce, hazır olarak gelir.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KİM NE GÖRÜR (rol seçici) -->
+<section id="rol" aria-labelledby="rol-bas">
+  <div class="kap">
+    <div class="baslik gor">
+      <div class="ustyazi">KİM NE GÖRÜR</div>
+      <h2 id="rol-bas">Ekibinizde kim, ne görür?</h2>
+      <p class="giris">Herkes yalnız kendi işini görür. Rolünüzü seçin.</p>
+    </div>
+    <div class="rs-kok">
+      <div>
+        <div class="rs-sekmeler" id="rs-sekmeler" role="tablist" aria-label="Rol seçin"><button type="button" role="tab" id="rs-t-patron" aria-controls="rs-p-patron" aria-selected="true"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg>Patron</button><button type="button" role="tab" id="rs-t-muhasebe" aria-controls="rs-p-muhasebe" aria-selected="false" tabindex="-1"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg>Muhasebe</button><button type="button" role="tab" id="rs-t-ik" aria-controls="rs-p-ik" aria-selected="false" tabindex="-1"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg>İK</button><button type="button" role="tab" id="rs-t-depo" aria-controls="rs-p-depo" aria-selected="false" tabindex="-1"><svg class="ik" aria-hidden="true"><use href="#s-depo"/></svg>Depo</button><button type="button" role="tab" id="rs-t-sofor" aria-controls="rs-p-sofor" aria-selected="false" tabindex="-1"><svg class="ik" aria-hidden="true"><use href="#s-kamyon"/></svg>Şoför</button></div>
+        <p class="rs-not">Örnek ekrandır; gerçek kişi, firma ya da rakam değildir.</p>
+      </div>
+      <div>
+<div class="rs-panel" role="tabpanel" id="rs-p-patron" aria-labelledby="rs-t-patron" tabindex="0"><div class="rs-tel"><div class="rs-ekran"><div class="rs-bar"><span>Kahyon</span><b>PATRON</b></div><p class="rs-bas">Kararınız gereken 2 iş</p><div class="rs-kart"><span class="rs-chip" data-d="y"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg>Bekliyor</span><p>2 koli eksik: tedarikçiden ek sevk mi, kayıt düzeltme mi?</p><div class="rs-dgs"><span class="rs-dg ana">Ek sevk iste</span><span class="rs-dg">Kaydı düzelt</span></div></div><div class="rs-kart"><span class="rs-chip" data-d="y"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg>Bekliyor</span><p>Yeni tedarikçi sözleşmesi hazır: onaylıyor musunuz?</p><div class="rs-dgs"><span class="rs-dg ana">Onaylıyorum</span><span class="rs-dg">Düzeltilsin</span></div></div><p class="rs-alt">Bu hafta kapanan dosyalar: <b>14</b> · Tamam</p></div></div><div><p class="rs-fayda">Patron yalnız kararını bekleyen işleri görür. Her biri tek soru, tek dokunuş.</p></div></div>
+<div class="rs-panel" role="tabpanel" id="rs-p-muhasebe" aria-labelledby="rs-t-muhasebe" tabindex="0" hidden><div class="rs-tel"><div class="rs-ekran"><div class="rs-bar"><span>Kahyon</span><b>MUHASEBE</b></div><p class="rs-bas">Eşleşmeyen 3 belge</p><div class="rs-kart"><span class="rs-chip" data-d="y"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg>Bekliyor</span><p>Faturanın irsaliyesi gelmedi</p><p class="rs-alt"><b>Hazırlandı · Bakın ve onaylayın</b></p></div><div class="rs-kart"><span class="rs-chip" data-d="r"><svg class="ik" aria-hidden="true"><use href="#s-uyari"/></svg>Sorun</span><p>Aynı belge iki kez gelmiş olabilir: kontrol</p><p class="rs-alt"><b>Hazırlandı · Bakın ve onaylayın</b></p></div><div class="rs-kart"><span class="rs-chip" data-d="y"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg>Bekliyor</span><p>Teslim belgesinde imza eksik</p><p class="rs-alt"><b>Hazırlandı · Bakın ve onaylayın</b></p></div></div></div><div><p class="rs-fayda">Muhasebeci eşleşmeyen belgeleri hazır listede görür; fark hangi dosyada, ne yapılacağı belli.</p></div></div>
+<div class="rs-panel" role="tabpanel" id="rs-p-ik" aria-labelledby="rs-t-ik" tabindex="0" hidden><div class="rs-tel"><div class="rs-ekran"><div class="rs-bar"><span>Kahyon</span><b>İNSAN KAYNAKLARI</b></div><p class="rs-bas">Bugün bakmanız gerekenler</p><div class="rs-kart"><span class="rs-chip" data-d="y"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg>Bekliyor</span><p>Eksik özlük evrakı: 1 kişi</p></div><div class="rs-kart"><span class="rs-chip" data-d="y"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg>Bekliyor</span><p>Bekleyen izin talebi: 2</p></div><div class="rs-kart"><span class="rs-chip" data-d="r"><svg class="ik" aria-hidden="true"><use href="#s-uyari"/></svg>Sorun</span><p>Bu ay biten belge: 1 (sağlık raporu)</p></div></div></div><div><p class="rs-fayda">İK, eksik evrakı, bekleyen izni ve biten belge tarihini tek listede görür.</p></div></div>
+<div class="rs-panel" role="tabpanel" id="rs-p-depo" aria-labelledby="rs-t-depo" tabindex="0" hidden><div class="rs-tel"><div class="rs-ekran"><div class="rs-bar"><span>Kahyon</span><b>DEPO</b></div><p class="rs-bas">Bugün gelecek 3 araç</p><div class="rs-kart"><div class="rs-plaka"><b>16 ABC 123</b><span>22 koli bekleniyor</span></div><span class="rs-chip" data-d="y"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg>Bekliyor</span><div class="rs-dgs"><span class="rs-dg">Fotoğraf çek</span><span class="rs-dg ana">Teslim aldım</span></div></div><div class="rs-kart"><div class="rs-plaka"><b>16 DEF 456</b><span>18 koli bekleniyor</span></div><span class="rs-chip" data-d="y"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg>Bekliyor</span><div class="rs-dgs"><span class="rs-dg">Fotoğraf çek</span><span class="rs-dg ana">Teslim aldım</span></div></div><div class="rs-kart"><div class="rs-plaka"><b>34 XYZ 789</b><span>30 koli bekleniyor</span></div><span class="rs-chip" data-d="y"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg>Bekliyor</span><div class="rs-dgs"><span class="rs-dg">Fotoğraf çek</span><span class="rs-dg ana">Teslim aldım</span></div></div></div></div><div><p class="rs-fayda">Depocunuz iki düğme görür: fotoğraf çek, teslim aldım. Gerisini dijital ekip hazırlar.</p></div></div>
+<div class="rs-panel" role="tabpanel" id="rs-p-sofor" aria-labelledby="rs-t-sofor" tabindex="0" hidden><div class="rs-tel"><div class="rs-ekran"><div class="rs-bar"><span>Kahyon</span><b>ŞOFÖR</b></div><p class="rs-bas">Teslimat · Örnek Market</p><div class="rs-kart"><span class="rs-chip" data-d="y"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg>Bekliyor</span><p>Teslimat fotoğrafı bekleniyor</p></div><div class="rs-dgs"><span class="rs-dg ana rs-buyuk">Teslimatı fotoğrafla</span></div><p class="rs-alt">İmza ve konum otomatik eklenir</p></div></div><div><p class="rs-fayda">Şoför tek düğme görür: teslimatı fotoğrafla. İmza ve konum kendiliğinden eklenir.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -372,5 +397,6 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 <script src="anasayfa.js?v=1212i" defer></script>
 <script src="bina.js?v=1212i" defer></script>
 <script src="posta.js?v=1212i" defer></script>
+<script src="rol-secici.js?v=1212a" defer></script>
 </body>
 </html>
