@@ -21,7 +21,7 @@
   /* sorun sahnesi: kart görününce önce dağınık durur, birkaç saniye sonra kendiliğinden tek dosyaya dizilir ve öyle kalır.
      Kart ekrandan tamamen çıkınca başa döner; her gelişte yeniden oynar. Azaltılmış harekette doğrudan düzenli. */
   var masa=document.getElementById('masa'), mad=document.getElementById('masaad'), sayac=null;
-  function duzen(d){masa.classList.toggle('duzen',d);mad.textContent=d?'Kahyon ile: tek dosya':'Bugün: dağınık';}
+  function duzen(d){masa.classList.toggle('duzen',d);mad.textContent=d?K.t('Kahyon ile: tek dosya','With Kahyon: one file'):K.t('Bugün: dağınık','Today: scattered');}
   if(azHareket || !('IntersectionObserver' in window)) duzen(true);
   else new IntersectionObserver(function(es){es.forEach(function(e){
       if(e.intersectionRatio>=.5){

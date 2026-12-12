@@ -1030,3 +1030,12 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .sektorsayfa .sk-yol b{font-size:17px}
 .sektorsayfa .sk-yol span{font-size:16px;line-height:1.5}
 .sektorsayfa .sk-not{font-size:15px;color:var(--sus);margin-top:14px}
+
+/* TR | EN dil düğmesi (1212i): üst menüde, her sayfada; karşı dildeki aynı sayfaya gider */
+.ustsag{display:flex;align-items:center;gap:12px;justify-self:end;grid-column:3}
+.dil{display:inline-flex;align-items:center;min-height:44px;padding:0 3px;border:1px solid var(--cizgi2);border-radius:999px;font:600 15px var(--f);color:var(--yumusak);white-space:nowrap}
+.dil a,.dil span{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:44px;padding:0 5px;color:inherit;text-decoration:none;border-radius:999px}
+.dil a:hover{color:#fff}
+.dil span[aria-current]{color:var(--vurgu)}
+.dil i{font-style:normal;color:var(--sus)}
+@media (max-width:420px){.ustsag{gap:8px}.dil a,.dil span{min-width:32px;padding:0 4px}}

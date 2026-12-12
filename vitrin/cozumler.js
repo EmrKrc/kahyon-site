@@ -63,6 +63,8 @@ var BIRIMLER=[
  {ad:'Finans',gorur:'Bu teslimde 2 koli eksik olduğunu.',yapar:'Fatura 22 koli gelirse fark uyarısı çıkar. Ödemeden önce kontrol edilir.'}
 ];
 
+/* İngilizce sayfada veri tablosu en/veri-cozumler.js'ten gelir; mantık aynıdır */
+if(window.KV&&KV.en&&KV.L.cozumler){SEKTORLER=KV.L.cozumler.SEKTORLER;BIRIMLER=KV.L.cozumler.BIRIMLER;}
 
 (function(){
   var K=window.KV, el=K.el, ik=K.ik, kac=K.kac, oklar=K.oklar, azHareket=K.az;
@@ -74,9 +76,9 @@ var BIRIMLER=[
     var s=SEKTORLER[i];
     panel.innerHTML='<div class="sektor"><ol class="sorunlar">'+s.sorun.map(function(x,k){
         return '<li><button type="button" aria-pressed="false"><span class="sn">0'+(k+1)+'</span><span>'+kac(x)+'</span><span class="bag" aria-hidden="true">'+ik('ok')+'</span></button></li>';}).join('')+
-      '</ol><div class="bizyapariz"><div class="bizust"><div class="simge">'+ik(s.ik)+'</div><div><div class="et">BİZ NE YAPARIZ</div><p>'+kac(s.biz)+'</p></div></div>'+
-      '<ol class="sema" aria-label="Adım adım">'+s.adim.map(function(x,k){return '<li><i>'+(k+1)+'</i><span>'+kac(x)+'</span></li>';}).join('')+'</ol>'+
-      (SLUG[i]?'<a class="sk-ayrinti" href="sektor/'+SLUG[i]+'.html">'+kac(s.ad)+' sayfası →</a>':'')+'</div></div>';
+      '</ol><div class="bizyapariz"><div class="bizust"><div class="simge">'+ik(s.ik)+'</div><div><div class="et">'+K.t('BİZ NE YAPARIZ','WHAT WE DO')+'</div><p>'+kac(s.biz)+'</p></div></div>'+
+      '<ol class="sema" aria-label="'+K.t('Adım adım','Step by step')+'">'+s.adim.map(function(x,k){return '<li><i>'+(k+1)+'</i><span>'+kac(x)+'</span></li>';}).join('')+'</ol>'+
+      (SLUG[i]?'<a class="sk-ayrinti" href="sektor/'+SLUG[i]+'.html">'+kac(s.ad)+K.t(' sayfası →',' page →')+'</a>':'')+'</div></div>';
     panel.setAttribute('aria-labelledby','sekme-'+i);
     var dugmeler=panel.querySelectorAll('.sorunlar button'), adimlar=panel.querySelectorAll('.sema li');
     function yak(k){
@@ -103,7 +105,7 @@ var BIRIMLER=[
   function birimGoster(i){
     [].forEach.call(bk.querySelectorAll('[role=tab]'),function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1;});
     var x=BIRIMLER[i];
-    bp.innerHTML='<div class="bsatir"><b>NE GÖRÜR</b><span>'+kac(x.gorur)+'</span></div><div class="bsatir"><b>NE OLUR</b><span>'+kac(x.yapar)+'</span></div>';
+    bp.innerHTML='<div class="bsatir"><b>'+K.t('NE GÖRÜR','WHAT THEY SEE')+'</b><span>'+kac(x.gorur)+'</span></div><div class="bsatir"><b>'+K.t('NE OLUR','WHAT HAPPENS')+'</b><span>'+kac(x.yapar)+'</span></div>';
     bp.setAttribute('aria-labelledby','birim-'+i);
   }
   BIRIMLER.forEach(function(x,i){

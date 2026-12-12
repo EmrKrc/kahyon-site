@@ -22,7 +22,7 @@
   function ac(k,v){ k.classList.toggle('acik',v); k.firstChild.setAttribute('aria-expanded',v?'true':'false'); }
   function durum(){
     var hepsi=kartlar.length&&kartlar.every(function(x){return x.classList.contains('acik');});
-    d.textContent=hepsi?'Tümünü kapat':'Tümünü aç'; d.setAttribute('aria-pressed',hepsi?'true':'false');
+    d.textContent=hepsi?(K.t?K.t('Tümünü kapat','Close all'):'Tümünü kapat'):(K.t?K.t('Tümünü aç','Open all'):'Tümünü aç'); d.setAttribute('aria-pressed',hepsi?'true':'false');
   }
   d.addEventListener('click',function(){
     var v=!kartlar.every(function(x){return x.classList.contains('acik');});

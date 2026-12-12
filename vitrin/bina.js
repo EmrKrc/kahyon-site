@@ -4,6 +4,16 @@
 var sec=document.getElementById('bina');if(!sec)return;
 var cv=document.getElementById('bn-cv');if(!cv||!cv.getContext)return;
 var az=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var EN=document.documentElement.lang==='en',X=(EN&&window.KV_EN&&window.KV_EN.bina)||null;
+/* arayüz metinleri: Türkçe varsayılan; İngilizce sayfada en/veri-bina.js değerleri üstüne yazar (mantık ve çizim tek, yalnız metin tablosu dile göre) */
+var U={esit:'Eşit',firma:'FİRMA',denetim:'DENETİM',kat:'Kat ',denT:'Denetim',pickT:'Bir kat seçin',pickD:'Bir kata, Denetim bölümüne ya da firmaya dokunun. Masalar burada açılır.',
+ firmT:'Müşteri firma',firmD:'Belgeler buradan gelir, karar burada verilir. Dosya hazırlanınca öneriyle birlikte buraya döner.',
+ karar:'Karar sizde',kararF:'Bütün katların ve Denetim bölümünün üstünde kurucular, yani insan vardır.',kararD:'Dijital ofis hazırlığı yapar ve size sunar; para, imza ve dışarıya gönderim kararı her zaman insandadır.',
+ scn:'Senaryo ',stepAria:function(n){return n+'. adım: '},out:'Çıktı: ',next:'Sonraki adım',modes:['Katlar','Dosyanın yolculuğu'],
+ srDen:'Bağımsız Denetim bölümü, ana binanın çatı katında',srFirm:'Müşteri firma binası, yan bina',
+ srT1a:'Dosya yolculuğu, beş senaryo; her biri firmadan başlar ve firmaya döner: ',srT1b:'. Temiz teslimde karar gerekmez; eksik koli, eksik belge ve okunamayan belgede firmaya tek ve net istek ya da karar gider; Bağımsız Denetim sonradan örnekleyerek kontrol eder. Rakamlar temsilidir.',
+ srT2:'Pencere ışıkları Türkiye saatine göre yanar: firma hafta içi 08.30–18.30 arası, ofiste gece yalnız çalışan masalar. Gösterim temsilidir.'};
+if(X)for(var uk in X.U)U[uk]=X.U[uk];
 var S={c:['c','Çalışıyor'],b:['','Bekliyor'],k:['k','Kararınız gerekiyor']};
 var K=[
  {ad:'Uzman masaları',ne:'Dosyanın hazırlandığı kat. Her masa tek bir işi yapar ve yaptığını kaydeder.',m:[
@@ -69,6 +79,7 @@ var SCN=[
   {f:'DEN0',to:'DEN0',t:'Kayda geçer',d:'Sonuç denetim kaydına yazılır; kuruculara görünür.',c:'denetim kaydı · tutarlı',x:'Kayda geçti'},
   {f:'DEN0',to:'FIRMA',t:'Firmaya bilgi',d:'Firmanıza “teslim bağımsız kontrolden de geçti” bilgisi gider; sizden bir şey beklenmez.',c:'bilgi · işlem gerekmez',x:'Denetimden de geçti',fm:'ok'}]}
 ];
+if(X){S=X.S;K=X.K;KISA=X.KISA;LB=X.LB;SCN=X.SCN}
 var ADIM=SCN[0].steps;
 var $=function(i){return document.getElementById(i)},stage=$('bn-stage'),tabs=$('bn-tabs'),plan=$('bn-plan'),dk=$('bn-dk');
 var ctx=cv.getContext('2d'),W=600,H=440,dpr=1,FONT='600 14px system-ui,sans-serif',FONTB='700 14px system-ui,sans-serif';
@@ -386,7 +397,7 @@ function drawJToken(it){
     paper(sx+pw*1.35,sy+3,pw*.9,c==='y'?{al:a*al,rot:.12,fill:fl,edge:ed,fold:fold,ink:ink}:c==='r'?{al:a*al,rot:.12,fill:fl,edge:ed,fold:fold,ink:ink}:{al:a*al,rot:.12});
   }
   if(al>.02)paper(sx,sy,pw,{al:al,fill:fl,edge:ed,fold:fold,ink:ink});
-  if(js.bd&&al>.5)badge(sx+pw*.62,sy-pw*.78,js.bd,js.bd==='Eşit'?'g':js.st);
+  if(js.bd&&al>.5)badge(sx+pw*.62,sy-pw*.78,js.bd,js.bd===U.esit?'g':js.st);
   jtag=[sx,sy];jpap=[sx,sy,pw];
 }
 var trailAmb=[];
@@ -518,8 +529,8 @@ function sign(b,txt,top,id,on){
   placed.push([x,y,w,h]);hits.push([id,[x,y,x+w,y,x+w,y+h,x,y+h]]);
 }
 function signs(){
-  if(vis[5]>.5&&vis[6]>.5)sign(FB,'FİRMA',ly0(1)+LP,5,sel===5);
-  if(vis[4]>.5&&cut!==4)sign(AB,'DENETİM',TOP+LP,4,sel===4);
+  if(vis[5]>.5&&vis[6]>.5)sign(FB,U.firma,ly0(1)+LP,5,sel===5);
+  if(vis[4]>.5&&cut!==4)sign(AB,U.denetim,TOP+LP,4,sel===4);
 }
 var rect=[];
 function labels(){
@@ -534,7 +545,7 @@ function labels(){
   }
   var overview=cut<0&&journey<0;
   if(cut<0){
-    var names=['Kat 1','Kat 2','Kat 3','Kat 4'],i;
+    var names=[U.kat+'1',U.kat+'2',U.kat+'3',U.kat+'4'],i;
     for(i=0;i<4;i++){pj(MB.x0-6,ly0(i)+30,0);
       var lx=Math.max(6,PX-10);
       var r=pill(names[i],lx,PY,sel===i?'#4FE3B1':'rgba(112,228,192,.4)',overview?1:.0,'r');
@@ -602,19 +613,19 @@ function setMode(m){
   $('bn-kat').hidden=m!==0;$('bn-yol').hidden=m!==1;sec.classList.toggle('yol',m===1);obstacles();
   if(m===1){stopJ(true);sel=-1;selDesk=-1;useScn(0);fixH();jstep(0,true);oynat(0,0)}else{stopJ(true);journey=-1;jt=0;jtag=null;if(sel<0)pickClear()}
 }
-function pickClear(){$('bn-ft').textContent='Bir kat seçin';$('bn-fd').textContent='Bir kata, Denetim bölümüne ya da firmaya dokunun. Masalar burada açılır.';plan.hidden=true;dk.hidden=true;setGoal();redraw()}
+function pickClear(){$('bn-ft').textContent=U.pickT;$('bn-fd').textContent=U.pickD;plan.hidden=true;dk.hidden=true;setGoal();redraw()}
 var tabB=[];
 [3,2,1,0,4].forEach(function(i){
   var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
-  b.textContent=i===4?'Denetim':'Kat '+(i+1);b.onclick=function(){pick(i)};tabs.appendChild(b);tabB[i]=b;
+  b.textContent=i===4?U.denT:U.kat+(i+1);b.onclick=function(){pick(i)};tabs.appendChild(b);tabB[i]=b;
 });
 function marks(){tabB.forEach(function(b,i){b.setAttribute('aria-pressed',i===sel)});$('bn-star').setAttribute('aria-pressed',sel===-2)}
 function pick(i){
   if(journey>=0){stopJ(true);journey=-1;jtag=null;modeTabs[0].onclick()}
   sel=i;selDesk=-1;marks();setGoal();redraw();lastInput=TIME;var k=K[i];
-  $('bn-ft').textContent=(i<4?'Kat '+(i+1)+' · ':'')+k.ad;$('bn-fd').textContent=k.ne;
+  $('bn-ft').textContent=(i<4?U.kat+(i+1)+' · ':'')+k.ad;$('bn-fd').textContent=k.ne;
   plan.innerHTML='';
-  if(k.firm){plan.hidden=true;dk.hidden=false;dk.className='bn-desk';dk.innerHTML='<b></b><span></span>';dk.firstChild.textContent='Müşteri firma';dk.lastChild.textContent='Belgeler buradan gelir, karar burada verilir. Dosya hazırlanınca öneriyle birlikte buraya döner.';return}
+  if(k.firm){plan.hidden=true;dk.hidden=false;dk.className='bn-desk';dk.innerHTML='<b></b><span></span>';dk.firstChild.textContent=U.firmT;dk.lastChild.textContent=U.firmD;return}
   plan.hidden=false;dk.hidden=true;
   k.m.forEach(function(m,j){
     var b=document.createElement('button');b.type='button';b.className=S[m[1]][0];b.setAttribute('aria-pressed','false');
@@ -631,31 +642,31 @@ function desk(j){
 function starPick(){
   if(journey>=0){stopJ(true);journey=-1;jtag=null;modeTabs[0].onclick()}
   sel=-2;selDesk=-1;marks();setGoal();redraw();plan.hidden=true;
-  $('bn-ft').textContent='Karar sizde';$('bn-fd').textContent='Bütün katların ve Denetim bölümünün üstünde kurucular, yani insan vardır.';
-  dk.hidden=false;dk.className='bn-desk k';dk.innerHTML='<b>Karar sizde</b><span>Dijital ofis hazırlığı yapar ve size sunar; para, imza ve dışarıya gönderim kararı her zaman insandadır.</span>';
+  $('bn-ft').textContent=U.karar;$('bn-fd').textContent=U.kararF;
+  dk.hidden=false;dk.className='bn-desk k';dk.innerHTML='<b></b><span></span>';dk.firstChild.textContent=U.karar;dk.lastChild.textContent=U.kararD;
 }
 $('bn-star').onclick=starPick;
 /* senaryo paneli: başlık, senaryo çipleri, adım çipleri, etkin adım kartı */
 var yl=$('bn-adim'),ak=$('bn-ak'),scnc=$('bn-scnc'),jbtn=[],scb=[],jtimer=0,jplay=false,jcur=0,jsc=0,jdue=0,jrem=0,jhold=false,SCI=0;
-var TON={g:'yolunda',y:'bekliyor',r:'sorun var'};
+var TON=X?X.TON:{g:'yolunda',y:'bekliyor',r:'sorun var'};
 SCN.forEach(function(sc,i){
   var b=document.createElement('button');b.type='button';b.textContent=sc.kis;b.setAttribute('aria-pressed','false');b.dataset.t=sc.ton;
-  b.setAttribute('aria-label','Senaryo '+(i+1)+': '+sc.ad);b.onclick=function(){scnPick(i)};scnc.appendChild(b);scb.push(b);
+  b.setAttribute('aria-label',U.scn+(i+1)+': '+sc.ad);b.onclick=function(){scnPick(i)};scnc.appendChild(b);scb.push(b);
 });
 function useScn(s){
   SCI=s;ADIM=SCN[s].steps;J=SCN[s].J;
-  $('bn-scnt').textContent='Senaryo '+(s+1)+'/'+SCN.length+' · '+SCN[s].ad;
+  $('bn-scnt').textContent=U.scn+(s+1)+'/'+SCN.length+' · '+SCN[s].ad;
   scb.forEach(function(b,i){b.setAttribute('aria-pressed',i===s)});
   yl.innerHTML='';jbtn=[];yl.style.gridTemplateColumns='repeat('+ADIM.length+',1fr)';
   ADIM.forEach(function(a,i){
     var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.dataset.st=J[i].st;
-    b.textContent=String(i+1);b.setAttribute('aria-label',(i+1)+'. adım: '+a.t);
+    b.textContent=String(i+1);b.setAttribute('aria-label',U.stepAria(i+1)+a.t);
     b.onclick=function(){if(az){jstep(i,false)}else oynat(SCI,i)};li.appendChild(b);yl.appendChild(li);jbtn.push(b);
   });
 }
 function fillAk(a,i){
   ak.className='bn-ak '+(J[i]?J[i].st:'g');ak.innerHTML='<b></b><small></small><span></span><em></em>';
-  ak.children[0].textContent=(i+1)+'. '+a.t;ak.children[1].textContent=a.m;ak.children[2].textContent=a.d;ak.children[3].textContent='Çıktı: '+a.c;
+  ak.children[0].textContent=(i+1)+'. '+a.t;ak.children[1].textContent=a.m;ak.children[2].textContent=a.d;ak.children[3].textContent=U.out+a.c;
 }
 /* kart yüksekliği adımdan adıma değişmesin: bütün senaryoların en uzun adımına göre sabitle */
 function fixH(){
@@ -663,7 +674,7 @@ function fixH(){
   SCN.forEach(function(sc){J=sc.J;sc.steps.forEach(function(a,i){fillAk(a,i);mx=Math.max(mx,ak.offsetHeight)})});
   J=cj;ak.style.minHeight=mx+'px';if(ci>=0&&ADIM[ci])fillAk(ADIM[ci],ci);
 }
-function stopJ(keep){jplay=false;jhold=false;clearTimeout(jtimer);var p=$('bn-oynat');if(p)p.textContent='Sonraki adım'}
+function stopJ(keep){jplay=false;jhold=false;clearTimeout(jtimer);var p=$('bn-oynat');if(p)p.textContent=U.next}
 function jstep(i,silent){
   if(i===0){trail=[];trailAmb=[]}journey=i;jt=az?1:0;jh=az?1:0;sel=-1;selDesk=-1;marks();
   jbtn.forEach(function(b,x){b.setAttribute('aria-pressed',x===i);b.dataset.bitti=x<i?'1':''});
@@ -684,16 +695,16 @@ function jresume(){if(!jplay||!jhold)return;jhold=false;jsched(jrem)}
 function scnPick(s){useScn(s);fixH();if(az)jstep(0,false);else oynat(s,0)}
 $('bn-oynat').hidden=!az;
 $('bn-oynat').onclick=function(){var i=journey+1;if(i>=ADIM.length){useScn((SCI+1)%SCN.length);i=0}jstep(i,false)};
-['Katlar','Dosyanın yolculuğu'].forEach(function(t,i){
+U.modes.forEach(function(t,i){
   var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',i===0);
   b.onclick=function(){setMode(i)};$('bn-mod').appendChild(b);modeTabs.push(b);
 });
 modeTabs[0].onclick=function(){modeTabs.forEach(function(b,i){b.setAttribute('aria-pressed',i===0)});$('bn-kat').hidden=false;$('bn-yol').hidden=true;sec.classList.remove('yol');obstacles();journey=-1;jt=0;jtag=null;stopJ(true);if(sel<0)pickClear();else{setGoal();redraw()}};
 /* ekran okuyucu: düz liste */
 (function(){var ul=$('bn-sr');if(!ul)return;
-  K.forEach(function(k,i){var li=document.createElement('li');li.textContent=(i<4?'Kat '+(i+1):i===4?'Bağımsız Denetim bölümü, ana binanın çatı katında':'Müşteri firma binası, yan bina')+' · '+k.ad+(k.m.length?': '+k.m.map(function(m){return m[0]+' ('+S[m[1]][1].toLowerCase()+')'}).join(', '):': '+k.ne)+'.';ul.appendChild(li)});
-  var t1='Dosya yolculuğu, beş senaryo; her biri firmadan başlar ve firmaya döner: '+SCN.map(function(s,i){return (i+1)+') '+s.ad}).join('; ')+'. Temiz teslimde karar gerekmez; eksik koli, eksik belge ve okunamayan belgede firmaya tek ve net istek ya da karar gider; Bağımsız Denetim sonradan örnekleyerek kontrol eder. Rakamlar temsilidir.';
-  [t1,'Pencere ışıkları Türkiye saatine göre yanar: firma hafta içi 08.30–18.30 arası, ofiste gece yalnız çalışan masalar. Gösterim temsilidir.'].forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)})})();
+  K.forEach(function(k,i){var li=document.createElement('li');li.textContent=(i<4?U.kat+(i+1):i===4?U.srDen:U.srFirm)+' · '+k.ad+(k.m.length?': '+k.m.map(function(m){return m[0]+' ('+S[m[1]][1].toLowerCase()+')'}).join(', '):': '+k.ne)+'.';ul.appendChild(li)});
+  var t1=U.srT1a+SCN.map(function(s,i){return (i+1)+') '+s.ad}).join('; ')+U.srT1b;
+  [t1,U.srT2].forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)})})();
 /* ---------- döngü ---------- */
 var running=false,visible=false,raf=0,last=0,acc=0,pend=false;
 function redraw(){if(az){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;timeUpdate();draw()})}}}

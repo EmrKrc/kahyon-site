@@ -28,7 +28,10 @@
     if(window.ResizeObserver) new ResizeObserver(bekle).observe(kap); else window.addEventListener('resize',bekle);
   }
 
-  window.KV={el:el,ik:ik,kac:kac,oklar:oklar,az:azHareket,orgu:orgu};
+  /* dil: sayfanın <html lang> değeri 'en' ise İngilizce metin; aynı betik iki dili destekler (veri tabloları en/veri-*.js içinde) */
+  var EN=document.documentElement.lang==='en';
+  function t(tr,en){return EN&&en!=null?en:tr;}
+  window.KV={el:el,ik:ik,kac:kac,oklar:oklar,az:azHareket,orgu:orgu,en:EN,t:t,L:window.KV_EN||{}};
 
   /* bölüm ayraçları: düz çizgi (insan ekip) · mühür · noktalı çizgi (dijital ekip) */
   var MUHUR='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#021219" stroke="#70E4C0" stroke-opacity=".5"/><path d="M24 9.5 A14.5 14.5 0 0 0 24 38.5" fill="none" stroke="#70E4C0" stroke-width="2.6" stroke-linecap="round"/><g fill="#9CF7DA"><circle cx="29.6" cy="10.6" r="1.5"/><circle cx="34.6" cy="13.8" r="1.5"/><circle cx="37.8" cy="18.7" r="1.5"/><circle cx="38.5" cy="24" r="2.2" fill="#fff"/><circle cx="37.8" cy="29.3" r="1.5"/><circle cx="34.6" cy="34.2" r="1.5"/><circle cx="29.6" cy="37.4" r="1.5"/></g><path d="M19.5 16 V32 M21 24.5 L28.5 16 M23.5 22.5 L29 32" fill="none" stroke="#E9FFF8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';

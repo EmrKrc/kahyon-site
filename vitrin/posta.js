@@ -5,6 +5,8 @@
 (function () {
   'use strict';
   var kutu = null, son = null;
+  var EN = document.documentElement.lang === 'en';
+  function t(tr, en) { return EN ? en : tr; }
   var css = '' +
     '.kp-kutu{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;' +
     'width:min(560px,calc(100vw - 24px));background:#06262f;color:#F4F8F5;border:1px solid #2B6E70;border-radius:16px;' +
@@ -47,16 +49,16 @@
     var gm = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(adres) + (konu ? '&su=' + encodeURIComponent(konu) : '');
     var ol = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + encodeURIComponent(adres) + (konu ? '&subject=' + encodeURIComponent(konu) : '');
     kutu = el('div', { class: 'kp-kutu', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'kp-bas' });
-    kutu.appendChild(el('h2', { id: 'kp-bas' }, 'E-posta uygulamanız açılmadı mı?'));
-    var p = el('p'); p.appendChild(document.createTextNode('Kendi e-postanızdan şu adrese yazabilirsiniz: ')); p.appendChild(el('b', null, adres)); kutu.appendChild(p);
+    kutu.appendChild(el('h2', { id: 'kp-bas' }, t('E-posta uygulamanız açılmadı mı?', 'Did your email app not open?')));
+    var p = el('p'); p.appendChild(document.createTextNode(t('Kendi e-postanızdan şu adrese yazabilirsiniz: ', 'You can write to this address from your own email: '))); p.appendChild(el('b', null, adres)); kutu.appendChild(p);
     var d = el('div', { class: 'kp-dugmeler' });
-    var kb = el('button', { type: 'button', class: 'kp-ana' }, 'Adresi kopyala');
-    var g = el('a', { href: gm, target: '_blank', rel: 'noopener noreferrer' }, 'Gmail’de yaz');
-    var o = el('a', { href: ol, target: '_blank', rel: 'noopener noreferrer' }, 'Outlook’ta yaz');
-    var x = el('button', { type: 'button', 'aria-label': 'Kutuyu kapat' }, 'Kapat');
+    var kb = el('button', { type: 'button', class: 'kp-ana' }, t('Adresi kopyala', 'Copy address'));
+    var g = el('a', { href: gm, target: '_blank', rel: 'noopener noreferrer' }, t('Gmail’de yaz', 'Write in Gmail'));
+    var o = el('a', { href: ol, target: '_blank', rel: 'noopener noreferrer' }, t('Outlook’ta yaz', 'Write in Outlook'));
+    var x = el('button', { type: 'button', 'aria-label': t('Kutuyu kapat', 'Close the box') }, t('Kapat', 'Close'));
     d.appendChild(kb); d.appendChild(g); d.appendChild(o); d.appendChild(x); kutu.appendChild(d);
     var durum = el('p', { class: 'kp-durum', role: 'status', 'aria-live': 'polite' }); kutu.appendChild(durum);
-    kb.addEventListener('click', function () { kopyala(adres).then(function (t) { durum.textContent = t ? 'Adres kopyalandı: ' + adres : 'Kopyalanamadı. Adres: ' + adres; }); });
+    kb.addEventListener('click', function () { kopyala(adres).then(function (t) { durum.textContent = t ? t('Adres kopyalandı: ', 'Address copied: ') + adres : t('Kopyalanamadı. Adres: ', 'Could not copy. Address: ') + adres; }); });
     x.addEventListener('click', kapat);
     document.body.appendChild(kutu);
     kb.focus();
