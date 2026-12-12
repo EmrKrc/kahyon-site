@@ -1210,3 +1210,13 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .rs-dg{min-height:40px}
 .rs-tel{padding:12px 10px 14px}
 .rs-tel::before{margin-bottom:8px}
+
+/* Ölçüm aracı · geniş ekranda satır başına tek sıra (daha az kalabalık) */
+@media (min-width:1100px){
+  .ol-satir{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);align-items:start;gap:6px 14px;padding:14px 18px;margin-bottom:10px}
+  .ol-satir h3{grid-column:auto;align-self:center;margin:0}
+  .ol-kisi{grid-template-columns:minmax(0,1.05fr) minmax(0,2fr)}
+}
+
+/* Bina · dar ekranda sürükleme ipucu Karar sizde düğmesine değmesin */
+@media (max-width:420px){ .bn-hint{right:auto;max-width:48%;text-align:left;left:14px} }

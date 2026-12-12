@@ -561,8 +561,8 @@ function labels(){
   var overview=cut<0&&journey<0;
   if(cut<0){
     var names=[U.kat+'1',U.kat+'2',U.kat+'3',U.kat+'4',U.denT],i;
-    for(i=0;i<5;i++){pj(MB.x0-6,ly0(i)+30,0);
-      var lx=Math.max(6,PX-10);
+    for(i=0;i<5;i++){pj(MB.x0-6,ly0(i)+30,MB.z1+4);var lx0=PX;pj(MB.x0-6,ly0(i)+30,MB.z0-4);lx0=Math.min(lx0,PX);pj(MB.x0-6,ly0(i)+30,0);
+      var lx=Math.max(6,Math.min(PX-10,lx0-6));
       var r=pill(names[i],lx,PY,sel===i?(i===4?'#F2C46B':'#4FE3B1'):(i===4?'rgba(242,196,107,.7)':'rgba(112,228,192,.4)'),overview?1:.0,'r');
       if(overview)hits.push([i,[r[0],r[1],r[0]+r[2],r[1],r[0]+r[2],r[1]+r[3],r[0],r[1]+r[3]]])}
   }else{
@@ -611,7 +611,7 @@ function setGoal(){
   else if(sel===4){o.tx=0;o.ty=TOP+30;o.zoom=floorZoom(AB);o.pitch=.62}
   else if(sel===5){o.tx=232;o.ty=62;o.zoom=1.5;o.pitch=.5}
   else if(sel===-2){o.tx=95;o.ty=215;o.zoom=.8;o.pitch=.42}
-  else{o.tx=95;o.ty=172;o.zoom=.72;o.pitch=.42}
+  else{o.tx=W<520?72:95;o.ty=172;o.zoom=W<520?.6:.72;o.pitch=.42}
   if(journey>=0&&J[journey])fitJourney(o,J[journey]);
   if(az){cam.tx=o.tx;cam.ty=o.ty;cam.zoom=o.zoom;cam.pitch=o.pitch}
   var vg=[1,1,1,1,1,1,1],i;
