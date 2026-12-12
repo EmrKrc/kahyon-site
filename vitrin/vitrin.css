@@ -1252,3 +1252,23 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .binab.dene .dn-tel{flex:1;max-width:none;min-height:580px}
 }
 @media (prefers-reduced-motion:reduce){.dn-dg,.rs-izle{transition:none}}
+
+/* ===== 1212l · Rol seçici: telefonun içi çalışır (yukarı kaydıran "firma olarak deneyin" düğmesi kaldırıldı) =====
+   Dokunulan kart durum rengini alır; renk her zaman metin ve şekille birlikte. Yazı 14 px altına inmez, düğmeler 44 px. */
+.rs-ekran button.rs-dg{cursor:pointer;color:var(--ink);transition:transform .12s ease,background-color .12s ease}
+.rs-ekran button.rs-dg.ana{color:var(--koyu)}
+.rs-ekran button.rs-dg:hover{border-color:var(--acik)}
+.rs-ekran button.rs-dg:active{transform:scale(.97)}
+.rs-ekran button:focus-visible{outline:3px solid var(--acik);outline-offset:2px}
+.rs-dg{min-height:44px}
+.rs-dgs.rs-tek{grid-template-columns:1fr}
+.rs-dg[aria-pressed=true]{background:rgba(112,228,192,.16);border-color:var(--d-g);color:var(--d-g);cursor:default}
+.rs-kart[data-bitti=g]{border-color:var(--d-g)}.rs-kart[data-bitti=y]{border-color:var(--d-y)}.rs-kart[data-bitti=r]{border-color:var(--d-rk)}
+.rs-sonuc{margin:0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:15px;line-height:1.4;color:var(--yumusak);outline:0}
+.rs-oldu{animation:rsoldu .35s ease-out both}
+@keyframes rsoldu{from{transform:scale(.98)}to{transform:none}}
+.rs-bastan{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;border:1px dashed var(--cizgi2);border-radius:12px;background:transparent;color:var(--acik);font:600 15px var(--f);cursor:pointer}
+.rs-bastan[hidden]{display:none}
+.rs-bastan:hover{border-color:var(--acik);background:rgba(112,228,192,.08)}
+.rs-canli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){ .rs-oldu{animation:none} .rs-ekran button.rs-dg{transition:none} }
