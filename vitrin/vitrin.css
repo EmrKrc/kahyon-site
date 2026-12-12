@@ -1272,3 +1272,16 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .rs-bastan:hover{border-color:var(--acik);background:rgba(112,228,192,.08)}
 .rs-canli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){ .rs-oldu{animation:none} .rs-ekran button.rs-dg{transition:none} }
+
+/* ===== 1212m · Rol seçici telefonsuz: dosyanın yolculuğu binada gösterildiği için telefon kaldırıldı.
+   Sol: roller · sağ: o rolün gördüğü ve artık yaşamadığı. */
+.rs-kok{grid-template-columns:280px minmax(0,1fr);align-items:stretch}
+.rs-panel{grid-template-columns:1fr;gap:0;height:100%}
+.rs-yan{height:100%;max-width:none;padding:30px 36px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.rs-yan .rs-yok{padding-top:0;padding-left:28px;border-top:0;border-left:1px solid var(--cizgi)}
+@media (max-width:1000px){
+  .rs-kok{grid-template-columns:1fr;gap:20px}
+  .rs-panel{justify-items:stretch;text-align:left}
+  .rs-yan{max-width:none;grid-template-columns:1fr;gap:18px;padding:22px}
+  .rs-yan .rs-yok{padding-left:0;padding-top:16px;border-left:0;border-top:1px solid var(--cizgi)}
+}
