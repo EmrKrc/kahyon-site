@@ -56,6 +56,7 @@ var SEKTORLER=[
   biz:'Süreli işleri tek takvime alırız. Müşaviriniz için ay sonu paketini hazırlarız.',
   adim:['Dağınık belgeler tek yerde toplanır','Süreli işler tek takvimde','Ay sonu müşavir paketi','İş kimde, herkes görür'],es:[2,1,3]}
 ];
+var SLUG=['gida','tekstil','otomotiv','makine','mermer','insaat','lojistik','perakende','genel-uretim'];
 var BIRIMLER=[
  {ad:'Depo',gorur:'Sipariş 22, irsaliye 22, sayılan 20 koli.',yapar:'20 koliyi kabul eder. Eksik 2 koliyi not eder. Fotoğraf dosyada durur.'},
  {ad:'Satın alma',gorur:'Aynı farkı ve depodaki fotoğrafı.',yapar:'Tedarikçiye eksik teslim sorusu hazır gelir. Gönderme kararı sizde.'},
@@ -74,7 +75,8 @@ var BIRIMLER=[
     panel.innerHTML='<div class="sektor"><ol class="sorunlar">'+s.sorun.map(function(x,k){
         return '<li><button type="button" aria-pressed="false"><span class="sn">0'+(k+1)+'</span><span>'+kac(x)+'</span><span class="bag" aria-hidden="true">'+ik('ok')+'</span></button></li>';}).join('')+
       '</ol><div class="bizyapariz"><div class="bizust"><div class="simge">'+ik(s.ik)+'</div><div><div class="et">BİZ NE YAPARIZ</div><p>'+kac(s.biz)+'</p></div></div>'+
-      '<ol class="sema" aria-label="Adım adım">'+s.adim.map(function(x,k){return '<li><i>'+(k+1)+'</i><span>'+kac(x)+'</span></li>';}).join('')+'</ol></div></div>';
+      '<ol class="sema" aria-label="Adım adım">'+s.adim.map(function(x,k){return '<li><i>'+(k+1)+'</i><span>'+kac(x)+'</span></li>';}).join('')+'</ol>'+
+      (SLUG[i]?'<a class="sk-ayrinti" href="sektor/'+SLUG[i]+'.html">'+kac(s.ad)+' sayfası →</a>':'')+'</div></div>';
     panel.setAttribute('aria-labelledby','sekme-'+i);
     var dugmeler=panel.querySelectorAll('.sorunlar button'), adimlar=panel.querySelectorAll('.sema li');
     function yak(k){

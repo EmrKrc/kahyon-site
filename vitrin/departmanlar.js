@@ -150,6 +150,7 @@ var DEPARTMANLAR=[
     yok.hidden=n>0;
   }
   ara.addEventListener('input',suz); sek.addEventListener('change',suz);
+  try{var qs=new URLSearchParams(location.search).get('sektor');if(qs&&SEKTOR[qs]){sek.value=qs;suz();}}catch(e){}
   function ac(k,durum){k.classList.toggle('genis',durum);k.querySelector('button').setAttribute('aria-expanded',durum?'true':'false');}
   function hepsiYazi(){
     var tum=dep.querySelectorAll('.d.genis').length===dep.querySelectorAll('.d:not([hidden])').length;
