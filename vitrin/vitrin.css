@@ -1289,3 +1289,10 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 /* 1212n · Sorular: "Tümünü aç" girişten alındı, ilk soru grubunun hemen üstünde, sağda (soruların yanında dursun) */
 #baslarken .sssdugme{display:flex;justify-content:flex-end;margin:-8px 0 16px}
 @media (max-width:640px){ #baslarken .sssdugme{justify-content:stretch;margin:0 0 14px} #baslarken .sssdugme .dugme{width:100%;justify-content:center} }
+
+/* 1212o · Ücretlendirme: 14 gün deneme ve uzatma koşulları */
+.deneme-kutu{margin-top:24px}
+.deneme-kutu h3{margin-bottom:12px}
+.deneme-liste{display:grid;gap:12px;margin:0;padding-left:22px;font-size:17px;line-height:1.5;color:var(--yumusak)}
+.deneme-liste b{color:var(--ink)}
+.deneme-liste li::marker{color:var(--vurgu)}
