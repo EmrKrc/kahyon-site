@@ -810,7 +810,7 @@ modeTabs[0].onclick=function(){dleave();$('bn-dene').hidden=true;modeTabs.forEac
   var t1=U.srT1a+SCN.map(function(s,i){return (i+1)+') '+s.ad}).join('; ')+U.srT1b;
   [t1,D.srT3,U.srT2].forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)})})();
 /* ---------- döngü ---------- */
-var running=false,visible=false,raf=0,last=0,acc=0,pend=false;
+var running=false,visible=false,raf=0,last=0,acc=0,pend=false,ema=0,nfr=0,lowQ=false;
 function redraw(){if(az){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;timeUpdate();draw()})}}}
 var TR={h:12,dow:2};
 function timeUpdate(){
@@ -832,9 +832,12 @@ function adv(dt){
 function frame(now){
   raf=0;if(!visible||document.hidden){running=false;return}
   raf=requestAnimationFrame(frame);
-  var dt=Math.min(.08,(now-last)/1000);if(dt<.022)return;last=now;
+  var dt=Math.min(.08,(now-last)/1000);if(dt<(lowQ?.04:.022))return;last=now;
+  var t0=performance.now();
   adv(dt);
   draw();
+  /* yavaş cihaz: çizim kare başına sürekli 16 ms'yi aşarsa kare sıklığı ~25'e iner ve çözünürlük 1x'e çekilir (görünüm aynı, akıcılık korunur) */
+  if(!lowQ&&++nfr>40){ema=ema?ema*.9+(performance.now()-t0)*.1:performance.now()-t0;if(ema>16){lowQ=true;if(dpr>1)size()}}
 }
 function run(){if(az){redraw();return}if(visible&&!document.hidden&&!raf){running=true;last=performance.now();raf=requestAnimationFrame(frame)}}
 /* ---------- boyut ---------- */
@@ -844,7 +847,7 @@ function obstacles(){
 }
 function size(){
   var r=stage.getBoundingClientRect();W=Math.max(200,Math.round(r.width));H=Math.max(200,Math.round(r.height));
-  dpr=Math.min(window.devicePixelRatio||1,W<520?1.5:2);
+  dpr=lowQ?1:Math.min(window.devicePixelRatio||1,W<520?1.5:2);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';
   obstacles();setGoal();if(az){setGoal()}redraw();if(!$('bn-yol').hidden)fixH();
 }
@@ -889,7 +892,7 @@ size();marks();setGoal();
 if(window.ResizeObserver)new ResizeObserver(function(){size()}).observe(stage);else addEventListener('resize',size);
 var otoOldu=false,elle=false;stage.addEventListener('pointerdown',function(){elle=true},{once:true});$('bn-mod').addEventListener('click',function(e){if(e.isTrusted)elle=true});function ilkOto(){if(otoOldu||elle||az)return;otoOldu=true;modeTabs[1].onclick()}
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sec.classList.toggle('dur',!visible);if(visible){run();ilkOto();if(!document.hidden){jresume();dresume()}}else{jpause();dpause()}})},{threshold:.45}).observe(stage);else{visible=true;run()}
-document.addEventListener('visibilitychange',function(){if(document.hidden){jpause();dpause()}else{if(visible){jresume();dresume()}run()}});
+document.addEventListener('visibilitychange',function(){sec.classList.toggle('dur',document.hidden||!visible);if(document.hidden){jpause();dpause()}else{if(visible){jresume();dresume()}run()}});
 sec.classList.add('hazir');
 window.KahyonBina={dene:function(){elle=true;var st=$('bn-stage');setMode(2);try{st.scrollIntoView({block:'center',behavior:az?'auto':'smooth'})}catch(e){}var b=$('dn-bas');if(b)b.focus({preventScroll:true})}};
 window.__bina={adv:function(sec){var n=Math.round(sec/.04),k;for(k=0;k<n;k++)adv(.04);draw()},pills:function(){return lastPills},cost:function(){var t=performance.now();for(var i=0;i<60;i++)draw();return (performance.now()-t)/60},get fps(){return TIME},sel:function(i){pick(i)},j:function(sc,i){modeTabs[1].onclick();stopJ(true);useScn(sc);fixH();jstep(i||0)},yaw:function(y){goal.yaw=y;cam.yaw=y;redraw()},state:function(){return {scn:SCI,step:journey,play:jplay,hold:jhold,due:jdue-Date.now()}}};

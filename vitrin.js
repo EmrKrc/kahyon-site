@@ -43,8 +43,9 @@
       if(c===m&&m>2&&L%m===1){ for(var k=m-1;k>=2;k--){ if(L%k!==1&&Math.ceil(L/k)-Math.ceil(L/m)<=1){c=k;break;} } }
       if(c!==m) kap.style.gridTemplateColumns='repeat('+c+',minmax(0,1fr))';
     }
-    diz();
-    var bekle=function(){ setTimeout(diz,0); };
+    diz(); var sonW=kap.clientWidth;
+    /* yalnız genişlik değişince yeniden hesaplanır: ızgaranın kendi yükseklik değişimi ikinci bir düzen hesabını tetiklemesin */
+    var bekle=function(){ if(kap.clientWidth===sonW) return; setTimeout(function(){ sonW=kap.clientWidth; diz(); },0); };
     if(window.ResizeObserver) new ResizeObserver(bekle).observe(kap); else window.addEventListener('resize',bekle);
   }
 

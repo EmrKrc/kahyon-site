@@ -1309,3 +1309,8 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .belgealt a{position:relative}
 .belgealt a::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);transform:translateX(-50%)}
 .teklink a{display:inline-flex;align-items:center;min-height:44px}
+/* Başlık logosu: noktalı yay sakin bir dalga gibi sırayla parlar (6 sn, yalnız opacity); azaltılmış harekette durur */
+.marka .klogo{width:34px;height:34px;flex:none;display:block}
+.klogo .kp{fill:#fff;opacity:0}
+@media (prefers-reduced-motion:no-preference){.klogo .kp{animation:kparla 6s ease-in-out infinite;animation-delay:calc(var(--i)*.55s)}}
+@keyframes kparla{0%{opacity:0}12%{opacity:.85}28%{opacity:0}100%{opacity:0}}
