@@ -4,6 +4,26 @@
   function ik(ad){return '<svg class="ik" aria-hidden="true"><use href="#s-'+ad+'"/></svg>';}
   function kac(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   var azHareket=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Kaydırma yardımcısı (13.12): dokunmatik yüzey ya da parmakla sayfa hâlâ kayarken tarayıcı kendi "yumuşak kaydırma"sını iptal ediyordu;
+     düğme ilk basışta çalışmıyor gibi görünüyordu. Önce süren kayma bir karede durdurulur, sonra kaydırma kare kare yapılır (her basış kesin işler). */
+  function kay(y,yumusak){
+    var h=document.documentElement, b=h.style.scrollBehavior;
+    h.style.scrollBehavior='auto'; h.style.overflow='hidden';
+    requestAnimationFrame(function(){
+      h.style.overflow='';
+      var bas=window.scrollY, fark=y-bas, sure=(!yumusak||azHareket)?0:Math.min(600,Math.max(260,Math.abs(fark)*0.25)), t0=performance.now(), dur=false;
+      function kes(){ dur=true; }
+      window.addEventListener('wheel',kes,{passive:true,once:true}); window.addEventListener('touchstart',kes,{passive:true,once:true});
+      function adim(an){
+        if(dur){ h.style.scrollBehavior=b; return; }
+        var o=sure?Math.min(1,(an-t0)/sure):1, e=o<.5?4*o*o*o:1-Math.pow(-2*o+2,3)/2;
+        window.scrollTo(0,Math.round(bas+fark*e));
+        if(o<1) requestAnimationFrame(adim); else { h.style.scrollBehavior=b; window.removeEventListener('wheel',kes); window.removeEventListener('touchstart',kes); }
+      }
+      requestAnimationFrame(adim);
+    });
+  }
+  window.__kay=kay;
   function oklar(kap,sec){ /* sekme düğmelerinde sağ ve sol ok tuşu */
     kap.addEventListener('keydown',function(e){
       if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
@@ -67,7 +87,7 @@
     var a=e.target.closest&&e.target.closest('.ust nav a[href]'); if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey) return;
     var u=new URL(a.getAttribute('href'),location.href);
     if(u.origin===location.origin&&u.pathname===location.pathname&&!u.hash){
-      e.preventDefault(); mm.removeAttribute('open'); window.scrollTo({top:0,behavior:azHareket?'auto':'smooth'});
+      e.preventDefault(); mm.removeAttribute('open'); kay(0,true);
     }
   });
   document.addEventListener('click',function(e){ if(mm.open&&!mm.contains(e.target)) mm.removeAttribute('open'); });
@@ -83,17 +103,27 @@
     /* hedef bölümün kendisi değil başlığıdır: ayraç ve üst boşluk ekranın üstünde kalır, başlık menünün hemen altına gelir */
     var hedef=h.querySelector('.ustyazi')||h, ust=document.getElementById('ust').offsetHeight;
     var y=kimlik==='ust-bolum'?0:Math.max(0,hedef.getBoundingClientRect().top+window.scrollY-ust-28);
-    window.scrollTo({top:y,behavior:(yumusak&&!azHareket)?'smooth':'instant'}); return true;
+    kay(y,yumusak); return true;
   }
-  /* başa dön düğmesi: bir ekran aşağı inince belirir; iletişim kartları ve alt bilgi ekrandayken çekilir */
+  /* başa dön düğmesi: bir ekran aşağı inince belirir ve en aşağıda da kalır (13.12: alt bilgiye gelince soluyordu, basış boşa gidiyordu).
+     Alt bilgi ekrandayken düğme alt bilginin üstüne kalkar, bağlantıları örtmez. */
   var bd=document.getElementById('basadon'), altta=0;
-  function bdGoster(){ bd.classList.toggle('gorunur',window.scrollY>window.innerHeight*.9&&altta===0); }
+  var ayak=document.querySelector('footer');
+  /* Alt bilgiye gelince köşedeki düğme yerini alt bilginin içindeki sabit "Başa dön" bağlantısına bırakır: bağlantıları örtmez, solarken bile tıklanır. */
+  if(ayak&&!ayak.querySelector('.ayak-basa')){
+    var ab=document.createElement('button'); ab.type='button'; ab.className='ayak-basa'; ab.innerHTML='<span aria-hidden="true">↑</span> '+(EN?'Back to top':'Başa dön');
+    ab.addEventListener('click',function(){ kay(0,true); }); ayak.appendChild(ab);
+  }
+  function bdGoster(){
+    var ust=ayak?ayak.getBoundingClientRect().top:Infinity;
+    bd.classList.toggle('gorunur',window.scrollY>window.innerHeight*.9&&ust>window.innerHeight-60);
+  }
   window.__bd=bdGoster; window.addEventListener('scroll',bdGoster,{passive:true});
   if('IntersectionObserver' in window){
     var bio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.__g=e.isIntersecting;});altta=[].filter.call(document.querySelectorAll('.posta,footer'),function(x){return x.__g;}).length;bdGoster();});
     [].forEach.call(document.querySelectorAll('.posta,footer'),function(x){bio.observe(x);});
   }
-  bd.addEventListener('click',function(){ window.scrollTo({top:0,behavior:azHareket?'auto':'smooth'}); });
+  bd.addEventListener('click',function(){ kay(0,true); });
   if(gezinme==='navigate'&&!location.hash){ window.scrollTo(0,0); }
   if(gezinme==='reload'){ adresiTemizle(); window.scrollTo({top:0,behavior:'instant'}); }
   else if(location.hash.length>1 && gezinme!=='back_forward'){
