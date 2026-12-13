@@ -511,7 +511,6 @@ h1 em{font-style:normal;background:linear-gradient(120deg,var(--acik),var(--vurg
 footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--koyu)}
 .altust{display:flex;justify-content:space-between;gap:32px;align-items:flex-end;flex-wrap:wrap}
 .altsol p{color:var(--sus);font-size:15px;max-width:44ch;margin-top:12px}
-.bayraklar{width:190px;height:136px}
 .altlink{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;padding-top:22px;border-top:1px solid var(--cizgi);font-size:15px;align-items:center}
 .altlink a{color:var(--yumusak);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .altlink a:hover{color:#fff;text-decoration:underline}
@@ -611,7 +610,6 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .kagit em{padding:1px 7px}
   .sorunlar button{padding:16px;font-size:16px;gap:12px}
 
-  .bayraklar{width:150px;height:108px}
   .bant{border-radius:32px 32px 0 0}
   .ayrac{margin-bottom:44px;width:calc(100% - 36px)}
   .fiyatlar{grid-template-columns:1fr}
@@ -1010,7 +1008,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
  .bn-tabs{min-height:44px}
  .bn-panel .bn-adim button{min-height:44px}
 }
-/* triyaj renkleri (hastane gibi): yeşil yolunda, sarı bekliyor, kırmızı sorun var */
+/* durum renkleri: yeşil yolunda, sarı bekliyor, kırmızı sorun var */
 .bn-dot{background:var(--sari)}.bn-dot.c{background:var(--vurgu2)}.bn-dot.k{background:var(--sari)}.bn-dot.r{background:#E5645A}
 /* 1212f son ayar: ayraç ve sahne yüksekliği; adım çipi seçili kenarlığı eski kuralı ezer */
 .binab>.ayrac{margin-bottom:10px}
@@ -1296,3 +1294,14 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .deneme-liste{display:grid;gap:12px;margin:0;padding-left:22px;font-size:17px;line-height:1.5;color:var(--yumusak)}
 .deneme-liste b{color:var(--ink)}
 .deneme-liste li::marker{color:var(--vurgu)}
+
+/* 1213a · son kontrol: dokunma alanı en az 44 px; görünüm değişmez, yalnız tıklanabilir alan büyür */
+.menu a{position:relative}
+.menu a::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+@media (min-width:340px){
+  .dil a{position:relative}
+  .dil a::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%)}
+}
+.belgealt a{position:relative}
+.belgealt a::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);transform:translateX(-50%)}
+.teklink a{display:inline-flex;align-items:center;min-height:44px}
