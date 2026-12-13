@@ -1314,3 +1314,17 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .klogo .kp{fill:#fff;opacity:0}
 @media (prefers-reduced-motion:no-preference){.klogo .kp{animation:kparla 6s ease-in-out infinite;animation-delay:calc(var(--i)*.55s)}}
 @keyframes kparla{0%{opacity:0}12%{opacity:.85}28%{opacity:0}100%{opacity:0}}
+/* Bölüm ayracı mührü (13.12): K'nin etrafındaki noktaları sırayla söner ve yanar (yay boyunca akan ışık), beyaz nokta nefes alır; yalnız mühür ekrandayken (.acik), hareket azaltılmışsa durur */
+@media (prefers-reduced-motion:no-preference){
+  .ayrac.acik .m-yay circle{animation:mIz 3.6s ease-in-out infinite}
+  .ayrac.acik .m-yay circle:nth-child(1){animation-delay:0.00s}
+  .ayrac.acik .m-yay circle:nth-child(2){animation-delay:0.30s}
+  .ayrac.acik .m-yay circle:nth-child(3){animation-delay:0.60s}
+  .ayrac.acik .m-yay circle:nth-child(4){animation-delay:0.90s}
+  .ayrac.acik .m-yay circle:nth-child(5){animation-delay:1.20s}
+  .ayrac.acik .m-yay circle:nth-child(6){animation-delay:1.50s}
+  .ayrac.acik .m-yay circle:nth-child(7){animation-delay:1.80s}
+  .ayrac.acik .m-yay .m-ak{transform-box:fill-box;transform-origin:center;animation:mNefes 3.6s ease-in-out infinite}
+}
+@keyframes mIz{0%,70%,100%{opacity:1}35%{opacity:.25}}
+@keyframes mNefes{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.7}}
