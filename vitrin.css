@@ -1328,3 +1328,6 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 }
 @keyframes mIz{0%,70%,100%{opacity:1}35%{opacity:.25}}
 @keyframes mNefes{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.7}}
+
+/* Stil koruması (13.12): sayfa başındaki satır içi stil gövdeyi gizler; bu dosya yüklenince görünür olur (stilkoru.js) */
+body{visibility:visible}
