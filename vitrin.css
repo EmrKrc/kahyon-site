@@ -967,7 +967,7 @@ html.sekme-gizli *,html.sekme-gizli *::before,html.sekme-gizli *::after{animatio
 .mektup-kart p.ilk{font-size:21px;line-height:1.6;color:var(--ink)}
 .mektup-kart p.vurgu{font-size:20px;line-height:1.6;color:var(--ink);border-left:3px solid var(--vurgu);padding-left:18px;margin:26px 0}
 .mektup-imza{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--cizgi)}
-.mektup-imza img{width:46px;height:46px;flex:none}
+.mektup-imza img,.mektup-imza svg{width:46px;height:46px;flex:none}
 .mektup-imza b{display:block;color:var(--ink);font-size:18px}
 .mektup-imza span{color:var(--sus);font-size:15px}
 @media (max-width:600px){.mektup-kart{padding:28px 22px 24px}.mektup-kart p{font-size:17px}.mektup-kart p.ilk{font-size:19px}.mektup-kart p.vurgu{font-size:18px}}
@@ -1406,8 +1406,8 @@ html.sekme-gizli *,html.sekme-gizli *::before,html.sekme-gizli *::after{animatio
 @keyframes lgHale{0%{transform:scale(1);opacity:0}8%{opacity:.6}38%{transform:scale(2.4);opacity:0}100%{transform:scale(2.4);opacity:0}}
 @keyframes lgNoktaO{0%{transform:scale(1)}15%{transform:scale(1.5)}38%{transform:scale(1)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:no-preference){
-  .klogo .lg-n,.ayrac.acik .lg-n{animation:lgNokta 3.9s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
-  .klogo .lg-ak,.ayrac.acik .lg-ak{animation:lgMuhur 3.9s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
+  .klogo .lg-n,.damga .lg-n,.ayrac.acik .lg-n{animation:lgNokta 3.9s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
+  .klogo .lg-ak,.damga .lg-ak,.ayrac.acik .lg-ak{animation:lgMuhur 3.9s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
   .ayrac.acik .lg-hale{animation:lgHale 3.9s ease-out infinite;animation-delay:calc(var(--i)*.15s)}
   .muhur .lg-n{animation:lgNoktaO 3.9s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
   .muhur .lg-ak{animation:lgMuhur 3.9s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
