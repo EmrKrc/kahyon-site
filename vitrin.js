@@ -119,7 +119,7 @@
     var ust=ayak?ayak.getBoundingClientRect().top:Infinity;
     bd.classList.toggle('gorunur',window.scrollY>window.innerHeight*.9&&ust>window.innerHeight-60);
   }
-  window.__bd=bdGoster; window.addEventListener('scroll',bdGoster,{passive:true});
+  window.__bd=bdGoster; /* kaydırmada kaydi() (rAF) bdGoster'i zaten çağırır: ikinci dinleyici gereksiz yerleşim okuması yapıyordu */
   if('IntersectionObserver' in window){
     var bio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.__g=e.isIntersecting;});altta=[].filter.call(document.querySelectorAll('.posta,footer'),function(x){return x.__g;}).length;bdGoster();});
     [].forEach.call(document.querySelectorAll('.posta,footer'),function(x){bio.observe(x);});
