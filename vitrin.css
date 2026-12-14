@@ -352,8 +352,8 @@ h1 em{font-style:normal;background:linear-gradient(120deg,var(--ana),var(--vurgu
 .d .arti .ik{width:18px;height:18px}
 .d.genis .arti{transform:rotate(45deg)}
 .d .sorun{display:block;color:var(--yumusak);font-size:16px;padding:12px 0 20px}
-/* ayrıntı: yükseklik yumuşakça açılır (0fr -> 1fr) */
-.d .ic{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.3,.8,.3,1);border:1px solid transparent;border-top:0;border-radius:0 0 16px 16px;visibility:hidden}
+/* ayrıntı: tek seferde açılır, içerik belirir (aşağıda 14.12 notu) */
+.d .ic{display:grid;grid-template-rows:0fr;border:1px solid transparent;border-top:0;border-radius:0 0 16px 16px;visibility:hidden}
 .d.genis .ic{grid-template-rows:1fr;border-color:var(--vurgu);background:rgba(var(--ton),.08);visibility:visible}
 .d .ic>div{overflow:hidden;min-height:0}
 .d .satir{margin:0 20px;border-top:1px solid var(--cizgi2);padding:12px 0 14px;font-size:16px;color:var(--yumusak)}
@@ -874,14 +874,14 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .sk .arti{width:28px;height:28px;border-radius:50%;border:1px solid var(--cizgi2);display:grid;place-items:center;color:var(--acik);transition:transform .3s}
 .sk .arti .ik{width:18px;height:18px}
 .sk.acik .arti{transform:rotate(45deg)}
-.sk .ic{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.3,.8,.3,1);border:1px solid transparent;border-top:0;border-radius:0 0 16px 16px;visibility:hidden}
+.sk .ic{display:grid;grid-template-rows:0fr;border:1px solid transparent;border-top:0;border-radius:0 0 16px 16px;visibility:hidden}
 .sk.acik .ic{grid-template-rows:1fr;border-color:var(--vurgu);background:rgba(var(--ton),.08);visibility:visible}
 .sk .ic>div{overflow:hidden;min-height:0}
 .sk .ic p{margin:0 20px;padding:12px 0 18px;border-top:1px solid var(--cizgi2);color:var(--yumusak);font-size:16.5px;max-width:none}
 @media (max-width:1100px){.sssliste.skizgara{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.sssliste.skizgara{grid-template-columns:1fr}}
 @supports not (grid-template-rows:subgrid){.sssliste.skizgara{align-items:start}.sk{display:block}}
-@media (prefers-reduced-motion:reduce){.sk .ic,.sk .arti,.sk>button{transition:none}}
+@media (prefers-reduced-motion:reduce){.sk .arti,.sk>button{transition:none}}
 
 
 /* ===== Yazdırma / PDF (tek kural, dosyanın sonunda) =====
@@ -1450,15 +1450,25 @@ html.sekme-gizli *,html.sekme-gizli *::before,html.sekme-gizli *::after{animatio
 }
 svg.lg-dur .lg-n,svg.lg-dur .lg-ak,svg.lg-dur .lg-hale{animation-play-state:paused!important}
 
-/* LinkedIn logo düğmesi (altbilgi): 44 px hedef, mevcut hover dili (yalnız hover:hover) */
-.altlink a.sosyal{width:44px;height:44px;min-height:44px;justify-content:center;border:1px solid var(--cizgi2);border-radius:12px;background:var(--yuzey);color:var(--ink);text-decoration:none;flex:0 0 auto}
-.altlink a.sosyal svg{width:22px;height:22px;flex:none}
-.altlink a.sosyal:focus-visible{outline:3px solid var(--odak);outline-offset:2px}
-@media (prefers-reduced-motion:no-preference){.altlink a.sosyal{transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s ease-out,color .2s ease-out}}
-@media (hover:hover){.altlink a.sosyal:hover{transform:translateY(-2px);box-shadow:var(--btn-golge-ust);border-color:var(--vurgu2);color:var(--vurgu2);background-size:0 0;text-decoration:none}}
+/* Altbilgi · "Bizi takip et": ortalanmış etiket + yuvarlak logo düğmeleri (şimdilik yalnız LinkedIn; Instagram eklenince aynı .sosyaldugme kullanılır). 44 px hedef. */
+.sosyalkap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:20px auto 0;padding:18px 4px 0;border-top:1px solid var(--cizgi)}
+.sosyalyazi{font-size:14px;font-weight:700;color:var(--sus)}
+.sosyaldugme{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid var(--cizgi2);background:transparent;color:var(--vurgu2);text-decoration:none;flex:0 0 auto;touch-action:manipulation}
+.sosyaldugme svg{display:block;width:22px;height:22px;flex:none}
+.sosyaldugme:focus-visible{outline:3px solid var(--odak);outline-offset:2px;background:var(--vurgu-zemin)}
+@media (prefers-reduced-motion:no-preference){.sosyaldugme{transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s ease-out,background-color .2s ease-out}}
+@media (hover:hover){.sosyaldugme:hover{transform:translateY(-2px);box-shadow:var(--btn-golge-ust);border-color:var(--vurgu2);background:var(--vurgu-zemin);text-decoration:none}}
 
 /* Yer ayırma: betikle doldurulan alan dolmadan altındaki içerik kaymasın (CLS). Dolunca kural kendiliğinden biter. */
 .js .dep:empty,.js .ol-kok:not(:has(>:not(noscript))){min-height:100vh}
 
 /* Stil koruması (13.12): sayfa başındaki satır içi stil gövdeyi gizler; bu dosya yüklenince görünür olur (stilkoru.js) */
 body{visibility:visible}
+
+/* Sorular kartları (14.12): yükseklik animasyonu kaldırıldı. Ortak satır izli (subgrid) ızgarada iz boyunu kare kare değiştirmek bütün ızgarayı her karede yeniden yerleştiriyordu (telefonda kasma).
+   Artık kart tek seferde açılır/kapanır; içerik opacity + translate ile belirir (yalnız compositor). */
+@keyframes skGir{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.sk.acik .ic p{animation:skGir .3s ease-out}
+@media (prefers-reduced-motion:reduce){.sk.acik .ic p{animation:none}}
+.d.genis .ic .satir{animation:skGir .3s ease-out}
+@media (prefers-reduced-motion:reduce){.d.genis .ic .satir{animation:none}}
