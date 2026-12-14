@@ -58,7 +58,7 @@ body{margin:0;background:var(--zemin);color:var(--ink);font-family:var(--f);font
 img,svg{max-width:100%;display:block}
 a{color:var(--acik);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--ink)}
-:focus-visible{outline:2px solid var(--acik);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--odak);outline-offset:3px;border-radius:6px}
 h1,h2,h3,p{margin:0}
 .kap{width:min(var(--en),calc(100% - 48px));margin-inline:auto}
 .ik{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -925,6 +925,38 @@ html.sekme-gizli *,html.sekme-gizli *::before,html.sekme-gizli *::after{animatio
 @media (prefers-reduced-motion:reduce){.js .gor.acik:is(.kart,.rol,.bkart){transition:background-color .18s ease-out,color .18s ease-out,border-color .18s ease-out!important}.js .gor.acik:is(.kart,.rol,.bkart):hover{transform:none!important;box-shadow:none!important}}
 /* dar telefonda (≤400 px) tema düğmesine yer açmak için üst çubuktaki ikincil "Web sitesine dön" düğmesi gizlenir; logo zaten siteye döner */
 @media (max-width:400px){.ustsag>.dugme.ikinci{display:none}}
+/* ===== menü, dil düğmesi ve bağlantılar: masadaki hover dili ===== */
+.menu a,.dil a,.altlink a{transition:background-color .2s ease-out,color .2s ease-out}
+@media (hover:hover){
+  .menu a:not([aria-current]):hover,.dil a:hover{background:rgba(var(--ton3),.35);background:color-mix(in srgb,var(--vurgu) 35%,transparent);color:var(--ink)}
+}
+.menu a:focus-visible,.dil a:focus-visible,.altlink a:focus-visible{outline:3px solid var(--odak);outline-offset:2px}
+/* metin bağlantıları: alt çizgi soldan sağa dolar (dinlenirken ince çizgi korunur) */
+:is(p,li,dd,td,.giris,.sk-not,.belgealt,.teklink) a:not([class]),.altlink a{
+  background:linear-gradient(currentColor,currentColor) 0 100%/0% 2px no-repeat;
+  transition:background-size .25s ease-out,color .2s ease-out;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.altlink a{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
+@media (hover:hover){
+  :is(p,li,dd,td,.giris,.sk-not,.belgealt,.teklink) a:not([class]):hover,.altlink a:hover{background-size:100% 2px;color:var(--ink)}
+  .altlink a:hover{text-decoration-color:transparent}
+}
+@media (prefers-reduced-motion:reduce){
+  .menu a,.dil a,.altlink a,:is(p,li,dd,td,.giris,.sk-not,.belgealt,.teklink) a:not([class]){transition:background-color .18s ease-out,color .18s ease-out!important}
+}
+/* kart görünümlü diğer kutular: aynı hover dili. Kaldırma "translate" özelliğiyle yapılır; böylece süren animasyonlar (dosya süzülmesi) ve görünme (.gor) transform'u bozulmaz. */
+:is(.taslak,.yapmayiz,.fark,.bizyapariz,.kisi,.bas,.denetimkol,.guven,.dosya,.masa,.ogrsahne,.paylasim,.egitimyol li,.ol-satir,.ol-sonuc,.fk,.kutu,.hepsi,.sss,.d:not(.genis)>button,.sk:not(.acik)>button){transition:translate .2s ease-out,box-shadow .2s ease-out,border-color .2s ease-out,background-color .2s ease-out,transform .5s ease,opacity .5s ease}
+@media (hover:hover){
+  :is(.taslak,.yapmayiz,.fark,.bizyapariz,.kisi,.bas,.denetimkol,.guven,.dosya,.masa,.ogrsahne,.paylasim,.egitimyol li,.ol-satir,.ol-sonuc,.fk,.kutu,.hepsi,.sss,.d:not(.genis)>button,.sk:not(.acik)>button):hover{translate:0 -2px;box-shadow:var(--kart-golge-ust);border-color:rgba(var(--ton),.55)}
+  .masa:hover,.fark:hover,.hepsi:hover,.fk:hover{border-color:rgba(var(--ton),.55)}
+}
+@media (prefers-reduced-motion:reduce){
+  :is(.taslak,.yapmayiz,.fark,.bizyapariz,.kisi,.bas,.denetimkol,.guven,.dosya,.masa,.ogrsahne,.paylasim,.egitimyol li,.ol-satir,.ol-sonuc,.fk,.kutu,.hepsi,.sss,.d:not(.genis)>button,.sk:not(.acik)>button){transition:background-color .18s ease-out,border-color .18s ease-out!important}
+  :is(.taslak,.yapmayiz,.fark,.bizyapariz,.kisi,.bas,.denetimkol,.guven,.dosya,.masa,.ogrsahne,.paylasim,.egitimyol li,.ol-satir,.ol-sonuc,.fk,.kutu,.hepsi,.sss,.d:not(.genis)>button,.sk:not(.acik)>button):hover{translate:none!important;box-shadow:none!important}
+}
+/* etkileşimli bina sahnesi büyük alan: kalkmaz (ağır durur), yalnız kenar rengi vurgulanır */
+.bn-stage{transition:border-color .2s ease-out}
+@media (hover:hover){.bn-stage:hover{border-color:rgba(var(--ton),.55)}}
 @media print{
   .temadugme{display:none!important}
   @page{margin:14mm 14mm 16mm}
