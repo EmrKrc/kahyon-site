@@ -126,7 +126,7 @@ if(window.KV&&KV.en&&KV.L.departmanlar){DEPARTMANLAR=KV.L.departmanlar.DEPARTMAN
       '<div class="satir si"><b>'+K.t('SİZDE KALIR','YOU DECIDE')+'</b>'+kac(d.siz)+'</div>'+
       '</div></div>';
     k.querySelector('button').addEventListener('click',function(){
-      var durum=!k.classList.contains('genis'); ac(k,durum); hepsiYazi();
+      var durum=!K.acikMi(k); K.ac(k,durum); hepsiYazi();
       if(durum) setTimeout(function(){ /* açılan kart ekranda kalsın; sayfa zıplamasın */
         var r=k.getBoundingClientRect();
         if(r.bottom>window.innerHeight-12) window.scrollBy({top:Math.min(r.bottom-window.innerHeight+24,r.top-96),behavior:azHareket?'auto':'smooth'});
@@ -134,7 +134,7 @@ if(window.KV&&KV.en&&KV.L.departmanlar){DEPARTMANLAR=KV.L.departmanlar.DEPARTMAN
     });
     dep.appendChild(k);
   });
-  if(K.orgu) K.orgu(dep,16);
+  var yeniden=K.orgu?K.orgu(dep,16,['.dbas','.sorun']):function(){};
   /* arama ve sektöre göre süzgeç: yalnız gösterilen kartları daraltır, içeriği değiştirmez */
   var SEKTOR=(K.en&&K.L.departmanlar&&K.L.departmanlar.SEKTOR)||{'Gıda':[0,1,2,3,5,6,7,8,9,11,12,13,18,20],'Tekstil':[0,1,2,3,4,5,6,7,11,12,18,20],'Otomotiv yan sanayi':[0,1,2,3,4,5,6,7,8,11,12,18,19,20],
    'Makine ve metal':[0,2,3,4,5,6,7,11,12,18,20],'Mermer ve ihracat':[0,1,2,3,4,5,6,7,12,18],'İnşaat ve taahhüt':[0,1,5,6,7,9,10,12,17,18],
@@ -150,18 +150,17 @@ if(window.KV&&KV.en&&KV.L.departmanlar){DEPARTMANLAR=KV.L.departmanlar.DEPARTMAN
       k.hidden=!ok; if(ok)n++;
     });
     say.textContent=(q.length||s)?(K.en?n+' of '+DEPARTMANLAR.length+' departments shown.':DEPARTMANLAR.length+' departmandan '+n+' tanesi gösteriliyor.'):'';
-    yok.hidden=n>0;
+    yok.hidden=n>0; yeniden();
   }
   ara.addEventListener('input',suz); sek.addEventListener('change',suz);
   try{var qs=new URLSearchParams(location.search).get('sektor');if(qs&&SEKTOR[qs]){sek.value=qs;suz();}}catch(e){}
-  function ac(k,durum){k.classList.toggle('genis',durum);k.querySelector('button').setAttribute('aria-expanded',durum?'true':'false');}
   function hepsiYazi(){
     var tum=dep.querySelectorAll('.d.genis').length===dep.querySelectorAll('.d:not([hidden])').length;
     hepsi.setAttribute('aria-pressed',tum?'true':'false');hepsi.textContent=tum?K.t('Tümünü kapat','Close all'):K.t('Tümünü aç','Open all');
   }
   hepsi.addEventListener('click',function(){
     var d=hepsi.getAttribute('aria-pressed')!=='true';
-    [].forEach.call(dep.querySelectorAll('.d:not([hidden])'),function(k){ac(k,d);});
+    [].forEach.call(dep.querySelectorAll('.d:not([hidden])'),function(k){K.ac(k,d);});
     hepsiYazi();
   });
 

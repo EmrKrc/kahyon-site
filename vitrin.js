@@ -34,8 +34,8 @@
 
   /* Satır hizalı kart ızgarası: kartlar satır satır dizilir (01 02 03 / 04 05 06); alt-ızgara (subgrid) aynı satırdaki
      kartların başlık ve cevap boylarını eşit tutar. Son satırda tek kart kalmasın diye gerekirse sütun azaltılır. */
-  function orgu(kap){
-    var L=kap.children.length;
+  function orgu(kap,gap,esit){
+    var L=kap.children.length, bekliyor=false;
     function diz(){
       kap.style.gridTemplateColumns='';
       var m=getComputedStyle(kap).gridTemplateColumns.split(' ').filter(function(x){return x&&x!=='none';}).length||1;
@@ -43,16 +43,36 @@
       if(c===m&&m>2&&L%m===1){ for(var k=m-1;k>=2;k--){ if(L%k!==1&&Math.ceil(L/k)-Math.ceil(L/m)<=1){c=k;break;} } }
       if(c!==m) kap.style.gridTemplateColumns='repeat('+c+',minmax(0,1fr))';
     }
-    diz(); var sonW=kap.clientWidth;
+    /* Kartlar üstten hizalıdır (açılan kart komşusunu uzatmaz); aynı satırdaki kartların başlık/sorun parçaları eşit boyda olsun diye
+       en yüksek olana yükseltilir. Önce hepsi sıfırlanır, sonra tek seferde ölçülür, sonra tek seferde yazılır (düzen zorlaması tek kez). */
+    function esitle(){
+      if(!esit||!esit.length) return;
+      var h=[]; [].forEach.call(kap.children,function(k){ if(k.hidden) return; esit.forEach(function(q){ var e=k.querySelector(q); if(e) h.push({e:e,q:q,k:k}); }); });
+      h.forEach(function(x){ x.e.style.minHeight=''; });
+      h.forEach(function(x){ x.t=x.k.offsetTop; x.h=x.e.getBoundingClientRect().height; });
+      var en={}; h.forEach(function(x){ var a=x.q+'|'+x.t; if(!(en[a]>=x.h)) en[a]=x.h; });
+      h.forEach(function(x){ x.e.style.minHeight=Math.ceil(en[x.q+'|'+x.t])+'px'; });
+    }
+    function yenile(){ if(bekliyor) return; bekliyor=true; requestAnimationFrame(function(){ bekliyor=false; diz(); esitle(); }); }
+    diz(); esitle(); var sonW=kap.clientWidth;
     /* yalnız genişlik değişince yeniden hesaplanır: ızgaranın kendi yükseklik değişimi ikinci bir düzen hesabını tetiklemesin */
-    var bekle=function(){ if(kap.clientWidth===sonW) return; setTimeout(function(){ sonW=kap.clientWidth; diz(); },0); };
+    var bekle=function(){ if(kap.clientWidth===sonW) return; sonW=kap.clientWidth; yenile(); };
     if(window.ResizeObserver) new ResizeObserver(bekle).observe(kap); else window.addEventListener('resize',bekle);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(yenile);
+    window.addEventListener('load',yenile);
+    return yenile;
   }
+  /* Açılır kart: tek ortak anahtar (sorular .sk/.acik, departmanlar .d/.genis). Açılıp kapanma yumuşaklığı CSS'te (grid-template-rows geçişi). */
+  function ac(k,v){
+    k.classList.toggle(k.classList.contains('sk')?'acik':'genis',v);
+    var b=k.querySelector('button'); if(b) b.setAttribute('aria-expanded',v?'true':'false');
+  }
+  function acikMi(k){ return k.classList.contains('acik')||k.classList.contains('genis'); }
 
   /* dil: sayfanın <html lang> değeri 'en' ise İngilizce metin; aynı betik iki dili destekler (veri tabloları en/veri-*.js içinde) */
   var EN=document.documentElement.lang==='en';
   function t(tr,en){return EN&&en!=null?en:tr;}
-  window.KV={el:el,ik:ik,kac:kac,oklar:oklar,az:azHareket,orgu:orgu,en:EN,t:t,L:window.KV_EN||{}};
+  window.KV={el:el,ik:ik,kac:kac,oklar:oklar,az:azHareket,orgu:orgu,ac:ac,acikMi:acikMi,en:EN,t:t,L:window.KV_EN||{}};
 
   /* bölüm ayraçları: düz çizgi (insan ekip) · mühür · noktalı çizgi (dijital ekip) */
   var MUHUR='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1E8A68"/><path d="M24 9.5 A14.5 14.5 0 0 0 24 38.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><g fill="#CDEFE2"><circle class="lg-n" style="--i:0" cx="29.6" cy="10.6" r="1.7"/><circle class="lg-n" style="--i:1" cx="34.6" cy="13.8" r="1.7"/><circle class="lg-n" style="--i:2" cx="37.8" cy="18.7" r="1.7"/><circle class="lg-n" style="--i:4" cx="37.8" cy="29.3" r="1.7"/><circle class="lg-n" style="--i:5" cx="34.6" cy="34.2" r="1.7"/><circle class="lg-n" style="--i:6" cx="29.6" cy="37.4" r="1.7"/></g><circle class="lg-hale" style="--i:3" cx="38.5" cy="24" r="2.7" fill="none" stroke="#CDEFE2" stroke-width="1.2"/><circle class="lg-ak" style="--i:3" cx="38.5" cy="24" r="2.7" fill="#FFFFFF" stroke="#14664D" stroke-width="1.1"/><path d="M19.5 16 V32 M21 24.5 L28.5 16 M23.5 22.5 L29 32" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
