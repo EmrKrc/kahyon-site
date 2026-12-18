@@ -108,7 +108,7 @@ DEPARTMANLAR:[
   ornek:'If the same complaint repeats in three separate batches, the source of the problem is examined separately. We prepare the draft reply; you approve it.',
   siz:'Talking to the customer and compensation decisions.'}
 ],
-SEKTOR:{'Food':[0,1,2,3,5,6,7,8,9,11,12,13,18,20],'Textile':[0,1,2,3,4,5,6,7,11,12,18,20],'Automotive supply industry':[0,1,2,3,4,5,6,7,8,11,12,18,19,20],
-   'Machinery and metal':[0,2,3,4,5,6,7,11,12,18,20],'Marble and export':[0,1,2,3,4,5,6,7,12,18],'Construction and contracting':[0,1,5,6,7,9,10,12,17,18],
-   'Logistics and warehousing':[1,2,3,5,6,7,10,18,20],'Retail and supermarkets':[0,1,2,3,5,6,7,10,14,20],'General manufacturing':[0,2,3,5,6,7,8,11,12,18,20]}
+SEKTOR:{'Food':[0,1,2,3,5,6,7,8,9,10,11,12,13,18,20],'Textile':[0,1,2,3,4,5,6,7,10,11,12,18,20],'Automotive supply industry':[0,1,2,3,4,5,6,7,8,10,11,12,18,19,20],
+   'Machinery and metal':[0,2,3,4,5,6,7,10,11,12,18,20],'Marble and export':[0,1,2,3,4,5,6,7,10,12,18],'Construction and contracting':[0,1,5,6,7,9,10,12,17,18],
+   'Logistics and warehousing':[1,2,3,5,6,7,10,18,20],'Retail and supermarkets':[0,1,2,3,5,6,7,10,14,20],'General manufacturing':[0,2,3,5,6,7,8,10,11,12,18,20]}
 };

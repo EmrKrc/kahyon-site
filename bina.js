@@ -12,7 +12,9 @@ var U={esit:'Eşit',firma:'FİRMA',denetim:'DENETİM',kat:'Kat ',denT:'Denetim',
  scn:'Senaryo ',stepAria:function(n){return n+'. adım: '},out:'Çıktı: ',next:'Sonraki adım',modes:['Katlar','Dosyanın yolculuğu','Firma olarak deneyin'],
  srDen:'Bağımsız Denetim bölümü, ana binanın en üst katında',srFirm:'Müşteri firma binası, yan bina',
  srT1a:'Dosya yolculuğu, beş senaryo; her biri firmadan başlar ve firmaya döner: ',srT1b:'. Temiz teslimde karar gerekmez; eksik koli, eksik belge ve okunamayan belgede firmaya tek ve net istek ya da karar gider; Bağımsız Denetim sonradan örnekleyerek kontrol eder. Rakamlar temsilidir.',
- srT2:'Pencere ışıkları gündüz ve gece görünümüne göre değişir. Gösterim temsilidir.'};
+ srT2:'Pencere ışıkları gündüz ve gece görünümüne göre değişir. Gösterim temsilidir.',
+ tur:'Ofisi gez',onc:'Önceki',son:'Sonraki',dur:'Durdur',durak:function(n,t){return 'Durak '+n+' / '+t},
+ gir:'Ne girer',cik:'Ne çıkar',kar:'Sizde kalan karar',al:'Ne alır',bak:'Neye bakar',ur:'Ne üretir',kon:'Kim kontrol eder'};
 if(X)for(var uk in X.U)U[uk]=X.U[uk];
 var S={c:['c','Çalışıyor'],b:['','Bekliyor'],k:['k','Kararınız gerekiyor']};
 var K=[
@@ -38,19 +40,43 @@ var K=[
   ['Denetim masaları','c','Gecikme, akış ve kalite kayıtlarını tarar, bulguları toplar.']]},
  {ad:'Müşteri firma',firm:1,ne:'Belgeler buradan gelir, karar burada verilir.',m:[]}
 ];
+/* ofis turu (kat başına: ne girer, ne çıkar, sizde kalan karar) ve masa iş kartı (ne alır, neye bakar, ne üretir, kim kontrol eder).
+   Metinler yukarıdaki kat ve masa açıklamalarından türetilmiştir; açıklamada karşılığı olmayan alan boş bırakılır ve kartta gösterilmez. */
+var TUR=[
+ {g:'Firmadan gelen belge.',c:'Okunmuş, karşılaştırılmış ve kayda işlenmiş dosya; uyuşmazlık varsa durdurulan dosya.',k:'Fark çıkarsa ne yapılacağına siz karar verirsiniz.'},
+ {g:'Kat 1’de hazırlanan iş.',c:'Bağımsız kontrol kaydı ve durdurulan dosyanın düzeltme takibi.',k:'Onay ve ret sizde kalır.'},
+ {g:'Masanın ve ekip yönetim masasının çözemediği, takılan iş.',c:'Sıradaki masaya taşınan dosya; kapasite ve kaynak kararı.',k:'Para, imza ve dışarıya gönderim kararı sizdedir.'},
+ {g:'Riskli ve istisna konular.',c:'Size sunulan öneri.',k:'Son karar sizde kalır.'},
+ {g:'Gecikme, akış ve kalite kayıtları; para, belge ve yetki konuları.',c:'Bulgular; önemli bulgu doğrudan kuruculara bildirilir.',k:'Dosyanızdaki onay ve karar yine sizde kalır.'}];
+var IS=[
+ [['Gelen belge','Belgenin türü ve eksiği','Açılmış dosya','Kat 2 · Bağımsız kontrol'],
+  ['Dosyadaki belge','Belgedeki alanlar','Okunan alanlar ve her alanın sayfa notu','Kat 2 · Bağımsız kontrol'],
+  ['Okunan bilgi','Bağımsız kaynakla uyuşup uyuşmadığı','Uyuşmazlık varsa durdurulan dosya','Kat 2 · Bağımsız kontrol'],
+  ['Kontrolden geçen bilgi','','Kayda işlenmiş bilgi','Bağımsız Denetim']],
+ [['Hazırlanan iş','İşin tamamı, baştan','Bağımsız kontrol kaydı','Bağımsız Denetim'],
+  ['Takımın günlük işi','İş dengesi ve durdurulan dosyanın düzeltmesi','Düzeltme takibi','Bağımsız Denetim']],
+ [['Masanın ve ekip yönetim masasının çözemediği dosya','Takılan dosya','','Bağımsız Denetim'],
+  ['Hattaki dosyalar','Sıradaki masaya gidip gitmediği','Sahipsiz işin işareti ve ilgili masaya taşınması','Bağımsız Denetim'],
+  ['','Hattın kapasitesi ve kaynağı','Kapasite ve kaynak kararı','Bağımsız Denetim']],
+ [['Hat sorumlularının işi','Günlük koordinasyon','','Bağımsız Denetim'],
+  ['Takımların iş yükü','Takımlar arasındaki denge','Üste taşınan istisna dosya','Bağımsız Denetim'],
+  ['Riskli ve istisna konular','Konunun değerlendirmesi','Size sunulan öneri; kararı kendisi vermez','Bağımsız Denetim']],
+ [['Denetim bulguları','Önemli bulgu','Kuruculara doğrudan bildirim','Kurucular'],
+  ['','Para, belge ve yetki konuları','Bağımsız kontrol','Kurucular'],
+  ['Gecikme, akış ve kalite kayıtları','Kayıtların taranması','Toplanan bulgular','Kurucular']]];
 var KISA=[['Belge kabul','Okuma','Karşılaştırma','Kayıt'],['Bağımsız kontrol','Ekip yönetimi'],['Birim yönetimi','Hat koordinasyon','Hat yönetimi'],['Günlük koordinasyon','Planlama','Genel takip ve risk'],['Başdenetçi','Üst denetçiler','Denetim masaları'],[]];
 /* senaryolar: her adım f (çıkış) → to (varış); st: g yeşil (yolunda) · y sarı (bekliyor) · r kırmızı (sorun var); fm firma penceresi işareti */
 var LB={FIRMA:'Firma',KABUL:'Kat 1 · Belge kabul',OKUMA:'Kat 1 · Okuma',KARS:'Kat 1 · Karşılaştırma',KAYIT:'Kat 1 · Kayıt',KONTROL:'Kat 2 · Bağımsız kontrol',HAT:'Kat 3 · Hat koordinasyon',RISK:'Kat 4 · Genel takip ve risk',DEN0:'Denetim · Başdenetçi',DEN1:'Denetim · Üst denetçiler',DEN2:'Denetim · Denetim masaları'};
 var SCN=[
  {ad:'Temiz teslim',kis:'Temiz',ton:'g',steps:[
-  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızdan irsaliye ve kantar fişi gelir; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 50 koli yazıyor',x:'İrsaliye: 50 koli'},
+  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızın yetkilisi irsaliye ve kantar fişini portala ekler; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 50 koli yazıyor',x:'İrsaliye: 50 koli'},
   {f:'KABUL',to:'OKUMA',t:'Belge okunur',d:'Okuma masası alanları okur ve her alanın hangi sayfadan alındığını not eder.',c:'alanlar ve sayfa kanıtı',x:'Sayfa kanıtıyla okundu'},
   {f:'OKUMA',to:'KARS',t:'Üç kaynak aynı',d:'Sipariş 50, irsaliye 50, sayım 50 koli: fark yok.',c:'karşılaştırma tablosu · fark yok',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'},
   {f:'KARS',to:'KONTROL',t:'Bağımsız kontrol onaylar',d:'Hazırlayandan ayrı masa aynı belgeleri baştan sayar ve onaylar.',c:'bağımsız kontrol kaydı · onaylandı',x:'Onaylandı'},
   {f:'KONTROL',to:'HAT',t:'Kalite kapısı',d:'Dosya tamam, kanıtlar ekli: kapıdan geçer.',c:'kapıdan geçti · kanıtlar ekli',x:'Kanıtlar tam'},
   {f:'HAT',to:'FIRMA',t:'Dosya kapanır',d:'Dosya kapanır; firmanıza “teslim kayda geçti” bilgisi gider. Karar gerekmez.',c:'teslim kayda geçti · karar gerekmez',x:'Teslim kayda geçti',fm:'ok'}]},
  {ad:'Eksik koli',kis:'Koli',ton:'r',steps:[
-  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızdan irsaliye ve kantar fişi gelir; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 48 koli yazıyor',x:'İrsaliye: 48 koli'},
+  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızın yetkilisi irsaliye ve kantar fişini portala ekler; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 48 koli yazıyor',x:'İrsaliye: 48 koli'},
   {f:'KABUL',to:'OKUMA',t:'Belge okunur',d:'Okuma masası alanları okur ve her alanın hangi sayfadan alındığını not eder.',c:'alanlar ve sayfa kanıtı',x:'Sayfa kanıtıyla okundu'},
   {f:'OKUMA',to:'KARS',t:'Fark bulunur',d:'Sipariş 50, irsaliye 48, sayım 46 koli: fark kırmızıyla işaretlenir.',c:'karşılaştırma tablosu · 2 koli eksik',x:'50 / 48 / 46 koli',cmp:1,bd:'−2',st:'r'},
   {f:'KARS',to:'KONTROL',t:'Ayrı gözle kontrol',d:'Hazırlayandan bağımsız masa aynı belgeleri baştan sayar ve farkı doğrular.',c:'bağımsız kontrol kaydı · fark doğrulandı',x:'Fark doğrulandı',st:'r'},
@@ -61,7 +87,7 @@ var SCN=[
   {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızdan irsaliye gelir; kantar fişi ekte yok.',c:'açılan dosya · kantar fişi eksik',x:'Kantar fişi yok',st:'y'},
   {f:'KABUL',to:'KABUL',t:'Dosya beklemeye alınır',d:'Dosya “firmadan bekleniyor” durumuna geçer; eksik belge tahmin edilmez.',c:'durum: firmadan bekleniyor',x:'Firmadan bekleniyor',st:'y'},
   {f:'KABUL',to:'FIRMA',t:'Firmaya tek istek',d:'Firmanıza tek ve net istek gider: kantar fişi gerekli, çünkü koli sayısı onsuz doğrulanamaz.',c:'istek: kantar fişi (nedeniyle birlikte)',x:'Kantar fişi istendi',st:'y',fm:'ask'},
-  {f:'FIRMA',to:'KABUL',t:'Belge gelir',d:'Firmanız kantar fişini gönderir; dosya kaldığı yerden sürer.',c:'dosya yeniden açıldı · eksik tamam',x:'Kantar fişi geldi'},
+  {f:'FIRMA',to:'KABUL',t:'Belge gelir',d:'Firmanızın yetkilisi kantar fişini portala ekler; dosya kaldığı yerden sürer.',c:'dosya yeniden açıldı · eksik tamam',x:'Kantar fişi geldi'},
   {f:'KABUL',to:'KARS',t:'Okunur ve karşılaştırılır',d:'Belgeler okunur; sipariş, irsaliye ve sayım yan yana konur: fark yok.',c:'karşılaştırma tablosu · fark yok',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'},
   {f:'KARS',to:'KONTROL',t:'Akış sürer',d:'Bağımsız kontrol onaylar; dosya normal akışla kalite kapısına gider.',c:'bağımsız kontrol kaydı · onaylandı',x:'Onaylandı'}]},
  {ad:'Okunamayan belge',kis:'Okuma',ton:'r',steps:[
@@ -79,13 +105,15 @@ var SCN=[
   {f:'DEN0',to:'DEN0',t:'Kayda geçer',d:'Sonuç denetim kaydına yazılır; kuruculara görünür.',c:'denetim kaydı · tutarlı',x:'Kayda geçti'},
   {f:'DEN0',to:'FIRMA',t:'Firmaya bilgi',d:'Firmanıza “teslim bağımsız kontrolden de geçti” bilgisi gider; sizden bir şey beklenmez.',c:'bilgi · işlem gerekmez',x:'Denetimden de geçti',fm:'ok'}]}
 ];
-if(X){S=X.S;K=X.K;KISA=X.KISA;LB=X.LB;SCN=X.SCN}
+if(X){S=X.S;K=X.K;KISA=X.KISA;LB=X.LB;SCN=X.SCN;if(X.TUR)TUR=X.TUR;if(X.IS)IS=X.IS}
 var ADIM=SCN[0].steps;
 var $=function(i){return document.getElementById(i)},stage=$('bn-stage'),tabs=$('bn-tabs'),plan=$('bn-plan'),dk=$('bn-dk');
 var ctx=cv.getContext('2d'),W=600,H=440,dpr=1,FONT='600 14px system-ui,sans-serif',FONTB='700 14px system-ui,sans-serif';
 
 /* ---------- tema: tuval renkleri (sahne koyu-teal paletle yazıldı) iki temaya eşlenir ----------
-   Açık: kâğıt/lacivert/yeşil; koyu: Gece mavisi. Her fillStyle/strokeStyle/addColorStop rengi tek yerden geçer; sıcak (sarı/kırmızı) durum renkleri korunur. */
+   Koyu: Gece mavisi. Açık: sahnenin tamamı açık tondadır (açık gök, soluk tepeler, beyaz zemin, krem gövde, yeşil pencere, bal rengi üst kat);
+   ana yüzeyler çizim yerinde açık renkle verilir (AC ile, '!' önekli renk eşlemeden geçmez), kalan ayrıntılar aşağıdaki eşlemeyle açılır.
+   Her fillStyle/strokeStyle/addColorStop rengi tek yerden geçer; sıcak (sarı/kırmızı) durum renkleri korunur. */
 var TEMA={acik:false},TCACHE={},TCN=0;
 function temaOku(){var t=document.documentElement.getAttribute('data-tema');TEMA.acik=t?t==='acik':!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);TCACHE={};TCN=0}
 function toHSL(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0,d=mx-mn;if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s,l]}
@@ -98,7 +126,7 @@ function mapRGB(r,g,b){
     if(warm)return l>.62?fromHSL(h,s*.9,l*.78):[r,g,b];
     if(l<.1)return [28,39,51];
     if(s>.45&&h>=125&&h<=178&&l>.5)return [30,138,104];
-    return fromHSL(214,Math.min(.22,s*.3),Math.max(.12,Math.min(.95,1.02-l*.92)));
+    return fromHSL(160,Math.min(.16,s*.25),Math.max(.2,Math.min(.95,1-l*.75)));
   }
   if(warm||l>.88||s<.08||(r===95&&g===201&&b===162))return [r,g,b];
   if(h>=125&&h<=178&&s>.45)return fromHSL(160,s*.72,l);
@@ -107,6 +135,7 @@ function mapRGB(r,g,b){
 var RGBA=/^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,\/]+([\d.]+%?))?\s*\)$/,HEX=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 function mapC(c){
   if(typeof c!=='string')return c;
+  if(c.charCodeAt(0)===33)return c.slice(1);
   var k=TCACHE[c];if(k!==undefined)return k;
   var m=RGBA.exec(c),r,g,b,a=1;
   if(m){r=+m[1];g=+m[2];b=+m[3];if(m[4]!==undefined)a=m[4];}
@@ -120,7 +149,9 @@ function mapC(c){
   var G=CanvasGradient.prototype,ac=G.addColorStop;G.addColorStop=function(o,c){return ac.call(this,o,mapC(c))};
 })();
 temaOku();
-window.addEventListener('kahyon-tema',function(){temaOku();if(!running){try{timeUpdate();draw()}catch(e){}}});
+/* AC(açık, koyu): açık temada açık rengi eşlemesiz ('!') verir, koyu temada eski rengi */
+function AC(a,k){return TEMA.acik?'!'+a:k}
+window.addEventListener('kahyon-tema',function(){temaOku();try{timeUpdate();if(!running||az)draw()}catch(e){}});
 
 try{var ff=getComputedStyle(document.body).fontFamily;FONT='600 14px '+ff;FONTB='700 14px '+ff}catch(e){}
 /* ---------- geometri ---------- */
@@ -184,10 +215,11 @@ function quadW(a,b,c,d){var p=[],q;for(var i=0;i<4;i++){q=arguments[i];pj(q[0],q
 var EDGE='rgba(95,201,162,.30)',EDGE2='rgba(95,201,162,.95)';
 /* kutu: görünen yüzler (kamera konumuna göre), yüz başına aydınlatma */
 function box(x0,y0,z0,x1,y1,z1,alb,o){
-  o=o||{};var al=o.al==null?1:o.al,id=o.id,ed=o.edge||EDGE,A=tintc(alb);
+  o=o||{};var al=o.al==null?1:o.al,id=o.id,ed=o.edge||EDGE,A=tintc(alb),LA=TEMA.acik?(o.la||mapRGB(alb[0]|0,alb[1]|0,alb[2]|0)):null;
   var sx=[],i,f;
   function face(c,fac,e){
-    var p=quadW(c[0],c[1],c[2],c[3]);poly(p,rgb(A,fac,al),e===0?null:ed,al<1?al:null);ctx.globalAlpha=1;
+    /* açık tema: yüzler arası fark küçük tutulur (0,84–1), gövde açık kalır */
+    var p=quadW(c[0],c[1],c[2],c[3]);poly(p,LA?'!'+rgb(LA,.84+.16*Math.min(1,fac/1.05),al):rgb(A,fac,al),e===0?null:ed,al<1?al:null);ctx.globalAlpha=1;
     if(id!=null)hits.push([id,p]);
     return p;
   }
@@ -220,13 +252,14 @@ function windows(b,y0,kk,i,fc,r){
     var lit=hash(j,i)<ratio*1.02;
     var col=crown?rgb(mix([58,74,60],[158,148,92],sky.day*.55),f*1.2+.12):rgb(mix([14,58,68],[62,150,150],sky.day*.5),f*1.15+.1);
     if(lit&&ng>.05)col=crown?rgb(mix([96,88,50],[238,208,128],ng*.8),1):rgb(mix([18,70,80],[150,240,212],ng*.8),1);
+    if(TEMA.acik)col='!'+rgb(crown?[196,140,34]:[34,138,106],.86+.16*Math.min(1,f));
     poly(p,col,crown?'rgba(226,192,120,.55)':null);
   }
 }
 /* gerçek giriş kapısı: çerçeve, iki kanat, kapı üstü sundurma; ana bina ön yüzü ve yol tarafı */
 var DW=34;
 function door(b,y,fc,c,w,h){
-  var z=fc==='z0',e=.7,nt=sky.ng,lt=rgb(mix([10,38,44],[120,92,40],nt*.8),1),h2=w/2;
+  var z=fc==='z0',e=.7,nt=sky.ng,lt=AC('#1B6B52',rgb(mix([10,38,44],[120,92,40],nt*.8),1)),h2=w/2;
   function pt(u,yy){return z?[c+u,yy,b.z0-e]:[b.x1+e,yy,c+u]}
   poly(quadW(pt(-h2,y),pt(-h2,y+h),pt(h2,y+h),pt(h2,y)),lt,'rgba(226,192,120,.85)');
   var a=P.apply(null,pt(0,y)),d=P.apply(null,pt(0,y+h));
@@ -240,15 +273,15 @@ function drawBuilding(b,base,kBase,levels,yb){
   for(i=0;i<levels;i++){
     var gi=base+i;vi=vis[gi];if(vi<.03)continue;
     lift=(1-vi)*16;y=yb+i*LP+lift;
-    var crown=b===AB,kk=kBase+i,alb=crown?[44,112,110]:[22,82,88];
+    var crown=b===AB,kk=kBase+i,alb=crown?[44,112,110]:[22,82,88],la=crown?[251,238,206]:[253,252,248];
     ctx.globalAlpha=1;
     if(gi===cut){drawCut(b,gi,kk,y-lift);continue}
     var al=vi,fid=crown?4:i,on=(sel===fid);
     if(crown)box(b.x0-4.6,y-.2,b.z0-4.6,b.x1+4.6,y+2.8,b.z1+4.6,[190,152,74],{al:al,id:fid,edge:'rgba(255,226,150,.8)'}); /* altın silme: taç katın tabanı */
-    var r=box(b.x0,y,b.z0,b.x1,y+LH,b.z1,alb,{al:al,id:fid,edge:on?EDGE2:(crown?'rgba(226,192,120,.55)':EDGE),noTop:true});
+    var r=box(b.x0,y,b.z0,b.x1,y+LH,b.z1,alb,{al:al,id:fid,la:la,edge:on?EDGE2:(crown?'rgba(226,192,120,.55)':EDGE),noTop:true});
     if(al>.9){if(r.z0)windows(b,y,kk,i,'z0');if(r.z1)windows(b,y,kk,i,'z1');if(r.x1)windows(b,y,kk,i,'x1');if(r.x0)windows(b,y,kk,i,'x0')}
     /* kat plakası: sundurma gibi dışa taşar, derinlik verir; taç katta altın çerçeve */
-    box(b.x0-4,y+LH,b.z0-4,b.x1+4,y+LP,b.z1+4,crown?[58,120,112]:[40,118,120],{al:al,id:fid,edge:crown?'rgba(255,226,150,.85)':'rgba(95,201,162,.35)'});
+    box(b.x0-4,y+LH,b.z0-4,b.x1+4,y+LP,b.z1+4,crown?[58,120,112]:[40,118,120],{al:al,id:fid,la:crown?[238,206,130]:[224,234,229],edge:crown?'rgba(255,226,150,.85)':'rgba(95,201,162,.35)'});
     if(i===0&&b===MB&&al>.9){
       if(r.z0)door(b,y,'z0',0,DW,38);
       if(r.x1)door(b,y,'x1',DOORZ,16,30);
@@ -276,11 +309,12 @@ function firmWin(b,y0,i,fc,rat){
     var p=quadW(pt(u0,v0),pt(u0,v1),pt(u1,v1),pt(u1,v0));
     var lit=rat>0&&hash(j+(fc==='x0'?2:0),i+(fc==='z1'?5:0))<rat;
     var col=lit?rgb([250,226,160],.9+.1*hash(j,i+3)):rgb(mix([14,58,68],[62,150,150],sky.day*.5),f*1.15+.1);
+    if(TEMA.acik)col='!'+rgb(lit?[226,180,88]:[150,172,184],.9+.1*Math.min(1,f));
     poly(p,col,lit?'rgba(255,240,200,.55)':'rgba(95,201,162,.22)');
   }
 }
 function firmDoor(b,y0,rat){
-  var x=b.x0-.7,h=36,w=22,lt=rat>0?rgb([140,110,56],1):rgb([8,30,36],1);
+  var x=b.x0-.7,h=36,w=22,lt=rat>0?rgb([140,110,56],1):AC('#4F5D6B',rgb([8,30,36],1));
   poly(quadW([x,y0,DOORZ-w/2],[x,y0+h,DOORZ-w/2],[x,y0+h,DOORZ+w/2],[x,y0,DOORZ+w/2]),lt,rat>0?'rgba(226,192,120,.85)':'rgba(95,201,162,.45)');
   var a=P(x,y0,DOORZ),d=P(x,y0+h,DOORZ);ctx.strokeStyle='rgba(226,192,120,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(d[0],d[1]);ctx.stroke();
   box(b.x0-12,y0+h+3,DOORZ-w/2-6,b.x0,y0+h+6,DOORZ+w/2+6,[40,118,120],{edge:'rgba(95,201,162,.45)'});
@@ -294,9 +328,9 @@ function drawFirm(){
   for(i=0;i<2;i++){
     vi=vis[5+i];if(vi<.03)continue;
     lift=(1-vi)*16;y=ly0(i)+lift;
-    var r=box(b.x0,y,b.z0,b.x1,y+LH,b.z1,A,{al:vi,id:5,edge:sel===5?EDGE2:EDGE,noTop:true});
+    var r=box(b.x0,y,b.z0,b.x1,y+LH,b.z1,A,{al:vi,id:5,la:[244,247,246],edge:sel===5?EDGE2:EDGE,noTop:true});
     if(vi>.9){['z0','z1','x1','x0'].forEach(function(f){if(r[f])firmWin(b,y,i,f,rat)})}
-    box(b.x0-3,y+LH,b.z0-3,b.x1+3,y+LP,b.z1+3,[40,118,120],{al:vi,id:5,edge:'rgba(95,201,162,.35)'});
+    box(b.x0-3,y+LH,b.z0-3,b.x1+3,y+LP,b.z1+3,[40,118,120],{al:vi,id:5,la:[220,229,226],edge:'rgba(95,201,162,.35)'});
     if(i===0&&r.x0&&vi>.9)firmDoor(b,y,rat);
   }
 }
@@ -310,7 +344,7 @@ function firmMark(){
   g.addColorStop(0,ok?'rgba(95,201,162,.4)':'rgba(226,192,120,.45)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(sx-r*3,sy-r*3,r*6,r*6);
   if(js.fm==='star')star(sx,sy,r*1.05,'#E2C078');
   else if(ok){ctx.strokeStyle='#5FC9A2';ctx.lineWidth=Math.max(2.5,r*.28);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(sx-r*.6,sy+r*.05);ctx.lineTo(sx-r*.15,sy+r*.5);ctx.lineTo(sx+r*.65,sy-r*.5);ctx.stroke()}
-  else{ctx.fillStyle='#E2C078';ctx.font='700 '+Math.round(Math.max(16,r*1.7))+'px '+(FONT.split('px ')[1]||'sans-serif');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',sx,sy+1);ctx.textAlign='left'}
+  else{ctx.fillStyle=AC('#FFEFC4','#F3DDA6');ctx.font='700 '+Math.round(Math.max(16,r*1.7))+'px '+(FONT.split('px ')[1]||'sans-serif');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',sx,sy+1);ctx.textAlign='left'}
   ctx.globalAlpha=1;
 }
 /* ---------- kat içi ---------- */
@@ -334,7 +368,7 @@ function drawCut(b,gi,kk,y0){
   var cx=(b.x0+b.x1)/2,m=K[kk].m,L=layout(kk),i,j;
   var fl=quadW([b.x0,y0+LH*0,b.z0],[b.x0,y0,b.z1],[b.x1,y0,b.z1],[b.x1,y0,b.z0]);
   /* zemin */
-  poly(quadW([b.x0-4,y0,b.z0-4],[b.x0-4,y0,b.z1+4],[b.x1+4,y0,b.z1+4],[b.x1+4,y0,b.z0-4]),rgb(tintc([14,64,70]),FN.py+.1),EDGE2);
+  poly(quadW([b.x0-4,y0,b.z0-4],[b.x0-4,y0,b.z1+4],[b.x1+4,y0,b.z1+4],[b.x1+4,y0,b.z0-4]),AC('#FBFCFB',rgb(tintc([14,64,70]),FN.py+.1)),EDGE2);
   ctx.strokeStyle='rgba(95,201,162,.12)';ctx.lineWidth=1;ctx.beginPath();
   for(i=b.x0+25;i<b.x1;i+=25){pj(i,y0,b.z0);ctx.moveTo(PX,PY);pj(i,y0,b.z1);ctx.lineTo(PX,PY)}
   for(i=b.z0+30;i<b.z1;i+=30){pj(b.x0,y0,i);ctx.moveTo(PX,PY);pj(b.x1,y0,i);ctx.lineTo(PX,PY)}
@@ -345,7 +379,7 @@ function drawCut(b,gi,kk,y0){
     if(!w[2])return;var f=w[0],q,fac=.9;
     if(f==='z0'||f==='z1')q=quadW([b.x0,y0,w[1]],[b.x0,y0+LH,w[1]],[b.x1,y0+LH,w[1]],[b.x1,y0,w[1]]);
     else q=quadW([w[1],y0,b.z0],[w[1],y0+LH,b.z0],[w[1],y0+LH,b.z1],[w[1],y0,b.z1]);
-    poly(q,rgb(tintc([20,76,84]),fac*(f==='z1'||f==='x1'?FN.nz:FN.nx)+.05,.62),EDGE);
+    poly(q,AC('rgba(226,235,231,.72)',rgb(tintc([20,76,84]),fac*(f==='z1'||f==='x1'?FN.nz:FN.nx)+.05,.62)),EDGE);
     /* pencere şeridi */
     var nn=f==='z0'||f==='z1'?7:5,u;
     for(u=0;u<nn;u++){var u0=(u+.2)/nn,u1=(u+.8)/nn,pp;
@@ -374,6 +408,9 @@ function drawCut(b,gi,kk,y0){
     var on2=st!=='b'||ja,glow=sky.ng>.4?on2:true,sc=st==='r'?[229,100,90]:(st==='k'||st==='b')?[242,196,107]:[79,227,177];
     if(sky.ng>.5&&st==='b'&&!ja)sc=[24,52,58];
     box(dx-9,y0+16,dz-1.6,dx+9,y0+30,dz+1.6,sc,{id:'d'+j3,edge:'rgba(0,0,0,.25)'});
+    /* masa lambası: ince ayak ve başlık; çalışan masada yanar */
+    box(dx+19,y0+14,dz+8,dx+20.4,y0+25,dz+9.4,[34,104,110],{});
+    box(dx+14.5,y0+25,dz+6,dx+21.5,y0+27.4,dz+11,on2?[242,196,107]:[34,104,110],{edge:on2?'rgba(226,192,120,.9)':null});
     if(on2&&sky.ng>.2){pj(dx,y0+24,dz);var rr=26*PS,g=ctx.createRadialGradient(PX,PY,0,PX,PY,rr);g.addColorStop(0,rgb(sc,1,.30*sky.ng));g.addColorStop(1,rgb(sc,1,0));ctx.fillStyle=g;ctx.fillRect(PX-rr,PY-rr,rr*2,rr*2)}
     pj(dx,y0+34,dz);if(ja)deskTag=[PX,PY-4];lbl.push([PX,PY-6,KISA[kk][j3],on,st])
   });
@@ -436,8 +473,8 @@ function paper(x,y,w,o){
 }
 function badge(x,y,text,k){
   ctx.font=FONTB;var w=ctx.measureText(text).width+14,h=22;
-  ctx.fillStyle=k==='r'?'#B3261E':k==='g'?'#5FC9A2':'#E2C078';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,11);else ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();
-  ctx.fillStyle=k==='r'?'#FFFFFF':'#1A1405';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y+.5);ctx.textAlign='left';
+  ctx.fillStyle=k==='r'?'#B3261E':k==='g'?AC('#1B6B52','#5FC9A2'):AC('#F0C560','#E2C078');ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,11);else ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();
+  ctx.fillStyle=k==='r'?'#FFFFFF':k==='g'?AC('#FFFFFF','#1A1405'):'#1A1405';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y+.5);ctx.textAlign='left';
 }
 var jtag=null,jpap=null;
 function drawJToken(it){
@@ -471,7 +508,7 @@ var CITY=[],STARS=[];
 function wrap(a){a=a%6.2832;if(a>3.1416)a-=6.2832;if(a<-3.1416)a+=6.2832;return a}
 function ridgeH(a){return 46+34*Math.sin(a*2+1)+17*Math.sin(a*5+.3)+8*Math.sin(a*11)+78*Math.exp(-Math.pow(wrap(a-.55),2)/.07)}
 function backdrop(){
-  var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,rgb(sky.t));g.addColorStop(1,rgb(sky.b));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  var AK=TEMA.acik,g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,AK?'!#DCEAE4':rgb(sky.t));g.addColorStop(AK?.62:1,AK?'!#F4F8F6':rgb(sky.b));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   var pxr=W*.62,yb=Math.max(H*.40,Math.min(H*.72,H*.60-(cam.ty-165)*.2)),sc=H/430,x,a,i;
   var a0=cam.yaw-W/2/pxr-.1,a1=cam.yaw+W/2/pxr+.1;
   function sx(a){return W/2+(a-cam.yaw)*pxr}
@@ -481,21 +518,21 @@ function backdrop(){
   /* güneş ya da ay */
   var dsa=sky.day>.1||sky.ng<.9;
   var ang=sky.az*.8,ex=sx(ang),ey=yb-(sky.el)*H*.34;
-  if(sky.ng<.98&&sky.day>.02||sky.ng<.7){ctx.fillStyle='rgba(255,236,190,'+(.9*(1-sky.ng))+')';ctx.beginPath();ctx.arc(ex,ey,13*sc+5,0,6.283);ctx.fill()}
+  if(sky.ng<.98&&sky.day>.02||sky.ng<.7){ctx.fillStyle=AK?'!rgba(240,197,96,.5)':'rgba(255,236,190,'+(.9*(1-sky.ng))+')';ctx.beginPath();ctx.arc(ex,ey,13*sc+5,0,6.283);ctx.fill()}
   else if(sky.ng>=.7){ex=sx(-.9);ey=yb-H*.30;ctx.fillStyle='rgba(222,240,238,.85)';ctx.beginPath();ctx.arc(ex,ey,10*sc+4,0,6.283);ctx.fill();ctx.fillStyle=rgb(sky.t);ctx.beginPath();ctx.arc(ex+5,ey-3,9*sc+3,0,6.283);ctx.fill()}
   /* Uludağ silüeti */
   var far=mix(sky.b,[3,36,44],.55+.2*sky.ng);
-  ctx.fillStyle=rgb(far);ctx.beginPath();ctx.moveTo(0,H);
+  ctx.fillStyle=AK?'!#D6E3DD':rgb(far);ctx.beginPath();ctx.moveTo(0,H);
   for(x=0;x<=W+8;x+=8){a=cam.yaw+(x-W/2)/pxr;ctx.lineTo(x,yb-ridgeH(a)*sc*.9)}
   ctx.lineTo(W,H);ctx.closePath();ctx.fill();
   /* Bursa: alçak şehir sırası */
-  var near=mix(sky.b,[2,24,30],.8);ctx.fillStyle=rgb(near);
+  var near=mix(sky.b,[2,24,30],.8),nearC=AK?'!#C6D6CE':rgb(near);ctx.fillStyle=nearC;
   for(i=0;i<CITY.length;i++){var c=CITY[i];for(var m2=-1;m2<=1;m2++){var aa=c.a+m2*6.2832;if(aa<a0||aa>a1)continue;
     var bx=sx(aa),bw=Math.max(3,c.w*pxr),bh=c.h*sc;ctx.fillRect(bx,yb-bh+2,bw,bh+H);
-    if(sky.ng>.25&&c.l>.45){ctx.fillStyle='rgba(242,214,150,'+(.8*sky.ng)+')';ctx.fillRect(bx+bw*.3,yb-bh*.6,2,2);if(c.l>.75)ctx.fillRect(bx+bw*.7,yb-bh*.3,2,2);ctx.fillStyle=rgb(near)}}}
-  ctx.fillStyle=rgb(near);ctx.fillRect(0,yb+2,W,H);
+    if(sky.ng>.25&&c.l>.45){ctx.fillStyle='rgba(242,214,150,'+(.8*sky.ng)+')';ctx.fillRect(bx+bw*.3,yb-bh*.6,2,2);if(c.l>.75)ctx.fillRect(bx+bw*.7,yb-bh*.3,2,2);ctx.fillStyle=nearC}}}
+  ctx.fillStyle=AK?'!#E6EEEA':nearC;ctx.fillRect(0,yb+2,W,H);
   /* ufuk buğusu */
-  var hz=ctx.createLinearGradient(0,yb-30*sc,0,yb+10);hz.addColorStop(0,rgb(sky.b,1,0));hz.addColorStop(1,rgb(mix(sky.b,[200,220,200],.15),1,.35));ctx.fillStyle=hz;ctx.fillRect(0,yb-30*sc,W,40*sc);
+  var hz=ctx.createLinearGradient(0,yb-30*sc,0,yb+10);hz.addColorStop(0,AK?'!rgba(244,248,246,0)':rgb(sky.b,1,0));hz.addColorStop(1,AK?'!rgba(244,248,246,.6)':rgb(mix(sky.b,[200,220,200],.15),1,.35));ctx.fillStyle=hz;ctx.fillRect(0,yb-30*sc,W,40*sc);
   return yb;
 }
 /* ---------- zemin ve gölge ---------- */
@@ -504,9 +541,9 @@ function plate(){
   var pts=[],i,a;
   for(i=0;i<56;i++){a=i/56*6.2832;pj(PLC[0]+Math.cos(a)*PLR,0,PLC[1]+Math.sin(a)*PLR);pts.push(PX,PY)}
   var th=11*SC/ (SC||1)*Math.max(.6,SC*1.1);
-  ctx.save();ctx.translate(0,th);poly(pts,rgb([2,20,26]),'rgba(95,201,162,.18)');ctx.restore();
+  ctx.save();ctx.translate(0,th);poly(pts,AC('#C9D6D0',rgb([2,20,26])),'rgba(95,201,162,.18)');ctx.restore();
   pj(PLC[0],0,PLC[1]);var cx=PX,cy=PY,rr=PLR*PS;
-  var g=ctx.createRadialGradient(cx,cy,0,cx,cy,rr*1.1);g.addColorStop(0,rgb(mix([10,64,70],[14,80,84],sky.day)));g.addColorStop(1,rgb([4,34,40]));
+  var g=ctx.createRadialGradient(cx,cy,0,cx,cy,rr*1.1);g.addColorStop(0,AC('#FFFFFF',rgb(mix([10,64,70],[14,80,84],sky.day))));g.addColorStop(1,AC('#EFF4F1',rgb([4,34,40])));
   poly(pts,g,'rgba(95,201,162,.38)');
   ctx.save();ctx.beginPath();ctx.moveTo(pts[0],pts[1]);for(i=2;i<pts.length;i+=2)ctx.lineTo(pts[i],pts[i+1]);ctx.closePath();ctx.clip();
   ctx.strokeStyle='rgba(95,201,162,.09)';ctx.lineWidth=1;ctx.beginPath();
@@ -528,7 +565,7 @@ function shadowOf(b,h){
   var L=sky.L,pts=[],ys=[0,h],i,j,k;
   for(i=0;i<2;i++)for(j=0;j<2;j++)for(k=0;k<2;k++){var x=j?b.x1+6:b.x0-6,z=k?b.z1+6:b.z0-6,y=ys[i];pts.push([x-L[0]*y/L[1],z-L[2]*y/L[1]])}
   var hh=hull(pts),o=[];hh.forEach(function(q){pj(q[0],0,q[1]);o.push(PX,PY)});
-  poly(o,'rgba(0,10,14,'+(.14+.26*sky.inten)+')',null);
+  poly(o,AC('rgba(28,39,51,.10)','rgba(0,10,14,'+(.14+.26*sky.inten)+')'),null);
 }
 function shadows(){
   var ht=0,i;for(i=0;i<5;i++)ht=Math.max(ht,vis[i]>.5?ly0(i)+LP:0);
@@ -553,9 +590,9 @@ function roof(){
 var placed=[];
 function hitAny(x,y,w,h){for(var q=0;q<placed.length;q++){var o=placed[q];if(x<o[0]+o[2]+3&&x+w+3>o[0]&&y<o[1]+o[3]+3&&y+h+3>o[1])return true}return false}
 function drawPill(text,x,y,w,h,col,al){
-  ctx.globalAlpha=al;ctx.fillStyle='rgba(1,23,31,.86)';ctx.strokeStyle=col;ctx.lineWidth=1;
+  ctx.globalAlpha=al;ctx.fillStyle=AC('rgba(255,255,255,.97)','rgba(1,23,31,.86)');ctx.strokeStyle=col;ctx.lineWidth=TEMA.acik?1.5:1;
   ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,h/2);else ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
-  ctx.fillStyle='#F4F8F5';ctx.font=FONT;ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(text,x+9,y+h/2+.5);ctx.globalAlpha=1;
+  ctx.fillStyle=AC('#1C2733','#F4F8F5');ctx.font=FONT;ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(text,x+9,y+h/2+.5);ctx.globalAlpha=1;
 }
 function pill(text,x,y,col,al,align,avoid){
   ctx.font=FONT;var w=ctx.measureText(text).width+16,h=26,px=align==='r'?x-w:align==='l'?x:x-w/2;
@@ -578,9 +615,9 @@ function place(text,ax,ay,col,gap){
 function sign(b,txt,top,id,on){
   pj((b.x0+b.x1)/2,top+4,(b.z0+b.z1)/2);ctx.font=FONTB;var w=Math.ceil(ctx.measureText(txt).width)+14,h=22,x=PX-w/2,y=PY-h-6;
   x=Math.max(4,Math.min(W-w-4,x));y=Math.max(4,y);
-  ctx.fillStyle='rgba(1,23,31,.88)';ctx.strokeStyle=on?'#5FC9A2':'rgba(95,201,162,.6)';ctx.lineWidth=1;
+  ctx.fillStyle=AC('rgba(255,255,255,.97)','rgba(1,23,31,.88)');ctx.strokeStyle=on?'#5FC9A2':'rgba(95,201,162,.6)';ctx.lineWidth=TEMA.acik?1.5:1;
   ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,6);else ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
-  ctx.fillStyle='#F4F8F5';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(txt,x+7,y+h/2+.5);
+  ctx.fillStyle=AC('#1C2733','#F4F8F5');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(txt,x+7,y+h/2+.5);
   placed.push([x,y,w,h]);hits.push([id,[x,y,x+w,y,x+w,y+h,x,y+h]]);
 }
 function signs(){
@@ -600,10 +637,16 @@ function labels(){
   var overview=cut<0&&journey<0;
   if(cut<0){
     var names=[U.kat+'1',U.kat+'2',U.kat+'3',U.kat+'4',U.denT],i;
-    for(i=0;i<5;i++){pj(MB.x0-6,ly0(i)+30,MB.z1+4);var lx0=PX;pj(MB.x0-6,ly0(i)+30,MB.z0-4);lx0=Math.min(lx0,PX);pj(MB.x0-6,ly0(i)+30,0);
-      var lx=Math.max(6,Math.min(PX-10,lx0-6));
-      var r=pill(names[i],lx,PY,sel===i?(i===4?'#E2C078':'#5FC9A2'):(i===4?'rgba(226,192,120,.7)':'rgba(95,201,162,.4)'),overview?1:.0,'r');
-      if(overview)hits.push([i,[r[0],r[1],r[0]+r[2],r[1],r[0]+r[2],r[1]+r[3],r[0],r[1]+r[3]]])}
+    /* kat etiketi: binanın ekrandaki yan kenarını oluşturan köşenin, o katın orta yüksekliğindeki noktasına hizalanır ve gövdenin DIŞINDA durur;
+       böylece etiket kendi katının hizasındadır ve pencereleri örtmez. Firma binası hangi yandaysa etiketler öbür yana geçer.
+       Dokunma alanı dikeyde 44 px'e (komşu etikete değmeyecek kadar) genişler. */
+    var lp=[],cx4=[MB.x0-4,MB.x0-4,MB.x1+4,MB.x1+4],cz4=[MB.z0-4,MB.z1+4,MB.z0-4,MB.z1+4],c4;
+    pj((FB.x0+FB.x1)/2,60,(FB.z0+FB.z1)/2);var fsx=PX;pj(0,60,0);var sag=fsx<PX;
+    for(i=0;i<5;i++){var mx=sag?-1e9:1e9,my=0;for(c4=0;c4<4;c4++){pj(cx4[c4],ly0(i)+LH*.5,cz4[c4]);if(sag?PX>mx:PX<mx){mx=PX;my=PY}}lp.push([mx,my])}
+    var gap=Math.abs(lp[1][1]-lp[0][1]),hh=Math.max(13,Math.min(22,gap/2));
+    for(i=0;i<5;i++){
+      var r=pill(names[i],lp[i][0]+(sag?8:-8),lp[i][1],sel===i?(i===4?'#E2C078':'#5FC9A2'):(i===4?'rgba(226,192,120,.7)':'rgba(95,201,162,.4)'),overview?1:.0,sag?'l':'r');
+      if(overview){var ym=r[1]+r[3]/2;hits.push([i,[r[0]-6,ym-hh,r[0]+r[2]+6,ym-hh,r[0]+r[2]+6,ym+hh,r[0]-6,ym+hh]])}}
   }else{
     cutLabels.slice().sort(function(a,b){return (b[3]?1:0)-(a[3]?1:0)}).forEach(function(l){pill(l[2],l[0],l[1],l[3]?'#E2C078':(l[4]==='k'||l[4]==='b'?'#E2C078':'rgba(95,201,162,.5)'),1,'c',true)});
   }
@@ -650,12 +693,12 @@ function setGoal(){
   else if(sel===4){o.tx=0;o.ty=TOP+30;o.zoom=floorZoom(AB);o.pitch=.62}
   else if(sel===5){o.tx=232;o.ty=62;o.zoom=1.5;o.pitch=.5}
   else if(sel===-2){o.tx=95;o.ty=215;o.zoom=.8;o.pitch=.42}
-  else{o.tx=W<520?72:95;o.ty=172;o.zoom=W<520?.6:.72;o.pitch=.42}
+  else{o.tx=W<520?72:95;o.ty=W<520?128:156;o.zoom=W<520?.6:.7;o.pitch=.42}
   if(journey>=0&&J[journey])fitJourney(o,J[journey]);
   if(az){cam.tx=o.tx;cam.ty=o.ty;cam.zoom=o.zoom;cam.pitch=o.pitch}
   var vg=[1,1,1,1,1,1,1],i;
   var cs2=sel;if(journey>=0&&J[journey])cs2=J[journey].sel;
-  if(cs2>=0&&cs2<=4){var gh=journey>=0?.2:0;for(i=0;i<5;i++)vg[i]=i<=cs2?1:gh}
+  if(cs2>=0&&cs2<=4){var gh=journey>=0||tur>=0?.2:0;for(i=0;i<5;i++)vg[i]=i<=cs2?1:gh}
   visG=vg;
   cut=cs2>=0&&cs2<=4?cs2:-1;sec.classList.toggle('ic',cut>=0);
   if(az){for(i=0;i<7;i++)vis[i]=vg[i]}
@@ -665,10 +708,43 @@ var modeTabs=[];
 function setMode(m){
   modeTabs.forEach(function(b,i){b.setAttribute('aria-pressed',i===m)});
   if(m!==2)dleave();
+  if(m!==0)turBit();
   $('bn-kat').hidden=m!==0;$('bn-yol').hidden=m!==1;$('bn-dene').hidden=m!==2;sec.classList.toggle('yol',m===1);sec.classList.toggle('dene',m===2);$('bn-arka').hidden=m!==2;obstacles();
   if(m===2){elle=true;stopJ(true);dmode=true;dsecim=null;dgo(0,false)}else if(m===1){stopJ(true);sel=-1;selDesk=-1;useScn(0);fixH();jstep(0,true);oynat(0,0)}else{stopJ(true);journey=-1;jt=0;jtag=null;if(sel<0)pickClear()}
 }
-function pickClear(){$('bn-ft').textContent=U.pickT;$('bn-fd').textContent=U.pickD;plan.hidden=true;dk.hidden=true;setGoal();redraw()}
+function pickClear(){$('bn-ft').textContent=U.pickT;$('bn-fd').textContent=U.pickD;plan.hidden=true;dk.hidden=true;gc.hidden=true;setGoal();redraw()}
+/* ---------- ofis turu: Kat 1 → Kat 4 → Denetim. Kendiliğinden başlamaz; "Ofisi gez" ile başlar, sahneye dokununca ya da "Durdur" ile durur.
+   Düğmeler bir kez kurulur (yeniden çizilmez), böylece klavye odağı kaybolmaz. Azaltılmış harekette kendiliğinden ilerlemez. ---------- */
+var tur=-1,turZ=0,turOto=false,turIc=false,turEl=document.createElement('div'),gc=document.createElement('dl'),tB={};
+function satirlar(dl,ciftler){dl.innerHTML='';ciftler.forEach(function(c){if(!c[1])return;var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=c[0];dd.textContent=c[1];dl.appendChild(dt);dl.appendChild(dd)})}
+(function(){
+  turEl.className='bn-tur';turEl.setAttribute('role','group');turEl.setAttribute('aria-label',U.tur);gc.className='bn-gc';gc.hidden=true;
+  function dg(ad,yazi,f){var b=document.createElement('button');b.type='button';b.textContent=yazi;b.onclick=f;turEl.appendChild(b);tB[ad]=b}
+  dg('bas',U.tur,function(){turGit(0,true);tB.son.focus()});tB.bas.className='bn-turbas';
+  dg('onc',U.onc,function(){turGit(tur-1,false)});
+  tB.say=document.createElement('span');turEl.appendChild(tB.say);
+  dg('son',U.son,function(){turGit(tur+1,false)});
+  dg('dur',U.dur,function(){turBit();tB.bas.focus()});
+  tabs.parentNode.insertBefore(turEl,tabs);plan.parentNode.insertBefore(gc,plan);
+})();
+function turCiz(){
+  var v=tur>=0;tB.bas.hidden=v;tB.onc.hidden=tB.son.hidden=tB.dur.hidden=tB.say.hidden=!v;
+  if(v){tB.onc.disabled=tur===0;tB.son.disabled=tur===4;tB.say.textContent=(tur+1)+' / 5';tB.say.setAttribute('aria-label',U.durak(tur+1,5))}
+}
+function turDur(){clearTimeout(turZ);turOto=false}
+function turBit(){if(tur<0)return;turDur();tur=-1;turCiz();setGoal();redraw()}
+/* durakların pano boyu farklı: en uzununa sabitlenir ki tur ilerlerken sayfa zıplamasın (yalnız başlarken ve genişlik değişince ölçülür) */
+var turW=-1;
+function turBoy(){
+  var k=$('bn-kat'),w=k.offsetWidth,mx=0,n;if(!w||w===turW)return;turW=w;k.style.minHeight='';turIc=true;
+  for(n=0;n<5;n++){pick(n);mx=Math.max(mx,k.offsetHeight)}
+  turIc=false;k.style.minHeight=mx+'px';
+}
+function turGit(i,oto){
+  i=Math.max(0,Math.min(4,i));turDur();if(tur<0){tur=i;turCiz()}turBoy();tur=i;turOto=!!oto&&!az;turIc=true;pick(i);turIc=false;turCiz();
+  if(turOto&&i<4)turZ=setTimeout(function(){if(tur>=0&&turOto)turGit(tur+1,true)},7000);else turOto=false;
+}
+turCiz();
 var tabB=[];tabs.style.gridTemplateColumns='repeat(auto-fit,minmax(88px,1fr))';
 [3,2,1,0,4].forEach(function(i){
   var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
@@ -677,8 +753,10 @@ var tabB=[];tabs.style.gridTemplateColumns='repeat(auto-fit,minmax(88px,1fr))';
 function marks(){tabB.forEach(function(b,i){b.setAttribute('aria-pressed',i===sel)});$('bn-star').setAttribute('aria-pressed',sel===-2)}
 function pick(i){
   if(journey>=0||dmode){stopJ(true);journey=-1;jtag=null;modeTabs[0].onclick()}
-  sel=i;selDesk=-1;marks();setGoal();redraw();lastInput=TIME;var k=K[i];
+  if(!turIc)turBit();
+  sel=i;selDesk=-1;marks();setGoal();redraw();lastInput=TIME;var k=K[i],tt=TUR[i];
   $('bn-ft').textContent=(i<4?U.kat+(i+1)+' · ':'')+k.ad;$('bn-fd').textContent=k.ne;
+  gc.hidden=!tt;if(tt)satirlar(gc,[[U.gir,tt.g],[U.cik,tt.c],[U.kar,tt.k]]);
   plan.innerHTML='';
   if(k.firm){plan.hidden=true;dk.hidden=false;dk.className='bn-desk';dk.innerHTML='<b></b><span></span>';dk.firstChild.textContent=U.firmT;dk.lastChild.textContent=U.firmD;return}
   plan.hidden=false;dk.hidden=true;
@@ -692,9 +770,13 @@ function desk(j){
   var m=K[sel].m[j];selDesk=j;
   [].forEach.call(plan.children,function(b,x){b.setAttribute('aria-pressed',x===j)});
   dk.hidden=false;dk.className='bn-desk '+S[m[1]][0];dk.innerHTML='<b></b><span></span>';
-  dk.firstChild.textContent=m[0];dk.lastChild.textContent=m[2];redraw();
+  dk.firstChild.textContent=m[0];dk.lastChild.textContent=m[2];
+  /* masanın iş kartı: ne alır, neye bakar, ne üretir, kim kontrol eder */
+  var is=IS[sel]&&IS[sel][j];if(is){var dl=document.createElement('dl');dl.className='bn-is';satirlar(dl,[[U.al,is[0]],[U.bak,is[1]],[U.ur,is[2]],[U.kon,is[3]]]);dk.appendChild(dl)}
+  turDur();redraw();
 }
 function starPick(){
+  turBit();gc.hidden=true;
   if(journey>=0||dmode){stopJ(true);journey=-1;jtag=null;modeTabs[0].onclick()}
   sel=-2;selDesk=-1;marks();setGoal();redraw();plan.hidden=true;
   $('bn-ft').textContent=U.karar;$('bn-fd').textContent=U.kararF;
@@ -711,11 +793,11 @@ var D={mod:'Firma olarak deneyin',tel:'Firmanın telefonu: örnek ekran',dosya:'
  sip:'SİPARİŞ',irs:'İRSALİYE',depo:'DEPO',koli:'koli',fark:'Fark: 2 koli.',farkK:'Kırmızı: sorun var.',ikinci:'İkinci kontrol de aynı farkı gördü.',
  siparis:'Sipariş: ',irsaliye:'İrsaliye: ',depoK:'Depo kaydı: ',bildirim:'BİLDİRİM',
  soru:'2 koli eksik görünüyor. Ne yapılsın?',secAria:'İki seçenekten birini seçin',
- sec:[{id:'ek',ad:'Tedarikçiden ek sevk/iade istensin',kisa:'Tedarikçiden ek sevk/iade istendi'},{id:'dz',ad:'Depo kaydı düzeltilsin',kisa:'Depo kaydı düzeltildi'}],
+ sec:[{id:'ek',ad:'Tedarikçiden ek sevk/iade istensin',kisa:'Tedarikçiden ek sevk/iade istenmesi'},{id:'dz',ad:'Depo kaydı düzeltilsin',kisa:'Depo kaydının düzeltilmesi'}],
  logAria:'Denetim kaydı',logSon:'Kararınız kaydedildi; denetim kaydı:',logKarar:'Karar: ',
  log:[['Belge geldi','Firma'],['Okundu, kayda hazırlandı','Dijital ekip'],['Karşılaştırıldı: 2 koli fark','Dijital ekip'],['Bağımsız kontrol: fark doğrulandı','Kontrol'],['Firmaya tek soru soruldu','Kahyon']],siz:'Siz',
- x:['İrsaliye: 24 koli','Sayfa kanıtıyla okundu','24 / 24 / 22 koli','Fark doğrulandı','Karar sizde','Karar işleniyor','Dosya kapandı'],
- srT3:'Firma olarak deneyin: telefonda irsaliyeyi yüklersiniz; bina aynı anda dosyayı okuma, karşılaştırma ve bağımsız kontrol masalarından gezdirir. Sipariş 24, irsaliye 24, depo kaydı 22 koli çıkar; firmaya iki seçenekli tek soru gelir, seçiminizden sonra dosya kapanır ve denetim kaydı görünür. Rakamlar temsilidir.',
+ x:['İrsaliye: 24 koli','Sayfa kanıtıyla okundu','24 / 24 / 22 koli','Fark doğrulandı','Karar sizde'],
+ srT3:'Firma olarak deneyin: telefonda irsaliyeyi yüklersiniz; bina aynı anda dosyayı okuma, karşılaştırma ve bağımsız kontrol masalarından gezdirir. Sipariş 24, irsaliye 24, depo kaydı 22 koli çıkar; firmaya iki seçenekli tek soru gelir, seçiminizden sonra dosya hemen kapanmaz: tedarikçi cevabı ve eksik ürünün teslimi beklenir, kontrol masası düzeltmeyi doğrular; dosya ancak ondan sonra kapanır ve denetim kaydı görünür. Rakamlar temsilidir.',
  p:[
   {t:'Yeni irsaliye',kim:'Firma',r:'y',rm:'Bekliyor',m:'Depodan gelen irsaliyenin fotoğrafını yükleyin. Gerisini dijital ekip hazırlar.',a:'Yan bina firmadır: belge buradan çıkacak. Telefondan başlatın.'},
   {t:'Belge alındı',kim:'Dijital ekip',r:'y',rm:'Hazırlanıyor',m:'İrsaliye dosyaya bağlandı; dijital ekip hazırlıyor.',a:'Belge firmadan çıkıp ana binanın birinci katına, belge kabul masasına geldi.'},
@@ -723,59 +805,90 @@ var D={mod:'Firma olarak deneyin',tel:'Firmanın telefonu: örnek ekran',dosya:'
   {t:'Karşılaştırıldı',kim:'Dijital ekip',r:'r',rm:'Sorun: fark var',m:'Üç kayıt yan yana: irsaliye siparişle aynı, depo kaydı eksik.',a:'Dijital ekip sipariş, irsaliye ve depo kaydını yan yana koydu; farkı kırmızıyla işaretledi.'},
   {t:'Bağımsız kontrol',kim:'Kontrol',r:'r',rm:'Sorun doğrulandı',m:'Başka bir masa aynı üç kaydı yeniden saydı ve aynı sonuca vardı.',a:'Hazırlayandan farklı bir masa aynı belgeleri baştan saydı ve farkı doğruladı.'},
   {t:'Karar sizde',kim:'Siz',r:'y',rm:'Sizi bekliyor',m:'Dosya öneriyle birlikte size döndü. Ekip sizin yerinize seçim yapmaz.',a:'Dosya binadan firmaya döndü; bildirim telefonunuza düştü. Seçimi ekip yapmaz.'},
-  {t:'Kararınız işleniyor',kim:'Kahyon',r:'y',rm:'Hazırlanıyor',m:'Seçiminiz dosyaya işleniyor.',a:'Dosya binada son kez işleniyor; kararınız kayda yazılıyor.'},
-  {t:'Dosya kapandı',kim:'Kahyon',r:'g',rm:'Tamam',m:'',a:'Dosya kapandı ve firmaya döndü; her adım denetim kaydında. Karar sizde kaldı.'}]};
+  ],
+ /* seçime göre devam eden adımlar: dosya, kontrol masası düzeltmeyi doğrulamadan kapanmaz (s: üstteki 8 parçalı çubukta hangi parça) */
+ tail:{
+  ek:[
+   {t:'Tedarikçiden ek sevk istendi',kim:'Kahyon',r:'y',rm:'Tedarikçi cevabı bekleniyor',m:'Seçiminiz tedarikçiye iletildi: eksik 2 koli için ek sevk istendi. Dosya açık kalır ve cevabı bekler.',a:'Kayıt masası ek sevk isteğini tedarikçiye iletti. Dosya kapanmadı; tedarikçinin cevabını bekliyor.',x:'Tedarikçi cevabı bekleniyor',s:5},
+   {t:'Tedarikçi cevap verdi',kim:'Tedarikçi',r:'y',rm:'Ürün bekleniyor',m:'Tedarikçi, eksik 2 kolinin gönderileceğini bildirdi. Cevap tek başına dosyayı kapatmaz; ürün gelip doğrulanmalı.',a:'Tedarikçinin cevabı dosyaya işlendi. Eksik ürün henüz gelmediği için dosya açık duruyor.',x:'Cevap geldi, ürün bekleniyor',s:5},
+   {t:'Eksik ürün teslim alındı',kim:'Depo',r:'y',rm:'Doğrulama bekliyor',m:'Eksik 2 koli depoya ulaştı ve sayıldı. Düzeltmeyi hazırlayan değil, kontrol masası doğrular.',a:'Gelen 2 koli belge kabul masasında sayıldı ve dosyaya bağlandı; doğrulama için kontrol masasına gidiyor.',x:'2 koli teslim alındı',s:5},
+   {t:'Düzeltme doğrulandı',kim:'Kontrol',r:'g',rm:'Doğrulandı',m:'Kontrol masası, hazırlayandan bağımsız olarak üç kaydı yeniden saydı: sipariş, irsaliye ve depo 24 / 24 / 24.',a:'Hazırlayandan farklı bir masa teslim alınan kolileri ve belgeleri baştan saydı; düzeltmeyi doğruladı.',x:'24 / 24 / 24 doğrulandı',s:6,k:'uc'},
+   {t:'Dosya kapandı',kim:'Kahyon',r:'g',rm:'Tamam',m:'',a:'Doğrulama tamamlandıktan sonra dosya kapandı ve firmaya döndü; her adım denetim kaydında. Karar sizde kaldı.',x:'Dosya kapandı',s:7,k:'log'}],
+  dz:[
+   {t:'Depo kaydı düzeltiliyor',kim:'Kahyon',r:'y',rm:'Doğrulama bekliyor',m:'Seçiminiz dosyaya işlendi: düzeltme belgesi eklendi, depo kaydı 22 yerine 24 yazıldı. Hazırlayan masa kendi düzeltmesini onaylamaz; dosya doğrulamaya kadar açık kalır.',a:'Kayıt masası düzeltmeyi yazdı. Dosya kapanmadı; kontrol masasının doğrulaması bekleniyor.',x:'Düzeltme yazıldı',s:5},
+   {t:'Düzeltme doğrulandı',kim:'Kontrol',r:'g',rm:'Doğrulandı',m:'Kontrol masası düzeltme belgesini ve kayıtları bağımsız olarak yeniden kontrol etti: sipariş, irsaliye ve depo 24 / 24 / 24.',a:'Hazırlayandan farklı bir masa düzeltilen kaydı belgelerle karşılaştırdı ve doğruladı.',x:'24 / 24 / 24 doğrulandı',s:6,k:'uc'},
+   {t:'Dosya kapandı',kim:'Kahyon',r:'g',rm:'Tamam',m:'',a:'Doğrulama tamamlandıktan sonra dosya kapandı ve firmaya döndü; her adım denetim kaydında. Karar sizde kaldı.',x:'Dosya kapandı',s:7,k:'log'}]},
+ logT:{
+  ek:[['Ek sevk isteği tedarikçiye iletildi','Kahyon'],['Tedarikçi cevap verdi','Tedarikçi'],['Eksik 2 koli teslim alındı','Depo'],['Düzeltme doğrulandı: 24 / 24 / 24','Kontrol'],['Dosya kapandı','Kahyon']],
+  dz:[['Düzeltme yazıldı, doğrulama bekleniyor','Kahyon'],['Düzeltme doğrulandı: 24 / 24 / 24','Kontrol'],['Dosya kapandı','Kahyon']]}};
 if(X&&X.D)D=X.D;
+/* firma olarak deneme: ilk beş adım ortak; karardan sonrası seçime göre iki dal (ek sevk / depo kaydı düzeltme). İki dal da kontrol masasının doğrulamasıyla biter. */
 var DS={steps:[
  {f:'FIRMA',to:'KABUL'},{f:'KABUL',to:'OKUMA'},{f:'OKUMA',to:'KARS',cmp:1,bd:'−2',st:'r'},{f:'KARS',to:'KONTROL',st:'r'},
- {f:'KONTROL',to:'FIRMA',st:'y',fm:'star'},{f:'FIRMA',to:'KAYIT'},{f:'KAYIT',to:'FIRMA',fm:'ok'}]};
-DS.steps.forEach(function(s,i){s.t=D.p[i+1].t;s.x=D.x[i]});
-DS.J=DS.steps.map(function(s){
+ {f:'KONTROL',to:'FIRMA',st:'y',fm:'star'}]};
+var DT={
+ ek:[{f:'FIRMA',to:'KAYIT',st:'y'},{f:'KAYIT',to:'KAYIT',st:'y'},{f:'FIRMA',to:'KABUL',st:'y'},{f:'KABUL',to:'KONTROL'},{f:'KONTROL',to:'FIRMA',fm:'ok'}],
+ dz:[{f:'FIRMA',to:'KAYIT',st:'y'},{f:'KAYIT',to:'KONTROL'},{f:'KONTROL',to:'FIRMA',fm:'ok'}]};
+function dJ(s){
   var pts=route(s.f,s.to),mv=Math.max(.9,Math.min(3.4,plen(pts)/110)),toF=s.to==='FIRMA',stn=toF?STN[s.f]:STN[s.to],st=s.st||'g';
-  s.m=LB[s.f]+' → '+LB[s.to];s.k=toF?'':LB[s.to];
+  s.m=(s.f===s.to?LB[s.to]:LB[s.f]+' → '+LB[s.to]);s.k=toF?'':LB[s.to];
   return {pts:pts,sel:stn[0],desk:toF?-1:stn[1],mv:mv,st:st,tc:st==='y'?1:st==='r'?2:0,cmp:s.cmp,bd:s.bd,fm:s.fm,toF:toF};
-});
-var dmode=false,dp=0,dsecim=null,dtimer=0,ddue=0,dpend=false,dhold=false,drem=0,SEGN=[0,0,1,2,3,4,5,5],den=$('bn-dene'),arka=$('bn-arka');
+}
+DS.steps.forEach(function(s,i){s.t=D.p[i+1].t;s.x=D.x[i]});
+DS.J=DS.steps.map(dJ);
+var DSB={};
+function dBranch(k){
+  if(!DSB[k]){
+    var t=DT[k].map(function(s,i){var o={},q;for(q in s)o[q]=s[q];o.t=D.tail[k][i].t;o.x=D.tail[k][i].x;return o});
+    DSB[k]={steps:DS.steps.concat(t),J:DS.J.concat(t.map(dJ))};
+  }
+  return DSB[k];
+}
+var dmode=false,dp=0,dsecim=null,dtimer=0,ddue=0,dpend=false,dhold=false,drem=0,SEGN=[0,0,1,2,3,4],DSEG=8,den=$('bn-dene'),arka=$('bn-arka');
 function dIc(k){return '<svg class="ik" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(k==='g'?'<path d="M5 12l4 4 10-11"/>':k==='y'?'<circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7.500v.01"/>':'<path d="M12 4l9 16H3z M12 10v4 M12 17v.01"/>')+'</svg>'}
 function dKoli(n){return n+' '+D.koli}
 function dFark(m){return '<p class="dn-fark">'+dIc('r')+'<span>'+m+'</span></p>'}
 function dKutu(a,n,d){return '<div class="dn-kutu" data-d="'+d+'"><small>'+a+'</small><b>'+n+'</b><em>'+D.koli+'</em></div>'}
+function dPh(p){return p<6?D.p[p]:D.tail[dsecim][p-6]}
+function dSon(){return dp>=6&&dp===5+D.tail[dsecim].length}
+function dSeg(p){return p<6?SEGN[p]:D.tail[dsecim][p-6].s}
 function dBody(p){
-  var m=D.p[p].m,h='<p>'+m+'</p>';
+  var P=dPh(p),m=P.m,h='<p>'+m+'</p>';
   if(p===0||p===1)h+='<div class="dn-belge"><small>'+D.irsB+'</small><b>'+D.ted+'</b><span>'+dKoli(24)+'</span></div>';
   else if(p===2)h+='<dl class="dn-alanlar"><div class="dn-alan"><dt>'+D.tarih+'</dt><dd>03.11.2026</dd></div><div class="dn-alan"><dt>'+D.miktar+'</dt><dd>'+dKoli(24)+'</dd></div><div class="dn-alan"><dt>'+D.ted2+'</dt><dd>'+D.ted+'</dd></div><div class="dn-alan"><dt>'+D.urun+'</dt><dd>'+D.urunD+'</dd></div></dl>';
   else if(p===3)h+='<div class="dn-uc">'+dKutu(D.sip,24,'g')+dKutu(D.irs,24,'g')+dKutu(D.depo,22,'r')+'</div>'+dFark('<b>'+D.fark+'</b> '+D.farkK);
   else if(p===4)h+='<ul class="dn-liste"><li>'+dIc('g')+D.siparis+dKoli(24)+'</li><li>'+dIc('g')+D.irsaliye+dKoli(24)+'</li><li>'+dIc('r')+D.depoK+dKoli(22)+'</li></ul>'+dFark('<b>'+D.ikinci+'</b>');
   else if(p===5)h='<blockquote class="dn-soru"><small>'+D.bildirim+'</small>'+D.soru+'</blockquote>';
-  else if(p===7){var ses=D.sec.filter(function(s){return s.id===dsecim})[0],lg=D.log.concat([[D.logKarar+(ses?ses.kisa:''),D.siz]]);
+  else if(P.k==='uc')h+='<div class="dn-uc">'+dKutu(D.sip,24,'g')+dKutu(D.irs,24,'g')+dKutu(D.depo,24,'g')+'</div>';
+  else if(P.k==='log'){var ses=D.sec.filter(function(s){return s.id===dsecim})[0],lg=D.log.concat([[D.logKarar+(ses?ses.kisa:''),D.siz]],D.logT[dsecim]);
     h='<p>'+D.logSon+'</p><ol class="dn-log" aria-label="'+D.logAria+'">'+lg.map(function(l,i){return '<li><span class="dn-logno" aria-hidden="true">'+(i+1)+'</span><span class="dn-logmetin">'+l[0]+'<em>'+l[1]+'</em></span></li>'}).join('')+'</ol>'}
   return h;
 }
 function drender(odak){
-  var P=D.p[dp],inside=den.contains(document.activeElement),k=dp===7?'g':P.r;
+  var P=dPh(dp),son=dSon(),sg=dSeg(dp),inside=den.contains(document.activeElement),k=son?'g':P.r;
   var h='<div class="dn-tel" role="group" aria-label="'+D.tel+'"><div class="dn-uygust"><b class="dn-uyg">Kahyon</b><span class="dn-dosya">'+D.dosya+'</span></div>'+
    '<div class="dn-ilr"><span class="dn-seg" aria-hidden="true">';
-  for(var i=0;i<6;i++)h+='<i data-s="'+(dp===7||i<SEGN[dp]?'g':i===SEGN[dp]?'s':'b')+'"></i>';
-  h+='</span><div class="dn-ilr2"><span class="dn-sayac">'+D.adim+(SEGN[dp]+1)+' / 6</span>'+(dp>0?'<button type="button" class="dn-bas-dg" data-dbas="1">'+D.bas+'</button>':'')+'</div></div>'+
+  for(var i=0;i<DSEG;i++)h+='<i data-s="'+(son||i<sg?'g':i===sg?'s':'b')+'"></i>';
+  h+='</span><div class="dn-ilr2"><span class="dn-sayac">'+D.adim+(sg+1)+' / '+DSEG+'</span>'+(dp>0?'<button type="button" class="dn-bas-dg" data-dbas="1">'+D.bas+'</button>':'')+'</div></div>'+
    '<div class="dn-icerik" id="dn-icerik" role="region" tabindex="0" aria-label="'+D.icerik+'"><div class="dn-ust"><span class="dn-kim">'+D.kimde+'<b>'+P.kim+'</b></span>'+
-   '<span class="dn-durum" data-d="'+k+'">'+dIc(k)+(dp===7?D.dur.g:P.rm)+'</span></div><h3 id="dn-bas" tabindex="-1">'+P.t+'</h3>'+dBody(dp)+'</div><div class="dn-alt">';
+   '<span class="dn-durum" data-d="'+k+'">'+dIc(k)+(son?D.dur.g:P.rm)+'</span></div><h3 id="dn-bas" tabindex="-1">'+P.t+'</h3>'+dBody(dp)+'</div><div class="dn-alt">';
   if(dp===0)h+='<button type="button" class="dn-dg ana" data-dyukle="1">'+D.yukle+'</button>';
   else if(dp===5)h+='<div class="dn-secenek" role="group" aria-label="'+D.secAria+'">'+D.sec.map(function(s){return '<button type="button" class="dn-dg sec" data-dsec="'+s.id+'">'+s.ad+'</button>'}).join('')+'</div>';
-  else if(dp===7)h+='<button type="button" class="dn-dg ana" data-dbas="1">'+D.bastan+'</button>';
+  else if(son)h+='<button type="button" class="dn-dg ana" data-dbas="1">'+D.bastan+'</button>';
   else h+='<button type="button" class="dn-dg ana" data-ddev="1">'+D.devam+'</button>';
   den.innerHTML=h+'</div>';
-  arka.setAttribute('data-d',dp===7?'g':P.r);arka.innerHTML='<small>'+D.arkaBas+'</small>';arka.appendChild(document.createTextNode(P.a));
+  arka.setAttribute('data-d',son?'g':P.r);arka.innerHTML='<small>'+D.arkaBas+'</small>';arka.appendChild(document.createTextNode(P.a));
   if(odak||inside){var b=$('dn-bas');if(b)b.focus({preventScroll:true})}
 }
 function dsched(ms){clearTimeout(dtimer);ddue=Date.now()+ms;dpend=true;dtimer=setTimeout(function(){dpend=false;dgo(dp+1,false)},ms)}
 function dstop(){clearTimeout(dtimer);dpend=false;dhold=false}
 function dgo(p,user){
-  dstop();dp=p;ADIM=DS.steps;J=DS.J;
+  dstop();dp=p;var B=dsecim?dBranch(dsecim):DS;ADIM=B.steps;J=B.J;
   if(p===0){journey=-1;jt=0;jh=0;jtag=null;trail=[];trailAmb=[];sel=-1;selDesk=-1}
   else{var i=p-1;if(i===0){trail=[];trailAmb=[]}journey=i;jt=az?1:0;jh=az?1:0;sel=-1;selDesk=-1;
     if(az){var q,k,t;for(var s0=0;s0<=i;s0++)for(k=0;k<=24;k++){t=k/24;q=pathAt(J[s0].pts,t);trailPush(q,J[s0].tc)}}}
   marks();setGoal();redraw();lastInput=TIME;drender(user);
-  if(!az&&(p===1||p===2||p===6))dsched(J[p-1].mv*1000+2400);
+  if(!az&&(p===1||p===2))dsched(J[p-1].mv*1000+2400);
 }
 function dpause(){if(!dmode||!dpend||dhold)return;dhold=true;clearTimeout(dtimer);drem=Math.max(300,ddue-Date.now())}
 function dresume(){if(!dmode||!dhold)return;dhold=false;dsched(drem)}
@@ -785,7 +898,7 @@ function dleave(){
 }
 den.addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b||!den.contains(b))return;
-  if(b.hasAttribute('data-dyukle')||b.hasAttribute('data-ddev')){dgo(Math.min(7,dp+1),true);return}
+  if(b.hasAttribute('data-dyukle')||b.hasAttribute('data-ddev')){dgo(dp+1,true);return}
   if(b.hasAttribute('data-dsec')){dsecim=b.getAttribute('data-dsec');dgo(6,true);return}
   if(b.hasAttribute('data-dbas')){dsecim=null;dgo(0,true);return}
 });
@@ -807,15 +920,22 @@ function useScn(s){
     b.onclick=function(){if(az){jstep(i,false)}else oynat(SCI,i)};li.appendChild(b);yl.appendChild(li);jbtn.push(b);
   });
 }
-function fillAk(a,i){
-  ak.className='bn-ak '+(J[i]?J[i].st:'g');ak.innerHTML='<b></b><small></small><span></span><em></em>';
-  ak.children[0].textContent=(i+1)+'. '+a.t;ak.children[1].textContent=a.m;ak.children[2].textContent=a.d;ak.children[3].textContent=U.out+a.c;
+function fillAk(a,i,e,jj){
+  e=e||ak;jj=jj||J;e.className='bn-ak '+(jj[i]?jj[i].st:'g');e.innerHTML='<b></b><small></small><span></span><em></em>';
+  e.children[0].textContent=(i+1)+'. '+a.t;e.children[1].textContent=a.m;e.children[2].textContent=a.d;e.children[3].textContent=U.out+a.c;
 }
 /* kart yüksekliği adımdan adıma değişmesin: bütün senaryoların en uzun adımına göre sabitle */
+/* Ölçüm tek yerleşim hesabıyla yapılır: bütün adımların kopyası görünmez bir ölçü kutusuna dizilir, en uzunu okunur (eskiden her adım için
+   kart yeniden doldurulup sayfanın yerleşimi ~30 kez zorlanıyordu). Kart genişliği değişmedikçe yeniden ölçülmez. */
+var fixW=-1;
 function fixH(){
-  if($('bn-yol').hidden)return;var mx=0,cj=J,ci=journey;ak.style.minHeight='';
-  SCN.forEach(function(sc){J=sc.J;sc.steps.forEach(function(a,i){fillAk(a,i);mx=Math.max(mx,ak.offsetHeight)})});
-  J=cj;ak.style.minHeight=mx+'px';if(ci>=0&&ADIM[ci])fillAk(ADIM[ci],ci);
+  if($('bn-yol').hidden)return;var w=ak.offsetWidth;if(!w||w===fixW)return;fixW=w;
+  var kutu=document.createElement('div'),mx=0,i;kutu.setAttribute('aria-hidden','true');
+  kutu.style.cssText='position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;contain:layout style;width:'+w+'px';
+  SCN.forEach(function(sc){sc.steps.forEach(function(a,n){var d=document.createElement('div');fillAk(a,n,d,sc.J);kutu.appendChild(d)})});
+  ak.parentNode.appendChild(kutu);
+  for(i=0;i<kutu.children.length;i++)mx=Math.max(mx,kutu.children[i].offsetHeight);
+  ak.parentNode.removeChild(kutu);ak.style.minHeight=mx+'px';
 }
 function stopJ(keep){jplay=false;jhold=false;clearTimeout(jtimer);var p=$('bn-oynat');if(p)p.textContent=U.next}
 function jstep(i,silent){
@@ -855,7 +975,7 @@ var TR={h:12,dow:2};
 function timeUpdate(){
   /* Türkiye saati (UTC+3, yaz saati yok); ziyaretçinin saat diliminden bağımsız */
   var d=new Date(Date.now()+10800000);
-  TR.h=d.getUTCHours()+d.getUTCMinutes()/60;TR.dow=d.getUTCDay();hr=TR.h;skyAt(hr);
+  TR.h=d.getUTCHours()+d.getUTCMinutes()/60;TR.dow=d.getUTCDay();hr=TR.h;skyAt(TEMA.acik?12:hr); /* açık tema: sahne hep gündüz ışığında (gece göğü açık sayfada koyu blok olurdu) */
 }
 function adv(dt){
   TIME+=dt;
@@ -899,7 +1019,7 @@ function hitAt(x,y){
 }
 function rel(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 stage.addEventListener('pointerdown',function(e){
-  if(e.target.closest('button'))return;var p=rel(e);drag={x:e.clientX,y:e.clientY,yaw:goal.yaw,pit:goal.pitch,t:e.pointerType,px:p[0],py:p[1]};moved=false;lastInput=TIME;
+  if(e.target.closest('button'))return;turDur();var p=rel(e);drag={x:e.clientX,y:e.clientY,yaw:goal.yaw,pit:goal.pitch,t:e.pointerType,px:p[0],py:p[1]};moved=false;lastInput=TIME;
   try{stage.setPointerCapture(e.pointerId)}catch(x){}
 });
 stage.addEventListener('pointermove',function(e){
@@ -929,9 +1049,10 @@ jbuild();timeUpdate();useScn(0);
 if(az){cam.yaw=goal.yaw=-.52}
 size();marks();setGoal();
 if(window.ResizeObserver)new ResizeObserver(function(){size()}).observe(stage);else addEventListener('resize',size);
-var otoOldu=false,elle=false;stage.addEventListener('pointerdown',function(){elle=true},{once:true});$('bn-mod').addEventListener('click',function(e){if(e.isTrusted)elle=true});function ilkOto(){if(otoOldu||elle||az)return;otoOldu=true;modeTabs[1].onclick()}
-if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sec.classList.toggle('dur',!visible);if(visible){run();ilkOto();if(!document.hidden){jresume();dresume()}}else{jpause();dpause()}})},{threshold:.45}).observe(stage);else{visible=true;run()}
-document.addEventListener('visibilitychange',function(){sec.classList.toggle('dur',document.hidden||!visible);if(document.hidden){jpause();dpause()}else{if(visible){jresume();dresume()}run()}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fixW=-1;fixH()});
+var otoOldu=false,elle=false;stage.addEventListener('pointerdown',function(){elle=true},{once:true});$('bn-mod').addEventListener('click',function(e){if(e.isTrusted)elle=true});$('bn-kat').addEventListener('click',function(){elle=true});/* tur ya da kat seçildiyse yolculuk araya girmez */function ilkOto(){if(otoOldu||elle||az)return;otoOldu=true;modeTabs[1].onclick()}
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;sec.classList.toggle('dur',!visible);if(visible){run();ilkOto();if(!document.hidden){jresume();dresume()}}else{jpause();dpause();turDur()}})},{threshold:.45}).observe(stage);else{visible=true;run()}
+document.addEventListener('visibilitychange',function(){sec.classList.toggle('dur',document.hidden||!visible);if(document.hidden){jpause();dpause();turDur()}else{if(visible){jresume();dresume()}run()}});
 sec.classList.add('hazir');
 window.KahyonBina={dene:function(){elle=true;var st=$('bn-stage');setMode(2);try{st.scrollIntoView({block:'center',behavior:az?'auto':'smooth'})}catch(e){}var b=$('dn-bas');if(b)b.focus({preventScroll:true})}};
 window.__bina={adv:function(sec){var n=Math.round(sec/.04),k;for(k=0;k<n;k++)adv(.04);draw()},pills:function(){return lastPills},cost:function(){var t=performance.now();for(var i=0;i<60;i++)draw();return (performance.now()-t)/60},get fps(){return TIME},sel:function(i){pick(i)},j:function(sc,i){modeTabs[1].onclick();stopJ(true);useScn(sc);fixH();jstep(i||0)},yaw:function(y){goal.yaw=y;cam.yaw=y;redraw()},state:function(){return {scn:SCI,step:journey,play:jplay,hold:jhold,due:jdue-Date.now()}}};

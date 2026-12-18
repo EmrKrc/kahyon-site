@@ -9,9 +9,14 @@
   function gecerli() { return kayitli() || (mq && mq.matches ? 'koyu' : 'acik'); }
   var dugme = null;
   function uygula(olay) {
-    var t = gecerli(); kok.setAttribute('data-tema', t);
+    var t = gecerli();
+    /* renkler aynı anda değişsin: geçişler açık kalırsa zemin yazıdan geç döner ve yazı kısa süre görünmez */
+    if (olay) { kok.classList.add('tema-an'); clearTimeout(uygula.z); uygula.z = setTimeout(function () { kok.classList.remove('tema-an'); }, 120); }
+    kok.setAttribute('data-tema', t);
     if (dugme) { var ad = t === 'koyu' ? YAZI.acik : YAZI.koyu; dugme.setAttribute('aria-label', ad); dugme.setAttribute('title', ad); }
-    try { var z = getComputedStyle(document.body || kok).getPropertyValue('--zemin').trim(); if (z) [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.setAttribute('content', z); }); } catch (e) { /* yok say */ }
+    /* tarayıcı çubuğu rengi: --zemin bir sonraki karede okunur (burada hemen okumak, sayfa açılırken bütün stilin eşzamanlı hesaplanmasını zorluyordu) */
+    var oku = function () { try { var z = getComputedStyle(document.body || kok).getPropertyValue('--zemin').trim(); if (z) [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.setAttribute('content', z); }); } catch (e) { /* yok say */ } };
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { setTimeout(oku, 0); }); else oku();
     if (olay) { try { window.dispatchEvent(new Event('kahyon-tema')); } catch (e) { /* yok say */ } }
   }
   function kur() {

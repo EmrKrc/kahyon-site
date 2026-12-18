@@ -107,6 +107,9 @@ var DEPARTMANLAR=[
   siz:'Müşteriyle görüşme ve tazminat kararı.'}
 ];
 
+/* Durum etiketi (kart sırasıyla): yol haritasındaki duruma göre; belge karşılaştırma kullanıma hazır, tarih/hatırlatma ve rol ekranları geliştiriliyor, yol haritasında karşılığı olmayanlar planlandı */
+var DURUM=['gel','gel','gel','gel','gel','gel','gel','gel','gel','gel','gel','gel','gel','plan','gel','gel','gel','plan','gel','gel','plan'];
+
 /* İngilizce sayfada veri tabloları en/veri-departmanlar.js'ten gelir; mantık aynıdır */
 if(window.KV&&KV.en&&KV.L.departmanlar){DEPARTMANLAR=KV.L.departmanlar.DEPARTMANLAR;}
 
@@ -119,7 +122,7 @@ if(window.KV&&KV.en&&KV.L.departmanlar){DEPARTMANLAR=KV.L.departmanlar.DEPARTMAN
     var no=('0'+(i+1)).slice(-2), k=el('article','d');
     k.innerHTML='<button type="button" aria-expanded="false" aria-controls="dic-'+i+'">'+
       '<span class="dbas"><span class="simge">'+ik(d.ik)+'</span><span class="dad"><span class="no">'+no+'</span><h3>'+kac(d.ad)+'</h3></span><span class="arti">'+ik('arti')+'</span></span>'+
-      '<span class="sorun">“'+kac(d.sorun)+'”</span></button>'+
+      '<span class="sorun">“'+kac(d.sorun)+'”</span><span class="dr" data-d="'+DURUM[i]+'">'+K.t({hazir:'Kullanıma hazır',gel:'Geliştiriliyor',plan:'Planlandı'}[DURUM[i]],{hazir:'Available',gel:'In development',plan:'Planned'}[DURUM[i]])+'</span></button>'+
       '<div class="ic" id="dic-'+i+'"><div>'+
       '<div class="satir"><b>'+K.t('BİZ NE YAPARIZ','WHAT WE DO')+'</b>'+kac(d.biz)+'</div>'+
       '<div class="satir or"><b>'+K.t('ÖRNEK','EXAMPLE')+'</b>'+kac(d.ornek)+'</div>'+
@@ -136,20 +139,118 @@ if(window.KV&&KV.en&&KV.L.departmanlar){DEPARTMANLAR=KV.L.departmanlar.DEPARTMAN
   });
   var yeniden=K.orgu?K.orgu(dep,16,['.dbas','.sorun']):function(){};
   /* arama ve sektöre göre süzgeç: yalnız gösterilen kartları daraltır, içeriği değiştirmez */
-  var SEKTOR=(K.en&&K.L.departmanlar&&K.L.departmanlar.SEKTOR)||{'Gıda':[0,1,2,3,5,6,7,8,9,11,12,13,18,20],'Tekstil':[0,1,2,3,4,5,6,7,11,12,18,20],'Otomotiv yan sanayi':[0,1,2,3,4,5,6,7,8,11,12,18,19,20],
-   'Makine ve metal':[0,2,3,4,5,6,7,11,12,18,20],'Mermer ve ihracat':[0,1,2,3,4,5,6,7,12,18],'İnşaat ve taahhüt':[0,1,5,6,7,9,10,12,17,18],
-   'Lojistik ve depo':[1,2,3,5,6,7,10,18,20],'Perakende ve market':[0,1,2,3,5,6,7,10,14,20],'Genel üretim':[0,2,3,5,6,7,8,11,12,18,20]};
+  var SEKTOR=(K.en&&K.L.departmanlar&&K.L.departmanlar.SEKTOR)||{'Gıda':[0,1,2,3,5,6,7,8,9,10,11,12,13,18,20],'Tekstil':[0,1,2,3,4,5,6,7,10,11,12,18,20],'Otomotiv yan sanayi':[0,1,2,3,4,5,6,7,8,10,11,12,18,19,20],
+   'Makine ve metal':[0,2,3,4,5,6,7,10,11,12,18,20],'Mermer ve ihracat':[0,1,2,3,4,5,6,7,10,12,18],'İnşaat ve taahhüt':[0,1,5,6,7,9,10,12,17,18],
+   'Lojistik ve depo':[1,2,3,5,6,7,10,18,20],'Perakende ve market':[0,1,2,3,5,6,7,10,14,20],'Genel üretim':[0,2,3,5,6,7,8,10,11,12,18,20]};
   var ara=document.getElementById('ara'), sek=document.getElementById('sek'), say=document.getElementById('bulsay'), yok=document.getElementById('bulyok');
   Object.keys(SEKTOR).forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;sek.appendChild(o);});
-  function kat(s){return String(s).toLocaleLowerCase(K.en?'en':'tr').replace(/[^a-zçğıöşü0-9 ]+/g,' ');}
-  var kartlar=[].slice.call(dep.children), metin=DEPARTMANLAR.map(function(d){return kat([d.ad,d.sorun,d.biz,d.ornek,d.siz].join(' '));});
+  /* Arama: Türkçe katlama (İ ı I i, ş ç ğ ö ü â aynı sayılır), büyük-küçük harf duyarsız. Eş anlamlı tablosu: sahadaki söz → departman (dizin sırası kartlarla aynı). */
+  function kat(s){
+    return String(s).toLocaleLowerCase(K.en?'en':'tr').replace(/[ıİ]/g,'i').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[âäà]/g,'a').replace(/î/g,'i').replace(/û/g,'u')
+      .replace(/[^a-z0-9]+/g,' ').replace(/^ +| +$/g,'');
+  }
+  var ES_TR=[
+   [['ambar','depo','antrepo'],[2]],
+   [['nizamiye','kapi','guvenlik','guvenlik gorevlisi','ziyaretci'],[10]],
+   [['plaka','arac giris','arac kaydi'],[10,1]],
+   [['personel','calisan','ozluk','ise alim','izin'],[6]],
+   [['kantar','tartim'],[1,2]],
+   [['palet'],[2,11,1]],
+   [['skt','son kullanma','son kullanim','miat'],[8,2]],
+   [['irsaliye'],[1,3]],
+   [['fatura','muhasebe'],[5]],
+   [['bordro','puantaj','maas'],[6]],
+   [['ik'],[6]],
+   [['isg','kaza','ramak kala'],[7]],
+   [['sevkiyat','sevk','nakliye'],[1]],
+   [['numune','analiz','laboratuvar'],[8,13]],
+   [['teklif'],[3,0]],
+   [['tedarikci'],[0]],
+   [['bakim','ariza','kalibrasyon'],[18]],
+   [['sikayet'],[20]],
+   [['ambalaj'],[14,11]],
+   [['ruhsat','sigorta','muayene'],[10]],
+   [['sozlesme'],[9]],
+   [['gumruk','ihracat','ithalat','gtip','mense'],[4]],
+   [['hakedis','teminat','santiye'],[17]]
+  ];
+  var ES_EN=[
+   [['warehouse','storeroom','stockroom','depot'],[2]],
+   [['gatehouse','gate','security','guardhouse','visitor'],[10]],
+   [['plate','licence plate','license plate','vehicle'],[10,1]],
+   [['staff','personnel','employee','recruitment','leave'],[6]],
+   [['weighbridge','weighing'],[1,2]],
+   [['pallet'],[2,11,1]],
+   [['expiry','expiration','best before','use by','shelf life'],[8,2]],
+   [['delivery note','waybill','dispatch note'],[1,3]],
+   [['invoice','accounting'],[5]],
+   [['payroll','timesheet','attendance','salary'],[6]],
+   [['hr'],[6]],
+   [['ohs','hse','accident','injury','near miss'],[7]],
+   [['shipment','shipping','dispatch','freight'],[1]],
+   [['sample','analysis','laboratory','lab'],[8,13]],
+   [['quote','quotation','offer'],[3,0]],
+   [['supplier','vendor'],[0]],
+   [['maintenance','breakdown','repair','calibration'],[18]],
+   [['complaint'],[20]],
+   [['packaging'],[14,11]],
+   [['permit','licence','license','insurance','inspection'],[10]],
+   [['contract'],[9]],
+   [['customs','export','import','origin'],[4]],
+   [['progress payment','guarantee','site diary'],[17]]
+  ];
+  var ES=(K.en?ES_EN:ES_TR).map(function(e){return {k:e[0].map(kat),d:e[1]};});
+  var DURSOZ=K.en?['and','with','date','for','the','a']:['ve','ile','tarihi','tarih','icin','bir'];
+  var ONER=K.en?'delivery note, invoice, warehouse':'irsaliye, fatura, ambar';
+  var kartlar=[].slice.call(dep.children), metin=DEPARTMANLAR.map(function(d){return kat([d.ad,d.sorun,d.biz,d.ornek,d.siz].join(' '));}), tok=metin.map(function(m){return ' '+m+' ';});
+  /* tek sözcük: iki-üç harfli sözcük yalnız tam sözcük/kısaltma olarak eşleşir ("İK" yazınca on sekiz kart değil İnsan Kaynakları); uzun sözcük kısmi eşleşir */
+  function sozEs(w,i){
+    return w.length<=2?tok[i].indexOf(' '+w+' ')>=0:metin[i].indexOf(w)>=0;
+  }
+  function esDizin(w){
+    var s={};
+    ES.forEach(function(e){e.k.forEach(function(k){
+      if(k.indexOf(' ')>=0) return;
+      var ok=w.length<=3?k===w:(k.indexOf(w)===0||(k.length>=4&&w.indexOf(k)===0&&w.length<=k.length+4));
+      if(ok) e.d.forEach(function(i){s[i]=1;});
+      if(k===w&&k!=='guvenlik'&&k!=='security') s.tam=1;
+    });});
+    return s;
+  }
+  /* sorgu → terimler: önce çok sözcüklü eş anlamlılar ("son kullanma"), kalan sözcükler tek tek; her terim bir kart kümesi verir, hepsi sağlanmalı */
+  function terimler(qs){
+    var t=[], r=qs;
+    ES.forEach(function(e){e.k.forEach(function(k){
+      if(k.indexOf(' ')<0) return;
+      var yer=(' '+r+' ').indexOf(' '+k+' ');
+      if(yer>=0||(r.length>=4&&k.indexOf(r)===0)){
+        var s={}; e.d.forEach(function(i){s[i]=1;});
+        t.push({kume:s,metin:k}); r=yer>=0?(' '+r+' ').replace(' '+k+' ',' ').replace(/^ +| +$/g,''):'';
+      }
+    });});
+    r.split(' ').filter(function(w){return w&&DURSOZ.indexOf(w)<0;}).forEach(function(w){t.push({w:w,kume:esDizin(w)});});
+    /* hiçbir kartta karşılığı olmayan sözcük aramayı boşa düşürmez: önce çekim ekini keser ("sağlık" → "sağlı"), yine yoksa o sözcük atlanır */
+    var say=function(x){var n=0;DEPARTMANLAR.forEach(function(d,i){if(x.kume[i]===1||(!x.kume.tam&&sozEs(x.w,i)))n++;});return n;};
+    var tut=t.filter(function(x){
+      if(x.w===undefined||say(x)>0) return true;
+      if(x.w.length>=6){var o=x.w;x.w=o.slice(0,-2);if(say(x)>0) return true;x.w=o;}
+      return false;
+    });
+    return tut.length?tut:t;
+  }
+  /* sözlükteki tam sözcük yalnız sözlüğün gösterdiği departmanları açar ("izin" İK; metinde geçen her kartı değil) */
+  function kartUyar(t,i){return t.kume[i]===1||(t.w!==undefined&&!t.kume.tam&&sozEs(t.w,i));}
   function suz(){
-    var q=kat(ara.value).trim().split(/\s+/).filter(Boolean), s=sek.value, liste=s?SEKTOR[s]:null, n=0;
+    var qs=kat(ara.value), T=terimler(qs), s=sek.value, liste=s?SEKTOR[s]:null, n=0, disarda=0;
     kartlar.forEach(function(k,i){
-      var ok=(!liste||liste.indexOf(i)>=0)&&q.every(function(w){return metin[i].indexOf(w)>=0;});
+      var eslesme=T.every(function(t){return kartUyar(t,i);}), ok=(!liste||liste.indexOf(i)>=0)&&eslesme;
+      if(eslesme&&liste&&liste.indexOf(i)<0) disarda++;
       k.hidden=!ok; if(ok)n++;
     });
-    say.textContent=(q.length||s)?(K.en?n+' of '+DEPARTMANLAR.length+' departments shown.':DEPARTMANLAR.length+' departmandan '+n+' tanesi gösteriliyor.'):'';
+    var sozluk=T.length>0;
+    var ek=(sozluk&&s&&disarda>0)?(K.en?' '+disarda+' more outside the selected sector.':' Seçtiğiniz sektör dışında '+disarda+' eşleşme daha var.'):'';
+    say.textContent=(sozluk||s)?(K.en?n+' of '+DEPARTMANLAR.length+' departments shown.':DEPARTMANLAR.length+' departmandan '+n+' tanesi gösteriliyor.')+(n>0?ek:''):'';
+    yok.textContent=K.en?('No result; try: '+ONER+'.'+(disarda>0?' '+disarda+' match'+(disarda>1?'es':'')+' outside the selected sector; choose “Show all”.':(s?' You can also clear the sector selection.':''))):('Sonuç yok; şunu deneyin: '+ONER+'.'+(disarda>0?' Seçili sektör dışında '+disarda+' eşleşme var; “Hepsini göster” seçeneğine bakın.':(s?' Sektör seçimini kaldırmayı da deneyebilirsiniz.':'')));
     yok.hidden=n>0; yeniden();
   }
   ara.addEventListener('input',suz); sek.addEventListener('change',suz);

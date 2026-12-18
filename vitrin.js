@@ -89,16 +89,20 @@
 
   /* üst menü: çizgi ve okuma ilerlemesi */
   var ust=document.getElementById('ust'), cubuk=document.getElementById('ilerleme');
-  var bekleyen=false;
+  var bekleyen=false, boy=-1;
+  /* sayfa boyu yalnız değişince ölçülür (her kaydırma karesinde scrollHeight okumak yerleşimi zorluyordu) */
+  function boyOlc(){ boy=document.documentElement.scrollHeight-window.innerHeight; }
+  if(window.ResizeObserver) new ResizeObserver(function(){ boy=-1; }).observe(document.body);
   function kaydi(){
     bekleyen=false;
-    var y=window.scrollY, boy=document.documentElement.scrollHeight-window.innerHeight;
+    if(boy<0||!window.ResizeObserver) boyOlc();
+    var y=window.scrollY;
     ust.classList.toggle('kaydi',y>12);
     cubuk.style.transform='scaleX('+(boy>0?Math.min(1,y/boy):0)+')';
     if(window.__bd) window.__bd();
   }
   window.addEventListener('scroll',function(){ if(!bekleyen){bekleyen=true;requestAnimationFrame(kaydi);} },{passive:true});
-  window.addEventListener('resize',kaydi); kaydi();
+  window.addEventListener('resize',function(){ boy=-1; kaydi(); }); kaydi();
 
   /* telefon menüsü: bağlantıya basınca ve dışarı tıklayınca kapanır */
   var mm=document.getElementById('mobilmenu');

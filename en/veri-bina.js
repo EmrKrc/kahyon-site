@@ -25,18 +25,40 @@ var K=[
   ['Audit desks','c','Scan delay, flow and quality records and collect findings.']]},
  {ad:'Customer company',firm:1,ne:'Documents come from here, and decisions are made here.',m:[]}
 ];
+var TUR=[
+ {g:'The document that comes from the company.',c:'A file that has been read, compared and entered into the record; a stopped file if there is a mismatch.',k:'If a difference comes up, you decide what is done.'},
+ {g:'The work prepared on Floor 1.',c:'An independent review record and follow-up of the correction of a stopped file.',k:'Approval and rejection stay with you.'},
+ {g:'Stuck work that the desk and the team management desk could not resolve.',c:'A file moved on to the next desk; capacity and resource decisions.',k:'Decisions on money, signature and sending anything outside are yours.'},
+ {g:'Risky and exceptional matters.',c:'A recommendation presented to you.',k:'The final decision stays with you.'},
+ {g:'Delay, flow and quality records; money, documents and authority.',c:'Findings; an important finding is reported directly to the founders.',k:'Approval and decisions on your file still stay with you.'}];
+var IS=[
+ [['Incoming document','The document type and what is missing','An opened file','Floor 2 · Independent review'],
+  ['The document in the file','The fields in the document','The fields read, with a page note for each','Floor 2 · Independent review'],
+  ['What was read','Whether it matches an independent source','A stopped file if there is a mismatch','Floor 2 · Independent review'],
+  ['Checked information','','Information entered into the record','Independent Audit']],
+ [['The prepared work','All of it, from the start','An independent review record','Independent Audit'],
+  ['The team\'s daily work','Work balance and the correction of a stopped file','Follow-up of the correction','Independent Audit']],
+ [['A file the desk and the team management desk could not resolve','The stuck file','','Independent Audit'],
+  ['Files on the line','Whether they move on to the next desk','A flag on ownerless work and its move to the right desk','Independent Audit'],
+  ['','The line\'s capacity and resources','Capacity and resource decisions','Independent Audit']],
+ [['The work of the line managers','Daily coordination','','Independent Audit'],
+  ['The teams\' workload','The balance between teams','Exceptional files taken up','Independent Audit'],
+  ['Risky and exceptional matters','An assessment of the matter','A recommendation presented to you; it does not decide itself','Independent Audit']],
+ [['Audit findings','The important finding','A direct report to the founders','The founders'],
+  ['','Money, documents and authority','An independent check','The founders'],
+  ['Delay, flow and quality records','A scan of the records','Collected findings','The founders']]];
 var KISA=[['Intake','Reading','Comparison','Record'],['Independent review','Team mgmt'],['Unit mgmt','Line coord.','Line mgmt'],['Daily coord.','Planning','Oversight, risk'],['Chief auditor','Senior auditors','Audit desks'],[]];
 var LB={FIRMA:'Company',KABUL:'Floor 1 · Intake',OKUMA:'Floor 1 · Reading',KARS:'Floor 1 · Comparison',KAYIT:'Floor 1 · Record',KONTROL:'Floor 2 · Independent review',HAT:'Floor 3 · Line coordination',RISK:'Floor 4 · Oversight and risk',DEN0:'Audit · Chief auditor',DEN1:'Audit · Senior auditors',DEN2:'Audit · Audit desks'};
 var SCN=[
  {ad:'Clean delivery',kis:'Clean',ton:'g',steps:[
-  {f:'FIRMA',to:'KABUL',t:'Delivery arrives',d:'The delivery note and weighbridge slip arrive from your company; the intake desk opens the file.',c:'file opened · the delivery note says 50 cartons',x:'Delivery note: 50 cartons'},
+  {f:'FIRMA',to:'KABUL',t:'Delivery arrives',d:'The authorised person at your company adds the delivery note and weighbridge slip to the portal; the intake desk opens the file.',c:'file opened · the delivery note says 50 cartons',x:'Delivery note: 50 cartons'},
   {f:'KABUL',to:'OKUMA',t:'Document is read',d:'The reading desk reads the fields and notes which page each field was taken from.',c:'fields and page evidence',x:'Read with page evidence'},
   {f:'OKUMA',to:'KARS',t:'Three sources agree',d:'Order 50, delivery note 50, count 50 cartons: no difference.',c:'comparison table · no difference',x:'50 / 50 / 50 cartons',cmp:1,bd:'Equal'},
   {f:'KARS',to:'KONTROL',t:'Independent review approves',d:'A desk separate from the preparer counts the same documents again from the start and approves.',c:'independent review record · approved',x:'Approved'},
   {f:'KONTROL',to:'HAT',t:'Quality gate',d:'The file is complete, with evidence attached: it passes the gate.',c:'passed the gate · evidence attached',x:'Evidence complete'},
   {f:'HAT',to:'FIRMA',t:'File closes',d:'The file closes; your company is told “delivery recorded”. No decision is needed.',c:'delivery recorded · no decision needed',x:'Delivery recorded',fm:'ok'}]},
  {ad:'Missing cartons',kis:'Cartons',ton:'r',steps:[
-  {f:'FIRMA',to:'KABUL',t:'Delivery arrives',d:'The delivery note and weighbridge slip arrive from your company; the intake desk opens the file.',c:'file opened · the delivery note says 48 cartons',x:'Delivery note: 48 cartons'},
+  {f:'FIRMA',to:'KABUL',t:'Delivery arrives',d:'The authorised person at your company adds the delivery note and weighbridge slip to the portal; the intake desk opens the file.',c:'file opened · the delivery note says 48 cartons',x:'Delivery note: 48 cartons'},
   {f:'KABUL',to:'OKUMA',t:'Document is read',d:'The reading desk reads the fields and notes which page each field was taken from.',c:'fields and page evidence',x:'Read with page evidence'},
   {f:'OKUMA',to:'KARS',t:'Difference found',d:'Order 50, delivery note 48, count 46 cartons: the difference is flagged in red.',c:'comparison table · 2 cartons missing',x:'50 / 48 / 46 cartons',cmp:1,bd:'−2',st:'r'},
   {f:'KARS',to:'KONTROL',t:'Checked by a separate pair of eyes',d:'A desk independent of the preparer counts the same documents again from the start and confirms the difference.',c:'independent review record · difference confirmed',x:'Difference confirmed',st:'r'},
@@ -47,7 +69,7 @@ var SCN=[
   {f:'FIRMA',to:'KABUL',t:'Delivery arrives',d:'The delivery note arrives from your company; the weighbridge slip is not attached.',c:'file opened · weighbridge slip missing',x:'No weighbridge slip',st:'y'},
   {f:'KABUL',to:'KABUL',t:'File is put on hold',d:'The file moves to “waiting for the company”; the missing document is not guessed.',c:'status: waiting for the company',x:'Waiting for the company',st:'y'},
   {f:'KABUL',to:'FIRMA',t:'One request to the company',d:'One clear request goes to your company: the weighbridge slip is needed, because the number of cartons cannot be verified without it.',c:'request: weighbridge slip (with the reason)',x:'Weighbridge slip requested',st:'y',fm:'ask'},
-  {f:'FIRMA',to:'KABUL',t:'Document arrives',d:'Your company sends the weighbridge slip; the file continues from where it stopped.',c:'file reopened · missing item complete',x:'Weighbridge slip received'},
+  {f:'FIRMA',to:'KABUL',t:'Document arrives',d:'The authorised person at your company adds the weighbridge slip to the portal; the file continues from where it stopped.',c:'file reopened · missing item complete',x:'Weighbridge slip received'},
   {f:'KABUL',to:'KARS',t:'Read and compared',d:'The documents are read; order, delivery note and count are put side by side: no difference.',c:'comparison table · no difference',x:'50 / 50 / 50 cartons',cmp:1,bd:'Equal'},
   {f:'KARS',to:'KONTROL',t:'Flow continues',d:'Independent review approves; the file goes through the normal flow to the quality gate.',c:'independent review record · approved',x:'Approved'}]},
  {ad:'Unreadable document',kis:'Reading',ton:'r',steps:[
@@ -71,7 +93,9 @@ var U={esit:'Equal',firma:'COMPANY',denetim:'AUDIT',kat:'Floor ',denT:'Audit',pi
  scn:'Scenario ',stepAria:function(n){return 'Step '+n+': '},out:'Output: ',next:'Next step',modes:['Floors','Journey of a file','Try it as the company'],
  srDen:'Independent Audit section, on the top floor of the main building',srFirm:'Customer company building, the neighbouring building',
  srT1a:'Journey of a file, five scenarios; each starts at the company and returns to it: ',srT1b:'. In a clean delivery no decision is needed; for missing cartons, a missing document and an unreadable document, a single clear request or a decision goes to the company; Independent Audit checks afterwards by sampling. The numbers are illustrative.',
- srT2:'The window lights change between a day view and a night view. The display is illustrative.'};
+ srT2:'The window lights change between a day view and a night view. The display is illustrative.',
+ tur:'Tour the office',onc:'Previous',son:'Next',dur:'End tour',durak:function(n,t){return 'Stop '+n+' of '+t},
+ gir:'What comes in',cik:'What goes out',kar:'The decision that stays with you',al:'What it receives',bak:'What it looks at',ur:'What it produces',kon:'Who checks it'};
 var D={mod:'Try it as the company',tel:'The company phone: sample screen',dosya:'Delivery note · Sample Foods',ted:'Sample Foods Ltd.',
  adim:'Step ',kimde:'With: ',ilr:'File progress',icerik:'Screen content',arkaBas:'IN THE BUILDING NOW',
  dur:{g:'Done',y:'Waiting',r:'Problem'},devam:'Continue',yukle:'Upload the delivery note',bastan:'Try again',bas:'Restart',
@@ -79,11 +103,11 @@ var D={mod:'Try it as the company',tel:'The company phone: sample screen',dosya:
  sip:'ORDER',irs:'NOTE',depo:'STOCK',koli:'cartons',fark:'Difference: 2 cartons.',farkK:'Red: a problem.',ikinci:'The second check saw the same difference.',
  siparis:'Order: ',irsaliye:'Delivery note: ',depoK:'Warehouse record: ',bildirim:'NOTIFICATION',
  soru:'There seem to be 2 cartons missing. What should be done?',secAria:'Choose one of the two options',
- sec:[{id:'ek',ad:'Ask the supplier for a shipment or return',kisa:'Shipment or return requested'},{id:'dz',ad:'Correct the warehouse record',kisa:'Warehouse record corrected'}],
+ sec:[{id:'ek',ad:'Ask the supplier for a shipment or return',kisa:'Extra shipment or return requested'},{id:'dz',ad:'Correct the warehouse record',kisa:'Correction of the warehouse record'}],
  logAria:'Audit record',logSon:'Your decision is recorded; audit record:',logKarar:'Decision: ',
  log:[['Document arrived','Company'],['Read, prepared for the record','Digital team'],['Compared: 2-carton difference','Digital team'],['Independent check: difference confirmed','Review'],['One question put to the company','Kahyon']],siz:'You',
- x:['Note: 24 cartons','Read with page evidence','24 / 24 / 22 cartons','Difference confirmed','Your decision','Processing decision','File closed'],
- srT3:'Try it as the company: on the phone you upload the delivery note; at the same time the building moves the file through the reading, comparison and independent review desks. Order 24, delivery note 24, warehouse record 22 cartons; the company gets a single question with two options, and after your choice the file closes and an audit record appears. The numbers are illustrative.',
+ x:['Note: 24 cartons','Read with page evidence','24 / 24 / 22 cartons','Difference confirmed','Your decision'],
+ srT3:'Try it as the company: on the phone you upload the delivery note; at the same time the building moves the file through the reading, comparison and independent review desks. Order 24, delivery note 24, warehouse record 22 cartons; the company gets a single question with two options, and after your choice the file does not close at once: the supplier\'s reply and the delivery of the missing items are awaited, the review desk confirms the correction, and only then does the file close and an audit record appear. The numbers are illustrative.',
  p:[
   {t:'New delivery note',kim:'Company',r:'y',rm:'Waiting',m:'Upload a photo of the delivery note from the warehouse. The digital team prepares the rest.',a:'The neighbouring building is the company: the document will leave from here. Start from the phone.'},
   {t:'Document received',kim:'Digital team',r:'y',rm:'Preparing',m:'The note is attached to a file; the digital team is preparing it.',a:'The document left the company and arrived on the first floor of the main building, at the intake desk.'},
@@ -91,7 +115,20 @@ var D={mod:'Try it as the company',tel:'The company phone: sample screen',dosya:
   {t:'Compared',kim:'Digital team',r:'r',rm:'Problem: a difference',m:'Three records side by side: the note matches the order, the warehouse record is short.',a:'The digital team put the order, the note and the warehouse record side by side and marked the difference in red.'},
   {t:'Independent check',kim:'Review',r:'r',rm:'Problem confirmed',m:'Another desk counted the same three records again and reached the same result.',a:'A desk other than the one that prepared the file counted again and confirmed the difference.'},
   {t:'Your decision',kim:'You',r:'y',rm:'Waiting for you',m:'The file is back with you, with a recommendation. The team does not choose for you.',a:'The file returned from the building to the company; a notification reached your phone. The team does not choose.'},
-  {t:'Processing your decision',kim:'Kahyon',r:'y',rm:'Preparing',m:'Your choice is being applied to the file.',a:'The file is processed in the building one last time; your decision is written to the record.'},
-  {t:'File closed',kim:'Kahyon',r:'g',rm:'Done',m:'',a:'The file is closed and back with the company; every step is in the audit record. The decision stayed with you.'}]};
-return {S:S,K:K,KISA:KISA,LB:LB,SCN:SCN,U:U,D:D,TON:{g:'on track',y:'waiting',r:'problem'}};
+  ],
+ tail:{
+  ek:[
+   {t:'Extra shipment requested',kim:'Kahyon',r:'y',rm:'Waiting for the supplier',m:'Your choice was passed to the supplier: an extra shipment was requested for the 2 missing cartons. The file stays open and waits for the reply.',a:'The record desk passed the extra-shipment request to the supplier. The file is not closed; it is waiting for the supplier\'s reply.',x:'Waiting for the supplier',s:5},
+   {t:'Supplier replied',kim:'Supplier',r:'y',rm:'Waiting for the goods',m:'The supplier said the 2 missing cartons will be sent. A reply alone does not close the file; the goods must arrive and be confirmed.',a:'The supplier\'s reply was added to the file. The missing goods have not arrived yet, so the file stays open.',x:'Reply received, goods awaited',s:5},
+   {t:'Missing goods received',kim:'Warehouse',r:'y',rm:'Waiting for review',m:'The 2 missing cartons reached the warehouse and were counted. The correction is confirmed by the review desk, not by whoever prepared it.',a:'The 2 cartons that arrived were counted at the intake desk and attached to the file; they are on their way to the review desk.',x:'2 cartons received',s:5},
+   {t:'Correction confirmed',kim:'Review',r:'g',rm:'Confirmed',m:'The review desk, independently of the preparer, counted the three records again: order, note and warehouse 24 / 24 / 24.',a:'A desk other than the one that prepared the file counted the received cartons and the documents again from the start and confirmed the correction.',x:'24 / 24 / 24 confirmed',s:6,k:'uc'},
+   {t:'File closed',kim:'Kahyon',r:'g',rm:'Done',m:'',a:'After the confirmation the file closed and is back with the company; every step is in the audit record. The decision stayed with you.',x:'File closed',s:7,k:'log'}],
+  dz:[
+   {t:'Warehouse record being corrected',kim:'Kahyon',r:'y',rm:'Waiting for review',m:'Your choice was applied to the file: a correction document was added and the warehouse record was changed from 22 to 24. The desk that prepared it does not approve its own correction; the file stays open until it is confirmed.',a:'The record desk wrote the correction. The file is not closed; the review desk\'s confirmation is awaited.',x:'Correction written',s:5},
+   {t:'Correction confirmed',kim:'Review',r:'g',rm:'Confirmed',m:'The review desk checked the correction document and the records again, independently: order, note and warehouse 24 / 24 / 24.',a:'A desk other than the one that prepared the file compared the corrected record with the documents and confirmed it.',x:'24 / 24 / 24 confirmed',s:6,k:'uc'},
+   {t:'File closed',kim:'Kahyon',r:'g',rm:'Done',m:'',a:'After the confirmation the file closed and is back with the company; every step is in the audit record. The decision stayed with you.',x:'File closed',s:7,k:'log'}]},
+ logT:{
+  ek:[['Request passed to the supplier','Kahyon'],['Supplier replied','Supplier'],['2 missing cartons received','Warehouse'],['Correction confirmed: 24 / 24 / 24','Review'],['File closed','Kahyon']],
+  dz:[['Correction written, review awaited','Kahyon'],['Correction confirmed: 24 / 24 / 24','Review'],['File closed','Kahyon']]}};
+return {S:S,K:K,KISA:KISA,LB:LB,SCN:SCN,U:U,D:D,TUR:TUR,IS:IS,TON:{g:'on track',y:'waiting',r:'problem'}};
 })();

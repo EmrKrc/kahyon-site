@@ -65,7 +65,7 @@
   h+='<div class="ol-sonuc" id="ol-sonuc"><div class="ol-ust">'+t('SONUÇ','RESULT')+'</div>'+
      '<div id="ol-cumle" aria-live="polite" aria-atomic="true"></div>'+
      '<div id="ol-cubuk"></div>'+
-     '<p class="ol-yok">'+t('Kahyon’un bu işin ne kadarını hazırlayabileceğini tahmin etmiyoruz; pilotta sizin belgelerinizle birlikte ölçeriz.','We do not estimate how much of this work Kahyon could prepare; in the pilot we measure it together, with your own documents.')+'</p>'+
+     '<p class="ol-yok">'+t('Kahyon’un bu işin ne kadarını hazırlayabileceğini tahmin etmiyoruz; denemede sizin belgelerinizle birlikte ölçeriz.','We do not estimate how much of this work Kahyon could prepare; in the trial we measure it together, with your own documents.')+'</p>'+
      '<p class="ol-bag"><a class="dugme ana" href="index.html#iletisim">'+t('Bize yazın','Write to us')+' <svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></p></div>';
   kok.innerHTML=h;
 
