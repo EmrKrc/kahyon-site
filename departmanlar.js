@@ -137,7 +137,6 @@ if(window.KV&&KV.en&&KV.L.departmanlar){DEPARTMANLAR=KV.L.departmanlar.DEPARTMAN
     });
     dep.appendChild(k);
   });
-  var yeniden=K.orgu?K.orgu(dep,16,['.dbas','.sorun']):function(){};
   /* arama ve sektöre göre süzgeç: yalnız gösterilen kartları daraltır, içeriği değiştirmez */
   var SEKTOR=(K.en&&K.L.departmanlar&&K.L.departmanlar.SEKTOR)||{'Gıda':[0,1,2,3,5,6,7,8,9,10,11,12,13,18,20],'Tekstil':[0,1,2,3,4,5,6,7,10,11,12,18,20],'Otomotiv yan sanayi':[0,1,2,3,4,5,6,7,8,10,11,12,18,19,20],
    'Makine ve metal':[0,2,3,4,5,6,7,10,11,12,18,20],'Mermer ve ihracat':[0,1,2,3,4,5,6,7,10,12,18],'İnşaat ve taahhüt':[0,1,5,6,7,9,10,12,17,18],
@@ -251,7 +250,7 @@ if(window.KV&&KV.en&&KV.L.departmanlar){DEPARTMANLAR=KV.L.departmanlar.DEPARTMAN
     var ek=(sozluk&&s&&disarda>0)?(K.en?' '+disarda+' more outside the selected sector.':' Seçtiğiniz sektör dışında '+disarda+' eşleşme daha var.'):'';
     say.textContent=(sozluk||s)?(K.en?n+' of '+DEPARTMANLAR.length+' departments shown.':DEPARTMANLAR.length+' departmandan '+n+' tanesi gösteriliyor.')+(n>0?ek:''):'';
     yok.textContent=K.en?('No result; try: '+ONER+'.'+(disarda>0?' '+disarda+' match'+(disarda>1?'es':'')+' outside the selected sector; choose “Show all”.':(s?' You can also clear the sector selection.':''))):('Sonuç yok; şunu deneyin: '+ONER+'.'+(disarda>0?' Seçili sektör dışında '+disarda+' eşleşme var; “Hepsini göster” seçeneğine bakın.':(s?' Sektör seçimini kaldırmayı da deneyebilirsiniz.':'')));
-    yok.hidden=n>0; yeniden();
+    yok.hidden=n>0; dep.hidden=n===0;
   }
   ara.addEventListener('input',suz); sek.addEventListener('change',suz);
   try{var qs=new URLSearchParams(location.search).get('sektor');if(qs&&SEKTOR[qs]){sek.value=qs;suz();}}catch(e){}

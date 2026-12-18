@@ -1,5 +1,5 @@
-/* Kahyon vitrin · sorular sayfası: sorular, Departmanlar sayfasındaki gibi numaralı kartlara dönüşür.
-   Her kart yalnız kendisi açılır; "Tümünü aç/kapat" hepsini açar. Betik çalışmazsa sayfa düz açılır liste (details) olarak kalır. */
+/* Kahyon vitrin · sorular sayfası: sorular numaralı, tek sütunlu listeye dönüşür.
+   Her satır yalnız kendisi açılır; "Tümünü aç/kapat" hepsini açar. Betik çalışmazsa sayfa düz açılır liste (details) olarak kalır. */
 (function(){
   var K=window.KV||{}, d=document.getElementById('sssTumu'), kartlar=[], say=0;
   var ARTI='<svg class="ik" aria-hidden="true"><use href="#s-arti"/></svg>';
@@ -16,8 +16,7 @@
       b.addEventListener('click',function(){ K.ac(k,!K.acikMi(k)); durum(); });
       liste.replaceChild(k,dt); kartlar.push(k);
     });
-    liste.classList.add('skizgara');
-    if(K.orgu) K.orgu(liste,16,['button']);
+    liste.classList.add('skizgara'); liste.parentNode.classList.add('sskap');
   });
   function durum(){
     var hepsi=kartlar.length&&kartlar.every(function(x){return x.classList.contains('acik');});

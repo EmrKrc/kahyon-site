@@ -856,8 +856,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .belgealt{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
 .belgealt a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;white-space:nowrap}
 
-/* sorular: Departmanlar kartlarıyla aynı düzen (numaralı kart, yalnız kendisi açılır; komşu kart gerilmez) */
-.sssliste.skizgara{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:0;max-width:none;align-items:start}
+/* sorular: tek sütun liste (dosya sonundaki "Açılır listeler" bölümü) */
 .sk{display:block;margin-bottom:16px;min-width:0;border:1px solid var(--cizgi);border-radius:16px;background:var(--kart);transition:border-color .3s,background-color .3s}
 .sk:hover{border-color:var(--cizgi2);background:var(--kart-ustu)}
 .sk.acik,.sk.acik:hover{border-color:var(--vurgu);background:var(--kart-ustu)}
@@ -869,8 +868,6 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .sk .arti .ik{width:18px;height:18px}
 .sk.acik .arti{transform:rotate(45deg)}
 .sk .ic p{margin:0 20px;padding:12px 0 18px;border-top:1px solid var(--cizgi2);color:var(--yumusak);font-size:16.5px;max-width:none}
-@media (max-width:1100px){.sssliste.skizgara{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.sssliste.skizgara{grid-template-columns:1fr}}
 
 
 /* ===== Yazdırma / PDF (tek kural, dosyanın sonunda) =====
@@ -1499,7 +1496,52 @@ body{visibility:visible}
 .drsatir.sola{justify-content:flex-start}
 .bel h2 .dr,.belgesayfa h2 .dr{font-size:14px;margin-left:10px}
 .kart>.dr,.rol>.dr{margin-top:12px}
-.d .dbas+.sorun+.dr,.d>button>.dr{margin-top:12px}
+.d>button>.dr{margin-top:12px}
 .adres-not{align-self:center;font-size:.875rem;font-weight:600;color:var(--ink)}
 /* tema değişirken yalnız o an geçişler kapanır (tema.js) */
 html.tema-an,html.tema-an *,html.tema-an ::before,html.tema-an ::after{transition:none!important}
+/* ===== Açılır listeler (19.12): sorular ve departmanlar =====
+   Tek sütun, tek çerçeve, satırlar ince çizgiyle ayrılır. Artılar aynı dikey hizada; açılan satır komşusuna dokunmaz, hepsi açılınca da boşluk kalmaz. */
+.sssliste.skizgara,.dep{display:block;max-width:none;border:1px solid var(--cizgi);border-radius:20px;background:var(--kart);box-shadow:var(--kart-golge);overflow:hidden}
+.skizgara .sk,.dep .d{margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;transition:background-color .2s}
+.skizgara .sk+.sk,.dep .d:not([hidden])~.d:not([hidden]){border-top:1px solid var(--cizgi)}
+.skizgara .sk:hover,.dep .d:hover,.skizgara .sk.acik,.skizgara .sk.acik:hover,.dep .d.genis,.dep .d.genis:hover{translate:none;box-shadow:none;background:rgba(var(--ton),.05)}
+.skizgara .sk.acik,.dep .d.genis{box-shadow:inset 3px 0 0 var(--vurgu)}
+.skizgara .sk>button,.dep .d>button{border-radius:0;min-height:64px}
+.skizgara .sk>button:focus-visible,.dep .d>button:focus-visible{outline-offset:-3px;border-radius:12px}
+.skizgara .sk>button{grid-template-columns:30px minmax(0,1fr) 32px;gap:16px;align-items:center;padding:16px 24px}
+.skizgara .sk .no{padding:0}
+.skizgara .sk .arti,.dep .d .arti{width:32px;height:32px}
+.skizgara .sk.acik .arti,.dep .d.genis .arti{border-color:var(--vurgu);background:rgba(var(--ton),.12)}
+.skizgara .sk .ic p{margin:0 72px 0 70px;padding:0 0 22px;border:0;max-width:68ch;line-height:1.6}
+@media (min-width:1001px){
+  .sskap{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:48px;align-items:start}
+  .sskap>.baslik{position:sticky;top:104px;margin:0}
+  .sskap>.sssdugme{grid-column:1;grid-row:2;justify-content:flex-start!important;margin:20px 0 0!important;position:sticky;top:240px}
+  .sskap>.sssliste{grid-column:2;grid-row:1/span 2}
+}
+/* departman satırı: simge · ad · sorun · durum · artı */
+.dep .d>button{padding:16px 24px}
+.dep .d .sorun{padding:8px 0 0}
+.dep .d>button>.dr{margin-top:12px}
+.dep .d .satir{margin:0;padding:0 0 18px;border:0}
+.dep .d .satir:last-child{padding-bottom:22px}
+.dep .d .ic>div{padding:0 24px}
+@media (min-width:1001px){
+  .dep .d>button{display:grid;grid-template-columns:42px minmax(200px,250px) minmax(0,1fr) 150px 32px;column-gap:20px;align-items:center}
+  .dep .d .dbas{display:contents}
+  .dep .d .simge,.dep .d .dad,.dep .d .sorun,.dep .d>button>.dr,.dep .d .arti{grid-row:1}
+  .dep .d .simge{grid-column:1}.dep .d .dad{grid-column:2}
+  .dep .d .sorun{grid-column:3;padding:0;font-size:16px}
+  .dep .d>button>.dr{grid-column:4;margin:0;align-self:center;justify-self:start}
+  .dep .d .arti{grid-column:5}
+  .dep .d .ic>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;padding:0 76px 0 86px}
+  .dep .d .satir,.dep .d .satir:last-child{padding:4px 0 24px}
+}
+@media (max-width:640px){
+  .skizgara .sk>button{grid-template-columns:24px minmax(0,1fr) 32px;gap:10px;padding:14px 16px}
+  .skizgara .sk .ic p{margin:0 16px 0 50px;padding-bottom:18px}
+  .dep .d>button{padding:16px}.dep .d .ic>div{padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){.skizgara .sk,.dep .d{transition:none}}
+@media print{.sssliste.skizgara,.dep{border:0;box-shadow:none;overflow:visible}.sskap{display:block}}
