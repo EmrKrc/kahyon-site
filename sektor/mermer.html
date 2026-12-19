@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B24" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../vitrin.css?v=1219h">
+<link rel="stylesheet" href="../vitrin.css?v=1219i">
 <script>(function(){try{var t=localStorage.getItem('kahyon_site_tema');if(t!=='acik'&&t!=='koyu')t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';document.documentElement.setAttribute('data-tema',t)}catch(e){}})()</script>
 <script defer src="../tema.js?v=1219e"></script>
 <script defer src="../stilkoru.js?v=5"></script>
@@ -48,8 +48,24 @@
     <ul><li>Ocak ve blok kayıtları</li><li>Proforma, fatura ve çeki listeleri</li><li>Menşe şahadetnamesi ve ihracat belgeleri</li><li>Konteyner yükleme fotoğrafları</li><li>Alıcı ülkenin istediği ek belgeler</li></ul>
     <h2>Kahyon ne hazırlar?</h2>
     <ul><li>Blok ve plakadan konteynere tek iz</li><li>Ülkeye göre belge listesi</li><li>Yükleme fotoğrafı ve çeki listesinin karşılaştırılması</li><li>Gümrük müşaviri için belge paketi</li><li>Alıcı yazışmalarının siparişle birlikte tutulması</li></ul>
-    <h2>Bir dosyanın yolculuğu</h2>
-    <ol class="sk-yol"><li><b>Sipariş</b><span>Alıcının siparişi ve teslim şekli dosyaya eklenir.</span></li><li><b>Üretim</b><span>Kesilen plakalar bloklarla eşleştirilir.</span></li><li><b>Yükleme</b><span>Konteyner yüklenirken fotoğraf çekilir. Çeki listesiyle karşılaştırılır.</span></li><li><b>Belge</b><span>Menşe ve ihracat belgeleri listesi tamamlanır, eksik görünür.</span></li><li><b>Gönderim</b><span>Paket gümrük müşavirinize hazırdır. Gönderme kararı sizdedir.</span></li></ol>
+    <h2 id="ornek">Örnek dosya</h2>
+    <div class="od">
+      <div class="od-ust"><span>ÖRNEK DOSYA · Sevkiyat</span><span>Temsili gösterim</span></div>
+      <p class="od-ad">İhracat sevkiyatı · konteyner yüklemesi</p>
+      <ol class="od-yol">
+        <li><div class="od-b"><b>Gelen belgeler</b><span>SİZ</span></div><p>Sipariş, çeki listesi ve yükleme fotoğrafları aynı dosyada toplanır.</p>
+          <ul class="od-bel"><li><span><small>SİPARİŞ</small> <b>12 kasa</b></span><em>tamam</em></li><li><span><small>ÇEKİ LİSTESİ</small> <b>12 kasa</b></span><em>tamam</em></li><li data-d="r"><span><small>YÜKLEME FOTOĞRAFLARI</small> <b>11 kasa görünüyor</b></span><em class="fark">fark var</em></li></ul></li>
+        <li><div class="od-b"><b>Karşılaştırma</b><span>DİJİTAL EKİP</span></div>
+          <ul class="od-k">
+          <li><span>Kasa sayısı</span><span><i>Sipariş</i> 12 kasa</span><span><i>Çeki listesi</i> 12 kasa</span><em>aynı</em></li>
+          <li><span>Yüklenen</span><span><i>Çeki listesi</i> 12 kasa</span><span><i>Yükleme fotoğrafları</i> 11 kasa</span><em class="fark">fark var</em></li>
+          <li><span>Kasa numaraları</span><span><i>Çeki listesi</i> 1–12</span><span><i>Yükleme fotoğrafları</i> 1–11</span><em class="fark">12 yok</em></li>
+          </ul></li>
+        <li data-d="r"><div class="od-b"><b>Bulunan fark</b><span>KONTROL</span></div><p class="od-f"><b>12 numaralı kasa fotoğraflarda yok</b> Çeki listesinde 12 kasa yazıyor; yükleme fotoğraflarında 11 kasa görünüyor.</p></li>
+        <li><div class="od-b"><b>Sorumlusuna gider</b><span>KAHYON</span></div><p><b class="od-rol">Sevkiyat sorumlusu</b> Önüne tek iş düşer: 12 numaralı kasanın yüklenip yüklenmediğini sahadan doğrulamak.</p></li>
+        <li class="son"><div class="od-son"><span><b>Karar sizde</b> Belge paketi gümrük müşaviriniz için hazırlanır. Çeki listesi mi düzeltilsin, kasa mı yüklensin; karar ve gönderim sizdedir.</span><em class="hap">Sizi bekliyor</em></div></li>
+      </ol>
+    </div>
     <p class="sk-not">Örnek temsilidir; gerçek bir firmanın kaydı değildir. Karar, onay, ödeme ve resmî gönderim her zaman firmanın yetkilisindedir; tutarları yalnız sizin belirlediğiniz kişi görür.</p>
     <h2>İlgili departmanlar</h2>
     <p><a class="dugme ikinci" href="../departmanlar.html?sektor=Mermer ve ihracat">Mermer ve ihracat için departmanları gör</a></p>

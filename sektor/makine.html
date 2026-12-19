@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B24" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../vitrin.css?v=1219h">
+<link rel="stylesheet" href="../vitrin.css?v=1219i">
 <script>(function(){try{var t=localStorage.getItem('kahyon_site_tema');if(t!=='acik'&&t!=='koyu')t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';document.documentElement.setAttribute('data-tema',t)}catch(e){}})()</script>
 <script defer src="../tema.js?v=1219e"></script>
 <script defer src="../stilkoru.js?v=5"></script>
@@ -48,8 +48,24 @@
     <ul><li>Malzeme sertifikaları ve ısıl işlem belgeleri</li><li>Teknik resim revizyonları</li><li>Fason işlem (kaplama, ısıl işlem) giriş ve çıkışları</li><li>Kalite kontrol ve ölçüm raporları</li><li>Uygunluk beyanları ve teslim belgeleri</li></ul>
     <h2>Kahyon ne hazırlar?</h2>
     <ul><li>Sipariş başına belge dosyası</li><li>Fasona giden ve dönen malın karşılaştırılması</li><li>Revizyonun hangi işe uygulandığının kaydı</li><li>Teslimden önce eksik belge listesi</li><li>Müşteriye gidecek belge paketi</li></ul>
-    <h2>Bir dosyanın yolculuğu</h2>
-    <ol class="sk-yol"><li><b>Sipariş gelir</b><span>Teknik resim ve sipariş dosyaya eklenir.</span></li><li><b>Malzeme gelir</b><span>Malzemenin sertifikası siparişle eşleştirilir.</span></li><li><b>Fasona gider</b><span>Kaplamaya 120 parça gider. Dönen sayılır, fark varsa kayda geçer.</span></li><li><b>Kontrol edilir</b><span>Ölçüm raporu dosyaya eklenir.</span></li><li><b>Teslim</b><span>Belge paketi hazırdır. Teslim onayı sizin yetkilinizdedir.</span></li></ol>
+    <h2 id="ornek">Örnek dosya</h2>
+    <div class="od">
+      <div class="od-ust"><span>ÖRNEK DOSYA · Üretim</span><span>Temsili gösterim</span></div>
+      <p class="od-ad">Fason işlem · kaplama</p>
+      <ol class="od-yol">
+        <li><div class="od-b"><b>Gelen belgeler</b><span>SİZ</span></div><p>Kaplamaya giden ve kaplamadan dönen parçaların belgeleri sipariş dosyasında toplanır.</p>
+          <ul class="od-bel"><li><span><small>SEVK İRSALİYESİ</small> <b>120 parça gitti</b></span><em>tamam</em></li><li data-d="r"><span><small>FASON İRSALİYESİ</small> <b>118 parça döndü</b></span><em class="fark">fark var</em></li><li><span><small>GİRİŞ SAYIMI</small> <b>118 parça</b></span><em>tamam</em></li></ul></li>
+        <li><div class="od-b"><b>Karşılaştırma</b><span>DİJİTAL EKİP</span></div>
+          <ul class="od-k">
+          <li><span>Giden</span><span><i>İş emri</i> 120 parça</span><span><i>Sevk irsaliyesi</i> 120 parça</span><em>aynı</em></li>
+          <li><span>Dönen</span><span><i>Sevk irsaliyesi</i> 120 parça</span><span><i>Fason irsaliyesi</i> 118 parça</span><em class="fark">fark var</em></li>
+          <li><span>Sayım</span><span><i>Fason irsaliyesi</i> 118 parça</span><span><i>Giriş sayımı</i> 118 parça</span><em>aynı</em></li>
+          </ul></li>
+        <li data-d="r"><div class="od-b"><b>Bulunan fark</b><span>KONTROL</span></div><p class="od-f"><b>2 parça eksik döndü</b> Fasona 120 parça gitti, 118 parça döndü. Belgelerde eksik 2 parça için bir açıklama yok.</p></li>
+        <li><div class="od-b"><b>Sorumlusuna gider</b><span>KAHYON</span></div><p><b class="od-rol">Üretim planlama sorumlusu</b> Önüne tek iş düşer: fasoncudan 2 parça için yazılı açıklama istemek. Soru metni hazırdır.</p></li>
+        <li class="son"><div class="od-son"><span><b>Karar sizde</b> Fark kayıtlıdır. Fasoncuyla nasıl kapatılacağına ve teslime sizin yetkiliniz karar verir.</span><em class="hap">Sizi bekliyor</em></div></li>
+      </ol>
+    </div>
     <p class="sk-not">Örnek temsilidir; gerçek bir firmanın kaydı değildir. Karar, onay, ödeme ve resmî gönderim her zaman firmanın yetkilisindedir; tutarları yalnız sizin belirlediğiniz kişi görür.</p>
     <h2>İlgili departmanlar</h2>
     <p><a class="dugme ikinci" href="../departmanlar.html?sektor=Makine ve metal">Makine ve metal için departmanları gör</a></p>

@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B24" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../vitrin.css?v=1219h">
+<link rel="stylesheet" href="../vitrin.css?v=1219i">
 <script>(function(){try{var t=localStorage.getItem('kahyon_site_tema');if(t!=='acik'&&t!=='koyu')t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';document.documentElement.setAttribute('data-tema',t)}catch(e){}})()</script>
 <script defer src="../tema.js?v=1219e"></script>
 <script defer src="../stilkoru.js?v=5"></script>
@@ -48,8 +48,24 @@
     <ul><li>Tedarikçi analiz sertifikaları ve sertifika süreleri</li><li>Parti ve son kullanma tarihi kayıtları, geri çağırma tatbikatı</li><li>Soğuk zincir ve sıcaklık kayıtları</li><li>Hijyen, temizlik ve haşere kontrol formları</li><li>Zincir market teslim fişleri, randevular ve itirazlar</li></ul>
     <h2>Kahyon ne hazırlar?</h2>
     <ul><li>Her parti için hammaddeden sevkiyata tek dosya</li><li>Süresi yaklaşan sertifika ve analizler için takvim</li><li>Teslim fişi, fotoğraf ve sıcaklık kaydı aynı dosyada</li><li>Denetimden önce eksiksiz denetim klasörü</li><li>Market itirazına cevap için belge listesi ve taslak</li></ul>
-    <h2>Bir dosyanın yolculuğu</h2>
-    <ol class="sk-yol"><li><b>Belge gelir</b><span>Süt partisiyle birlikte gelen analiz sertifikası firmanıza ulaşır; yetkili kişi portala ekler. Belge dosyaya parti numarasıyla bağlanır.</span></li><li><b>Karşılaştırılır</b><span>Sertifikadaki parti numarası ve tarih, kabul kaydıyla karşılaştırılır.</span></li><li><b>Uyumsuzluk görülür</b><span>Sertifika süresi iki hafta önce dolmuş. Durum kırmızıya döner.</span></li><li><b>Sorumluya gider</b><span>Kalite sorumlusunun önüne tek iş düşer: tedarikçiden güncel sertifika istemek. Talep metni hazırdır.</span></li><li><b>Karar sizde</b><span>Güncel belge gelince dosya yeşile döner. Partinin kullanımına sizin yetkiliniz karar verir.</span></li></ol>
+    <h2 id="ornek">Örnek dosya</h2>
+    <div class="od">
+      <div class="od-ust"><span>ÖRNEK DOSYA · Kalite</span><span>Temsili gösterim</span></div>
+      <p class="od-ad">Hammadde kabul · tereyağı partisi</p>
+      <ol class="od-yol">
+        <li><div class="od-b"><b>Gelen belgeler</b><span>SİZ</span></div><p>Tereyağı partisiyle birlikte gelen belgeler dosyaya parti numarasıyla bağlanır.</p>
+          <ul class="od-bel"><li><span><small>İRSALİYE</small> <b>40 koli</b></span><em>tamam</em></li><li><span><small>ANALİZ SERTİFİKASI</small> <b>Parti 2611</b></span><em>tamam</em></li><li data-d="r"><span><small>KABUL KAYDI</small> <b>Etiket okundu</b></span><em class="fark">fark var</em></li></ul></li>
+        <li><div class="od-b"><b>Karşılaştırma</b><span>DİJİTAL EKİP</span></div>
+          <ul class="od-k">
+          <li><span>Parti no</span><span><i>Sertifika</i> 2611</span><span><i>Kabul kaydı</i> 2611</span><em>aynı</em></li>
+          <li><span>Miktar</span><span><i>İrsaliye</i> 40 koli</span><span><i>Kabul kaydı</i> 40 koli</span><em>aynı</em></li>
+          <li><span>Son kullanma tarihi</span><span><i>Sertifika</i> 18.03.2027</span><span><i>Koli etiketi</i> 18.02.2027</span><em class="fark">fark var</em></li>
+          </ul></li>
+        <li data-d="r"><div class="od-b"><b>Bulunan fark</b><span>KONTROL</span></div><p class="od-f"><b>Tarihler bir ay farklı</b> Sertifikada yazan son kullanma tarihi ile koli etiketindeki tarih birbirini tutmuyor. Dosya kırmızıya döner.</p></li>
+        <li><div class="od-b"><b>Sorumlusuna gider</b><span>KAHYON</span></div><p><b class="od-rol">Kalite sorumlusu</b> Önüne tek iş düşer: tedarikçiden yazılı açıklama ve düzeltilmiş belge istemek. Talep metni hazırdır.</p></li>
+        <li class="son"><div class="od-son"><span><b>Karar sizde</b> Parti kullanılsın mı, beklesin mi, iade mi edilsin? Kararı sizin yetkiliniz verir.</span><em class="hap">Sizi bekliyor</em></div></li>
+      </ol>
+    </div>
     <p class="sk-not">Örnek temsilidir; gerçek bir firmanın kaydı değildir. Karar, onay, ödeme ve resmî gönderim her zaman firmanın yetkilisindedir; tutarları yalnız sizin belirlediğiniz kişi görür.</p>
     <h2>İlgili departmanlar</h2>
     <p><a class="dugme ikinci" href="../departmanlar.html?sektor=Gıda">Gıda için departmanları gör</a></p>

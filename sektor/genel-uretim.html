@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B24" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../vitrin.css?v=1219h">
+<link rel="stylesheet" href="../vitrin.css?v=1219i">
 <script>(function(){try{var t=localStorage.getItem('kahyon_site_tema');if(t!=='acik'&&t!=='koyu')t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';document.documentElement.setAttribute('data-tema',t)}catch(e){}})()</script>
 <script defer src="../tema.js?v=1219e"></script>
 <script defer src="../stilkoru.js?v=5"></script>
@@ -48,8 +48,24 @@
     <ul><li>Satın alma, irsaliye ve fatura üçlüsü</li><li>Üretim ve vardiya kayıtları</li><li>Bakım ve kalibrasyon belgeleri</li><li>Personel ve iş güvenliği evrakı</li><li>Mali müşavire ay sonu belgeleri</li></ul>
     <h2>Kahyon ne hazırlar?</h2>
     <ul><li>Dağınık belgelerin tek yerde toplanması</li><li>Süreli işler için tek takvim</li><li>Ay sonu mali müşavir paketi</li><li>İşin kimde beklediğinin herkese görünmesi</li><li>Yönetim için kısa haftalık özet</li></ul>
-    <h2>Bir dosyanın yolculuğu</h2>
-    <ol class="sk-yol"><li><b>Belge gelir</b><span>Fatura firmanıza ulaşır; yetkili kişi portala ekler.</span></li><li><b>Eşleşir</b><span>Sipariş ve irsaliyeyle karşılaştırılır.</span></li><li><b>Fark yoksa</b><span>Dosya yeşil kalır, ay sonu paketine girer.</span></li><li><b>Fark varsa</b><span>İlgili kişiye tek iş düşer. Neden yanında yazılıdır.</span></li><li><b>Karar sizde</b><span>Ödeme ve onay her zaman sizin yetkilinizdedir.</span></li></ol>
+    <h2 id="ornek">Örnek dosya</h2>
+    <div class="od">
+      <div class="od-ust"><span>ÖRNEK DOSYA · Satın alma</span><span>Temsili gösterim</span></div>
+      <p class="od-ad">Satın alma · irsaliye ve fatura</p>
+      <ol class="od-yol">
+        <li><div class="od-b"><b>Gelen belgeler</b><span>SİZ</span></div><p>Sipariş, irsaliye ve e-postayla gelen fatura aynı dosyada toplanır.</p>
+          <ul class="od-bel"><li><span><small>SİPARİŞ</small> <b>500 adet</b></span><em>tamam</em></li><li><span><small>İRSALİYE</small> <b>500 adet</b></span><em>tamam</em></li><li data-d="r"><span><small>FATURA</small> <b>520 adet</b></span><em class="fark">fark var</em></li></ul></li>
+        <li><div class="od-b"><b>Karşılaştırma</b><span>DİJİTAL EKİP</span></div>
+          <ul class="od-k">
+          <li><span>Sipariş ve teslim</span><span><i>Sipariş</i> 500 adet</span><span><i>İrsaliye</i> 500 adet</span><em>aynı</em></li>
+          <li><span>Teslim ve kabul</span><span><i>İrsaliye</i> 500 adet</span><span><i>Mal kabul</i> 500 adet</span><em>aynı</em></li>
+          <li><span>Teslim ve fatura</span><span><i>İrsaliye</i> 500 adet</span><span><i>Fatura</i> 520 adet</span><em class="fark">fark var</em></li>
+          </ul></li>
+        <li data-d="r"><div class="od-b"><b>Bulunan fark</b><span>KONTROL</span></div><p class="od-f"><b>Fatura 20 adet fazla</b> Teslim alınan 500 adet; faturada 520 adet yazıyor.</p></li>
+        <li><div class="od-b"><b>Sorumlusuna gider</b><span>KAHYON</span></div><p><b class="od-rol">Satın alma sorumlusu</b> Önüne tek iş düşer: tedarikçiye farkı yazılı sormak. Soru metni hazırdır. Fark, ay sonu mali müşavir paketinde de işaretli görünür.</p></li>
+        <li class="son"><div class="od-son"><span><b>Karar sizde</b> Ödeme ve onay her zaman sizin yetkilinizdedir. Fark kapanmadan dosya yeşile dönmez.</span><em class="hap">Sizi bekliyor</em></div></li>
+      </ol>
+    </div>
     <p class="sk-not">Örnek temsilidir; gerçek bir firmanın kaydı değildir. Karar, onay, ödeme ve resmî gönderim her zaman firmanın yetkilisindedir; tutarları yalnız sizin belirlediğiniz kişi görür.</p>
     <h2>İlgili departmanlar</h2>
     <p><a class="dugme ikinci" href="../departmanlar.html?sektor=Genel üretim">Genel üretim için departmanları gör</a></p>

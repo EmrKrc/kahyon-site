@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B24" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../vitrin.css?v=1219h">
+<link rel="stylesheet" href="../vitrin.css?v=1219i">
 <script>(function(){try{var t=localStorage.getItem('kahyon_site_tema');if(t!=='acik'&&t!=='koyu')t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';document.documentElement.setAttribute('data-tema',t)}catch(e){}})()</script>
 <script defer src="../tema.js?v=1219e"></script>
 <script defer src="../stilkoru.js?v=5"></script>
@@ -48,8 +48,24 @@
     <ul><li>İrsaliye ve teslim fişleri</li><li>Depo giriş ve çıkış sayımları</li><li>Şoför ve araç belgeleri</li><li>Hasar ve eksik tutanakları</li><li>Müşteriye haftalık ya da aylık raporlar</li></ul>
     <h2>Kahyon ne hazırlar?</h2>
     <ul><li>Sipariş, irsaliye ve sayımın karşılaştırılması</li><li>Eksik ve hasar için fotoğraflı dosya</li><li>Süresi yaklaşan araç ve şoför belgeleri takvimi</li><li>Teslim kanıtının tek yerde tutulması</li><li>Müşteri raporunun taslağı</li></ul>
-    <h2>Bir dosyanın yolculuğu</h2>
-    <ol class="sk-yol"><li><b>Mal gelir</b><span>İrsaliyede 22 koli yazıyor.</span></li><li><b>Sayılır</b><span>Depoda 20 koli sayılır. Fark kırmızı görünür.</span></li><li><b>Kanıt</b><span>Eksik koli fotoğrafla dosyaya eklenir.</span></li><li><b>Bildirilir</b><span>Satın almaya tedarikçiye soru taslağı düşer.</span></li><li><b>Karar sizde</b><span>Faturayı ödemeden önce fark sizin yetkilinizin önündedir.</span></li></ol>
+    <h2 id="ornek">Örnek dosya</h2>
+    <div class="od">
+      <div class="od-ust"><span>ÖRNEK DOSYA · Operasyon</span><span>Temsili gösterim</span></div>
+      <p class="od-ad">Teslimat · koli sayısı ve teslim kanıtı</p>
+      <ol class="od-yol">
+        <li><div class="od-b"><b>Gelen belgeler</b><span>SİZ</span></div><p>Sevk irsaliyesi, depo çıkış sayımı ve alıcının imzaladığı teslim fişi aynı dosyada toplanır.</p>
+          <ul class="od-bel"><li><span><small>SEVK İRSALİYESİ</small> <b>22 koli</b></span><em>tamam</em></li><li><span><small>ÇIKIŞ SAYIMI</small> <b>22 koli</b></span><em>tamam</em></li><li data-d="r"><span><small>TESLİM FİŞİ</small> <b>20 koli · imzalı</b></span><em class="fark">fark var</em></li></ul></li>
+        <li><div class="od-b"><b>Karşılaştırma</b><span>DİJİTAL EKİP</span></div>
+          <ul class="od-k">
+          <li><span>Yüklenen</span><span><i>Sevk irsaliyesi</i> 22 koli</span><span><i>Çıkış sayımı</i> 22 koli</span><em>aynı</em></li>
+          <li><span>Teslim edilen</span><span><i>Sevk irsaliyesi</i> 22 koli</span><span><i>Teslim fişi</i> 20 koli</span><em class="fark">fark var</em></li>
+          <li><span>Teslim kanıtı</span><span><i>İmza ve kaşe</i> var</span><span><i>Teslim fotoğrafı</i> yok</span><em class="bek">eksik</em></li>
+          </ul></li>
+        <li data-d="r"><div class="od-b"><b>Bulunan fark</b><span>KONTROL</span></div><p class="od-f"><b>2 koli eksik teslim</b> Depodan 22 koli çıktı; alıcı teslim fişine 20 koli yazıp imzaladı. Teslim fotoğrafı dosyada yok.</p></li>
+        <li><div class="od-b"><b>Sorumlusuna gider</b><span>KAHYON</span></div><p><b class="od-rol">Operasyon sorumlusu</b> Önüne tek iş düşer: şoförden teslim fotoğrafını ve tutanağı istemek. Müşteriye gidecek açıklamanın taslağı hazırdır.</p></li>
+        <li class="son"><div class="od-son"><span><b>Karar sizde</b> Eksik 2 koli için müşteriye ne yazılacağına sizin yetkiliniz karar verir.</span><em class="hap">Sizi bekliyor</em></div></li>
+      </ol>
+    </div>
     <p class="sk-not">Örnek temsilidir; gerçek bir firmanın kaydı değildir. Karar, onay, ödeme ve resmî gönderim her zaman firmanın yetkilisindedir; tutarları yalnız sizin belirlediğiniz kişi görür.</p>
     <h2>İlgili departmanlar</h2>
     <p><a class="dugme ikinci" href="../departmanlar.html?sektor=Lojistik ve depo">Lojistik ve depo için departmanları gör</a></p>

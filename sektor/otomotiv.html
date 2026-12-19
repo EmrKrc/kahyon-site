@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B24" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../vitrin.css?v=1219h">
+<link rel="stylesheet" href="../vitrin.css?v=1219i">
 <script>(function(){try{var t=localStorage.getItem('kahyon_site_tema');if(t!=='acik'&&t!=='koyu')t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';document.documentElement.setAttribute('data-tema',t)}catch(e){}})()</script>
 <script defer src="../tema.js?v=1219e"></script>
 <script defer src="../stilkoru.js?v=5"></script>
@@ -48,8 +48,24 @@
     <ul><li>Müşteri şikâyetleri ve cevap raporları (8D gibi)</li><li>İlk numune ve parça onay dosyaları</li><li>Ölçüm, kalibrasyon ve kontrol kayıtları</li><li>Mühendislik değişikliği bildirimleri</li><li>Ana firma portallarındaki tedarikçi formları</li></ul>
     <h2>Kahyon ne hazırlar?</h2>
     <ul><li>Her şikâyete süre sayacıyla tek dosya</li><li>Cevap raporu için gereken belgelerin listesi</li><li>Kalibrasyon ve sertifika takvimi</li><li>Değişikliğin hangi parti ve sevkiyatı etkilediğinin kaydı</li><li>Ana firmaya gidecek belgelerin taslağı (göndermek sizde)</li></ul>
-    <h2>Bir dosyanın yolculuğu</h2>
-    <ol class="sk-yol"><li><b>Şikâyet gelir</b><span>Ana firma bir parti için şikâyet açar. Cevap süresi başlar.</span></li><li><b>Kanıt toplanır</b><span>O partinin ölçüm, kontrol ve sevkiyat kayıtları tek dosyada birleşir.</span></li><li><b>Sorumlular görür</b><span>Kalite ve üretim, kendilerinden beklenen işi görür.</span></li><li><b>Rapor hazırlanır</b><span>Cevap raporunun taslağı ve eklenecek belgeler hazırdır.</span></li><li><b>Gönderim sizde</b><span>Raporu ana firmaya sizin yetkiliniz gönderir. Süre içinde kapandığı kayda geçer.</span></li></ol>
+    <h2 id="ornek">Örnek dosya</h2>
+    <div class="od">
+      <div class="od-ust"><span>ÖRNEK DOSYA · Kalite</span><span>Temsili gösterim</span></div>
+      <p class="od-ad">Müşteri şikâyeti · 8D cevap dosyası</p>
+      <ol class="od-yol">
+        <li><div class="od-b"><b>Gelen belgeler</b><span>SİZ</span></div><p>Ana firmanın şikâyeti açılır; o partinin sevk ve ölçüm kayıtları aynı dosyada birleşir.</p>
+          <ul class="od-bel"><li><span><small>ŞİKÂYET BİLDİRİMİ</small> <b>Parti 0457</b></span><em>alındı</em></li><li><span><small>SEVK İRSALİYESİ</small> <b>600 adet</b></span><em>tamam</em></li><li data-d="r"><span><small>ÖLÇÜM RAPORU</small> <b>Revizyon B</b></span><em class="fark">fark var</em></li></ul></li>
+        <li><div class="od-b"><b>Karşılaştırma</b><span>DİJİTAL EKİP</span></div>
+          <ul class="od-k">
+          <li><span>Parti no</span><span><i>Şikâyet</i> 0457</span><span><i>Sevk irsaliyesi</i> 0457</span><em>aynı</em></li>
+          <li><span>Miktar</span><span><i>Şikâyet</i> 600 adet</span><span><i>Sevk irsaliyesi</i> 600 adet</span><em>aynı</em></li>
+          <li><span>Resim revizyonu</span><span><i>Şikâyet</i> C</span><span><i>Ölçüm raporu</i> B</span><em class="fark">fark var</em></li>
+          </ul></li>
+        <li data-d="r"><div class="od-b"><b>Bulunan fark</b><span>KONTROL</span></div><p class="od-f"><b>Ölçüm eski revizyona göre</b> Dosyadaki ölçüm raporu teknik resmin B revizyonuna göre alınmış; şikâyet C revizyonunu gösteriyor.</p></li>
+        <li><div class="od-b"><b>Sorumlusuna gider</b><span>KAHYON</span></div><p><b class="od-rol">Kalite sorumlusu</b> Önüne tek iş düşer: ölçümü C revizyonuna göre yeniletmek. 8D raporu için gereken belgelerin listesi hazırdır.</p></li>
+        <li class="son"><div class="od-son"><span><b>Karar sizde</b> Cevap raporunun taslağı ve ekleri hazırdır. Raporu ana firmaya sizin yetkiliniz gönderir.</span><em class="hap">Sizi bekliyor</em></div></li>
+      </ol>
+    </div>
     <p class="sk-not">Örnek temsilidir; gerçek bir firmanın kaydı değildir. Karar, onay, ödeme ve resmî gönderim her zaman firmanın yetkilisindedir; tutarları yalnız sizin belirlediğiniz kişi görür.</p>
     <h2>İlgili departmanlar</h2>
     <p><a class="dugme ikinci" href="../departmanlar.html?sektor=Otomotiv yan sanayi">Otomotiv yan sanayi için departmanları gör</a></p>

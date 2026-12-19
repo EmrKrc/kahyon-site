@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B24" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../vitrin.css?v=1219h">
+<link rel="stylesheet" href="../vitrin.css?v=1219i">
 <script>(function(){try{var t=localStorage.getItem('kahyon_site_tema');if(t!=='acik'&&t!=='koyu')t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';document.documentElement.setAttribute('data-tema',t)}catch(e){}})()</script>
 <script defer src="../tema.js?v=1219e"></script>
 <script defer src="../stilkoru.js?v=5"></script>
@@ -48,8 +48,23 @@
     <ul><li>Mağaza sayım ve fark tutanakları</li><li>Son kullanma tarihi takibi</li><li>Tedarikçi iade ve fiyat farkı belgeleri</li><li>Raf fiyatı ve etiket kontrolleri</li><li>Mağaza denetim formları</li></ul>
     <h2>Kahyon ne hazırlar?</h2>
     <ul><li>Mağaza mağaza sayım farkı listesi</li><li>Tarihi yaklaşan ürünler için uyarı listesi</li><li>İade belgelerinin tedarikçiyle karşılaştırılması</li><li>Denetim formlarının eksik takibi</li><li>Haftalık yönetim özeti</li></ul>
-    <h2>Bir dosyanın yolculuğu</h2>
-    <ol class="sk-yol"><li><b>Sayım</b><span>Mağazanın yetkilisi haftalık sayımı portala girer.</span></li><li><b>Fark</b><span>Bir üründe sistemle sayım arasında fark var. Durum sarı.</span></li><li><b>Neden</b><span>Aynı ürün geçen hafta da fark vermiş. İade belgesi eksik.</span></li><li><b>Bildirilir</b><span>Mağaza sorumlusuna eksik belge işi düşer.</span></li><li><b>Karar sizde</b><span>Düzeltme kaydına sizin yetkiliniz onay verir.</span></li></ol>
+    <h2 id="ornek">Örnek dosya</h2>
+    <div class="od">
+      <div class="od-ust"><span>ÖRNEK DOSYA · Stok</span><span>Temsili gösterim</span></div>
+      <p class="od-ad">Mağaza sayımı · haftalık fark</p>
+      <ol class="od-yol">
+        <li><div class="od-b"><b>Gelen belgeler</b><span>SİZ</span></div><p>Mağazanın haftalık sayım listesi gelir; stok kaydı ve iade belgeleriyle aynı dosyada toplanır.</p>
+          <ul class="od-bel"><li><span><small>SAYIM LİSTESİ</small> <b>42 adet</b></span><em>alındı</em></li><li data-d="r"><span><small>STOK KAYDI</small> <b>48 adet</b></span><em class="fark">fark var</em></li><li data-d="y"><span><small>İADE İRSALİYESİ</small> <b>Dosyada yok</b></span><em class="bek">eksik</em></li></ul></li>
+        <li><div class="od-b"><b>Karşılaştırma</b><span>DİJİTAL EKİP</span></div>
+          <ul class="od-k">
+          <li><span>Ürün adedi</span><span><i>Stok kaydı</i> 48 adet</span><span><i>Sayım</i> 42 adet</span><em class="fark">fark var</em></li>
+          <li><span>İade</span><span><i>Mağaza notu</i> 6 adet iade</span><span><i>İade irsaliyesi</i> yok</span><em class="bek">eksik</em></li>
+          </ul></li>
+        <li data-d="r"><div class="od-b"><b>Bulunan fark</b><span>KONTROL</span></div><p class="od-f"><b>6 adet fark, iade belgesi yok</b> Fark, mağazanın notundaki iadeyle aynı sayıda: 6 adet. Ama iade irsaliyesi dosyada yok.</p></li>
+        <li><div class="od-b"><b>Sorumlusuna gider</b><span>KAHYON</span></div><p><b class="od-rol">Mağaza sorumlusu</b> Önüne tek iş düşer: iade irsaliyesini dosyaya eklemek.</p></li>
+        <li class="son"><div class="od-son"><span><b>Karar sizde</b> Belge gelince farkın nedeni kanıtıyla görünür. Stok düzeltme kaydına sizin yetkiliniz onay verir.</span><em class="hap">Sizi bekliyor</em></div></li>
+      </ol>
+    </div>
     <p class="sk-not">Örnek temsilidir; gerçek bir firmanın kaydı değildir. Karar, onay, ödeme ve resmî gönderim her zaman firmanın yetkilisindedir; tutarları yalnız sizin belirlediğiniz kişi görür.</p>
     <h2>İlgili departmanlar</h2>
     <p><a class="dugme ikinci" href="../departmanlar.html?sektor=Perakende ve market">Perakende ve market için departmanları gör</a></p>

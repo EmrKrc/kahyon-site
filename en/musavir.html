@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B24" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../vitrin.css?v=1219h">
+<link rel="stylesheet" href="../vitrin.css?v=1219i">
 <script>(function(){try{var t=localStorage.getItem('kahyon_site_tema');if(t!=='acik'&&t!=='koyu')t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';document.documentElement.setAttribute('data-tema',t)}catch(e){}})()</script>
 <script defer src="../tema.js?v=1219e"></script>
 <script defer src="../stilkoru.js?v=5"></script>
@@ -41,45 +41,85 @@
 </header>
 <main id="icerik" tabindex="-1" class="belgesayfa">
   <div class="kap">
-    <h1>For accountants</h1>
-    <div class="tarih">Last updated: 19.12.2026</div>
+    <h1>Your client's paperwork, delivered in order. <em>Accounting stays with you.</em></h1>
+    <div class="tarih">For accountants · Last updated: 19.12.2026</div>
 
-    <p>Collecting paperwork at month end, chasing missing documents and sorting out delivery notes that do not match invoices is not your job. We take that load. <b>Accounting stays with you.</b></p>
-
-    <h2>What you face today</h2>
-    <ul>
-      <li>Paperwork piles up at month end and the filing week is a rush.</li>
-      <li>Documents arrive scattered across WhatsApp, e-mail and folders.</li>
-      <li>Delivery notes, invoices and receipts do not match.</li>
-      <li>You ask the client for the same missing document again and again.</li>
+    <p class="giris">Documents arrive scattered across WhatsApp, e-mail and folders, and pile up at month end. Collecting paperwork, chasing missing documents and sorting out delivery notes that do not match invoices is not your job. We take that load.</p>
+    <ul class="mm-uc">
+      <li><b>We do not take your work</b> Bookkeeping, tax returns and advice are yours. We only prepare and organise paperwork.</li>
+      <li><b>A lighter month end</b> Documents are collected throughout the month; you receive one package, not a scattered pile.</li>
+      <li><b>Your client stays yours</b> We do not come between you. If a financial question comes up, we refer it to you.</li>
     </ul>
 
-    <h2>With Kahyon</h2>
-    <ul>
-      <li>Your client uploads documents throughout the month, not in the last week.</li>
-      <li>Documents are compared with each other; what is missing is requested from the client in time.</li>
-      <li>At month end you receive one package: an ordered document list, a combined PDF, open gaps and a reconciliation summary.</li>
-      <li>If you see a problem in a document, you write to us and we correct it. The original never changes.</li>
-    </ul>
+    <h2>What reaches you at month end?</h2>
+    <p>The package below is an illustrative example: one company's documents for December.</p>
+    <div class="od">
+      <div class="od-ust"><span>MONTH-END PACKAGE · DECEMBER</span><span>Illustrative example · not a real screen</span></div>
+      <p class="od-ad">73 documents received · 72 matched · 1 differs · 2 missing</p>
+      <table class="mm-t">
+        <thead><tr><th scope="col">Document type</th><th scope="col" class="s">Received</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Purchase invoice</th><td class="s">34</td><td><em>33 matched</em><em class="fark">1 differs</em></td></tr>
+          <tr><th scope="row">Sales invoice</th><td class="s">21</td><td><em>21 matched</em></td></tr>
+          <tr><th scope="row">Delivery note</th><td class="s">18</td><td><em>18 matched</em><em class="bek">2 missing</em></td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td class="s">73</td><td>72 matched, 1 differs; 2 documents awaited</td></tr></tfoot>
+      </table>
+      <h3>WHO IS IT WAITING WITH?</h3>
+      <ul class="mm-kim">
+        <li><b class="od-rol">Company</b><span>The delivery notes for two purchase invoices have been requested; the upload is awaited.</span><em class="bek">waiting</em></li>
+        <li><b class="od-rol">Company's authorised person</b><span>On one purchase invoice the quantity differs from the delivery note: delivery note 500 units, invoice 520 units.</span><em class="fark">decision awaited</em></li>
+        <li><b class="od-rol">You</b><span>The package holds the document list, a combined PDF, the open gaps and a reconciliation summary. What is missing or different is marked.</span><em>package ready</em></li>
+      </ul>
+    </div>
 
-    <h2>We do not take your work</h2>
-    <p>Bookkeeping, tax interpretation, tax returns, payroll calculation and financial advice are yours. Kahyon does not do them; we only prepare and organise paperwork.</p>
+    <h2>How does the month flow?</h2>
+    <ol class="od-yol mm-ay">
+      <li><div class="od-b"><span>WEEK 1</span><b>Documents start to arrive</b></div><p>Your client uploads each document the day it arrives, not in the last week.</p></li>
+      <li><div class="od-b"><span>WEEK 2</span><b>They are compared</b></div><p>Invoice, delivery note and receipt are compared with each other; what does not match is marked.</p></li>
+      <li><div class="od-b"><span>WEEK 3</span><b>Gaps are requested</b></div><p>We ask your client for the missing documents; you do not have to chase them.</p></li>
+      <li><div class="od-b"><span>WEEK 4</span><b>Final check</b></div><p>The preparer and the reviewer are different; the list is gone over one last time.</p></li>
+      <li class="tam"><div class="od-b"><span>MONTH END</span><b>The package is yours</b></div><p>The document list, a combined PDF, the open gaps and a reconciliation summary arrive as one package.</p></li>
+    </ol>
+    <p class="sk-not">The weeks are illustrative; uploading and comparing continue throughout the month.</p>
+
+    <h2>A clear line: who does what?</h2>
+    <div class="mm-iki">
+      <div><h3>Kahyon does</h3>
+        <ul>
+          <li>Collects documents from your client and requests what is missing in time.</li>
+          <li>Compares documents with each other and marks the differences.</li>
+          <li>Prepares the month-end package.</li>
+          <li>If you see a problem in a document, makes the correction; the original never changes.</li>
+        </ul></div>
+      <div data-d="m"><h3>Stays with you</h3>
+        <ul>
+          <li>Bookkeeping</li>
+          <li>Tax interpretation and financial advice</li>
+          <li>Tax returns</li>
+          <li>Payroll calculation</li>
+          <li>The contract and fee between you and your client</li>
+        </ul></div>
+    </div>
+    <p class="sk-not">Approval, payment and official submission always rest with the company's authorised person; Kahyon does not do them.</p>
 
     <h2>How do we start?</h2>
-    <ul>
-      <li><b>Introduce us.</b> Introduce a client with a heavy paperwork load. We handle the contract and the setup.</li>
-      <li><b>See.</b> If your client allows it, you get a time-limited, read-only view. You see only that company's prepared documents, and the client can close it at any time.</li>
-      <li><b>Receive.</b> Every month the documents reach you in order, checked and with gaps marked.</li>
-    </ul>
+    <ol class="od-yol">
+      <li><div class="od-b"><b>Introduce us</b></div><p>Introduce a client with a heavy paperwork load. We handle the contract and the setup.</p></li>
+      <li><div class="od-b"><b>See</b></div><p>If your client allows it, you get a time-limited, read-only view. You see only that company's prepared documents, and the client can close it at any time.</p></li>
+      <li><div class="od-b"><b>Receive</b></div><p>Every month the documents reach you in order, checked and with gaps marked.</p></li>
+    </ol>
 
     <h2>Common questions</h2>
-    <ul>
-      <li><b>Are you replacing me?</b> No, we work with you. Records, interpretation and returns are yours.</li>
-      <li><b>Do you ask for my client's passwords?</b> No. We never ask for or store bank, e-Government or other system passwords.</li>
-      <li><b>Who sees the amounts?</b> Only the person the company authorises. Your view is limited to the permission the company gives.</li>
-    </ul>
+    <div class="sssliste">
+      <details class="sss"><summary><span>Are you replacing me?</span><i class="ok" aria-hidden="true"></i></summary><p>No, we work with you. Records, interpretation and returns are yours.</p></details>
+      <details class="sss"><summary><span>Do you ask for my client's passwords?</span><i class="ok" aria-hidden="true"></i></summary><p>No. We never ask for or store bank, e-Government or other system passwords.</p></details>
+      <details class="sss"><summary><span>Who sees the amounts?</span><i class="ok" aria-hidden="true"></i></summary><p>Only the person the company authorises. Your view is limited to the permission the company gives.</p></details>
+      <details class="sss"><summary><span>Does my accounting software change?</span><i class="ok" aria-hidden="true"></i></summary><p>No. The package arrives as a document list and a combined PDF; you make the entries in your own software.</p></details>
+      <details class="sss"><summary><span>What if I see an error in a document?</span><i class="ok" aria-hidden="true"></i></summary><p>You write to us and we correct it. The original never changes.</p></details>
+    </div>
 
-    <h2>Where are we today?</h2>
+    <h2>Where are we today? <span class="dr" data-d="gel">In development</span></h2>
     <p>The portal is not yet open to companies; we are preparing a 14-day free trial with our first companies. We do not promise times or results in advance; at the end of the trial we show what we measured.</p>
     <p><a class="dugme ana" href="index.html#iletisim">Write to us for a short introduction</a></p>
 
