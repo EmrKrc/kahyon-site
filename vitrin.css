@@ -575,7 +575,7 @@ h1 em{font-style:normal;background:var(--h1em);-webkit-background-clip:text;back
 .basadon{visibility:hidden;transition:opacity .25s,transform .25s,border-color .2s,bottom .25s,visibility 0s linear .25s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .basadon.gorunur{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .25s,transform .25s,border-color .2s,bottom .25s,visibility 0s}
 .basadon:hover{border-color:var(--acik)}
-.ayak-basa{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:14px auto 0;padding:8px 18px;border-radius:999px;border:1px solid var(--cizgi2);background:transparent;color:var(--acik);font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
+.ayak-basa{display:flex;width:fit-content;align-items:center;gap:8px;min-height:44px;margin:16px auto 0;padding:8px 18px;border-radius:999px;border:1px solid var(--cizgi2);background:transparent;color:var(--acik);font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
 .ayak-basa:hover{border-color:var(--acik)}
 footer{text-align:inherit}
 .dosyacerceve i{font-style:normal}
