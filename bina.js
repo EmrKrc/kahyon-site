@@ -69,25 +69,25 @@ var KISA=[['Belge kabul','Okuma','Karşılaştırma','Kayıt'],['Bağımsız kon
 var LB={FIRMA:'Firma',KABUL:'Kat 1 · Belge kabul',OKUMA:'Kat 1 · Okuma',KARS:'Kat 1 · Karşılaştırma',KAYIT:'Kat 1 · Kayıt',KONTROL:'Kat 2 · Bağımsız kontrol',HAT:'Kat 3 · Hat koordinasyon',RISK:'Kat 4 · Genel takip ve risk',DEN0:'Denetim · Başdenetçi',DEN1:'Denetim · Üst denetçiler',DEN2:'Denetim · Denetim masaları'};
 var SCN=[
  {ad:'Temiz teslim',kis:'Temiz',ton:'g',steps:[
-  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızın yetkilisi irsaliye ve kantar fişini portala ekler; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 50 koli yazıyor',x:'İrsaliye: 50 koli'},
+  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızın yetkilisi irsaliye ve teslim fişini portala ekler; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 50 koli yazıyor',x:'İrsaliye: 50 koli'},
   {f:'KABUL',to:'OKUMA',t:'Belge okunur',d:'Okuma masası alanları okur ve her alanın hangi sayfadan alındığını not eder.',c:'alanlar ve sayfa kanıtı',x:'Sayfa kanıtıyla okundu'},
   {f:'OKUMA',to:'KARS',t:'Üç kaynak aynı',d:'Sipariş 50, irsaliye 50, sayım 50 koli: fark yok.',c:'karşılaştırma tablosu · fark yok',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'},
   {f:'KARS',to:'KONTROL',t:'Bağımsız kontrol onaylar',d:'Hazırlayandan ayrı masa aynı belgeleri baştan sayar ve onaylar.',c:'bağımsız kontrol kaydı · onaylandı',x:'Onaylandı'},
   {f:'KONTROL',to:'HAT',t:'Kalite kapısı',d:'Dosya tamam, kanıtlar ekli: kapıdan geçer.',c:'kapıdan geçti · kanıtlar ekli',x:'Kanıtlar tam'},
   {f:'HAT',to:'FIRMA',t:'Dosya kapanır',d:'Dosya kapanır; firmanıza “teslim kayda geçti” bilgisi gider. Karar gerekmez.',c:'teslim kayda geçti · karar gerekmez',x:'Teslim kayda geçti',fm:'ok'}]},
  {ad:'Eksik koli',kis:'Koli',ton:'r',steps:[
-  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızın yetkilisi irsaliye ve kantar fişini portala ekler; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 48 koli yazıyor',x:'İrsaliye: 48 koli'},
+  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızın yetkilisi irsaliye ve teslim fişini portala ekler; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 50 koli yazıyor',x:'İrsaliye: 50 koli'},
   {f:'KABUL',to:'OKUMA',t:'Belge okunur',d:'Okuma masası alanları okur ve her alanın hangi sayfadan alındığını not eder.',c:'alanlar ve sayfa kanıtı',x:'Sayfa kanıtıyla okundu'},
-  {f:'OKUMA',to:'KARS',t:'Fark bulunur',d:'Sipariş 50, irsaliye 48, sayım 46 koli: fark kırmızıyla işaretlenir.',c:'karşılaştırma tablosu · 2 koli eksik',x:'50 / 48 / 46 koli',cmp:1,bd:'−2',st:'r'},
+  {f:'OKUMA',to:'KARS',t:'Fark bulunur',d:'Sipariş 50, irsaliye 50, sayım 48 koli: fark kırmızıyla işaretlenir.',c:'karşılaştırma tablosu · 2 koli eksik',x:'50 / 50 / 48 koli',cmp:1,bd:'−2',st:'r'},
   {f:'KARS',to:'KONTROL',t:'Ayrı gözle kontrol',d:'Hazırlayandan bağımsız masa aynı belgeleri baştan sayar ve farkı doğrular.',c:'bağımsız kontrol kaydı · fark doğrulandı',x:'Fark doğrulandı',st:'r'},
   {f:'KONTROL',to:'HAT',t:'Kalite kapısı',d:'Dosya tamam mı, kanıtlar ekli mi? Tamamsa kapıdan geçer, eksikse geri döner.',c:'kapıdan geçti · kanıtlar ekli',x:'Kanıtlar tam',st:'r'},
   {f:'HAT',to:'RISK',t:'Öneri hazırlanır',d:'“Tedarikçiden 2 koli için düzeltme faturası ya da eksik tutanağı istensin” önerisi ve tutanak taslağı hazırlanır.',c:'öneri + tutanak taslağı',x:'Öneri hazır',st:'r'},
   {f:'RISK',to:'FIRMA',t:'Karar sizde',d:'Dosya öneriyle birlikte size döner; kabul, iade ya da tedarikçiye yazmak sizin kararınız.',c:'karar sizde · Bağımsız Denetim sonradan örnekler, dosyaya dokunmaz',x:'Karar sizde',st:'y',fm:'star'}]},
  {ad:'Eksik belge',kis:'Belge',ton:'y',steps:[
-  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızdan irsaliye gelir; kantar fişi ekte yok.',c:'açılan dosya · kantar fişi eksik',x:'Kantar fişi yok',st:'y'},
+  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızdan irsaliye gelir; teslim fişi ekte yok.',c:'açılan dosya · teslim fişi eksik',x:'Teslim fişi yok',st:'y'},
   {f:'KABUL',to:'KABUL',t:'Dosya beklemeye alınır',d:'Dosya “firmadan bekleniyor” durumuna geçer; eksik belge tahmin edilmez.',c:'durum: firmadan bekleniyor',x:'Firmadan bekleniyor',st:'y'},
-  {f:'KABUL',to:'FIRMA',t:'Firmaya tek istek',d:'Firmanıza tek ve net istek gider: kantar fişi gerekli, çünkü koli sayısı onsuz doğrulanamaz.',c:'istek: kantar fişi (nedeniyle birlikte)',x:'Kantar fişi istendi',st:'y',fm:'ask'},
-  {f:'FIRMA',to:'KABUL',t:'Belge gelir',d:'Firmanızın yetkilisi kantar fişini portala ekler; dosya kaldığı yerden sürer.',c:'dosya yeniden açıldı · eksik tamam',x:'Kantar fişi geldi'},
+  {f:'KABUL',to:'FIRMA',t:'Firmaya tek istek',d:'Firmanıza tek ve net istek gider: teslim fişi gerekli, çünkü teslim edilen koli sayısı onsuz doğrulanamaz.',c:'istek: teslim fişi (nedeniyle birlikte)',x:'Teslim fişi istendi',st:'y',fm:'ask'},
+  {f:'FIRMA',to:'KABUL',t:'Belge gelir',d:'Firmanızın yetkilisi teslim fişini portala ekler; dosya kaldığı yerden sürer.',c:'dosya yeniden açıldı · eksik tamam',x:'Teslim fişi geldi'},
   {f:'KABUL',to:'KARS',t:'Okunur ve karşılaştırılır',d:'Belgeler okunur; sipariş, irsaliye ve sayım yan yana konur: fark yok.',c:'karşılaştırma tablosu · fark yok',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'},
   {f:'KARS',to:'KONTROL',t:'Akış sürer',d:'Bağımsız kontrol onaylar; dosya normal akışla kalite kapısına gider.',c:'bağımsız kontrol kaydı · onaylandı',x:'Onaylandı'}]},
  {ad:'Okunamayan belge',kis:'Okuma',ton:'r',steps:[
