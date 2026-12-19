@@ -1615,7 +1615,7 @@ main:focus{outline:none}
 .mm-kim li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-top:1px solid var(--cizgi);font-size:16px;line-height:1.5}
 .mm-kim li:first-child{border-top:0}
 .mm-kim span{flex:1 1 220px}
-@media (min-width:641px){.mm-kim li{display:grid;grid-template-columns:150px 1fr auto}.mm-kim b{justify-self:start}}
+@media (min-width:641px){.mm-kim li{display:grid;grid-template-columns:176px 1fr auto}.mm-kim b{justify-self:start}}
 .mm-ay .od-b{display:block}.mm-ay .od-b b{display:block}
 .belgesayfa .mm-not{margin-top:14px;font-size:15px;color:var(--sus)}
 .belgesayfa .sss p{margin:0}
@@ -1632,4 +1632,4 @@ main:focus{outline:none}
 }
 @media (max-width:560px){.od{padding:16px 14px 18px;border-radius:16px}.od-yol>li{padding-left:44px}.mm-t tbody th{white-space:normal}.mm-t .s{padding-right:12px}}
 /* ücretlendirme: "pakete dahil" listesindeki bağlantı · 44 px dokunma hedefi, liste düzeni değişmez */
-.dahil a{display:inline-flex;align-items:center;min-height:44px;margin:-9px 0}
+.dahil a{display:block;min-height:44px;padding:9px 0;margin:-9px 0}
