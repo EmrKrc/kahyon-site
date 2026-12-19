@@ -1630,6 +1630,6 @@ main:focus{outline:none}
   .od-k li{grid-template-columns:1fr 1fr;grid-template-areas:"a d" "b c";align-items:end}
   .od-k li>span:first-child{grid-area:a}.od-k em{grid-area:d;align-self:start}.od-k li>span:nth-child(2){grid-area:b}.od-k li>span:nth-child(3){grid-area:c}
 }
-@media (max-width:560px){.od{padding:16px 14px 18px;border-radius:16px}.od-yol>li{padding-left:44px}}
+@media (max-width:560px){.od{padding:16px 14px 18px;border-radius:16px}.od-yol>li{padding-left:44px}.mm-t tbody th{white-space:normal}.mm-t .s{padding-right:12px}}
 /* ücretlendirme: "pakete dahil" listesindeki bağlantı · 44 px dokunma hedefi, liste düzeni değişmez */
 .dahil a{display:inline-flex;align-items:center;min-height:44px;margin:-9px 0}
