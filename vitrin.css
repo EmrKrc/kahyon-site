@@ -1633,3 +1633,7 @@ main:focus{outline:none}
 @media (max-width:560px){.od{padding:16px 14px 18px;border-radius:16px}.od-yol>li{padding-left:44px}.mm-t tbody th{white-space:normal}.mm-t .s{padding-right:12px}}
 /* ücretlendirme: "pakete dahil" listesindeki bağlantı · 44 px dokunma hedefi, liste düzeni değişmez */
 .dahil a{display:block;min-height:44px;padding:9px 0;margin:-9px 0}
+/* durum notu başlık içinde ve belge sayfasında; sayfa başlığı gerçek h1 (19.12) */
+.baslik .drnot{margin:14px 0 0}.baslik .drnot+p{margin-top:16px}.belgesayfa .drnot{margin:0}.kutu .drnot{margin:6px 0 12px}
+.baslik h1{font-size:clamp(30px,3.3vw,46px);line-height:1.12;letter-spacing:-.02em;max-width:26ch}
+.baslik.orta h1,.mektup .baslik h1{margin-inline:auto}.ogr h1{max-width:22ch}
