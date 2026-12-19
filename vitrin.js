@@ -157,7 +157,7 @@
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
-    var kimlik=a.getAttribute('href').slice(1); if(!kimlik) return;
+    var kimlik=a.getAttribute('href').slice(1); if(!kimlik||kimlik==='icerik') return; /* İçeriğe geç: odağı tarayıcı taşır */
     if(bolumeGit(kimlik,true)){ e.preventDefault(); adresiTemizle(); }
   });
 })();

@@ -1545,3 +1545,9 @@ html.tema-an,html.tema-an *,html.tema-an ::before,html.tema-an ::after{transitio
 }
 @media (prefers-reduced-motion:reduce){.skizgara .sk,.dep .d{transition:none}}
 @media print{.sssliste.skizgara,.dep{border:0;box-shadow:none;overflow:visible}.sskap{display:block}}
+
+/* klavyeyle gezen için: ilk Tab'da görünür, fareyle kullananda hiç görünmez */
+.atla{position:fixed;left:16px;top:12px;z-index:999;padding:12px 20px;border-radius:999px;background:var(--ana);color:var(--ana-ustu);font:600 16px var(--f);text-decoration:none;transform:translateY(-200%)}
+.atla:focus{transform:none}
+main:focus{outline:none}
+@media print{.atla{display:none}}
