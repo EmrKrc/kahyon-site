@@ -1551,3 +1551,8 @@ html.tema-an,html.tema-an *,html.tema-an ::before,html.tema-an ::after{transitio
 .atla:focus{transform:none}
 main:focus{outline:none}
 @media print{.atla{display:none}}
+
+/* ana sayfa: iş yükü ölçümüne giden satır (19.12) */
+.olcserit{display:flex;align-items:center;gap:18px;margin-top:44px;padding:20px 24px;border:1px solid var(--cizgi2);border-radius:20px;background:var(--bant)}
+.olcserit>.ik{flex:none;width:30px;height:30px;color:var(--vurgu)}.olcserit p{margin:0;flex:1 1 auto;min-width:0;color:var(--yumusak);font-size:17px;line-height:1.5}.olcserit .dugme{flex:none}
+@media (max-width:760px){.olcserit{flex-wrap:wrap;gap:12px 14px;margin-top:30px;padding:18px}.olcserit p{flex:1 1 200px}.olcserit .dugme{width:100%;justify-content:center}}

@@ -78,7 +78,7 @@ if(window.KV&&KV.en&&KV.L.cozumler){SEKTORLER=KV.L.cozumler.SEKTORLER;BIRIMLER=K
         return '<li><button type="button" aria-pressed="false"><span class="sn">0'+(k+1)+'</span><span>'+kac(x)+'</span><span class="bag" aria-hidden="true">'+ik('ok')+'</span></button></li>';}).join('')+
       '</ol><div class="bizyapariz"><div class="bizust"><div class="simge">'+ik(s.ik)+'</div><div><div class="et">'+K.t('BİZ NE YAPARIZ','WHAT WE DO')+'</div><p>'+kac(s.biz)+'</p></div></div>'+
       '<ol class="sema" aria-label="'+K.t('Adım adım','Step by step')+'">'+s.adim.map(function(x,k){return '<li><i>'+(k+1)+'</i><span>'+kac(x)+'</span></li>';}).join('')+'</ol>'+
-      (SLUG[i]?'<a class="sk-ayrinti" href="sektor/'+SLUG[i]+'.html">'+kac(s.ad)+K.t(' sayfası →',' page →')+'</a>':'')+'</div></div>';
+      (SLUG[i]?'<a class="sk-ayrinti" href="sektor/'+SLUG[i]+'.html">'+K.t(kac(s.ad)+' için örnek dosyayı görün →','See a sample file: '+kac(s.ad)+' →')+'</a>':'')+'</div></div>';
     panel.setAttribute('aria-labelledby','sekme-'+i);
     var dugmeler=panel.querySelectorAll('.sorunlar button'), adimlar=panel.querySelectorAll('.sema li');
     function yak(k){
