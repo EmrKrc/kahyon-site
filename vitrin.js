@@ -139,9 +139,12 @@
     var ab=document.createElement('button'); ab.type='button'; ab.className='ayak-basa'; ab.innerHTML='<span aria-hidden="true">↑</span> '+(EN?'Back to top':'Başa dön');
     ab.addEventListener('click',function(){ kay(0,true); }); ayak.appendChild(ab);
   }
+  /* telefonda aşağı doğru okurken düğme gizlenir (fiyat gibi sağ alttaki yazıyı örtmesin); yukarı kaydırınca görünür */
+  var bdSon=window.scrollY, bdAsagi=0;
   function bdGoster(){
-    var ust=ayak?ayak.getBoundingClientRect().top:Infinity;
-    bd.classList.toggle('gorunur',window.scrollY>window.innerHeight*.9&&ust>window.innerHeight-60);
+    var ust=ayak?ayak.getBoundingClientRect().top:Infinity, y=window.scrollY;
+    if(y>bdSon+2)bdAsagi=1; else if(y<bdSon-2)bdAsagi=0; bdSon=y;
+    bd.classList.toggle('gorunur',y>window.innerHeight*.9&&ust>window.innerHeight-60&&(window.innerWidth>620||!bdAsagi));
   }
   window.__bd=bdGoster; /* kaydırmada kaydi() (rAF) bdGoster'i zaten çağırır: ikinci dinleyici gereksiz yerleşim okuması yapıyordu */
   if('IntersectionObserver' in window){
