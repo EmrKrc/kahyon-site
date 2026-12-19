@@ -1637,3 +1637,5 @@ main:focus{outline:none}
 .baslik .drnot{margin:14px 0 0}.baslik .drnot+p{margin-top:16px}.belgesayfa .drnot{margin:0}.kutu .drnot{margin:6px 0 12px}
 .baslik h1{font-size:clamp(30px,3.3vw,46px);line-height:1.12;letter-spacing:-.02em;max-width:26ch}
 .baslik.orta h1,.mektup .baslik h1{margin-inline:auto}.ogr h1{max-width:22ch}
+/* sorular: art arda gelen soru bölümleri arasındaki boş bant ölçülü kısalır (:has yoksa eski aralık kalır) */
+main>section:has(.sssliste){padding-bottom:44px}main>section:has(.sssliste)+section:has(.sssliste){padding-top:44px}
