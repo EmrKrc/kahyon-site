@@ -1517,7 +1517,8 @@ html.tema-an,html.tema-an *,html.tema-an ::before,html.tema-an ::after{transitio
 @media (min-width:1001px){
   .sskap{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:48px;align-items:start}
   .sskap>.baslik{position:sticky;top:104px;margin:0}
-  .sskap>.sssdugme{grid-column:1;grid-row:2;justify-content:flex-start!important;margin:20px 0 0!important;position:sticky;top:240px}
+  .sskap>.sssdugme{grid-column:1;grid-row:2;justify-content:flex-start!important;margin:-44px 0 0!important;position:sticky;top:240px}
+  .sskap:has(>.sssdugme)>.baslik{margin-bottom:64px}
   .sskap>.sssliste{grid-column:2;grid-row:1/span 2}
 }
 /* departman satırı: simge · ad · sorun · durum · artı */
