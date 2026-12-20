@@ -54,13 +54,21 @@
       e.textContent = s;
     }
   }
-  function uygula(ic) {
-    var d = ic && typeof ic === 'object' ? ic[dil] : null; if (!d || typeof d !== 'object') return;
+  /* düzeltme yayınında (yenile=true) uygula yeniden çalışır: önce önceki eklemeler kaldırılır, alt cümle özgününe döner */
+  var EKLER = [], ALT = null;
+  function temizle() {
+    EKLER.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); EKLER = [];
+    if (ALT) { ALT.e.textContent = ALT.t; ALT = null; }
+  }
+  function uygula(ic, yenile) {
+    if (yenile) temizle();
+    var d = ic && typeof ic === 'object' ? ic[dil] : null;
+    if (!d || typeof d !== 'object') { if (yenile) metinler(null, true); return; }
     var ust = document.querySelector('header.ust'), acilis = document.getElementById('ust-bolum'), i, x;
-    metinler(d.m);
+    metinler(d.m, yenile);
     /* ana başlığın altındaki cümle */
     var p = document.querySelector('[data-yuva="alt_cumle"]'), c = metin(d.alt_cumle, 320);
-    if (p && c) p.textContent = c;
+    if (p && c) { if (!ALT) ALT = { e: p, t: p.textContent }; p.textContent = c; }
     /* duyuru şeridi */
     var s = d.serit && typeof d.serit === 'object' ? d.serit : null, sm = s ? metin(s.metin, 140) : '';
     if (ust && sm) {
@@ -68,7 +76,7 @@
       serit.setAttribute('role', 'note'); serit.appendChild(el('span', '', sm));
       var b = bag(s.baglanti);
       if (b) { var a = stil(el('a', '', metin(s.baglanti_metni, 40) || (dil === 'en' ? 'Details' : 'Ayrıntı')), { marginLeft: '10px', color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }); a.href = b; a.rel = 'noopener'; serit.appendChild(a); }
-      ust.parentNode.insertBefore(serit, ust);
+      ust.parentNode.insertBefore(serit, ust); EKLER.push(serit);
     }
     /* fotoğraf bandı (yalnız ana sayfa) */
     if (acilis && Array.isArray(d.bant) && d.bant.length) {
@@ -80,7 +88,7 @@
         f.appendChild(img); if (metin(x.aciklama, 160)) f.appendChild(stil(el('figcaption', '', x.aciklama), { color: 'var(--sus)', fontSize: '15px' }));
         kap.appendChild(f); n++;
       }
-      if (n) { var bolum = el('section', 'yuva-bant'); bolum.setAttribute('aria-label', dil === 'en' ? 'Photos' : 'Fotoğraflar'); bolum.appendChild(kap); acilis.parentNode.insertBefore(bolum, acilis.nextSibling); }
+      if (n) { var bolum = el('section', 'yuva-bant'); bolum.setAttribute('aria-label', dil === 'en' ? 'Photos' : 'Fotoğraflar'); bolum.appendChild(kap); acilis.parentNode.insertBefore(bolum, acilis.nextSibling); EKLER.push(bolum); }
     }
     /* ek sorular (yalnız sorular sayfası) */
     var son = document.querySelector('main details.sss') ? document.querySelector('main') : null;
@@ -92,7 +100,7 @@
         var dt = el('details', 'sss'), sum = el('summary'), ok = el('i', 'ok'); ok.setAttribute('aria-hidden', 'true');
         sum.appendChild(el('span', '', x.soru)); sum.appendChild(ok); dt.appendChild(sum); dt.appendChild(el('p', '', x.cevap)); liste.appendChild(dt); m++;
       }
-      if (m) { var sb = stil(el('section', 'yuva-sss'), { padding: '8px 0 56px' }); sk.appendChild(liste); sb.appendChild(sk); son.appendChild(sb); }
+      if (m) { var sb = stil(el('section', 'yuva-sss'), { padding: '8px 0 56px' }); sk.appendChild(liste); sb.appendChild(sk); son.appendChild(sb); EKLER.push(sb); }
     }
   }
   try { var kayit = localStorage.getItem(AD); if (kayit) uygula(JSON.parse(kayit)); } catch (e) { /* kopya yok ya da bozuk: sayfa aynen kalır */ }
@@ -107,7 +115,8 @@
       fiyatlar(j.fiyat);                                  /* yalnız bu canlı yanıttan, kopyaya yazılmaz */
       try {
         var onceki = localStorage.getItem(AD + '_s'), simdi = String(j.surum);
-        if (j.geri === true && onceki !== null && onceki !== simdi) { var dd = ic[dil]; metinler(dd && dd.m, true); }     /* düzeltme yayını: yeni sürüm bu açılışta uygulanır (zıplama yalnız burada) */
+        /* düzeltme (geri alma) yayını: sunucu son geri almanın sürüm numarasını verir; ondan ESKİ sürümü görmüş sayfa (arada normal yayınlar olsa da) yeni içeriği bu açılışta uygular */
+        if (typeof j.geri === 'number' && j.geri > 0 && onceki !== null && Number(onceki) < j.geri) uygula(ic, true);
         localStorage.setItem(AD + '_s', simdi);
         if (Object.keys(ic).length) localStorage.setItem(AD, JSON.stringify(ic)); else localStorage.removeItem(AD);
       } catch (e) { /* depo kapalı */ }
