@@ -44,7 +44,7 @@ var SEKTORLER=[
   biz:'Belge sürelerini izleriz. Teslim kanıtını şoförün telefonundan alırız.',
   adim:['Şoför ve araç belgeleri takvimde','Sefer, irsaliye ve kapıda plaka kaydı','Teslim: fotoğraf, imza, tutanak','Sayım ile irsaliye karşılaştırılır'],es:[0,2,3]},
  {ad:'Perakende ve market',ik:'siparis',sorun:[
-   'Sistem 50 diyor, rafta 42 var. Farkın nerede başladığı bilinmiyor.',
+   'Sistem 48 diyor, rafta 42 var. Farkın nerede başladığı bilinmiyor.',
    'Tüketim tarihi yaklaşan ürün rafta kalıyor; fire ay sonunda görülüyor.',
    'Şubeler arası transfer ve tedarikçi iadesi kâğıtta kalıyor; belgeler birbirini tutmuyor.'],
   biz:'Stokun asıl kaynağı sizin kasa ve stok programınızdır; biz evrakı ve farkı izleriz. Reyon görevlisi telefonla barkod okutur, mağaza müdürü yalnız farkı görür.',

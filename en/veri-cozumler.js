@@ -45,7 +45,7 @@ SEKTORLER:[
   biz:'We track document expiry dates. We take proof of delivery from the driver\'s phone.',
   adim:['Driver and vehicle documents in the calendar','Trip, delivery note and plate record at the gate','Delivery: photo, signature, record','Count compared with delivery note'],es:[0,2,3]},
  {ad:'Retail and supermarkets',ik:'siparis',sorun:[
-   'The system says 50, the shelf has 42. Where the difference started is unknown.',
+   'The system says 48, the shelf has 42. Where the difference started is unknown.',
    'A product nearing its expiry date stays on the shelf; the waste is seen at month-end.',
    'Transfers between stores and supplier returns stay on paper; the documents do not match.'],
   biz:'The true source of stock is your own till and stock program; we follow the paperwork and the difference. The shelf worker scans barcodes with a phone, and the store manager sees only the difference.',
