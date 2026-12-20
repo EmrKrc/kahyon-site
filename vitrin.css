@@ -686,6 +686,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .bant{border-radius:32px 32px 0 0}
   .ayrac{margin-bottom:44px;width:calc(100% - 36px)}
   .fiyatlar{grid-template-columns:1fr}
+  .fk .tutar b{white-space:normal}
   .ustdugme{display:none}
   .dahil{grid-template-columns:1fr}
 
