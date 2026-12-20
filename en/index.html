@@ -35,7 +35,7 @@
 <script defer src="../tema.js?v=1219e"></script>
 <script defer src="../stilkoru.js?v=5"></script>
 <script defer src="../bakim.js?v=1215a"></script>
-<script defer src="../icerik.js?v=1219f"></script>
+<script defer src="../icerik.js?v=1220a"></script>
 <script>document.documentElement.className='js';</script>
 <script>/* eski #çapa bağlantıları yeni sayfaya gider */
 (function(){var h=location.hash.slice(1),m={model:'cozumler.html#model',ornek:'cozumler.html#ornek',sektorler:'cozumler.html#sektorler',departmanlar:'departmanlar.html',ekip:'ekip.html',guven:'ekip.html#guven',baslangic:'ucretlendirme.html#baslangic',ucret:'ucretlendirme.html#ucret',ogrenci:'ogrenciler.html',ogrenciler:'ogrenciler.html',ucretlendirme:'ucretlendirme.html',cozumler:'cozumler.html',sorular:'sorular.html',sss:'sorular.html'};
@@ -128,14 +128,14 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
       <h1 class="gir" style="--s:1">We prepare your office work, <em>you decide.</em></h1>
       <p class="alt gir" style="--s:2" data-yuva="alt_cumle">Kahyon is a digital team that speaks the language of your office. It reads documents, compares them and finds what is missing. Date tracking and preparing work before you ask are in development. Approval and decisions always stay with you.</p>
       <div class="eylem gir" style="--s:3">
-        <a class="dugme ana" href="#iletisim">Let's talk <svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a>
-        <a class="dugme ikinci" href="#sorun">How we work</a>
+        <a class="dugme ana" href="#iletisim" data-m="index.ust_bolum.1">Let's talk <svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a>
+        <a class="dugme ikinci" href="#sorun" data-m="index.ust_bolum.2">How we work</a>
       </div>
       <div class="ilkeet">OUR WORKING PRINCIPLES</div>
       <ul class="uclu">
         <li><svg class="ik" aria-hidden="true"><use href="#s-konum"/></svg>Your data stays in Türkiye</li>
         <li><svg class="ik" aria-hidden="true"><use href="#s-sifre"/></svg>We never ask for your passwords</li>
-        <li><svg class="ik" aria-hidden="true"><use href="#s-yildiz"/></svg>We don't think for you. We prepare for you.</li>
+        <li data-m="index.ust_bolum.3"><svg class="ik" aria-hidden="true"><use href="#s-yildiz"/></svg>We don't think for you. We prepare for you.</li>
       </ul>
     </div>
 
@@ -171,9 +171,9 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 <section class="binab" id="bina" aria-labelledby="bina-bas">
   <div class="kap">
     <div class="binabas">
-      <div class="ustyazi">DIGITAL OFFICE</div>
-      <h2 id="bina-bas">Take a tour of our digital office.</h2>
-      <p class="giris">Tap a floor, or follow a file on its journey from your company to the building and back. The final decision stays with you.</p>
+      <div class="ustyazi" data-m="index.bina.1">DIGITAL OFFICE</div>
+      <h2 id="bina-bas" data-m="index.bina.2">Take a tour of our digital office.</h2>
+      <p class="giris" data-m="index.bina.3">Tap a floor, or follow a file on its journey from your company to the building and back. The final decision stays with you.</p>
     </div>
     <div class="binaizg">
       <div class="bn-stage" id="bn-stage" tabindex="0" role="group" aria-label="A five-floor digital office building, the Independent Audit section on the top floor and the customer company in the neighbouring building. You can also choose floors with the buttons beside it. The left and right arrow keys rotate the building.">
@@ -188,13 +188,13 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
         <div class="bn-mod" id="bn-mod" role="group" aria-label="View"></div>
         <div id="bn-kat" aria-live="polite">
           <div class="bn-tabs" id="bn-tabs" role="group" aria-label="Floors"></div>
-          <h3 id="bn-ft">Choose a floor</h3>
-          <p id="bn-fd">Tap a floor of the building or one of the buttons above. The desks on that floor open here.</p>
+          <h3 id="bn-ft" data-m="index.bn_kat.1">Choose a floor</h3>
+          <p id="bn-fd" data-m="index.bn_kat.2">Tap a floor of the building or one of the buttons above. The desks on that floor open here.</p>
           <div class="bn-plan" id="bn-plan" hidden></div>
           <div class="bn-desk" id="bn-dk" hidden></div>
         </div>
         <div id="bn-yol" hidden>
-          <div class="bn-yolust"><h3 id="bn-scnt">Scenario</h3><button class="bn-oynat" id="bn-oynat" type="button">Next step</button></div>
+          <div class="bn-yolust"><h3 id="bn-scnt" data-m="index.bn_yol.1">Scenario</h3><button class="bn-oynat" id="bn-oynat" type="button">Next step</button></div>
           <div class="bn-scnc" id="bn-scnc" role="group" aria-label="Scenarios"></div>
           <ol class="bn-adim" id="bn-adim" aria-label="Steps"></ol>
           <div class="bn-ak" id="bn-ak"></div>
@@ -211,19 +211,19 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 <section id="sorun">
   <div class="kap sorunb">
     <div class="gor">
-      <div class="ustyazi">THE PROBLEM</div>
-      <h2>The document exists. But where it is and who has it is unclear.</h2>
-      <p class="giris">In most companies office work gets stuck in the same place. The work is not hard; it is scattered.</p>
+      <div class="ustyazi" data-m="index.sorun.1">THE PROBLEM</div>
+      <h2 data-m="index.sorun.2">The document exists. But where it is and who has it is unclear.</h2>
+      <p class="giris" data-m="index.sorun.3">In most companies office work gets stuck in the same place. The work is not hard; it is scattered.</p>
       <ul class="dertler">
         <li><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg><span>One document sits in an email, one on a phone, one on someone's desk.</span></li>
         <li><svg class="ik" aria-hidden="true"><use href="#s-takvim"/></svg><span>An inspection, insurance or certificate date passes. It is noticed afterwards.</span></li>
         <li><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg><span>The person who knows the job goes on leave. The job waits until they return.</span></li>
       </ul>
-      <p class="sonuc">Kahyon gathers this scatter into a single file.</p>
+      <p class="sonuc" data-m="index.sorun.4">Kahyon gathers this scatter into a single file.</p>
     </div>
     <div class="masa gor" id="masa" style="--g:.12s">
       <div class="masaust">
-        <span class="masaad" id="masaad" aria-live="polite">Today: scattered</span>
+        <span class="masaad" id="masaad" aria-live="polite" data-m="index.masa.1">Today: scattered</span>
         <span class="masaip" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
       <div class="masaic" aria-hidden="true">
@@ -239,26 +239,26 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
         <div class="dosyacerceve"><span>ONE FILE<i> · Supplier delivery</i></span></div>
         <svg class="damga" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1E8A68"/><path d="M24 9.500 A14.500 14.500 0 0 0 24 38.500" fill="none" stroke="#FFFFFF" stroke-width="2.600" stroke-linecap="round"/><g fill="#CDEFE2"><circle class="lg-n" style="--i:0" cx="29.600" cy="10.600" r="1.700"/><circle class="lg-n" style="--i:1" cx="34.600" cy="13.800" r="1.700"/><circle class="lg-n" style="--i:2" cx="37.800" cy="18.700" r="1.700"/><circle class="lg-n" style="--i:4" cx="37.800" cy="29.300" r="1.700"/><circle class="lg-n" style="--i:5" cx="34.600" cy="34.200" r="1.700"/><circle class="lg-n" style="--i:6" cx="29.600" cy="37.400" r="1.700"/></g><circle class="lg-ak" style="--i:3" cx="38.500" cy="24" r="2.700" fill="#FFFFFF" stroke="#14664D" stroke-width="1.100"/><path d="M19.500 16 V32 M21 24.500 L28.500 16 M23.500 22.500 L29 32" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <div class="masaalt"><span>The owner is clear</span><span>The next step is clear</span><span>Gaps and differences are flagged</span></div>
+      <div class="masaalt"><span data-m="index.masa.2">The owner is clear</span><span data-m="index.masa.3">The next step is clear</span><span data-m="index.masa.4">Gaps and differences are flagged</span></div>
     </div>
   </div>
-  <div class="kap"><div class="olcserit gor"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg><p>How many hours a month does paperwork take? Enter your document counts and see. Your numbers stay in your browser.</p><a class="dugme ikinci" href="olcum.html">Measure your own work <svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div></div>
+  <div class="kap"><div class="olcserit gor"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg><p data-m="index.sorun.5">How many hours a month does paperwork take? Enter your document counts and see. Your numbers stay in your browser.</p><a class="dugme ikinci" href="olcum.html" data-m="index.sorun.6">Measure your own work <svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div></div>
 </section>
 
 <!-- BİR İŞ NASIL İLERLER -->
 <section class="bant" id="akis">
   <div class="kap">
     <div class="baslik orta gor">
-      <div class="ustyazi">HOW WE SOLVE IT</div>
-      <h2>Every job goes through the same five steps. The last step is yours.</h2>
-      <p class="giris">A document arrives, is prepared, checked and presented to you. You can see who has the job at any moment.</p>
+      <div class="ustyazi" data-m="index.akis.1">HOW WE SOLVE IT</div>
+      <h2 data-m="index.akis.2">Every job goes through the same five steps. The last step is yours.</h2>
+      <p class="giris" data-m="index.akis.3">A document arrives, is prepared, checked and presented to you. You can see who has the job at any moment.</p>
     </div>
     <div class="akis gor">
-      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><div class="kim">YOU</div><h3>A document arrives</h3><p>The document reaches your company; your authorised person uploads it to the portal or photographs it with a phone and adds it.</p></div>
-      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-cark"/></svg></div><div class="kim">DIGITAL TEAM</div><h3>It is prepared</h3><p>The relevant desk reads the document and compares it with your records.</p></div>
-      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-buyutec"/></svg></div><div class="kim">REVIEW</div><h3>It is checked</h3><p>The person who prepares and the person who checks are different. Any difference is flagged.</p></div>
-      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-kayit"/></svg></div><div class="kim">KAHYON</div><h3>It is presented to you</h3><p>The result comes to you together with its evidence.</p></div>
-      <div class="durak"><div class="yuvar"><svg class="ik yildiz" aria-hidden="true"><use href="#s-yildiz"/></svg></div><div class="kim">YOU</div><h3>You decide</h3><p>You approve, send it back or ask a question.</p></div>
+      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><div class="kim">YOU</div><h3 data-m="index.akis.4">A document arrives</h3><p>The document reaches your company; your authorised person uploads it to the portal or photographs it with a phone and adds it.</p></div>
+      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-cark"/></svg></div><div class="kim">DIGITAL TEAM</div><h3 data-m="index.akis.5">It is prepared</h3><p data-m="index.akis.6">The relevant desk reads the document and compares it with your records.</p></div>
+      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-buyutec"/></svg></div><div class="kim">REVIEW</div><h3 data-m="index.akis.7">It is checked</h3><p data-m="index.akis.8">The person who prepares and the person who checks are different. Any difference is flagged.</p></div>
+      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-kayit"/></svg></div><div class="kim">KAHYON</div><h3 data-m="index.akis.9">It is presented to you</h3><p data-m="index.akis.10">The result comes to you together with its evidence.</p></div>
+      <div class="durak"><div class="yuvar"><svg class="ik yildiz" aria-hidden="true"><use href="#s-yildiz"/></svg></div><div class="kim">YOU</div><h3 data-m="index.akis.11">You decide</h3><p data-m="index.akis.12">You approve, send it back or ask a question.</p></div>
     </div>
   </div>
 </section>
@@ -267,15 +267,15 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 <section id="once">
   <div class="kap">
     <div class="baslik gor">
-      <div class="ustyazi">BEFORE YOU ASK</div>
-      <h2>We do not leave work to the last day. We prepare it before you ask.</h2>
-      <p class="giris">A good office employee thinks ahead of their manager. We are building our digital team to work the same way: what reaches you is a ready file, not a task. The decision always stays with you.</p>
+      <div class="ustyazi" data-m="index.once.1">BEFORE YOU ASK</div>
+      <h2 data-m="index.once.2">We do not leave work to the last day. We prepare it before you ask.</h2>
+      <p class="giris" data-m="index.once.3">A good office employee thinks ahead of their manager. We are building our digital team to work the same way: what reaches you is a ready file, not a task. The decision always stays with you.</p>
     </div>
     <p class="drsatir"><span>Status labels:</span><span class="dr" data-d="hazir">Available</span><span class="dr" data-d="gel">In development</span><span class="dr" data-d="plan">Planned</span></p>
     <div class="izgara i3">
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-takvim"/></svg></div><h3>Before the deadline</h3><p>Inspection, insurance, licence, certificate and contract dates reach you not on the last day but as far ahead as the preparation takes, together with the list of documents needed.</p><span class="dr" data-d="gel">In development</span></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><h3>Arrives ready</h3><p>Every job that needs your decision arrives with a draft, its evidence and a suggested option. You approve or correct it with one tap; you never receive a vague “please check this”.</p><span class="dr" data-d="gel">In development</span></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kutu"/></svg></div><h3>Before it runs out</h3><p>Cleaning, kitchen, stationery and safety supplies are tracked by how fast they are used. The request is prepared before they run out; your authorised person approves the order.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-takvim"/></svg></div><h3 data-m="index.once.4">Before the deadline</h3><p>Inspection, insurance, licence, certificate and contract dates reach you not on the last day but as far ahead as the preparation takes, together with the list of documents needed.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><h3 data-m="index.once.5">Arrives ready</h3><p data-m="index.once.6">Every job that needs your decision arrives with a draft, its evidence and a suggested option. You approve or correct it with one tap; you never receive a vague “please check this”.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kutu"/></svg></div><h3 data-m="index.once.7">Before it runs out</h3><p data-m="index.once.8">Cleaning, kitchen, stationery and safety supplies are tracked by how fast they are used. The request is prepared before they run out; your authorised person approves the order.</p><span class="dr" data-d="gel">In development</span></div>
     </div>
     <p class="not gor"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg><span>Every month we show how early we caught things, on record: the work prepared before you asked and the problems found ahead of the deadline, each with its file. Not an estimate or a promise, but your own records.</span></p>
   </div>
@@ -286,16 +286,16 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
   <div class="kap">
     <div class="baslik gor">
       <div class="ustyazi">MONDAY MORNING, 08:30</div>
-      <h2>Starting the day is hard. It gets easier when ready work is waiting on your desk.</h2>
-      <p class="giris">In most offices the first hour of the week goes to asking “what is pending, who has it?”. We are building Kahyon so that every role starts the day with its own ready list.</p>
+      <h2 data-m="index.sabah.1">Starting the day is hard. It gets easier when ready work is waiting on your desk.</h2>
+      <p class="giris" data-m="index.sabah.2">In most offices the first hour of the week goes to asking “what is pending, who has it?”. We are building Kahyon so that every role starts the day with its own ready list.</p>
     </div>
     <div class="izgara i3">
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg></div><h3>Owner and general manager</h3><p><b>Today:</b> The week starts by phoning around to ask who is waiting for what.<br><b>With Kahyon:</b> The morning summary shows only the items waiting for your decision, each with its reason and documents.</p><span class="dr" data-d="gel">In development</span></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><h3>Accounting</h3><p><b>Today:</b> As month-end approaches, everyone is called about missing invoices and delivery notes.<br><b>With Kahyon:</b> Unmatched documents are on a ready list; which file has the difference and who will fix it is clear. <a href="musavir.html">For accountants</a></p><span class="dr" data-d="gel">In development</span></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-depo"/></svg></div><h3>Warehouse</h3><p><b>Today:</b> The delivery note for incoming goods is in one place, the count in another.<br><b>With Kahyon:</b> Today's deliveries and the counting task are on screen; any difference is recorded in the file.</p><span class="dr" data-d="gel">In development</span></div>
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3>Human resources</h3><p><b>Today:</b> Expiring documents and leave requests get lost among emails.<br><b>With Kahyon:</b> Documents expiring this week and leave requests awaiting approval are in one list, ahead of the deadline.</p><span class="dr" data-d="gel">In development</span></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kamyon"/></svg></div><h3>Drivers and field staff</h3><p><b>Today:</b> Proof of delivery stays on paper and is carried to the office in the evening.<br><b>With Kahyon:</b> At delivery they take a photo and collect the signature; the document reaches the office at that moment.</p><span class="dr" data-d="gel">In development</span></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bina"/></svg></div><h3>Administration</h3><p><b>Today:</b> A vehicle inspection or a supply shortage is noticed only when it has run out.<br><b>With Kahyon:</b> Inspection, insurance and supply requests arrive ready, before they run out.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg></div><h3 data-m="index.sabah.3">Owner and general manager</h3><p><b>Today:</b> The week starts by phoning around to ask who is waiting for what.<br><b>With Kahyon:</b> The morning summary shows only the items waiting for your decision, each with its reason and documents.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><h3 data-m="index.sabah.4">Accounting</h3><p><b>Today:</b> As month-end approaches, everyone is called about missing invoices and delivery notes.<br><b>With Kahyon:</b> Unmatched documents are on a ready list; which file has the difference and who will fix it is clear. <a href="musavir.html">For accountants</a></p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-depo"/></svg></div><h3 data-m="index.sabah.5">Warehouse</h3><p><b>Today:</b> The delivery note for incoming goods is in one place, the count in another.<br><b>With Kahyon:</b> Today's deliveries and the counting task are on screen; any difference is recorded in the file.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3 data-m="index.sabah.6">Human resources</h3><p><b>Today:</b> Expiring documents and leave requests get lost among emails.<br><b>With Kahyon:</b> Documents expiring this week and leave requests awaiting approval are in one list, ahead of the deadline.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kamyon"/></svg></div><h3 data-m="index.sabah.7">Drivers and field staff</h3><p><b>Today:</b> Proof of delivery stays on paper and is carried to the office in the evening.<br><b>With Kahyon:</b> At delivery they take a photo and collect the signature; the document reaches the office at that moment.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bina"/></svg></div><h3 data-m="index.sabah.8">Administration</h3><p><b>Today:</b> A vehicle inspection or a supply shortage is noticed only when it has run out.<br><b>With Kahyon:</b> Inspection, insurance and supply requests arrive ready, before they run out.</p><span class="dr" data-d="gel">In development</span></div>
     </div>
   </div>
 </section>
@@ -304,29 +304,29 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 <section id="herkes">
   <div class="kap">
     <div class="baslik gor">
-      <div class="ustyazi">FROM THE FIELD TO MANAGEMENT</div>
-      <h2>Office work starts in the field. Everyone sees only their own work.</h2>
+      <div class="ustyazi" data-m="index.herkes.1">FROM THE FIELD TO MANAGEMENT</div>
+      <h2 data-m="index.herkes.2">Office work starts in the field. Everyone sees only their own work.</h2>
       <p class="giris">We are working so that the screen follows the person's role: large buttons on the phone in the field, a detailed list in the office, a summary and decisions in management. You decide who sees what; the system checks every request against that authority.</p>
     </div>
     <div class="izgara i3">
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kamyon"/></svg></div><h3>Drivers and field staff</h3><p>At delivery they take a photo and note anything missing or damaged. They see their licence and document expiry dates on their own phone.</p><span class="dr" data-d="gel">In development</span></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-depo"/></svg></div><h3>Warehouse and production</h3><p>They count at goods receipt and enter the count from a phone. Shift handover and fault notes appear on the next shift's screen.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kamyon"/></svg></div><h3 data-m="index.herkes.3">Drivers and field staff</h3><p>At delivery they take a photo and note anything missing or damaged. They see their licence and document expiry dates on their own phone.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-depo"/></svg></div><h3 data-m="index.herkes.4">Warehouse and production</h3><p>They count at goods receipt and enter the count from a phone. Shift handover and fault notes appear on the next shift's screen.</p><span class="dr" data-d="gel">In development</span></div>
       <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kapi"/></svg></div><h3>Security, cleaning and tea kitchen</h3><p>Visitor, vehicle and subcontractor entries are recorded. A cleaned area is marked with a QR code; a running-low supply is reported by tapping the QR code on the cupboard. The record is ready for any inspection.</p><span class="dr" data-d="gel">In development</span></div>
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3>Every employee</h3><p>They see their remaining leave and send leave requests from their phone. To find out “how many are there, and where?” for a product or supply, they do not call anyone; they type its name or scan its barcode. They find training and document dates, assigned equipment and announcements in one place, and upload a missing document themselves. Delivering payslips through this screen is an option that would be opened only after legal review.</p><span class="dr" data-d="gel">In development</span></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-el"/></svg></div><h3>Team leaders and managers</h3><p>They approve their team's leave requests. In the morning summary they see the pending work in their own department and the files waiting for their approval.</p><span class="dr" data-d="gel">In development</span></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg></div><h3>General manager and board</h3><p>A monthly scorecard, follow-up of meeting decisions and only the items waiting for their own decision. If they want detail, they can open the file.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3 data-m="index.herkes.5">Every employee</h3><p>They see their remaining leave and send leave requests from their phone. To find out “how many are there, and where?” for a product or supply, they do not call anyone; they type its name or scan its barcode. They find training and document dates, assigned equipment and announcements in one place, and upload a missing document themselves. Delivering payslips through this screen is an option that would be opened only after legal review.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-el"/></svg></div><h3 data-m="index.herkes.6">Team leaders and managers</h3><p data-m="index.herkes.7">They approve their team's leave requests. In the morning summary they see the pending work in their own department and the files waiting for their approval.</p><span class="dr" data-d="gel">In development</span></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg></div><h3 data-m="index.herkes.8">General manager and board</h3><p data-m="index.herkes.9">A monthly scorecard, follow-up of meeting decisions and only the items waiting for their own decision. If they want detail, they can open the file.</p><span class="dr" data-d="gel">In development</span></div>
     </div>
     <div class="izgara i3" style="margin-top:20px">
       <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-ekran"/></svg></div>
-        <h3>Employees who use computers little</h3>
+        <h3 data-m="index.herkes.10">Employees who use computers little</h3>
         <p>The screen simplifies to suit them: large icons, at most three tasks on screen, voice notes instead of typing. They sign in from their own phone, or from a shared tablet or computer at the company, with their own QR card. On a shared device the session closes by itself and personal information is not shown. It can be learned in a few minutes with a short introduction.</p>
       <span class="dr" data-d="gel">In development</span></div>
       <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-anahtar"/></svg></div>
-        <h3>If you have your own system</h3>
-        <p>We work with files first, ahead of any ERP or HR system. The connection is planned: we will connect only if you wish, with your written approval. We will never write records directly into your system; we will leave a draft that waits for your authorised person's approval. Either side will be able to close the connection with one click.</p>
+        <h3 data-m="index.herkes.11">If you have your own system</h3>
+        <p data-m="index.herkes.12">We work with files first, ahead of any ERP or HR system. The connection is planned: we will connect only if you wish, with your written approval. We will never write records directly into your system; we will leave a draft that waits for your authorised person's approval. Either side will be able to close the connection with one click.</p>
       <span class="dr" data-d="plan">Planned</span></div>
       <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kayit"/></svg></div>
-        <h3>Interns</h3>
+        <h3 data-m="index.herkes.13">Interns</h3>
         <p>The contract, insurance and dates of high-school and university interns will be tracked. Interns will mark attendance with a QR code and write their internship log on the phone, and their supervisor will approve it. The evaluation for the school will be prepared; access will close when the internship ends.</p>
       <span class="dr" data-d="plan">Planned</span></div>
     </div>
@@ -338,17 +338,17 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 <section class="bant" id="digerleri">
   <div class="kap">
     <div class="baslik gor">
-      <div class="ustyazi">AND MORE</div>
-      <h2>Go to the section you are curious about.</h2>
-      <p class="giris">Each topic has its own page, short and detailed.</p>
+      <div class="ustyazi" data-m="index.digerleri.1">AND MORE</div>
+      <h2 data-m="index.digerleri.2">Go to the section you are curious about.</h2>
+      <p class="giris" data-m="index.digerleri.3">Each topic has its own page, short and detailed.</p>
     </div>
     <div class="izgara i3 ozetler">
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-fabrika"/></svg></div><h3>Sectors</h3><p>Nine sectors, from food to retail. See the three problems we hear most often in your sector, and what we do about them.</p><a class="devam" href="cozumler.html#sektorler">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bina"/></svg></div><h3>Departments</h3><p>See which problem we solve in each of the 21 departments, on cards. You do not need to start with all of them at once.</p><a class="devam" href="departmanlar.html">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kalkan"/></svg></div><h3>Team and trust</h3><p>Our specialist team and our digital team work together; the decision on your file is yours. We have eight rules for your documents.</p><a class="devam" href="ekip.html">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-takvim"/></svg></div><h3>Pricing</h3><p>A 14-day free trial first. Then one package and an open list price: Small, Medium and Large Office.</p><a class="devam" href="ucretlendirme.html">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3>Students</h3><p>Masadayım (our study desk): free and ad-free for students preparing for exams. Address: kahyonmasa.com.tr.</p><a class="devam" href="ogrenciler.html">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg></div><h3>Frequently asked questions</h3><p>From where your data is kept to what artificial intelligence does and does not do: the most common questions with short answers.</p><a class="devam" href="sorular.html">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-fabrika"/></svg></div><h3 data-m="index.digerleri.4">Sectors</h3><p data-m="index.digerleri.5">Nine sectors, from food to retail. See the three problems we hear most often in your sector, and what we do about them.</p><a class="devam" href="cozumler.html#sektorler" data-m="index.digerleri.6">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bina"/></svg></div><h3 data-m="index.digerleri.7">Departments</h3><p>See which problem we solve in each of the 21 departments, on cards. You do not need to start with all of them at once.</p><a class="devam" href="departmanlar.html" data-m="index.digerleri.8">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kalkan"/></svg></div><h3 data-m="index.digerleri.9">Team and trust</h3><p data-m="index.digerleri.10">Our specialist team and our digital team work together; the decision on your file is yours. We have eight rules for your documents.</p><a class="devam" href="ekip.html" data-m="index.digerleri.11">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-takvim"/></svg></div><h3>Pricing</h3><p>A 14-day free trial first. Then one package and an open list price: Small, Medium and Large Office.</p><a class="devam" href="ucretlendirme.html" data-m="index.digerleri.12">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3 data-m="index.digerleri.13">Students</h3><p>Masadayım (our study desk): free and ad-free for students preparing for exams. Address: kahyonmasa.com.tr.</p><a class="devam" href="ogrenciler.html" data-m="index.digerleri.14">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg></div><h3 data-m="index.digerleri.15">Frequently asked questions</h3><p>From where your data is kept to what artificial intelligence does and does not do: the most common questions with short answers.</p><a class="devam" href="sorular.html" data-m="index.digerleri.16">Read more<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
     </div>
   </div>
 </section>

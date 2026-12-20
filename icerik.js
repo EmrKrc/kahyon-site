@@ -1,7 +1,9 @@
-/* Kahyon · panelden yayınlanan kısa içerik (duyuru şeridi, ana başlığın altındaki cümle, fotoğraf bandı, ek sorular).
+/* Kahyon · panelden yayınlanan kısa içerik (duyuru şeridi, ana başlığın altındaki cümle, fotoğraf bandı, ek sorular, sayfa metinleri, fiyatlar).
    Sayfanın kendi metni VARSAYILANDIR: sunucu kapalıysa, geç kalırsa (1,5 sn), yanıt bozuksa ya da içerik boşsa sayfa aynen kalır.
    Zıplama olmasın diye içerik yalnız SON KOPYADAN (localStorage) ve sayfa açılırken uygulanır; yeni yanıt bir sonraki açılışta görünür.
    Yalnız düz metin (textContent), https ve izinli alan adına bağlantı, kendi sunucumuzdaki görsel. HTML ya da betik asla çalışmaz.
+   Sayfa metinleri (data-m): kayıtlı özgün metin özeti sayfadakiyle AYNIYSA uygulanır; sayfanın kendi metni sonradan değiştiyse eski özel metin sessizce basılmaz.
+   Fiyatlar (data-f): YALNIZ canlı yanıttan uygulanır, yerel kopyaya yazılmaz; yanıt yoksa sayfadaki fiyat kalır (eski kopyayla yanlış fiyat gösterilemez).
    Giden istekte çerez, kimlik ya da sayfa adresi yoktur. */
 (function () {
   'use strict';
@@ -12,9 +14,45 @@
   function bag(x) { try { var u = new URL(x); return u.protocol === 'https:' && !u.username && !u.port && ALAN.test(u.hostname) ? u.href : ''; } catch (e) { return ''; } }
   function el(ad, sinif, yazi) { var e = document.createElement(ad); if (sinif) e.className = sinif; if (yazi) e.textContent = yazi; return e; }
   function stil(e, o) { for (var k in o) e.style[k] = o[k]; return e; }
+  /* sayfadaki özgün metnin özeti: bosluklar tek bosluk, FNV-1a 32 bit, UTF-16 birimleri (sunucudaki katalog_uret.py ile birebir aynı) */
+  function ozet(t) {
+    t = t.replace(/[ \t\n\r\f\v\u00a0]+/g, ' ').replace(/^ | $/g, ''); var h = 0x811C9DC5, i;
+    for (i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return ('00000000' + (h >>> 0).toString(16)).slice(-8);
+  }
+  /* yalnız tek metin düğümü olan ögede (yanında süs simgesi olabilir) o düğümün metni değişir; başka düğüme dokunulmaz */
+  function metinDugumu(e) {
+    var d = null, n = 0, c;
+    for (c = e.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && /\S/.test(c.nodeValue)) { d = c; n++; }
+    return n === 1 ? d : null;
+  }
+  function metinler(m) {
+    if (!m || typeof m !== 'object') return;
+    var L = document.querySelectorAll('[data-m]'), i, e, r, d, v;
+    for (i = 0; i < L.length; i++) {
+      e = L[i]; r = m[e.getAttribute('data-m')]; d = metinDugumu(e);
+      if (!r || typeof r !== 'object' || !d || typeof r.t !== 'string' || typeof r.o !== 'string' || !r.t || r.t.length > 600 || /[<>]/.test(r.t)) continue;
+      if (r.o !== ozet(d.nodeValue)) continue;          /* sayfanın kendi metni değişmiş: özel metin basılmaz */
+      v = d.nodeValue; d.nodeValue = v.match(/^\s*/)[0] + r.t + v.match(/\s*$/)[0];
+    }
+  }
+  /* fiyatlar: yalnız canlı yanıttan; sayı tam sayı ve makul aralıkta olmalı */
+  function binlik(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, dil === 'en' ? ',' : '.'); }
+  function fiyatlar(f) {
+    if (!f || typeof f !== 'object') return;
+    var L = document.querySelectorAll('[data-f]'), i, e, k, v, s;
+    for (i = 0; i < L.length; i++) {
+      e = L[i]; k = e.getAttribute('data-f'); v = f[k];
+      if (typeof v !== 'number' || v % 1 !== 0 || v < 1 || v > 10000000 || e.children.length) continue;
+      if (k === 'deneme_indirim') { if (v > 99) continue; s = dil === 'en' ? v + '%' : '%' + v; }
+      else s = e.getAttribute('data-fb') === 'sayi' ? binlik(v) : binlik(v) + (dil === 'en' ? ' TRY' : ' TL');
+      e.textContent = s;
+    }
+  }
   function uygula(ic) {
     var d = ic && typeof ic === 'object' ? ic[dil] : null; if (!d || typeof d !== 'object') return;
     var ust = document.querySelector('header.ust'), acilis = document.getElementById('ust-bolum'), i, x;
+    metinler(d.m);
     /* ana başlığın altındaki cümle */
     var p = document.querySelector('[data-yuva="alt_cumle"]'), c = metin(d.alt_cumle, 320);
     if (p && c) p.textContent = c;
@@ -60,10 +98,13 @@
     fetch(API + '/v1/icerik/kahyon', { credentials: 'omit', referrerPolicy: 'no-referrer', signal: d ? d.signal : undefined }).then(function (y) { if (!y.ok) throw 0; return y.text(); }).then(function (t) {
       clearTimeout(zm);
       var j = JSON.parse(t), ic = j && j.icerik;
-      if (!ic || typeof ic !== 'object' || t.length > 40000) return;
+      if (!ic || typeof ic !== 'object' || t.length > 120000) return;
+      fiyatlar(j.fiyat);                                  /* yalnız bu canlı yanıttan, kopyaya yazılmaz */
       try { if (Object.keys(ic).length) localStorage.setItem(AD, JSON.stringify(ic)); else localStorage.removeItem(AD); } catch (e) { /* depo kapalı */ }
     }).catch(function () { clearTimeout(zm); });
   }
   function bosAnda() { if (window.requestIdleCallback) requestIdleCallback(sor, { timeout: 4000 }); else setTimeout(sor, 1200); }
-  if (document.readyState === 'complete') bosAnda(); else window.addEventListener('load', bosAnda);
+  /* fiyat yeri olan sayfada yanıt hemen sorulur (en çok 1,5 sn beklenir); olmayan sayfada boş anda */
+  if (document.querySelector('[data-f]')) sor();
+  else if (document.readyState === 'complete') bosAnda(); else window.addEventListener('load', bosAnda);
 })();

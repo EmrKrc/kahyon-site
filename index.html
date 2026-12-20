@@ -35,7 +35,7 @@
 <script defer src="tema.js?v=1219e"></script>
 <script defer src="stilkoru.js?v=5"></script>
 <script defer src="bakim.js?v=1215a"></script>
-<script defer src="icerik.js?v=1219f"></script>
+<script defer src="icerik.js?v=1220a"></script>
 <script>document.documentElement.className='js';</script>
 <script>/* eski #çapa bağlantıları yeni sayfaya gider */
 (function(){var h=location.hash.slice(1),m={model:'cozumler.html#model',ornek:'cozumler.html#ornek',sektorler:'cozumler.html#sektorler',departmanlar:'departmanlar.html',ekip:'ekip.html',guven:'ekip.html#guven',baslangic:'ucretlendirme.html#baslangic',ucret:'ucretlendirme.html#ucret',ogrenci:'ogrenciler.html',ogrenciler:'ogrenciler.html',ucretlendirme:'ucretlendirme.html',cozumler:'cozumler.html',sorular:'sorular.html',sss:'sorular.html'};
@@ -128,14 +128,14 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
       <h1 class="gir" style="--s:1">Ofis işlerinizi biz hazırlarız, <em>karar sizde kalır.</em></h1>
       <p class="alt gir" style="--s:2" data-yuva="alt_cumle">Kahyon, ofisinizin dilini konuşan dijital ekiptir. Belgeleri okur, karşılaştırır, eksiği bulur. Tarih takibi ve siz sormadan hazırlık üzerinde çalışıyoruz. Onay ve karar her zaman sizde.</p>
       <div class="eylem gir" style="--s:3">
-        <a class="dugme ana" href="#iletisim">Tanışalım <svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a>
-        <a class="dugme ikinci" href="#sorun">Nasıl çalışıyoruz</a>
+        <a class="dugme ana" href="#iletisim" data-m="index.ust_bolum.1">Tanışalım <svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a>
+        <a class="dugme ikinci" href="#sorun" data-m="index.ust_bolum.2">Nasıl çalışıyoruz</a>
       </div>
       <div class="ilkeet">ÇALIŞMA İLKELERİMİZ</div>
       <ul class="uclu">
         <li><svg class="ik" aria-hidden="true"><use href="#s-konum"/></svg>Veriniz Türkiye'de kalır</li>
         <li><svg class="ik" aria-hidden="true"><use href="#s-sifre"/></svg>Şifrenizi istemeyiz</li>
-        <li><svg class="ik" aria-hidden="true"><use href="#s-yildiz"/></svg>Yerinize düşünmeyiz, sizin için hazırlarız</li>
+        <li data-m="index.ust_bolum.3"><svg class="ik" aria-hidden="true"><use href="#s-yildiz"/></svg>Yerinize düşünmeyiz, sizin için hazırlarız</li>
       </ul>
     </div>
 
@@ -171,9 +171,9 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 <section class="binab" id="bina" aria-labelledby="bina-bas">
   <div class="kap">
     <div class="binabas">
-      <div class="ustyazi">DİJİTAL OFİS</div>
-      <h2 id="bina-bas">Dijital ofisimizi gezin.</h2>
-      <p class="giris">Bir kata dokunun ya da dosyaların firmanızdan binaya, binadan firmanıza yolculuğunu izleyin. Son karar sizde kalır.</p>
+      <div class="ustyazi" data-m="index.bina.1">DİJİTAL OFİS</div>
+      <h2 id="bina-bas" data-m="index.bina.2">Dijital ofisimizi gezin.</h2>
+      <p class="giris" data-m="index.bina.3">Bir kata dokunun ya da dosyaların firmanızdan binaya, binadan firmanıza yolculuğunu izleyin. Son karar sizde kalır.</p>
     </div>
     <div class="binaizg">
       <div class="bn-stage" id="bn-stage" tabindex="0" role="group" aria-label="Beş katlı dijital ofis binası, en üst kattaki Bağımsız Denetim bölümü ve yan binadaki müşteri firma. Katları yandaki düğmelerle de seçebilirsiniz. Sol ve sağ ok tuşları binayı çevirir.">
@@ -188,13 +188,13 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
         <div class="bn-mod" id="bn-mod" role="group" aria-label="Görünüm"></div>
         <div id="bn-kat" aria-live="polite">
           <div class="bn-tabs" id="bn-tabs" role="group" aria-label="Katlar"></div>
-          <h3 id="bn-ft">Bir kat seçin</h3>
-          <p id="bn-fd">Binadaki bir kata ya da yukarıdaki düğmelerden birine dokunun. O kattaki masalar burada açılır.</p>
+          <h3 id="bn-ft" data-m="index.bn_kat.1">Bir kat seçin</h3>
+          <p id="bn-fd" data-m="index.bn_kat.2">Binadaki bir kata ya da yukarıdaki düğmelerden birine dokunun. O kattaki masalar burada açılır.</p>
           <div class="bn-plan" id="bn-plan" hidden></div>
           <div class="bn-desk" id="bn-dk" hidden></div>
         </div>
         <div id="bn-yol" hidden>
-          <div class="bn-yolust"><h3 id="bn-scnt">Senaryo</h3><button class="bn-oynat" id="bn-oynat" type="button">Sonraki adım</button></div>
+          <div class="bn-yolust"><h3 id="bn-scnt" data-m="index.bn_yol.1">Senaryo</h3><button class="bn-oynat" id="bn-oynat" type="button">Sonraki adım</button></div>
           <div class="bn-scnc" id="bn-scnc" role="group" aria-label="Senaryolar"></div>
           <ol class="bn-adim" id="bn-adim" aria-label="Adımlar"></ol>
           <div class="bn-ak" id="bn-ak"></div>
@@ -211,19 +211,19 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 <section id="sorun">
   <div class="kap sorunb">
     <div class="gor">
-      <div class="ustyazi">SORUN</div>
-      <h2>Belge var. Ama nerede, kimde, belli değil.</h2>
-      <p class="giris">Ofis işi çoğu firmada aynı yerde tıkanır. İş zor değildir; dağınıktır.</p>
+      <div class="ustyazi" data-m="index.sorun.1">SORUN</div>
+      <h2 data-m="index.sorun.2">Belge var. Ama nerede, kimde, belli değil.</h2>
+      <p class="giris" data-m="index.sorun.3">Ofis işi çoğu firmada aynı yerde tıkanır. İş zor değildir; dağınıktır.</p>
       <ul class="dertler">
         <li><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg><span>Belgenin biri e-postada, biri telefonda, biri birinin masasında durur.</span></li>
         <li><svg class="ik" aria-hidden="true"><use href="#s-takvim"/></svg><span>Muayene, sigorta, sertifika tarihi geçer. Sonradan fark edilir.</span></li>
         <li><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg><span>İşi bilen kişi izne çıkar. İş o dönene kadar bekler.</span></li>
       </ul>
-      <p class="sonuc">Kahyon bu dağınıklığı tek dosyada toplar.</p>
+      <p class="sonuc" data-m="index.sorun.4">Kahyon bu dağınıklığı tek dosyada toplar.</p>
     </div>
     <div class="masa gor" id="masa" style="--g:.12s">
       <div class="masaust">
-        <span class="masaad" id="masaad" aria-live="polite">Bugün: dağınık</span>
+        <span class="masaad" id="masaad" aria-live="polite" data-m="index.masa.1">Bugün: dağınık</span>
         <span class="masaip" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
       <div class="masaic" aria-hidden="true">
@@ -239,26 +239,26 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
         <div class="dosyacerceve"><span>TEK DOSYA<i> · Tedarikçi teslimi</i></span></div>
         <svg class="damga" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1E8A68"/><path d="M24 9.500 A14.500 14.500 0 0 0 24 38.500" fill="none" stroke="#FFFFFF" stroke-width="2.600" stroke-linecap="round"/><g fill="#CDEFE2"><circle class="lg-n" style="--i:0" cx="29.600" cy="10.600" r="1.700"/><circle class="lg-n" style="--i:1" cx="34.600" cy="13.800" r="1.700"/><circle class="lg-n" style="--i:2" cx="37.800" cy="18.700" r="1.700"/><circle class="lg-n" style="--i:4" cx="37.800" cy="29.300" r="1.700"/><circle class="lg-n" style="--i:5" cx="34.600" cy="34.200" r="1.700"/><circle class="lg-n" style="--i:6" cx="29.600" cy="37.400" r="1.700"/></g><circle class="lg-ak" style="--i:3" cx="38.500" cy="24" r="2.700" fill="#FFFFFF" stroke="#14664D" stroke-width="1.100"/><path d="M19.500 16 V32 M21 24.500 L28.500 16 M23.500 22.500 L29 32" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <div class="masaalt"><span>Sahibi belli</span><span>Sıradaki adım belli</span><span>Eksik ve fark işaretli</span></div>
+      <div class="masaalt"><span data-m="index.masa.2">Sahibi belli</span><span data-m="index.masa.3">Sıradaki adım belli</span><span data-m="index.masa.4">Eksik ve fark işaretli</span></div>
     </div>
   </div>
-  <div class="kap"><div class="olcserit gor"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg><p>Evrak işi ayda kaç saatinizi alıyor? Belge sayınızı yazın, hesabı birlikte görelim. Rakamlarınız yalnız tarayıcınızda kalır.</p><a class="dugme ikinci" href="olcum.html">Kendi işinizi ölçün <svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div></div>
+  <div class="kap"><div class="olcserit gor"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg><p data-m="index.sorun.5">Evrak işi ayda kaç saatinizi alıyor? Belge sayınızı yazın, hesabı birlikte görelim. Rakamlarınız yalnız tarayıcınızda kalır.</p><a class="dugme ikinci" href="olcum.html" data-m="index.sorun.6">Kendi işinizi ölçün <svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div></div>
 </section>
 
 <!-- BİR İŞ NASIL İLERLER -->
 <section class="bant" id="akis">
   <div class="kap">
     <div class="baslik orta gor">
-      <div class="ustyazi">NASIL ÇÖZÜYORUZ</div>
-      <h2>Her iş aynı beş adımdan geçer. Son adım sizindir.</h2>
-      <p class="giris">Belge gelir, hazırlanır, kontrol edilir, size sunulur. İşin kimde olduğunu her an görürsünüz.</p>
+      <div class="ustyazi" data-m="index.akis.1">NASIL ÇÖZÜYORUZ</div>
+      <h2 data-m="index.akis.2">Her iş aynı beş adımdan geçer. Son adım sizindir.</h2>
+      <p class="giris" data-m="index.akis.3">Belge gelir, hazırlanır, kontrol edilir, size sunulur. İşin kimde olduğunu her an görürsünüz.</p>
     </div>
     <div class="akis gor">
-      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><div class="kim">SİZ</div><h3>Belge gelir</h3><p>Belge firmanıza ulaşır; yetkili kişi portala yükler ya da telefonla fotoğrafını çekip ekler.</p></div>
-      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-cark"/></svg></div><div class="kim">DİJİTAL EKİP</div><h3>Hazırlanır</h3><p>İlgili masa belgeyi okur, kayıtlarla karşılaştırır.</p></div>
-      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-buyutec"/></svg></div><div class="kim">KONTROL</div><h3>Kontrol edilir</h3><p>Hazırlayan ile kontrol eden ayrıdır. Fark varsa işaretlenir.</p></div>
-      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-kayit"/></svg></div><div class="kim">KAHYON</div><h3>Size sunulur</h3><p>Sonuç, kanıtıyla birlikte önünüze gelir.</p></div>
-      <div class="durak"><div class="yuvar"><svg class="ik yildiz" aria-hidden="true"><use href="#s-yildiz"/></svg></div><div class="kim">SİZ</div><h3>Karar sizde</h3><p>Onaylar, geri gönderir ya da soru sorarsınız.</p></div>
+      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><div class="kim">SİZ</div><h3 data-m="index.akis.4">Belge gelir</h3><p>Belge firmanıza ulaşır; yetkili kişi portala yükler ya da telefonla fotoğrafını çekip ekler.</p></div>
+      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-cark"/></svg></div><div class="kim">DİJİTAL EKİP</div><h3 data-m="index.akis.5">Hazırlanır</h3><p data-m="index.akis.6">İlgili masa belgeyi okur, kayıtlarla karşılaştırır.</p></div>
+      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-buyutec"/></svg></div><div class="kim">KONTROL</div><h3 data-m="index.akis.7">Kontrol edilir</h3><p data-m="index.akis.8">Hazırlayan ile kontrol eden ayrıdır. Fark varsa işaretlenir.</p></div>
+      <div class="durak"><div class="yuvar"><svg class="ik" aria-hidden="true"><use href="#s-kayit"/></svg></div><div class="kim">KAHYON</div><h3 data-m="index.akis.9">Size sunulur</h3><p data-m="index.akis.10">Sonuç, kanıtıyla birlikte önünüze gelir.</p></div>
+      <div class="durak"><div class="yuvar"><svg class="ik yildiz" aria-hidden="true"><use href="#s-yildiz"/></svg></div><div class="kim">SİZ</div><h3 data-m="index.akis.11">Karar sizde</h3><p data-m="index.akis.12">Onaylar, geri gönderir ya da soru sorarsınız.</p></div>
     </div>
   </div>
 </section>
@@ -267,15 +267,15 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 <section id="once">
   <div class="kap">
     <div class="baslik gor">
-      <div class="ustyazi">SİZ SORMADAN</div>
-      <h2>İşi son güne bırakmayız. Siz sormadan hazırlarız.</h2>
-      <p class="giris">İyi bir ofis çalışanı yöneticisinden önce düşünür. Dijital ekibimizi böyle çalışacak şekilde geliştiriyoruz: önünüze iş değil, hazır dosya gelir. Karar her zaman sizde.</p>
+      <div class="ustyazi" data-m="index.once.1">SİZ SORMADAN</div>
+      <h2 data-m="index.once.2">İşi son güne bırakmayız. Siz sormadan hazırlarız.</h2>
+      <p class="giris" data-m="index.once.3">İyi bir ofis çalışanı yöneticisinden önce düşünür. Dijital ekibimizi böyle çalışacak şekilde geliştiriyoruz: önünüze iş değil, hazır dosya gelir. Karar her zaman sizde.</p>
     </div>
     <p class="drsatir"><span>Durum etiketleri:</span><span class="dr" data-d="hazir">Kullanıma hazır</span><span class="dr" data-d="gel">Geliştiriliyor</span><span class="dr" data-d="plan">Planlandı</span></p>
     <div class="izgara i3">
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-takvim"/></svg></div><h3>Son günden önce</h3><p>Muayene, sigorta, ruhsat, sertifika ve sözleşme tarihleri son gün değil, hazırlık süresi kadar önce gelir; gereken evrak listesiyle birlikte.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><h3>Hazır gelir</h3><p>Karar vermeniz gereken her iş taslağı, kanıtı ve önerilen seçeneğiyle birlikte gelir. Tek dokunuşla onaylarsınız ya da düzeltirsiniz; boş bir “şunu kontrol et” düşmez.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kutu"/></svg></div><h3>Bitmeden önce</h3><p>Temizlik, mutfak, kırtasiye ve iş güvenliği malzemesi tüketim hızına göre izlenir. Bitmeden talep hazırlanır; siparişi yetkiliniz onaylar.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-takvim"/></svg></div><h3 data-m="index.once.4">Son günden önce</h3><p>Muayene, sigorta, ruhsat, sertifika ve sözleşme tarihleri son gün değil, hazırlık süresi kadar önce gelir; gereken evrak listesiyle birlikte.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><h3 data-m="index.once.5">Hazır gelir</h3><p data-m="index.once.6">Karar vermeniz gereken her iş taslağı, kanıtı ve önerilen seçeneğiyle birlikte gelir. Tek dokunuşla onaylarsınız ya da düzeltirsiniz; boş bir “şunu kontrol et” düşmez.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kutu"/></svg></div><h3 data-m="index.once.7">Bitmeden önce</h3><p data-m="index.once.8">Temizlik, mutfak, kırtasiye ve iş güvenliği malzemesi tüketim hızına göre izlenir. Bitmeden talep hazırlanır; siparişi yetkiliniz onaylar.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
     </div>
     <p class="not gor"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg><span>Ne kadar önceden yakaladığımızı her ay kayıtla gösteririz: siz sormadan hazırlanan işler ve son tarihten önce bulunan sorunlar, tek tek dosyasıyla. Tahmin ya da vaat değil, sizin kayıtlarınız.</span></p>
   </div>
@@ -286,16 +286,16 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
   <div class="kap">
     <div class="baslik gor">
       <div class="ustyazi">PAZARTESİ SABAHI, 08.30</div>
-      <h2>Güne başlamak zor. Masanızda hazır iş olunca kolaylaşır.</h2>
-      <p class="giris">Haftanın ilk saati çoğu ofiste "ne bekliyor, kimde kaldı?" sorusuyla geçer. Her rol güne kendi hazır listesiyle başlasın diye geliştiriyoruz.</p>
+      <h2 data-m="index.sabah.1">Güne başlamak zor. Masanızda hazır iş olunca kolaylaşır.</h2>
+      <p class="giris" data-m="index.sabah.2">Haftanın ilk saati çoğu ofiste "ne bekliyor, kimde kaldı?" sorusuyla geçer. Her rol güne kendi hazır listesiyle başlasın diye geliştiriyoruz.</p>
     </div>
     <div class="izgara i3">
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg></div><h3>Patron ve genel müdür</h3><p><b>Bugün:</b> Hafta, kimin ne beklediğini telefonla sormakla başlar.<br><b>Kahyon'la:</b> Sabah özetinde yalnız kararınızı bekleyen işler var; her biri nedeni ve belgesiyle.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><h3>Muhasebe</h3><p><b>Bugün:</b> Ay sonu yaklaştıkça eksik fatura ve irsaliye için herkes aranır.<br><b>Kahyon'la:</b> Eşleşmeyen belgeler hazır listede; fark hangi dosyada, kim düzeltecek, belli. <a href="musavir.html">Mali müşavirler için</a></p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-depo"/></svg></div><h3>Depo</h3><p><b>Bugün:</b> Gelen malın irsaliyesi bir yerde, sayım başka yerde.<br><b>Kahyon'la:</b> Bugün gelecek teslimler ve sayım görevi ekranda; fark çıkarsa dosyaya işlenir.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3>İnsan kaynakları</h3><p><b>Bugün:</b> Süresi dolan belgeler ve izin talepleri e-postalar arasında kaybolur.<br><b>Kahyon'la:</b> Bu hafta dolacak belgeler ve onay bekleyen izinler tek listede, son günden önce.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kamyon"/></svg></div><h3>Şoför ve saha</h3><p><b>Bugün:</b> Teslim kanıtı kâğıtta kalır, akşam ofise taşınır.<br><b>Kahyon'la:</b> Teslimde fotoğrafı çeker, imzayı alır; belge ofise o an ulaşır.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bina"/></svg></div><h3>İdari işler</h3><p><b>Bugün:</b> Araç muayenesi de malzeme de bittiğinde fark edilir.<br><b>Kahyon'la:</b> Muayene, sigorta ve malzeme talebi bitmeden önce, hazır olarak gelir.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg></div><h3 data-m="index.sabah.3">Patron ve genel müdür</h3><p><b>Bugün:</b> Hafta, kimin ne beklediğini telefonla sormakla başlar.<br><b>Kahyon'la:</b> Sabah özetinde yalnız kararınızı bekleyen işler var; her biri nedeni ve belgesiyle.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-belge"/></svg></div><h3 data-m="index.sabah.4">Muhasebe</h3><p><b>Bugün:</b> Ay sonu yaklaştıkça eksik fatura ve irsaliye için herkes aranır.<br><b>Kahyon'la:</b> Eşleşmeyen belgeler hazır listede; fark hangi dosyada, kim düzeltecek, belli. <a href="musavir.html">Mali müşavirler için</a></p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-depo"/></svg></div><h3 data-m="index.sabah.5">Depo</h3><p><b>Bugün:</b> Gelen malın irsaliyesi bir yerde, sayım başka yerde.<br><b>Kahyon'la:</b> Bugün gelecek teslimler ve sayım görevi ekranda; fark çıkarsa dosyaya işlenir.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3 data-m="index.sabah.6">İnsan kaynakları</h3><p><b>Bugün:</b> Süresi dolan belgeler ve izin talepleri e-postalar arasında kaybolur.<br><b>Kahyon'la:</b> Bu hafta dolacak belgeler ve onay bekleyen izinler tek listede, son günden önce.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kamyon"/></svg></div><h3 data-m="index.sabah.7">Şoför ve saha</h3><p><b>Bugün:</b> Teslim kanıtı kâğıtta kalır, akşam ofise taşınır.<br><b>Kahyon'la:</b> Teslimde fotoğrafı çeker, imzayı alır; belge ofise o an ulaşır.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bina"/></svg></div><h3 data-m="index.sabah.8">İdari işler</h3><p><b>Bugün:</b> Araç muayenesi de malzeme de bittiğinde fark edilir.<br><b>Kahyon'la:</b> Muayene, sigorta ve malzeme talebi bitmeden önce, hazır olarak gelir.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
     </div>
   </div>
 </section>
@@ -304,29 +304,29 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 <section id="herkes">
   <div class="kap">
     <div class="baslik gor">
-      <div class="ustyazi">SAHADAN YÖNETİME</div>
-      <h2>Ofis işi sahada başlar. Herkes yalnız kendi işini görür.</h2>
+      <div class="ustyazi" data-m="index.herkes.1">SAHADAN YÖNETİME</div>
+      <h2 data-m="index.herkes.2">Ofis işi sahada başlar. Herkes yalnız kendi işini görür.</h2>
       <p class="giris">Ekranın kişinin unvanına göre gelmesi için çalışıyoruz: sahada telefonda büyük düğmeler, ofiste ayrıntılı liste, yönetimde özet ve karar. Kim neyi göreceğini siz belirlersiniz; sistem her isteği bu yetkiye göre denetler.</p>
     </div>
     <div class="izgara i3">
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kamyon"/></svg></div><h3>Şoför ve saha</h3><p>Teslimde fotoğraf çeker, eksik ya da hasarı yazar. Ehliyet ve belge sürelerini kendi telefonunda görür.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-depo"/></svg></div><h3>Depo ve üretim</h3><p>Mal kabulde sayar, sayımı telefondan girer. Vardiya devri ve arıza notu bir sonraki vardiyanın ekranına düşer.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kamyon"/></svg></div><h3 data-m="index.herkes.3">Şoför ve saha</h3><p>Teslimde fotoğraf çeker, eksik ya da hasarı yazar. Ehliyet ve belge sürelerini kendi telefonunda görür.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-depo"/></svg></div><h3 data-m="index.herkes.4">Depo ve üretim</h3><p>Mal kabulde sayar, sayımı telefondan girer. Vardiya devri ve arıza notu bir sonraki vardiyanın ekranına düşer.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
       <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kapi"/></svg></div><h3>Güvenlik, temizlik ve çay ocağı</h3><p>Ziyaretçi, araç ve taşeron girişi kaydedilir. Temizlenen alan karekodla işaretlenir; azalan malzeme dolaptaki karekoda dokunarak bildirilir. Denetimde kayıt hazırdır.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3>Her çalışan</h3><p>Kalan iznini görür, izin talebini telefondan gönderir. Bir ürün ya da malzeme için “kaç tane var, nerede?” diye kimseyi aramaz; adını yazar ya da barkodunu okutur. Eğitim ve belge tarihlerini, zimmetini, duyuruları tek yerde bulur; eksik belgesini kendisi yükler. Bordronun buradan iletilmesi, yasal kontrollerden sonra açılacak bir seçenektir.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-el"/></svg></div><h3>Ekip lideri ve müdür</h3><p>Ekibinin izin talebini onaylar. Sabah özetinde kendi departmanında bekleyen işleri ve onayını bekleyen dosyaları görür.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg></div><h3>Genel müdür ve kurul</h3><p>Aylık karne, toplantı kararlarının takibi ve yalnız kendi kararını bekleyen işler. Ayrıntı isterse dosyaya iner.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3 data-m="index.herkes.5">Her çalışan</h3><p>Kalan iznini görür, izin talebini telefondan gönderir. Bir ürün ya da malzeme için “kaç tane var, nerede?” diye kimseyi aramaz; adını yazar ya da barkodunu okutur. Eğitim ve belge tarihlerini, zimmetini, duyuruları tek yerde bulur; eksik belgesini kendisi yükler. Bordronun buradan iletilmesi, yasal kontrollerden sonra açılacak bir seçenektir.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-el"/></svg></div><h3 data-m="index.herkes.6">Ekip lideri ve müdür</h3><p data-m="index.herkes.7">Ekibinin izin talebini onaylar. Sabah özetinde kendi departmanında bekleyen işleri ve onayını bekleyen dosyaları görür.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-grafik"/></svg></div><h3 data-m="index.herkes.8">Genel müdür ve kurul</h3><p data-m="index.herkes.9">Aylık karne, toplantı kararlarının takibi ve yalnız kendi kararını bekleyen işler. Ayrıntı isterse dosyaya iner.</p><span class="dr" data-d="gel">Geliştiriliyor</span></div>
     </div>
     <div class="izgara i3" style="margin-top:20px">
       <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-ekran"/></svg></div>
-        <h3>Bilgisayarı az kullanan çalışan</h3>
+        <h3 data-m="index.herkes.10">Bilgisayarı az kullanan çalışan</h3>
         <p>Ekran ona göre sadeleşir: büyük simgeler, ekranda en çok üç iş, yazmak yerine sesli not. Kendi telefonundan ya da firmadaki ortak tablet veya bilgisayardan, kendi karekod kartıyla girer. Ortak cihazda oturum kendiliğinden kapanır, kişisel bilgiler gösterilmez. Kısa bir tanıtımla birkaç dakikada öğrenilir.</p>
       <span class="dr" data-d="gel">Geliştiriliyor</span></div>
       <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-anahtar"/></svg></div>
-        <h3>Kendi sisteminiz varsa</h3>
-        <p>ERP ya da İK sisteminizle önce dosyayla çalışırız. Bağlantıyı planlıyoruz: siz isterseniz yazılı onayınızla bağlanacağız. Sisteminize doğrudan kayıt yazmayacağız; yetkilinizin onayını bekleyen taslak bırakacağız. Bağlantıyı iki taraf da tek tıkla kapatabilecek.</p>
+        <h3 data-m="index.herkes.11">Kendi sisteminiz varsa</h3>
+        <p data-m="index.herkes.12">ERP ya da İK sisteminizle önce dosyayla çalışırız. Bağlantıyı planlıyoruz: siz isterseniz yazılı onayınızla bağlanacağız. Sisteminize doğrudan kayıt yazmayacağız; yetkilinizin onayını bekleyen taslak bırakacağız. Bağlantıyı iki taraf da tek tıkla kapatabilecek.</p>
       <span class="dr" data-d="plan">Planlandı</span></div>
       <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kayit"/></svg></div>
-        <h3>Stajyerler</h3>
+        <h3 data-m="index.herkes.13">Stajyerler</h3>
         <p>Lise ve üniversite stajyerinin sözleşmesi, sigortası ve tarihleri takip edilecek. Stajyer devamını karekodla işaretleyecek, staj defterini telefonda yazacak, ustası onaylayacak. Okula gidecek değerlendirme hazırlanacak; staj bitince erişim kapanacak.</p>
       <span class="dr" data-d="plan">Planlandı</span></div>
     </div>
@@ -338,17 +338,17 @@ if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</sc
 <section class="bant" id="digerleri">
   <div class="kap">
     <div class="baslik gor">
-      <div class="ustyazi">DAHA FAZLASI</div>
-      <h2>Merak ettiğiniz bölüme geçin.</h2>
-      <p class="giris">Her konu kendi sayfasında, kısa ve ayrıntılı.</p>
+      <div class="ustyazi" data-m="index.digerleri.1">DAHA FAZLASI</div>
+      <h2 data-m="index.digerleri.2">Merak ettiğiniz bölüme geçin.</h2>
+      <p class="giris" data-m="index.digerleri.3">Her konu kendi sayfasında, kısa ve ayrıntılı.</p>
     </div>
     <div class="izgara i3 ozetler">
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-fabrika"/></svg></div><h3>Sektörler</h3><p>Gıdadan markete dokuz sektör. Sektörünüzde en sık duyduğumuz üç sorunu ve bizim ne yaptığımızı görün.</p><a class="devam" href="cozumler.html#sektorler">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bina"/></svg></div><h3>Departmanlar</h3><p>21 departmanda hangi sorunu çözdüğümüzü kartlarla görün. Hepsine birden başlamanız gerekmez.</p><a class="devam" href="departmanlar.html">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kalkan"/></svg></div><h3>Ekip ve güven</h3><p>Uzman ekibimiz ve dijital ekibimiz birlikte çalışır; dosyanızla ilgili karar sizde. Belgeleriniz için sekiz kuralımız var.</p><a class="devam" href="ekip.html">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
-      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-takvim"/></svg></div><h3>Ücretlendirme</h3><p>Önce 14 gün ücretsiz deneme. Sonra tek paket ve açık liste fiyatı: Küçük, Orta ve Büyük Ofis.</p><a class="devam" href="ucretlendirme.html">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
-      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3>Öğrenciler</h3><p>Masadayım, Kahyon’un öğrenciler için ücretsiz çalışma masası: reklamsız. Adresi kahyonmasa.com.tr.</p><a class="devam" href="ogrenciler.html">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
-      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg></div><h3>Sık sorulan sorular</h3><p>Verinizin nerede durduğundan yapay zekânın neyi yapıp neyi yapmadığına kadar, en çok sorulan sorular ve kısa cevapları.</p><a class="devam" href="sorular.html">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-fabrika"/></svg></div><h3 data-m="index.digerleri.4">Sektörler</h3><p data-m="index.digerleri.5">Gıdadan markete dokuz sektör. Sektörünüzde en sık duyduğumuz üç sorunu ve bizim ne yaptığımızı görün.</p><a class="devam" href="cozumler.html#sektorler" data-m="index.digerleri.6">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bina"/></svg></div><h3 data-m="index.digerleri.7">Departmanlar</h3><p>21 departmanda hangi sorunu çözdüğümüzü kartlarla görün. Hepsine birden başlamanız gerekmez.</p><a class="devam" href="departmanlar.html" data-m="index.digerleri.8">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kalkan"/></svg></div><h3 data-m="index.digerleri.9">Ekip ve güven</h3><p data-m="index.digerleri.10">Uzman ekibimiz ve dijital ekibimiz birlikte çalışır; dosyanızla ilgili karar sizde. Belgeleriniz için sekiz kuralımız var.</p><a class="devam" href="ekip.html" data-m="index.digerleri.11">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-takvim"/></svg></div><h3>Ücretlendirme</h3><p>Önce 14 gün ücretsiz deneme. Sonra tek paket ve açık liste fiyatı: Küçük, Orta ve Büyük Ofis.</p><a class="devam" href="ucretlendirme.html" data-m="index.digerleri.12">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor" style="--g:.08s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-kisi"/></svg></div><h3 data-m="index.digerleri.13">Öğrenciler</h3><p>Masadayım, Kahyon’un öğrenciler için ücretsiz çalışma masası: reklamsız. Adresi kahyonmasa.com.tr.</p><a class="devam" href="ogrenciler.html" data-m="index.digerleri.14">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
+      <div class="kart gor" style="--g:.16s"><div class="simge"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg></div><h3 data-m="index.digerleri.15">Sık sorulan sorular</h3><p>Verinizin nerede durduğundan yapay zekânın neyi yapıp neyi yapmadığına kadar, en çok sorulan sorular ve kısa cevapları.</p><a class="devam" href="sorular.html" data-m="index.digerleri.16">Devamı<svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></div>
     </div>
   </div>
 </section>
