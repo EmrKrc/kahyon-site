@@ -26,14 +26,19 @@
     for (c = e.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && /\S/.test(c.nodeValue)) { d = c; n++; }
     return n === 1 ? d : null;
   }
-  function metinler(m) {
-    if (!m || typeof m !== 'object') return;
-    var L = document.querySelectorAll('[data-m]'), i, e, r, d, v;
+  var ORJ = typeof WeakMap === 'function' ? new WeakMap() : null;      /* değiştirilen düğümün sayfadaki özgün metni */
+  /* yenile=true (yalnız düzeltme yayınında): önce hepsi özgününe döner, sonra yeni kayıt uygulanır; böylece geri alınan/yanlış metin aynı açılışta düzelir */
+  function metinler(m, yenile) {
+    if (!yenile && (!m || typeof m !== 'object')) return;
+    var L = document.querySelectorAll('[data-m]'), i, e, r, d, v, orj;
     for (i = 0; i < L.length; i++) {
-      e = L[i]; r = m[e.getAttribute('data-m')]; d = metinDugumu(e);
-      if (!r || typeof r !== 'object' || !d || typeof r.t !== 'string' || typeof r.o !== 'string' || !r.t || r.t.length > 600 || /[<>]/.test(r.t)) continue;
-      if (r.o !== ozet(d.nodeValue)) continue;          /* sayfanın kendi metni değişmiş: özel metin basılmaz */
-      v = d.nodeValue; d.nodeValue = v.match(/^\s*/)[0] + r.t + v.match(/\s*$/)[0];
+      e = L[i]; d = metinDugumu(e); if (!d) continue;
+      if (ORJ && ORJ.has(d)) { orj = ORJ.get(d); if (yenile) d.nodeValue = orj; } else orj = d.nodeValue;
+      r = m && typeof m === 'object' ? m[e.getAttribute('data-m')] : null;
+      if (!r || typeof r !== 'object' || typeof r.t !== 'string' || typeof r.o !== 'string' || !r.t || r.t.length > 600 || /[<>]/.test(r.t)) continue;
+      if (r.o !== ozet(orj)) continue;          /* sayfanın kendi metni değişmiş: özel metin basılmaz */
+      if (ORJ && !ORJ.has(d)) ORJ.set(d, orj);
+      v = orj; d.nodeValue = v.match(/^\s*/)[0] + r.t + v.match(/\s*$/)[0];
     }
   }
   /* fiyatlar: yalnız canlı yanıttan; sayı tam sayı ve makul aralıkta olmalı */
@@ -100,7 +105,12 @@
       var j = JSON.parse(t), ic = j && j.icerik;
       if (!ic || typeof ic !== 'object' || t.length > 120000) return;
       fiyatlar(j.fiyat);                                  /* yalnız bu canlı yanıttan, kopyaya yazılmaz */
-      try { if (Object.keys(ic).length) localStorage.setItem(AD, JSON.stringify(ic)); else localStorage.removeItem(AD); } catch (e) { /* depo kapalı */ }
+      try {
+        var onceki = localStorage.getItem(AD + '_s'), simdi = String(j.surum);
+        if (j.geri === true && onceki !== null && onceki !== simdi) { var dd = ic[dil]; metinler(dd && dd.m, true); }     /* düzeltme yayını: yeni sürüm bu açılışta uygulanır (zıplama yalnız burada) */
+        localStorage.setItem(AD + '_s', simdi);
+        if (Object.keys(ic).length) localStorage.setItem(AD, JSON.stringify(ic)); else localStorage.removeItem(AD);
+      } catch (e) { /* depo kapalı */ }
     }).catch(function () { clearTimeout(zm); });
   }
   function bosAnda() { if (window.requestIdleCallback) requestIdleCallback(sor, { timeout: 4000 }); else setTimeout(sor, 1200); }
