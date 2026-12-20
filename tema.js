@@ -37,3 +37,12 @@
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
 })();
+/* Telefon menüsü (vitrin.js yüklenmeyen alt sayfalar): bağlantıya basınca, dışarı dokununca ve Esc ile kapanır (20.12). */
+(function(){
+  function kur(){
+    var m=document.getElementById('mobilmenu'); if(!m||document.querySelector('script[src*="vitrin.js"]')) return;
+    document.addEventListener('click',function(e){ if(m.open&&(!m.contains(e.target)||(e.target.closest&&e.target.closest('nav a')))) m.removeAttribute('open'); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&m.open){ m.removeAttribute('open'); var s=m.querySelector('summary'); if(s) s.focus(); } });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',kur); else kur();
+})();
