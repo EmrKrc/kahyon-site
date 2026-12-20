@@ -118,6 +118,7 @@ if(window.KV&&KV.en&&KV.L.departmanlar){DEPARTMANLAR=KV.L.departmanlar.DEPARTMAN
 
   /* departman kartları: her kart yalnız kendisi açılır ve kapanır; komşu kartlara dokunulmaz */
   var dep=document.getElementById('dep'), hepsi=document.getElementById('hepsi');
+  var statik=document.getElementById('dep-statik'); if(statik&&statik.parentNode) statik.parentNode.removeChild(statik); /* HTML'deki liste yalnız JS'siz okuyucular ve arama motorları içindir; kartlar gelince kalkar */
   DEPARTMANLAR.forEach(function(d,i){
     var no=('0'+(i+1)).slice(-2), k=el('article','d');
     k.innerHTML='<button type="button" aria-expanded="false" aria-controls="dic-'+i+'">'+

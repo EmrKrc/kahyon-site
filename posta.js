@@ -58,7 +58,7 @@
     var x = el('button', { type: 'button', 'aria-label': t('Kutuyu kapat', 'Close the box') }, t('Kapat', 'Close'));
     d.appendChild(kb); d.appendChild(g); d.appendChild(o); d.appendChild(x); kutu.appendChild(d);
     var durum = el('p', { class: 'kp-durum', role: 'status', 'aria-live': 'polite' }); kutu.appendChild(durum);
-    kb.addEventListener('click', function () { kopyala(adres).then(function (t) { durum.textContent = t ? t('Adres kopyalandı: ', 'Address copied: ') + adres : t('Kopyalanamadı. Adres: ', 'Could not copy. Address: ') + adres; }); });
+    kb.addEventListener('click', function () { kopyala(adres).then(function (ok) { durum.textContent = ok ? t('Adres kopyalandı: ', 'Address copied: ') + adres : t('Kopyalanamadı. Adres: ', 'Could not copy. Address: ') + adres; }); });
     x.addEventListener('click', kapat);
     document.body.appendChild(kutu);
     kb.focus();

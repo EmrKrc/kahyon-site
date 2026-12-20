@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /vitrin/
-Disallow: /calisma/
 
 Sitemap: https://kahyon.com.tr/sitemap.xml
