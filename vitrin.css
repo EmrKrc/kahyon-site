@@ -430,7 +430,7 @@ h1 em{font-style:normal;background:var(--h1em);-webkit-background-clip:text;back
 .ekt td[colspan]{white-space:normal}
 
 /* ekip */
-.kurucular{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:56px}
+.kurucular{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:56px;max-width:760px}
 .kisi{display:flex;align-items:center;gap:16px;padding:20px;border:1px solid var(--cizgi);border-radius:16px;background:var(--kart)}
 .kisi .mono{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:650;font-size:20px;color:var(--koyu);background:var(--vurgu);flex:none}
 .kisi b{display:block;font-size:18px;font-weight:620}
