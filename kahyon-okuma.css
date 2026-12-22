@@ -1,6 +1,6 @@
 /* Kahyon · okuma sayfası (hukuk metinleri, künye, 404, öğrenciler).
    Renkler, yazı tipleri, üst satır ve altbilgi kahyon.css'ten gelir; burada yalnız uzun metnin düzeni var. */
-.okuma{padding:clamp(24px,5vh,64px) 0 clamp(72px,12vh,140px)}
+.okuma{padding:clamp(24px,calc(5*var(--eh)),64px) 0 clamp(72px,calc(12*var(--eh)),140px)}
 .okuma .kap{width:min(100% - 2*var(--kenar),44rem);margin-inline:auto;position:relative}
 .okuma h1{font-size:clamp(2.1rem,1.3rem + 3vw,3.6rem);line-height:1.08;margin-bottom:.4em}
 .okuma h2{font-size:clamp(1.45rem,1.2rem + .9vw,1.9rem);line-height:1.2;margin:2.1em 0 .55em;scroll-margin-top:24px}
@@ -18,7 +18,7 @@
 .okuma ol>li::marker{font-family:var(--serif);color:var(--yumusak)}
 
 /* Taslak notu, tarih, doldurulacak yerler */
-.okuma .taslak{background:var(--yuzey2);border-radius:12px;padding:16px 20px;margin-bottom:clamp(28px,5vh,48px);font-size:1rem;line-height:1.6}
+.okuma .taslak{background:var(--yuzey2);border-radius:12px;padding:16px 20px;margin-bottom:clamp(28px,calc(5*var(--eh)),48px);font-size:1rem;line-height:1.6}
 .okuma .tarih{color:var(--yumusak);font-size:1rem;margin-bottom:2em}
 .okuma .bosluk{background:var(--yuzey2);border-radius:4px;padding:.05em .3em;color:var(--yumusak);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .okuma .belgealt{margin-top:3.2em;font-size:1rem;color:var(--yumusak)}
@@ -68,3 +68,89 @@
   .okuma h2{break-after:avoid}
   .okuma .taslak,.okuma .bosluk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ---------- Kahyon'un kendi sayfaları: yol haritası, kurucu mektubu, güven (22.12.2026) ----------
+   Ana sayfanın kardeşi: aynı serif giriş, aynı inci noktası, aynı kesik iz. Yeni renk yok. */
+.kc .kap{width:min(100% - 2*var(--kenar),44rem)}
+.kc-genis .kap{width:min(100% - 2*var(--kenar),58rem)}
+.kc h1{margin-bottom:.3em}
+.okuma .kc-giris{font:500 clamp(1.3rem,1.1rem + .9vw,1.75rem)/1.35 var(--serif);letter-spacing:-.006em;margin-bottom:.7em;max-width:26em}
+.kc .kc-dar{max-width:38em}
+.okuma .kc-not{font-size:1rem;line-height:1.55;color:var(--yumusak);max-width:40em}
+.kc h3{font:600 1rem/1.4 var(--sans);letter-spacing:0;color:var(--yumusak);margin:1.5em 0 .6em}
+
+/* Durum etiketi: dolu inci = açık, boş halka = henüz varılmadı */
+.okuma .kc-hal{display:flex;align-items:baseline;gap:.55em;font-weight:600;font-size:1rem;line-height:1.45;color:var(--vurgu);margin:-.1em 0 1.1em}
+.kc-hal::before{content:"";flex:none;width:.72em;height:.72em;border-radius:50%;transform:translateY(.04em)}
+.kc-hal.kc-dolu::before,.kc-yol>.kc-dolu::before{background:var(--inci);box-shadow:inset 0 0 0 1.5px var(--inci-kenar)}
+.kc-hal.kc-bos::before,.kc-yol>.kc-bos::before{box-shadow:inset 0 0 0 2px var(--yumusak)}
+
+/* Yol çizgisi: hareketsiz inci yolu. Dar ekranda dikey, genişte yatay. */
+.okuma ol.kc-yol{list-style:none;padding:0;gap:0;margin:clamp(30px,calc(5*var(--eh)),52px) 0 .9em}
+.okuma ol.kc-yol>li{position:relative;padding:0 0 1.7em 2.3em;line-height:1.55}
+.okuma ol.kc-yol>li:last-child{padding-bottom:0}
+.kc-yol>li::before{content:"";position:absolute;left:0;top:.2em;width:1.05em;height:1.05em;border-radius:50%}
+.kc-yol>li:not(:last-child)::after{content:"";position:absolute;left:calc(.525em - 1px);top:1.65em;bottom:.15em;width:2px;background:repeating-linear-gradient(var(--iz) 0 2px,transparent 2px 9px)}
+.kc-etiket{display:block;font-weight:600;font-size:1rem;line-height:1.5;color:var(--vurgu)}
+.kc-yol strong{display:block;font:500 clamp(1.4rem,1.2rem + .7vw,1.7rem)/1.2 var(--serif);letter-spacing:-.01em;margin:.1em 0 .3em}
+.okuma .kc-yol p{margin:0;font-size:1rem;line-height:1.55;color:var(--yumusak)}
+@media (min-width:760px){
+  .okuma ol.kc-yol{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .okuma ol.kc-yol>li{padding:2.1em 1.8em 0 0}
+  .okuma ol.kc-yol>li:last-child{padding-right:0}
+  .kc-yol>li::before{top:0}
+  .kc-yol>li:not(:last-child)::after{left:1.5em;right:.45em;top:calc(.525em - 1px);bottom:auto;width:auto;height:2px;background:repeating-linear-gradient(90deg,var(--iz) 0 2px,transparent 2px 9px)}
+}
+
+/* İki marka yan yana */
+.kc-urunler{display:grid;gap:clamp(8px,calc(2*var(--eh)),20px) clamp(36px,5vw,72px);margin-top:clamp(20px,calc(4*var(--eh)),40px)}
+.kc-urun h2{margin-bottom:.35em}
+.okuma .kc-urun ul{margin-bottom:0}
+.okuma ul.kc-sira>li::before{background:none;box-shadow:inset 0 0 0 1.5px var(--yumusak)}
+.okuma .kc-urun>p:last-child{margin:1em 0 0}
+@media (min-width:900px){.kc-urunler{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Neler yaptık */
+.okuma ol.kc-gunluk{list-style:none;padding:0;gap:1.25em;max-width:44rem}
+.okuma ol.kc-gunluk>li{padding:0;display:grid;gap:.1em 1.4em}
+.kc-gunluk time,.kc-tarih{font:500 1.05rem/1.6 var(--serif);color:var(--yumusak);white-space:nowrap}
+.okuma .kc-gunluk p{margin:0}
+@media (min-width:640px){.okuma ol.kc-gunluk>li{grid-template-columns:10.5em minmax(0,1fr);align-items:baseline}}
+
+/* Mektup */
+.kc-mektup .kap{width:min(100% - 2*var(--kenar),37rem)}
+.okuma .kc-tarih{margin-bottom:clamp(28px,calc(5*var(--eh)),48px)}
+.okuma .kc-govde p{font:500 clamp(1.1875rem,1.1rem + .4vw,1.3125rem)/1.75 var(--serif);letter-spacing:-.003em;margin-bottom:1.15em;text-wrap:wrap}
+.okuma .kc-govde p:last-child{margin:1.8em 0 0}
+.kc-imza{display:flex;align-items:center;gap:16px;margin-top:1.1em}
+.kc-imza img{width:52px;height:52px;flex:none}
+.okuma .kc-imza p{margin:0;line-height:1.35;display:grid}
+.kc-imza b{font:500 1.3rem/1.3 var(--serif)}
+.kc-imza span{font-size:1rem;color:var(--yumusak)}
+
+/* Güven: tek büyük söz */
+.okuma .kc-soz{font:500 clamp(1.75rem,1.2rem + 2.2vw,2.7rem)/1.15 var(--serif);letter-spacing:-.012em;margin:1.5em 0 .35em;padding-left:.75em;position:relative}
+.kc-soz::before{content:"";position:absolute;left:0;top:.42em;width:.3em;height:.3em;border-radius:50%;background:var(--inci);box-shadow:inset 0 0 0 1.5px var(--inci-kenar)}
+.kc-guven h2+.kc-hal{margin-top:-.2em}
+
+/* Metin içi bağlantı: satırı büyütmeden dokunma alanı 44 px */
+.kc p>a:not(.git),.kc li>a{padding-block:.65em}
+
+/* Sayfa sonu: iki yön */
+.kc-yonler{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 28px;margin-top:clamp(52px,calc(9*var(--eh)),96px);padding-top:18px;border-top:1px solid var(--yuzey2)}
+.okuma .kc-yonler .git{text-decoration-thickness:1px}
+.kc-yonler .git:first-child:hover span{transform:translateX(-4px)}
+
+@media print{
+  .kc-yonler{display:none}
+  .kc-hal::before,.kc-yol>li::before,.kc-soz::before,.kc-imza img{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (forced-colors:active){.kc-hal::before,.kc-yol>li::before,.kc-soz::before{forced-color-adjust:none}}
+
+/* ---------- Kahyon'un kendi sayfaları · ikinci tur (22.12.2026) ---------- */
+/* "e-posta" satır sonunda bölünmesin */
+.kc-tek{white-space:nowrap}
+/* Sütunun bağlantısı kendi listesinin hemen altında durur */
+.okuma .kc-urun>p:last-child{padding-top:1em}
+/* Künyedeki iletişim bağlantıları parmakla rahat basılsın */
+@media (max-width:900px){.kc-iletisim a{display:inline-flex;align-items:center;min-height:44px}}

@@ -15,6 +15,21 @@
 
   h.classList.add('js');
 
+  /* ---- Ekran boyu: açılıştaki değer dondurulur ----
+     Telefonda çubuklar kaydırırken kapanınca ekran uzar; ona bağlı ölçüler (logo, boşluk, incinin yolu) büyümesin diye
+     dokunmatikte yalnız genişlik değişince (telefon dönünce) yeniden okunur. Fareli ekranda pencere boyu değişince hemen uyar. */
+  var dokunMq = w.matchMedia('(pointer: coarse)'), ekranG = 0, ekranY = 0, donduZ = 0;
+  function ekranBoyu() {
+    var g = w.innerWidth, y = w.innerHeight;
+    if (!y) return ekranY;
+    if (ekranY && g !== ekranG) donduZ = Date.now();   /* bazı telefonlar dönünce önce genişliği, hemen ardından yüksekliği bildirir */
+    else if (ekranY && dokunMq.matches && Date.now() - donduZ > 700) return ekranY;
+    ekranG = g;
+    if (y !== ekranY) { ekranY = y; h.style.setProperty('--eh', (y / 100).toFixed(3) + 'px'); }
+    return ekranY;
+  }
+  ekranBoyu();
+
   /* ---- Eski #çapa bağlantıları yeni sayfalarına gider (yalnız ana sayfada; okuma sayfalarının kendi çapaları var) ---- */
   (function () {
     if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
@@ -55,7 +70,7 @@
 
   function olc() {
     var yh = w.innerHeight, yw = h.clientWidth, s = w.pageYOffset, i, o;
-    if (!vh || yw !== vw || Math.abs(yh - vh) > 130) vh = yh;   /* telefonda adres çubuğu açılıp kapanınca yol sıçramaz */
+    vh = ekranBoyu();   /* telefonda çubuk açılıp kapanınca yol sıçramaz */
     vw = yw;
     bolumler = sahneler.map(function (e) { var r = e.getBoundingClientRect(); return { u: r.top + s, a: r.bottom + s, ad: e.getAttribute('data-sahne') }; });
     if (sayim) { var sr = sayim.getBoundingClientRect(); sayUst = sr.top + s; sayAlt = sr.bottom + s; adY = adlar.map(function (e) { return e.getBoundingClientRect().top + s; }); }
@@ -254,5 +269,32 @@
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(yenile);
     if (w.ResizeObserver) new ResizeObserver(yenile).observe(d.body);
   }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', kur); else kur();
+  /* ---- Yukarı çık oku (bütün sayfalarda) ----
+     Telefonda, tablette ve dar pencerede aşağı okurken gizlenir (kenar boşluğu düğmeye yetmiyor, yazıyı örtmesin), yukarı kaydırınca görünür; altbilgide yerini sabit düğmeye bırakır. */
+  function okKur() {
+    var en = /^en/i.test(h.lang || ''), ad = en ? 'Back to top' : 'Yukarı çık', ayak = d.querySelector('.alt-bilgi');
+    var CIZIM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function cik() {
+      w.scrollTo({ top: 0, behavior: azMq.matches ? 'auto' : 'smooth' });
+      var ust = d.querySelector('.ad-yazi'); if (ust) ust.focus({ preventScroll: true });
+    }
+    var ok = d.createElement('button'); ok.type = 'button'; ok.className = 'yukari'; ok.setAttribute('aria-label', ad); ok.title = ad; ok.innerHTML = CIZIM;
+    ok.addEventListener('click', cik); d.body.appendChild(ok);
+    if (ayak) {
+      var alt = d.createElement('button'); alt.type = 'button'; alt.className = 'yukari-alt'; alt.innerHTML = CIZIM; alt.appendChild(d.createTextNode(ad));
+      alt.addEventListener('click', cik); ayak.insertBefore(alt, ayak.firstChild);
+    }
+    var son = w.pageYOffset, asagi = true, gor = null, bek = 0;
+    function bak() {
+      bek = 0;
+      var y = w.pageYOffset; if (y > son + 2) asagi = true; else if (y < son - 2) asagi = false; son = y;
+      var g = y > ekranY * 0.9 && !(ayak && ayak.getBoundingClientRect().top < w.innerHeight - 24) && (w.innerWidth >= 1300 || !asagi);
+      if (g !== gor) { gor = g; ok.classList.toggle('gorunur', g); }
+    }
+    function ist() { if (!bek) bek = w.requestAnimationFrame(bak); }
+    w.addEventListener('scroll', ist, { passive: true }); w.addEventListener('resize', ist); bak();
+  }
+
+  function basla() { kur(); okKur(); }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', basla); else basla();
 })();
