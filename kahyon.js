@@ -15,8 +15,9 @@
 
   h.classList.add('js');
 
-  /* ---- Eski #çapa bağlantıları yeni sayfalarına gider ---- */
+  /* ---- Eski #çapa bağlantıları yeni sayfalarına gider (yalnız ana sayfada; okuma sayfalarının kendi çapaları var) ---- */
   (function () {
+    if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
     var c = location.hash.slice(1), m = { bina: 'ofis/#bina', sorun: 'ofis/#sorun', akis: 'ofis/#akis', once: 'ofis/#once', sabah: 'ofis/#sabah', herkes: 'ofis/#herkes', digerleri: 'ofis/#digerleri', model: 'cozumler.html#model', ornek: 'cozumler.html#ornek', sektorler: 'cozumler.html#sektorler', departmanlar: 'departmanlar.html', ekip: 'ekip.html', guven: 'ekip.html#guven', baslangic: 'ucretlendirme.html#baslangic', ucret: 'ucretlendirme.html#ucret', ogrenci: 'ogrenciler.html', ogrenciler: 'ogrenciler.html', ucretlendirme: 'ucretlendirme.html', cozumler: 'cozumler.html', sorular: 'sorular.html', sss: 'sorular.html' };
     if (c && Object.prototype.hasOwnProperty.call(m, c)) location.replace(m[c]);
   })();
@@ -43,9 +44,10 @@
 
   /* ---- İnci ---- */
   var azMq = w.matchMedia('(prefers-reduced-motion: reduce)');
-  var inci, top_, D = [], sahneler = [], vh = 0, vw = 0, raf = 0, acik = false, sonDolu = null;
+  var BOY = 120;   /* incinin sabit kutusu (px); boyu transform ölçeğiyle değişir, yerleşim yeniden hesaplanmaz */
+  var inci, golge_, isik_, sonTr = '', sonOp = {}, top_, D = [], sahneler = [], vh = 0, vw = 0, raf = 0, acik = false, sonDolu = null;
   var solSerit = 10, sagSerit = 380, seritR = 7, bolumler = [], sayUst = 0, sayAlt = 0, adY = [], yapisik = null, giris = false;
-  var sayim, kutular = [], n1, n2, adlar = [], sonA = -1, sonB = -1, sonC = -1;
+  var sayim, kutular = [], n1, n2, adlar = [], adGor = [], sonA = -1, sonB = -1, sonC = -1;
 
   function sinir(v, a, b) { return v < a ? a : v > b ? b : v; }
   function yumusak(v) { v = sinir(v, 0, 1); return v * v * (3 - 2 * v); }
@@ -71,6 +73,7 @@
     var olay = d.querySelector('.olay'), or = olay ? olay.getBoundingClientRect() : null, ilkS = olay ? olay.previousElementSibling.getBoundingClientRect() : null;
     var ikiSutun = or && ilkS && or.left > ilkS.right;
     var ortaSerit = ikiSutun ? (ilkS.right + or.left) / 2 : vw - solSerit;   /* iki sütun arası boşluk; tek sütunda sağ kenar */
+    if (ikiSutun) seritR = Math.max(6, Math.min(seritR, (or.left - ilkS.right) / 2 - 6));   /* iki sütun arasındaki olukta inci iki yana da değmez */
     function serit(ad, girer) { return ad === 'sag' ? sagSerit : ad === 'orta' ? (girer && !ikiSutun ? solSerit : ortaSerit) : solSerit; }
     D = [];
     [].forEach.call(d.querySelectorAll('.yuva'), function (el) {
@@ -132,20 +135,20 @@
       }
       hv = Math.sin(Math.PI * t);
       ac = ((x - p.x) + (y - p.y) * 0.5) / Math.max(10, r) * 57.3;
-      dolu = null;
+      /* eriyen durakta (mühür) logonun kendi noktası, inci solarken belirir; öbür her anda yuvalar boştur */
+      dolu = (t > 1 - t1 && B.erir && u > 0.8) ? B : (t < t1 && A.erir && u < 0.2) ? A : null;
     }
     var st = inci.style;
     /* durakta ve yana kayarken inci sayfaya yapışıktır: sayfayla birlikte kayar, yuvasından düşmez */
     if (giris) satir = false;   /* giriş canlandırması sağdan gelir; sayfaya yapışık olsa yatay taşma yapar */
     if (satir !== yapisik) { inci.classList.toggle('yapisik', satir); yapisik = satir; }
     if (satir) y += s;
-    st.opacity = op.toFixed(3);
-    st.width = st.height = (2 * r) + 'px';
-    st.transform = 'translate3d(' + (x - r) + 'px,' + (y - r) + 'px,0)';
-    st.setProperty('--g', g.toFixed(3));
-    st.setProperty('--h', hv.toFixed(3));
-    st.setProperty('--isik', isik.toFixed(3));
-    top_.style.transform = ac ? 'rotate(' + ac.toFixed(1) + 'deg)' : '';
+    var tr = 'translate3d(' + (x - r).toFixed(2) + 'px,' + (y - r).toFixed(2) + 'px,0) scale(' + (2 * r / BOY).toFixed(4) + ')';
+    if (tr !== sonTr) { st.transform = tr; sonTr = tr; }
+    opak('inci', inci, op); opak('g', top_, g); opak('h', golge_, hv); opak('isik', isik_, isik);
+    var donus = ac ? 'rotate(' + ac.toFixed(1) + 'deg)' : '';
+    if (donus !== sonOp.donus) { top_.style.transform = donus; sonOp.donus = donus; }
+    if ((isik > 0.02) !== sonOp.isikli) { sonOp.isikli = isik > 0.02; inci.classList.toggle('isikli', sonOp.isikli); }
     if (dolu !== sonDolu) {
       if (sonDolu) sonDolu.el.classList.remove('dolu');
       if (dolu) dolu.el.classList.add('dolu');
@@ -153,6 +156,8 @@
     }
   }
   if (location.hostname === '127.0.0.1') w.kahyonDuraklar = function () { return D.map(function (o) { return [Math.round(o.b), Math.round(o.a)]; }); };
+  /* opaklık yalnız değişince yazılır; ayrı katmanlar olduğu için yeniden boyama gerekmez */
+  function opak(ad, el, v) { var s = v.toFixed(2); if (sonOp[ad] !== s) { el.style.opacity = s; sonOp[ad] = s; } }
   function iste() { if (!raf) raf = w.requestAnimationFrame(ciz); }
   function yenile() { olc(); iste(); }
 
@@ -171,12 +176,12 @@
     var p = sinir((vh * 0.9 - ust) / (vh * 0.5), 0, 1);
     var a = Math.round(sinir(p / 0.38, 0, 1) * 22), b = Math.round(sinir((p - 0.42) / 0.34, 0, 1) * 20), c = p > 0.84 ? 1 : 0;
     if (a !== sonA || b !== sonB || c !== sonC) {
-      for (j = 0; j < kutular.length; j++) kutular[j].className = j >= a ? 'k0' : (j < b || (c && j >= 20) ? '' : 'k1');
-      n1.textContent = a; n2.textContent = b;
+      for (j = 0; j < kutular.length; j++) { var sn = j >= a ? 'k0' : (j < b || (c && j >= 20) ? '' : 'k1'); if (kutular[j].className !== sn) kutular[j].className = sn; }
+      if (a !== sonA) n1.textContent = a; if (b !== sonB) n2.textContent = b;
       sayim.classList.toggle('a-var', a > 0); sayim.classList.toggle('b-var', p > 0.42); sayim.classList.toggle('c-var', !!c);
       sonA = a; sonB = b; sonC = c;
     }
-    for (j = 0; j < adlar.length; j++) adlar[j].classList.toggle('gor', adY[j] - s < vh * 0.88);
+    for (j = 0; j < adlar.length; j++) { var gr = adY[j] - s < vh * 0.88; if (gr !== adGor[j]) { adGor[j] = gr; adlar[j].classList.toggle('gor', gr); } }
   }
   function olaySon() {
     if (!sayim) return;
@@ -219,9 +224,12 @@
     inci = d.createElement('div');
     inci.className = 'inci';
     inci.setAttribute('aria-hidden', 'true');
-    inci.innerHTML = '<b><i></i></b>';
-    top_ = inci.firstChild.firstChild;
+    inci.innerHTML = '<em></em><u></u><b><i></i></b>';
+    isik_ = inci.childNodes[0]; golge_ = inci.childNodes[1]; top_ = inci.childNodes[2].firstChild;
     d.body.appendChild(inci);
+    sahneler.forEach(function (e) {   /* sahne zemini: sabit katman, yalnız opaklığı değişir */
+      var z = d.createElement('div'); z.className = 'zemin'; z.setAttribute('data-z', e.getAttribute('data-sahne')); z.setAttribute('aria-hidden', 'true'); d.body.appendChild(z);
+    });
     if (w.pageYOffset < 8 && !azMq.matches) {
       h.classList.add('giris'); giris = true;
       w.setTimeout(function () { h.classList.remove('giris'); giris = false; yenile(); }, 1400);
