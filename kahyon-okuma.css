@@ -59,18 +59,8 @@
 .okuma .etiket{font-weight:600;color:var(--vurgu);white-space:nowrap}
 .okuma .git{margin-top:1em}
 
-/* E-posta yedek kutusu (posta.js): kendi <style>'ı CSP gereği eklenmez, biçimi burada */
-.kp-kutu{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;width:min(560px,calc(100vw - 24px));background:var(--zemin);color:var(--yazi);border:1px solid var(--yumusak);border-radius:16px;box-shadow:0 18px 48px rgb(0 0 0/.22);padding:18px 18px 14px;font-size:1rem;line-height:1.5}
-.kp-kutu h2{font-size:1.15rem;line-height:1.3;margin:0 0 4px}
-.kp-kutu p{margin:0 0 12px;color:var(--yumusak);font-size:1rem}
-.kp-kutu b{color:var(--vurgu);font-weight:600;overflow-wrap:anywhere}
-.kp-dugmeler{display:flex;flex-wrap:wrap;gap:8px}
-.kp-dugmeler a,.kp-dugmeler button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--yumusak);background:transparent;color:var(--yazi);font:inherit;font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer}
-.kp-dugmeler .kp-ana{background:var(--yazi);border-color:var(--yazi);color:var(--zemin)}
-.kp-durum{min-height:24px;margin:10px 0 0!important;font-size:.9375rem!important;color:var(--yumusak)}
-
 @media print{
-  .icindekiler,.kp-kutu,.atla{display:none!important}
+  .icindekiler,.atla{display:none!important}
   .okuma{padding:0}
   .okuma .kap{width:auto}
   .okuma a{color:inherit}

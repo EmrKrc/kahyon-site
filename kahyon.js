@@ -18,7 +18,8 @@
   /* ---- Eski #çapa bağlantıları yeni sayfalarına gider (yalnız ana sayfada; okuma sayfalarının kendi çapaları var) ---- */
   (function () {
     if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
-    var c = location.hash.slice(1), m = { bina: 'ofis/#bina', sorun: 'ofis/#sorun', akis: 'ofis/#akis', once: 'ofis/#once', sabah: 'ofis/#sabah', herkes: 'ofis/#herkes', digerleri: 'ofis/#digerleri', model: 'cozumler.html#model', ornek: 'cozumler.html#ornek', sektorler: 'cozumler.html#sektorler', departmanlar: 'departmanlar.html', ekip: 'ekip.html', guven: 'ekip.html#guven', baslangic: 'ucretlendirme.html#baslangic', ucret: 'ucretlendirme.html#ucret', ogrenci: 'ogrenciler.html', ogrenciler: 'ogrenciler.html', ucretlendirme: 'ucretlendirme.html', cozumler: 'cozumler.html', sorular: 'sorular.html', sss: 'sorular.html' };
+    var c = location.hash.slice(1), o = 'https://kahyonofis.com.tr/' + (/^en/i.test(h.lang || '') ? 'en/' : '');   /* Kahyon Ofis kendi adresinde */
+    var m = { bina: o + '#bina', sorun: o + '#sorun', akis: o + '#akis', once: o + '#once', sabah: o + '#sabah', herkes: o + '#herkes', digerleri: o + '#digerleri', model: o + 'cozumler.html#model', ornek: o + 'cozumler.html#ornek', sektorler: o + 'cozumler.html#sektorler', departmanlar: o + 'departmanlar.html', ekip: o + 'ekip.html', guven: o + 'ekip.html#guven', baslangic: o + 'ucretlendirme.html#baslangic', ucret: o + 'ucretlendirme.html#ucret', ogrenci: 'ogrenciler.html', ogrenciler: 'ogrenciler.html', ucretlendirme: o + 'ucretlendirme.html', cozumler: o + 'cozumler.html', sorular: o + 'sorular.html', sss: o + 'sorular.html' };
     if (c && Object.prototype.hasOwnProperty.call(m, c)) location.replace(m[c]);
   })();
 
@@ -74,17 +75,19 @@
     var ikiSutun = or && ilkS && or.left > ilkS.right;
     var ortaSerit = ikiSutun ? (ilkS.right + or.left) / 2 : vw - solSerit;   /* iki sütun arası boşluk; tek sütunda sağ kenar */
     if (ikiSutun) seritR = Math.max(6, Math.min(seritR, (or.left - ilkS.right) / 2 - 6));   /* iki sütun arasındaki olukta inci iki yana da değmez */
-    function serit(ad, girer) { return ad === 'sag' ? sagSerit : ad === 'orta' ? (girer && !ikiSutun ? solSerit : ortaSerit) : solSerit; }
+    function serit(ad, girer) { return ad === 'sag' ? sagSerit : ad === 'orta' ? (girer && !ikiSutun ? solSerit : ortaSerit) : ad === 'ara' ? (ikiSutun ? ortaSerit : solSerit) : solSerit; }
+    var oncekiBolum = null;
     D = [];
     [].forEach.call(d.querySelectorAll('.yuva'), function (el) {
       var r = el.getBoundingClientRect();
       if (!r.width) return;
       var tut = parseFloat(el.getAttribute('data-tut')), bolum = el.closest('section'), bant = null;
-      if (el.getAttribute('data-gir') === 'sag' && bolum) {
+      if (bolum && bolum !== oncekiBolum && oncekiBolum) {   /* bölümün ilk durağı: oluk değişimi yalnız iki bölüm arasındaki boş koridorda */
         var br = bolum.getBoundingClientRect(), pay = parseFloat(w.getComputedStyle(bolum).paddingTop) || 100;
         bant = [br.top + s - pay * 0.75, br.top + s + pay * 0.75];   /* oluk değişimi yalnız bu boş koridorda */
       }
       if (el.getAttribute('data-gir') === 'orta' && !ikiSutun && or) bant = [ilkS.bottom + s + 8, or.top + s - 8];   /* tek sütun: iki blok arasındaki boşlukta karşıya geçer */
+      if (bolum) oncekiBolum = bolum;
       D.push({
         el: el, x: r.left + r.width / 2, y: r.top + r.height / 2 + s, r: r.width / 2, tut: (isNaN(tut) ? TUT : tut) * vh,
         g: parseFloat(el.getAttribute('data-g')) || 0, isik: parseFloat(el.getAttribute('data-isik')) || 0,
@@ -120,12 +123,14 @@
       var rs = sinir(Math.max(p.r, q.r), 6, seritR);
       if (t < t1) {                       /* 1 · duraktan oluğa: kendi satırında yana kayar */
         u = yumusak(t / t1);
-        x = p.x + (xa - p.x) * (A.ust ? yumusak((u - 0.35) / 0.65) : u); y = p.y - A.ust * yumusak(u / 0.35); r = p.r + (rs - p.r) * u;
-        isik = A.isik * (1 - u); g = A.g + (1 - A.g) * u; op = A.erir ? yumusak((u - 0.02) / 0.2) : 1;
+        var uk = A.erir ? yumusak((u - 0.22) / 0.78) : u;
+        x = p.x + (xa - p.x) * (A.ust ? yumusak((u - 0.35) / 0.65) : uk); y = p.y - A.ust * yumusak(u / 0.35); r = p.r + (rs - p.r) * uk;
+        isik = A.isik * (1 - u); g = A.g + (1 - A.g) * u; op = A.erir ? yumusak(u / 0.2) : 1;
       } else if (t > 1 - t1) {            /* 3 · oluktan durağa: hedefin satırında yana kayar */
         u = yumusak((t - 1 + t1) / t1);
-        x = xb + (q.x - xb) * (B.ust ? yumusak(u / 0.65) : u); y = q.y - B.ust * (1 - yumusak((u - 0.65) / 0.35)); r = rs + (q.r - rs) * u;
-        isik = B.isik * u; g = 1 + (B.g - 1) * u; op = B.erir ? 1 - yumusak((u - 0.78) / 0.2) : 1;
+        var ug = B.erir ? yumusak(u / 0.78) : u;
+        x = xb + (q.x - xb) * (B.ust ? yumusak(u / 0.65) : ug); y = q.y - B.ust * (1 - yumusak((u - 0.65) / 0.35)); r = rs + (q.r - rs) * ug;
+        isik = B.isik * u; g = 1 + (B.g - 1) * u; op = B.erir ? 1 - yumusak((u - 0.8) / 0.2) : 1;
       } else {                            /* 2 · olukta aşağı iner */
         v = (t - t1) / (1 - 2 * t1); satir = false; op = 1;
         var ya = p.y - A.ust, yb = q.y - B.ust, dy = yb - ya, k = Math.min(1, 0.8 * vh / Math.max(1, Math.abs(dy)));
@@ -136,7 +141,7 @@
       hv = Math.sin(Math.PI * t);
       ac = ((x - p.x) + (y - p.y) * 0.5) / Math.max(10, r) * 57.3;
       /* eriyen durakta (mühür) logonun kendi noktası, inci solarken belirir; öbür her anda yuvalar boştur */
-      dolu = (t > 1 - t1 && B.erir && u > 0.8) ? B : (t < t1 && A.erir && u < 0.2) ? A : null;
+      dolu = (t > 1 - t1 && B.erir && u > 0.88) ? B : (t < t1 && A.erir && u < 0.1) ? A : null;
     }
     var st = inci.style;
     /* durakta ve yana kayarken inci sayfaya yapışıktır: sayfayla birlikte kayar, yuvasından düşmez */
@@ -144,7 +149,7 @@
     if (satir !== yapisik) { inci.classList.toggle('yapisik', satir); yapisik = satir; }
     if (satir) y += s;
     var tr = 'translate3d(' + (x - r).toFixed(2) + 'px,' + (y - r).toFixed(2) + 'px,0) scale(' + (2 * r / BOY).toFixed(4) + ')';
-    if (tr !== sonTr) { st.transform = tr; sonTr = tr; }
+    if (tr !== sonTr) { st.transform = tr; if (!sonTr) inci.classList.add('hazir'); sonTr = tr; }   /* ilk konum yazılınca görünür */
     opak('inci', inci, op); opak('g', top_, g); opak('h', golge_, hv); opak('isik', isik_, isik);
     var donus = ac ? 'rotate(' + ac.toFixed(1) + 'deg)' : '';
     if (donus !== sonOp.donus) { top_.style.transform = donus; sonOp.donus = donus; }
@@ -191,7 +196,7 @@
   }
 
   function hareketAyarla() {
-    acik = !azMq.matches;
+    acik = !azMq.matches && !!inci;   /* yuvası olmayan sayfada (okuma sayfaları) inci ve hareket yoktur */
     h.classList.toggle('hareket', acik);
     if (!acik) {
       if (sonDolu) { sonDolu.el.classList.remove('dolu'); sonDolu = null; }
@@ -221,16 +226,18 @@
       adlar = [].slice.call(d.querySelectorAll('.olay .ad'));
       if (!n1 || !n2) sayim = null;
     }
-    inci = d.createElement('div');
-    inci.className = 'inci';
-    inci.setAttribute('aria-hidden', 'true');
-    inci.innerHTML = '<em></em><u></u><b><i></i></b>';
-    isik_ = inci.childNodes[0]; golge_ = inci.childNodes[1]; top_ = inci.childNodes[2].firstChild;
-    d.body.appendChild(inci);
+    if (d.querySelector('.yuva')) {   /* yuvası olmayan sayfada (okuma sayfaları) inci hiç oluşmaz */
+      inci = d.createElement('div');
+      inci.className = 'inci';
+      inci.setAttribute('aria-hidden', 'true');
+      inci.innerHTML = '<em></em><u></u><b><i></i></b>';
+      isik_ = inci.childNodes[0]; golge_ = inci.childNodes[1]; top_ = inci.childNodes[2].firstChild;
+      d.body.appendChild(inci);
+    }
     sahneler.forEach(function (e) {   /* sahne zemini: sabit katman, yalnız opaklığı değişir */
       var z = d.createElement('div'); z.className = 'zemin'; z.setAttribute('data-z', e.getAttribute('data-sahne')); z.setAttribute('aria-hidden', 'true'); d.body.appendChild(z);
     });
-    if (w.pageYOffset < 8 && !azMq.matches) {
+    if (inci && w.pageYOffset < 8 && !azMq.matches) {
       h.classList.add('giris'); giris = true;
       w.setTimeout(function () { h.classList.remove('giris'); giris = false; yenile(); }, 1400);
     }

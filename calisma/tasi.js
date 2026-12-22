@@ -29,11 +29,14 @@
   function elle(neden, veri) {
     if (gitti) return;
     elleAcik = true; if (veri) eldeki = veri;
-    yaz((SIZ ? 'Kayıtlarınız burada duruyor, silinmedi; ama yeni adrese taşınamadı' : 'Kayıtların burada duruyor, silinmedi; ama yeni adrese taşınamadı') + (neden ? ' (' + neden + ')' : '') + '. ' +
+    /* Depo hiç okunamadıysa kayıt var diye kesin konuşulmaz: bilmiyoruz (22.12). */
+    if (!eldeki) yaz('Bu cihazda kayıt olup olmadığını okuyamadık' + (neden ? ' (' + neden + ')' : '') + '. Hiçbir şey silinmedi. ' +
+      (SIZ ? 'Yeniden deneyin. Bu cihazda kaydınız yoksa doğrudan geçebilirsiniz.' : 'Yeniden dene. Bu cihazda kaydın yoksa doğrudan geçebilirsin.'));
+    else yaz((SIZ ? 'Kayıtlarınız burada duruyor, silinmedi; ama yeni adrese taşınamadı' : 'Kayıtların burada duruyor, silinmedi; ama yeni adrese taşınamadı') + (neden ? ' (' + neden + ')' : '') + '. ' +
       (SIZ ? 'Yeniden deneyin. Olmazsa yedeğinizi indirin ve yeni adreste “Yedekten geri yükle” ile yükleyin.' : 'Yeniden dene. Olmazsa yedeğini indir ve yeni adreste Ayarlar › Verin › “Yedekten geri yükle” ile yükle.'));
     var k = document.getElementById('elle'), b = document.getElementById('indir'), g = document.getElementById('gec'), t = document.getElementById('dene');
     if (k) k.hidden = false;
-    if (g) { g.href = hedef; g.textContent = 'Şimdilik kayıtsız geç →'; }
+    if (g) { g.href = hedef + hash; g.textContent = 'Şimdilik kayıtsız geç →'; }   /* paylaşılan özet (# kısmı) düşmesin (22.12) */
     var alt = document.getElementById('alt'); if (alt) alt.textContent = SIZ ? 'Kayıtsız geçerseniz kayıtlarınız bu adreste durmaya devam eder; istediğiniz zaman bu sayfaya dönüp taşıyabilirsiniz.' : 'Kayıtsız geçersen kayıtların bu adreste durmaya devam eder; istediğin zaman bu sayfaya dönüp taşıyabilirsin.';
     if (b) b.onclick = function () {
       if (eldeki) return yedekIndir(eldeki);
@@ -85,7 +88,14 @@
   dbOku().then(function (veri) {
     var ls = lsTopla();
     var dolu = Object.keys(veri).some(function (k) { return k.charAt(0) !== '_'; }) || Object.keys(ls).some(function (k) { return /^cm_/.test(k); });
-    if (!dolu) { if (elleAcik) return elle('', veri); isaretle(); return git(); }
+    if (!dolu) {
+      isaretle();
+      if (!elleAcik) return git();
+      yaz('Bu cihazda taşınacak kayıt yok. ' + (SIZ ? 'Yeni adrese geçebilirsiniz.' : 'Yeni adrese geçebilirsin.'));   /* geç okundu: sayfa kendi kendine değişmez */
+      ['dene', 'indir'].forEach(function (i) { var x = document.getElementById(i); if (x) x.style.display = 'none'; });
+      var g0 = document.getElementById('gec'), a0 = document.getElementById('alt'); if (g0) { g0.textContent = 'Yeni adrese geç →'; g0.className = 'dugme'; } if (a0) a0.textContent = '';
+      return;
+    }
     eldeki = veri;
     if (typeof CompressionStream === 'undefined') return elle('bu tarayıcı eski', veri);
     return sikistir(JSON.stringify({ uygulama: 'kahyon-cm-tasi', tarih: new Date().toISOString(), veri: veri, ls: ls })).then(function (yuk) {

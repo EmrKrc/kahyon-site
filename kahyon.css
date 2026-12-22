@@ -101,7 +101,7 @@ html:not(.js) .tema{display:none}
 .yuva:not(.sabit){fill:var(--inci)}
 .iz{display:none;fill:none;stroke:var(--iz);stroke-width:1.2;vector-effect:non-scaling-stroke}
 html.hareket .yuva{opacity:0}
-html.hareket .yuva.sabit{transition:opacity .35s ease}
+html.hareket .muhur .yuva.sabit{transition:opacity .3s ease}
 html.hareket .yuva.sabit.dolu{opacity:1}
 .muhur .iz{stroke:rgb(255 255 255/.7)}
 .mlogo .iz{stroke:rgb(255 250 244/.6)}
@@ -116,7 +116,7 @@ html.hareket .nokta.dolu{box-shadow:none}
 
 /* Gezen inci */
 .inci{position:fixed;left:0;top:0;width:120px;height:120px;z-index:10;pointer-events:none;display:none;will-change:transform,opacity;transform-origin:0 0;contain:layout style}
-html.hareket .inci{display:block}
+html.hareket .inci.hazir{display:block}
 .inci.yapisik{position:absolute}
 .inci b{position:absolute;inset:0;border-radius:50%;background:var(--inci)}
 .inci u{position:absolute;inset:4%;border-radius:50%;box-shadow:0 16px 30px var(--inci-golge);opacity:0;will-change:opacity}
@@ -206,8 +206,6 @@ html.hareket .olay .ad.gor{opacity:1}
 .masa-son{margin-top:clamp(60px,12vh,140px);display:grid;gap:18px}
 .masa-son .buyuk{font:500 clamp(2rem,1.2rem + 3vw,3.9rem)/1.08 var(--serif);letter-spacing:-.012em;text-wrap:balance}
 .masa-son div{display:grid;gap:10px;justify-items:start}
-.durum{font-weight:600}
-.durum span{font-weight:400;color:var(--yumusak)}
 .sinavlar{font:500 clamp(1.125rem,1rem + .7vw,1.55rem)/1.6 var(--serif);max-width:24em;text-wrap:balance}
 .sinavlar span{white-space:nowrap;margin-right:.12em}
 @media (min-width:700px){
@@ -266,6 +264,22 @@ html.hareket .olay .ad.gor{opacity:1}
 .alt-bilgi small{font-size:.9375rem;margin-left:.4em}
 .alt-bilgi p{text-align:center;margin-top:10px}
 
+/* E-posta yedek kutusu (posta.js): kendi <style>'ı CSP gereği eklenmez; biçimi burada, stil bağlantısının id'si kp-stil */
+.kp-kutu{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;width:min(560px,calc(100vw - 24px));background:var(--zemin);color:var(--yazi);border:1px solid var(--yumusak);border-radius:16px;box-shadow:0 18px 48px rgb(0 0 0/.22);padding:18px 18px 14px;font-size:1rem;line-height:1.5}
+.kp-kutu h2{font-size:1.15rem;line-height:1.3;margin:0 0 4px}
+.kp-kutu p{margin:0 0 12px;color:var(--yumusak);font-size:1rem}
+.kp-kutu b{color:var(--vurgu);font-weight:600;overflow-wrap:anywhere}
+.kp-dugmeler{display:flex;flex-wrap:wrap;gap:8px}
+.kp-dugmeler a,.kp-dugmeler button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--yumusak);background:transparent;color:var(--yazi);font:inherit;font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer}
+.kp-dugmeler .kp-ana{background:var(--yazi);border-color:var(--yazi);color:var(--zemin)}
+.kp-durum{min-height:24px;margin:10px 0 0!important;font-size:.9375rem!important;color:var(--yumusak)}
+
+/* Kısa ekran: K küçülür, iki yön bağlantısı ilk ekranda kalır */
+@media (max-width:479px) and (max-height:780px){.acilis .kisaret{height:24vh}}
+@media (min-width:480px) and (max-height:640px){.acilis .kisaret{height:30vh}}
+/* İngilizce etiketler telefonda sayının altında birkaç satıra iner; işlem tek satırda kalır */
+@media (max-width:479px){:lang(en) .denklem small{max-width:min-content}}
+
 /* Kısa ve yatık ekran (telefon yatay) */
 @media (min-width:480px) and (max-height:480px) and (orientation:landscape){
   :root{--bosluk:88px}
@@ -277,5 +291,5 @@ html.hareket .olay .ad.gor{opacity:1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
-@media print{.inci,.zemin,.ustsag,.atla,.yollar{display:none!important}.koliler i,.nokta,.kisaret,.muhur,.mlogo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.inci,.zemin,.ustsag,.atla,.yollar,.kp-kutu{display:none!important}.koliler i,.nokta,.kisaret,.muhur,.mlogo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (forced-colors:active){.inci b,.inci i,.nokta,.koliler i{forced-color-adjust:none}}
