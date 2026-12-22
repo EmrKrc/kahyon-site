@@ -15,9 +15,10 @@
   h1{font-size:24px;line-height:1.3;margin:0}
   p{margin:0;color:#4F5D6B}
   a,button{font:inherit}
-  .dugme{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;border:1px solid #2C5A86;background:#2C5A86;color:#FFFFFF;font-weight:650;text-decoration:none;cursor:pointer}
+  .dugme{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;border:1px solid #2C5A86;background:#2C5A86;color:#FFFFFF;font-weight:650;text-decoration:none;cursor:pointer}
   .dugme.ikinci{background:transparent;color:#1C2733;border-color:#CFC8B8}
-  .sira{display:flex;flex-wrap:wrap;gap:10px}
+  .sira{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+  main{align-content:start}
   b{color:#1B6B52}
   @media (prefers-color-scheme:dark){html,body{background:#141B24;color:#ECE8DF}p{color:#B4BCC7}.dugme{border-color:#8DB3DD;background:#8DB3DD;color:#0F1720}.dugme.ikinci{background:transparent;color:#ECE8DF;border-color:#3B495B}b{color:#8FE0C2}}
 </style>
@@ -27,12 +28,13 @@
   <h1>Masadayım yeni adresinde: <b>kahyonmasa.com.tr</b></h1>
   <p id="durum">Yeni adrese geçiliyor…</p>
   <div id="elle" class="sira" hidden>
-    <button type="button" class="dugme" id="indir">Yedeğimi indir</button>
+    <button type="button" class="dugme" id="dene">Yeniden dene</button>
+    <button type="button" class="dugme ikinci" id="indir">Yedeğimi indir</button>
     <a class="dugme ikinci" id="gec" href="https://kahyonmasa.com.tr/">Yeni adrese geç →</a>
   </div>
   <noscript><p><a class="dugme" href="https://kahyonmasa.com.tr/">Yeni adrese geç →</a></p></noscript>
-  <p>Kayıtların bu cihazda kalır; yeni adreste de seninle gelir. Bundan sonra yer imini ve ana ekrandaki kısayolu yeni adresle yenile.</p>
+  <p id="alt">Kayıtlarınız bu cihazda kalır; yeni adreste de sizinle gelir. Bundan sonra yer iminizi ve ana ekrandaki kısayolu yeni adresle yenileyin.</p>
 </main>
-<script src="/calisma/tasi.js"></script>
+<script src="/calisma/tasi.js?v=1222"></script>
 </body>
 </html>

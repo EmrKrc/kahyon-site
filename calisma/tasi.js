@@ -1,13 +1,16 @@
 /* Kahyon Çalışma Masası · eski adresten yeni adrese köprü (kahyon.com.tr/calisma → kahyonmasa.com.tr).
    Bu cihazda eski adreste kayıt varsa sıkıştırıp adresin # kısmında yeni adrese taşır (# kısmı hiçbir sunucuya gitmez);
-   yeni adres kayıtları yalnız orada henüz kayıt yoksa yazar. Kayıt yoksa doğrudan yönlendirir.
-   Eski adresteki kayıtlar silinmez. Eski uygulamanın önbelleği ve hizmet çalışanı kaldırılır. */
+   yeni adres "bu kayıtlar senin mi" diye sorar, onaylanınca oradaki kayıtlarla birleştirir. Kayıt yoksa doğrudan yönlendirir.
+   Eski adresteki kayıtlar silinmez. Eski uygulamanın önbelleği ve hizmet çalışanı kaldırılır.
+   Kayıt varsa ya da depo okunamadıysa KENDİLİĞİNDEN KAYITSIZ GEÇİLMEZ (22.12): nedeni yazılır, yedek indirilebilir, yeniden denenebilir.
+   'cm2_tasindi' yalnız cihaz gerçekten boşsa ya da taşıma bağlantısı açılırken yazılır. */
 (function () {
   'use strict';
   var YENI = 'https://kahyonmasa.com.tr';
   var yol = window.location.pathname.replace(/^\/calisma(?=\/|$)/, '') || '/';
   var hedef = YENI + yol + window.location.search;
   var hash = window.location.hash || '';
+  if (/^#tasi=/.test(hash)) hash = '';                                           // hazır paket taşıyan bağlantı buradan geçirilmez: yalnız BU cihazdaki kayıtlar gider (22.12)
   var gitti = false;
   var durum = document.getElementById('durum');
   function yaz(t) { if (durum) durum.textContent = t; }
@@ -19,8 +22,26 @@
   var zorla = /[?&]tasi=yeniden(&|$)/.test(window.location.search);
   if (zorla) hedef = YENI + yol + window.location.search.replace(/([?&])tasi=yeniden(&|$)/, '$1').replace(/[?&]$/, '');
   var once = null; try { once = window.localStorage.getItem('cm2_tasindi'); } catch (e) { /* yok say */ }
-  if ((once && !zorla) || typeof CompressionStream === 'undefined' || !window.indexedDB) return git();
-  setTimeout(function () { git(); }, 6000);   /* ne olursa olsun en geç 6 sn içinde yeni adres açılır */
+  if (once && !zorla) return git();
+  var SIZ = /^\/(veli|ogretmen)(\/|$)/.test(yol), elleAcik = false, eldeki = null;
+  function isaretle() { try { window.localStorage.setItem('cm2_tasindi', new Date().toISOString()); } catch (e) { /* yok say */ } }
+  /* Kendiliğinden taşınamadı: sayfa burada kalır. veri verilmişse yedek ondan, yoksa düğmeye basınca yeniden okunarak iner. */
+  function elle(neden, veri) {
+    if (gitti) return;
+    elleAcik = true; if (veri) eldeki = veri;
+    yaz((SIZ ? 'Kayıtlarınız burada duruyor, silinmedi; ama yeni adrese taşınamadı' : 'Kayıtların burada duruyor, silinmedi; ama yeni adrese taşınamadı') + (neden ? ' (' + neden + ')' : '') + '. ' +
+      (SIZ ? 'Yeniden deneyin. Olmazsa yedeğinizi indirin ve yeni adreste “Yedekten geri yükle” ile yükleyin.' : 'Yeniden dene. Olmazsa yedeğini indir ve yeni adreste Ayarlar › Verin › “Yedekten geri yükle” ile yükle.'));
+    var k = document.getElementById('elle'), b = document.getElementById('indir'), g = document.getElementById('gec'), t = document.getElementById('dene');
+    if (k) k.hidden = false;
+    if (g) { g.href = hedef; g.textContent = 'Şimdilik kayıtsız geç →'; }
+    var alt = document.getElementById('alt'); if (alt) alt.textContent = SIZ ? 'Kayıtsız geçerseniz kayıtlarınız bu adreste durmaya devam eder; istediğiniz zaman bu sayfaya dönüp taşıyabilirsiniz.' : 'Kayıtsız geçersen kayıtların bu adreste durmaya devam eder; istediğin zaman bu sayfaya dönüp taşıyabilirsin.';
+    if (b) b.onclick = function () {
+      if (eldeki) return yedekIndir(eldeki);
+      dbOku().then(function (v) { eldeki = v; yedekIndir(v); }, function () { yaz(SIZ ? 'Kayıtlar şu an okunamıyor. Bu sayfayı kapatıp tarayıcıyı yeniden açın, sonra yeniden deneyin. Kayıtlarınız silinmedi.' : 'Kayıtlar şu an okunamıyor. Bu sayfayı kapatıp tarayıcıyı yeniden aç, sonra yeniden dene. Kayıtların silinmedi.'); });
+    };
+    if (t) t.onclick = function () { window.location.reload(); };
+  }
+  setTimeout(function () { elle('hazırlık uzun sürdü'); }, 8000);
 
   function lsTopla() {
     var o = {};
@@ -28,17 +49,19 @@
     return o;
   }
   function dbOku() {
-    return new Promise(function (coz) {
-      var ist;
-      try { ist = window.indexedDB.open('kahyon-cm'); } catch (e) { return coz({}); }
-      ist.onupgradeneeded = function () { try { ist.transaction.abort(); } catch (e) { /* yok say */ } };
-      ist.onerror = function () { coz({}); };
+    /* Boş ile okunamayan ayrılır: depo hiç yoksa {} döner, okunamazsa reddeder (boş sanılıp "taşındı" denmesin). */
+    return new Promise(function (coz, ret) {
+      var ist, yeni = false;
+      if (!window.indexedDB) return ret(new Error('depo yok'));
+      try { ist = window.indexedDB.open('kahyon-cm'); } catch (e) { return ret(e); }
+      ist.onupgradeneeded = function () { yeni = true; try { ist.transaction.abort(); } catch (e) { /* yok say */ } };
+      ist.onerror = function () { if (yeni) coz({}); else ret(ist.error || new Error('acilmadi')); };
       ist.onsuccess = function () {
         var db = ist.result, sonuc = {};
         if (!db.objectStoreNames.contains('kv')) { db.close(); return coz({}); }
-        var c = db.transaction('kv', 'readonly').objectStore('kv').openCursor();
+        var c; try { c = db.transaction('kv', 'readonly').objectStore('kv').openCursor(); } catch (e) { db.close(); return ret(e); }
         c.onsuccess = function () { var x = c.result; if (x) { sonuc[x.key] = x.value; x.continue(); } else { db.close(); coz(sonuc); } };
-        c.onerror = function () { db.close(); coz({}); };
+        c.onerror = function () { db.close(); ret(c.error || new Error('okunamadi')); };
       };
     });
   }
@@ -58,22 +81,22 @@
     a.download = 'kahyon-calisma-masasi-yedek.json'; document.body.appendChild(a); a.click(); a.remove();
   }
 
-  yaz('Kayıtların hazırlanıyor…');
+  yaz(SIZ ? 'Kayıtlarınız hazırlanıyor…' : 'Kayıtların hazırlanıyor…');
   dbOku().then(function (veri) {
     var ls = lsTopla();
     var dolu = Object.keys(veri).some(function (k) { return k.charAt(0) !== '_'; }) || Object.keys(ls).some(function (k) { return /^cm_/.test(k); });
-    if (!dolu) { try { window.localStorage.setItem('cm2_tasindi', new Date().toISOString()); } catch (e) { /* yok say */ } return git(); }
+    if (!dolu) { if (elleAcik) return elle('', veri); isaretle(); return git(); }
+    eldeki = veri;
+    if (typeof CompressionStream === 'undefined') return elle('bu tarayıcı eski', veri);
     return sikistir(JSON.stringify({ uygulama: 'kahyon-cm-tasi', tarih: new Date().toISOString(), veri: veri, ls: ls })).then(function (yuk) {
-      if (yuk.length > 1500000) {
-        gitti = true;   /* çok büyük: el ile yedek */
-        yaz('Kayıtların bir bağlantıya sığmayacak kadar çok. Yedek dosyanı indir, yeni adreste Ayarlar › Verin › “Yedekten geri yükle” ile yükle.');
-        var k = document.getElementById('elle'); if (k) k.hidden = false;
-        var b = document.getElementById('indir'); if (b) b.onclick = function () { yedekIndir(veri); };
-        var g = document.getElementById('gec'); if (g) g.href = hedef;
+      if (yuk.length > 1500000) return elle('bir bağlantıya sığmayacak kadar çok', veri);
+      var ek = '#tasi=' + yuk + (hash ? '&geri=' + encodeURIComponent(hash) : '');
+      if (elleAcik) {   /* geç hazırlandı: sayfa kendi kendine değişmez, düğme artık kayıtlarla geçer */
+        yaz(SIZ ? 'Kayıtlarınız hazır. “Kayıtlarımla geç” deyince sizinle gelir.' : 'Kayıtların hazır. “Kayıtlarımla geç” deyince seninle gelir.');
+        var g = document.getElementById('gec'); if (g) { g.href = hedef + ek; g.textContent = 'Kayıtlarımla geç →'; g.className = 'dugme'; g.onclick = isaretle; } var a2 = document.getElementById('alt'); if (a2) a2.textContent = '';
         return;
       }
-      try { window.localStorage.setItem('cm2_tasindi', new Date().toISOString()); } catch (e) { /* yok say */ }
-      git('#tasi=' + yuk + (hash ? '&geri=' + encodeURIComponent(hash) : ''));
+      isaretle(); git(ek);
     });
-  }).catch(function () { git(); });
+  }).catch(function () { elle(''); });
 })();
