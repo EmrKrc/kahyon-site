@@ -12,6 +12,8 @@
     return '';
   })();
   var LOGO = '<svg class="klogo" viewBox="2 2 44 44" width="84" height="84" aria-hidden="true" focusable="false"><rect x="2" y="2" width="44" height="44" rx="11" fill="#1E8A68"/><path d="M24 9.5 A14.5 14.5 0 0 0 24 38.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/><circle class="lg-n" style="--i:0" cx="29.6" cy="10.6" r="2.0" fill="#CDEFE2"/><circle class="lg-n" style="--i:1" cx="34.6" cy="13.8" r="2.0" fill="#CDEFE2"/><circle class="lg-n" style="--i:2" cx="37.8" cy="18.7" r="2.0" fill="#CDEFE2"/><circle class="lg-ak" style="--i:3" cx="38.5" cy="24" r="2.7" fill="#FFFFFF" stroke="#14664D" stroke-width="1.1"/><circle class="lg-n" style="--i:4" cx="37.8" cy="29.3" r="2.0" fill="#CDEFE2"/><circle class="lg-n" style="--i:5" cx="34.6" cy="34.2" r="2.0" fill="#CDEFE2"/><circle class="lg-n" style="--i:6" cx="29.6" cy="37.4" r="2.0" fill="#CDEFE2"/><path d="M19.5 16 V32 M21 24.5 L28.5 16 M23.5 22.5 L29 32" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* Çatı sayfası kendi logosunu verir: <script src="bakim.js" data-logo="img/kahyon-logo.svg"> */
+  var OZEL = (function () { try { return document.currentScript.getAttribute('data-logo') || ''; } catch (e) { return ''; } })();
   var kutu = null, baslikP = null, altP = null, gosterildi = false;
   function stil(e, o) { for (var k in o) e.style[k] = o[k]; return e; }
   function sakin() { try { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
@@ -27,7 +29,7 @@
         font: '17px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif' });
       kutu.setAttribute('role', 'status'); kutu.setAttribute('aria-live', 'polite');
       kutu.setAttribute('data-kahyon-bakim', '');
-      var logo = document.createElement('div'); logo.innerHTML = LOGO;
+      var logo = document.createElement('div'); if (OZEL) { var im = document.createElement('img'); im.src = OZEL; im.width = 84; im.height = 84; im.alt = ''; logo.appendChild(im); } else logo.innerHTML = LOGO;
       stil(logo, { filter: 'drop-shadow(0 8px 28px rgba(var(--ton),.35))' });
       var hareket = !sakin();
       if (hareket && logo.animate) {
