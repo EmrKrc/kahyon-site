@@ -14,8 +14,7 @@ for dns in 1.1.1.1 8.8.8.8; do
   [ "$a" = "$SUNUCU" ] || bad "DNS A kaydı beklenenden farklı ($dns): '$a'"
 done
 w=$(dig +short A "www.$ALAN" @1.1.1.1 | grep -E '^[0-9.]+$' | sort | tr '\n' ' ' | sed 's/ $//')
-# www, sertifikası yenilenene kadar eski yerinden (GitHub) ana adrese yönlenir; ikisi de doğrudur
-case "$w" in "$SUNUCU"|"185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153") ;; *) bad "www kaydı beklenenden farklı: '$w'";; esac
+[ "$w" = "$SUNUCU" ] || bad "www kaydı beklenenden farklı: '$w'"
 wy=$(curl -s -o /dev/null -m 25 -w '%{http_code} %{redirect_url}' "https://www.$ALAN/")
 [ "$wy" = "301 https://$ALAN/" ] || bad "www adresi ana adrese gitmiyor: '$wy'"
 m=$(dig +short MX "$ALAN" @1.1.1.1)
