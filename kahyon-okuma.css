@@ -53,6 +53,7 @@
 .tanitim .rol h3{margin:0}
 .tanitim .rol p{margin:0}
 .okuma .kapi{color:inherit;text-decoration:none}
+.okuma .kapi span{font-size:.85em}
 .okuma .kapi:hover{text-decoration:underline;text-decoration-thickness:1px}
 .tanitim .buyuk{font:500 clamp(1.5rem,1.2rem + 1.2vw,2.1rem)/1.2 var(--serif);letter-spacing:-.012em;margin-top:.6em}
 .tanitim .sinavlar{margin-bottom:0}

@@ -101,7 +101,7 @@ html:not(.js) .tema{display:none}
 .yuva:not(.sabit){fill:var(--inci)}
 .iz{display:none;fill:none;stroke:var(--iz);stroke-width:1.2;vector-effect:non-scaling-stroke}
 html.hareket .yuva{opacity:0}
-html.hareket .muhur .yuva.sabit{transition:opacity .3s ease}
+html.hareket .muhur .yuva.sabit.dolu{transition:opacity .3s ease}
 html.hareket .yuva.sabit.dolu{opacity:1}
 .muhur .iz{stroke:rgb(255 255 255/.7)}
 .mlogo .iz{stroke:rgb(255 250 244/.6)}
@@ -276,7 +276,7 @@ html.hareket .olay .ad.gor{opacity:1}
 
 /* Kısa ekran: K küçülür, iki yön bağlantısı ilk ekranda kalır */
 @media (max-width:479px) and (max-height:780px){.acilis .kisaret{height:24vh}}
-@media (min-width:480px) and (max-height:640px){.acilis .kisaret{height:30vh}}
+@media (min-width:480px) and (max-height:700px){.acilis .kisaret{height:30vh}}
 /* İngilizce etiketler telefonda sayının altında birkaç satıra iner; işlem tek satırda kalır */
 @media (max-width:479px){:lang(en) .denklem small{max-width:min-content}}
 
