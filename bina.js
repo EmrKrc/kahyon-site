@@ -946,7 +946,7 @@ function jstep(i,silent){
     var q,k,t;for(var s0=0;s0<=i;s0++)for(k=0;k<=24;k++){t=k/24;q=pathAt(J[s0].pts,t);trailPush(q,J[s0].tc)}}
   setGoal();redraw();lastInput=TIME
 }
-/* 12.12 başkan: düğme yok; senaryolar sırayla kendiliğinden döner. Azaltılmış harekette elle "Sonraki adım". */
+/* Düğme yok; senaryolar sırayla kendiliğinden döner. Azaltılmış harekette elle "Sonraki adım". */
 function stepMs(s,i){var n=SCN[s].steps.length;return Math.round(SCN[s].J[i].mv*1000)+2300+(i===n-1?1500:0)}
 function jsched(ms){clearTimeout(jtimer);jdue=Date.now()+ms;jtimer=setTimeout(jnext,ms)}
 function jnext(){if(!jplay)return;var i=jcur+1,s=jsc;if(i>=SCN[s].steps.length){i=0;s=(s+1)%SCN.length}go(s,i)}
