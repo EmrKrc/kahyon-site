@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-I3/kY9QOB8ryOKsChyg/xjblNtDMREbVnKWcI1aU3mY=' 'sha256-5r0ceAi77ofyhKluuUBJUzdOIMc4aEZR9Xlgif5W6zg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.kahyonmasa.com.tr; font-src 'self'; manifest-src 'self'; connect-src 'self' https://api.kahyonmasa.com.tr; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="index,follow">
 <link rel="alternate" hreflang="tr" href="https://kahyonofis.com.tr/">
@@ -31,7 +32,7 @@
 <meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B24" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="vitrin.css?v=1223a">
+<link rel="stylesheet" href="vitrin.css?v=1223c">
 <link rel="stylesheet" href="cati.css?v=1222a">
 <script>(function(){try{var t=localStorage.getItem('kahyon_site_tema');if(t!=='acik'&&t!=='koyu')t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';document.documentElement.setAttribute('data-tema',t)}catch(e){}})()</script>
 <script defer src="tema.js?v=1220d"></script>
@@ -122,7 +123,7 @@
     <div>
       <div class="rozet gir"><i></i>Dijital ofis hizmeti · Türkiye</div>
       <h1 class="gir" style="--s:1">Ofis işlerinizi biz hazırlarız, <em>karar sizde kalır.</em></h1>
-      <p class="alt gir" style="--s:2" data-yuva="alt_cumle">Kahyon, ofisinizin dilini konuşan dijital ekiptir. Belgeleri okur, karşılaştırır, eksiği bulur; tarih takibini ve siz sormadan hazırlığı geliştiriyoruz. Onay ve karar her zaman sizde.</p>
+      <p class="alt gir" style="--s:2" data-yuva="alt_cumle">İrsaliye, fatura, sipariş, teslim belgesi: belgenizi okur, kaydınızla karşılaştırır, farkı ikinci bir gözle kontrol edip kanıtıyla önünüze getiririz. Tarih takibi ve siz sormadan hazırlık geliştiriliyor.</p>
       <div class="eylem gir" style="--s:3">
         <a class="dugme ana" href="#iletisim" data-m="index.ust_bolum.1">Tanışalım <svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a>
         <a class="dugme ikinci" href="#sorun" data-m="index.ust_bolum.2">Nasıl çalışıyoruz</a>
@@ -292,9 +293,8 @@
     <div class="gor">
       <div class="ustyazi">İLETİŞİM</div>
       <h2>Tanışalım.</h2>
-      <p class="giris">Sorunuzu yazın. Firmanızı ve sizi en çok yoran işi kısaca anlatmanız yeter. Size biz döneriz.</p>
+      <p class="giris">Düğme, e-postanızı üç hazır soruyla açar: firmanız, işiniz ve sizi en çok yoran iş.</p>
       <p class="yazdugme"><a class="dugme ana" href="mailto:bilgi@kahyonofis.com.tr?subject=Kahyon%20Ofis%3A%20tan%C4%B1%C5%9Fma&amp;body=Merhaba%2C%0D%0A%0D%0AFirmam%C4%B1z%20%28ad%2C%20%C5%9Fehir%29%3A%20%0D%0ANe%20i%C5%9F%20yap%C4%B1yoruz%3A%20%0D%0ABizi%20en%20%C3%A7ok%20yoran%20i%C5%9F%3A%20%0D%0A">Bize yazın <svg class="ik ok" aria-hidden="true"><use href="#s-ok"/></svg></a></p>
-      <p class="yaznot">Düğme, e-postanızı üç hazır soruyla açar: firmanız, işiniz ve sizi en çok yoran iş. Doldurup gönderin.</p>
       <p class="soru"><small>İLK GÖRÜŞMEDE SORACAĞIMIZ SORU</small>Son bir ayda “bu iş kimde kaldı?” dediğiniz dosya hangisiydi?</p>
     </div>
     <div class="yazsag gor" style="--g:.12s">
@@ -305,6 +305,7 @@
         <li><b>İşi birlikte seçeriz.</b><span>Sizi en çok yoran tek iş.</span></li>
         <li><b>14 gün ücretsiz deneriz.</b><span>Ödeme bilgisi istemeyiz, devam zorunluluğu yoktur. Sonunda tek sayfa rapor veririz: <a href="deneme-raporu.html">örnek raporu görün</a>.</span></li>
       </ol>
+      <p class="yaznot">Devam ederseniz aylık <b data-f="ofis_kucuk">15.000 TL</b>’den başlar, KDV hariç. <a href="ucretlendirme.html">Fiyat listesi</a></p>
       <div class="posta">
         <a href="mailto:bilgi@kahyonofis.com.tr"><svg class="ik" aria-hidden="true"><use href="#s-posta"/></svg><span><small>Tanışma ve bilgi</small><b>bilgi@kahyonofis.com.tr</b></span><svg class="ik" aria-hidden="true"><use href="#s-ok"/></svg></a>
         <a href="mailto:destek@kahyon.com.tr"><svg class="ik" aria-hidden="true"><use href="#s-kulaklik"/></svg><span><small>Destek</small><b>destek@kahyon.com.tr</b></span><svg class="ik" aria-hidden="true"><use href="#s-ok"/></svg></a>
@@ -322,7 +323,7 @@
         <li><a href="ekip.html"><b data-m="index.digerleri.9">Ekip ve güven</b><span>İnsan ekibimiz (bugün kurucularımız) ve dijital ekibimiz birlikte çalışır. Belgeleriniz için sekiz kuralımız var.</span></a></li>
         <li><a href="ucretlendirme.html"><b>Ücretlendirme</b><span>Önce 14 gün ücretsiz deneme. Sonra tek paket ve açık liste fiyatı: Küçük, Orta ve Büyük Ofis.</span></a></li>
         <li><a href="sorular.html"><b data-m="index.digerleri.15">Sık sorulan sorular</b><span>Verinizin nerede durduğundan kararın kimde kaldığına kadar; en başta beş zor soru.</span></a></li>
-        <li><a href="https://kahyon.com.tr/ogrenciler.html"><b data-m="index.digerleri.13">Öğrenciler</b><span>Masadayım, Kahyon’un öğrenciler için ücretsiz çalışma masası: reklamsız. Adresi kahyonmasa.com.tr.</span></a></li>
+        <li><a href="musavir.html"><b>Mali müşavirler</b><span>Müşterinizin evrakı size düzenli gelir, muhasebe sizde kalır.</span></a></li>
       </ul>
     </nav>
   </div>
@@ -345,10 +346,14 @@
       <a href="yol.html">Yol haritası</a>
       <a href="guven.html">Güven merkezi</a>
       <a href="musavir.html">Mali müşavirler için</a>
-      <a href="https://kahyon.com.tr/kvkk.html">KVKK aydınlatma<span class="taslaket">taslak</span></a>
-      <a href="https://kahyon.com.tr/gizlilik.html">Gizlilik<span class="taslaket">taslak</span></a>
-      <a href="https://kahyon.com.tr/cerez.html">Çerezler<span class="taslaket">taslak</span></a>
-      <a href="https://kahyon.com.tr/kullanim.html">Kullanım şartları<span class="taslaket">taslak</span></a>
+      <a href="https://kahyon.com.tr/kunye.html">Künye ve iletişim</a>
+      <div class="althukuk">
+      <span class="altsoz">Hukuk metinleri (taslak):</span>
+      <a href="https://kahyon.com.tr/kvkk.html">KVKK</a>
+      <a href="https://kahyon.com.tr/gizlilik.html">Gizlilik</a>
+      <a href="https://kahyon.com.tr/cerez.html">Çerezler</a>
+      <a href="https://kahyon.com.tr/kullanim.html">Kullanım şartları</a>
+      </div>
       <span class="telif">© 2026 Kahyon</span>
     </div>
     <div class="sosyalkap"><span class="sosyalyazi">Bizi takip edin</span>
@@ -360,7 +365,7 @@
 
 <script src="vitrin.js?v=1222d" defer></script>
 <script src="anasayfa.js?v=1222d" defer></script>
-<script src="bina.js?v=1222k" defer></script>
+<script src="bina.js?v=1223c" defer></script>
 <script src="posta.js?v=1222a" defer></script>
 </body>
 </html>

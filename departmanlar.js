@@ -123,7 +123,7 @@ if(window.KV&&KV.en&&KV.L.departmanlar){DEPARTMANLAR=KV.L.departmanlar.DEPARTMAN
     var no=('0'+(i+1)).slice(-2), k=el('article','d');
     k.innerHTML='<button type="button" aria-expanded="false" aria-controls="dic-'+i+'">'+
       '<span class="dbas"><span class="simge">'+ik(d.ik)+'</span><span class="dad"><span class="no">'+no+'</span><h3>'+kac(d.ad)+'</h3></span><span class="arti">'+ik('arti')+'</span></span>'+
-      '<span class="sorun">“'+kac(d.sorun)+'”</span><span class="dr" data-d="'+DURUM[i]+'">'+K.t({hazir:'Kullanıma hazır',gel:'Geliştiriliyor',plan:'Planlandı'}[DURUM[i]],{hazir:'Available',gel:'In development',plan:'Planned'}[DURUM[i]])+'</span></button>'+
+      '<span class="sorun">“'+kac(d.sorun)+'”</span>'+(DURUM[i]==='gel'?'':'<span class="dr" data-d="'+DURUM[i]+'">'+K.t({hazir:'Kullanıma hazır',plan:'Planlandı'}[DURUM[i]],{hazir:'Available',plan:'Planned'}[DURUM[i]])+'</span>')+'</button>'+
       '<div class="ic" id="dic-'+i+'"><div>'+
       '<div class="satir"><b>'+K.t('BİZ NE YAPARIZ','WHAT WE DO')+'</b>'+kac(d.biz)+'</div>'+
       '<div class="satir or"><b>'+K.t('ÖRNEK','EXAMPLE')+'</b>'+kac(d.ornek)+'</div>'+

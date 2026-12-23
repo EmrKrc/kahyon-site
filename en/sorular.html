@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-I3/kY9QOB8ryOKsChyg/xjblNtDMREbVnKWcI1aU3mY=' 'sha256-5r0ceAi77ofyhKluuUBJUzdOIMc4aEZR9Xlgif5W6zg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.kahyonmasa.com.tr; font-src 'self'; manifest-src 'self'; connect-src 'self' https://api.kahyonmasa.com.tr; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="index,follow">
 <link rel="alternate" hreflang="tr" href="https://kahyonofis.com.tr/sorular.html">
@@ -30,7 +31,7 @@
 <meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B24" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../vitrin.css?v=1223a">
+<link rel="stylesheet" href="../vitrin.css?v=1223c">
 <link rel="stylesheet" href="../cati.css?v=1222a">
 <script>(function(){try{var t=localStorage.getItem('kahyon_site_tema');if(t!=='acik'&&t!=='koyu')t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';document.documentElement.setAttribute('data-tema',t)}catch(e){}})()</script>
 <script defer src="../tema.js?v=1220d"></script>
@@ -209,7 +210,7 @@
       <details class="sss gor"><summary><span>Who sees our files?</span><i class="ok" aria-hidden="true"></i></summary><p>Each company sees only its own files. Inside your company you set the permissions: each department sees its own files, a manager sees all of them. Amounts are hidden and masked by default; only your authorised person and our founder can see them. Only if you ask in writing for the Financial control additional service is amount comparison done, inside that service; payment and the decision still stay with you.</p></details>
       <details class="sss gor"><summary><span>What happens to our data if we leave?</span><i class="ok" aria-hidden="true"></i></summary><p>At the end of the trial you do not have to continue. Under the contract too, you can leave at the end of the second month without giving a reason; your data is handed back to you.</p></details>
       <details class="sss gor"><summary><span>What happens to our data if Kahyon closes?</span><i class="ok" aria-hidden="true"></i></summary><p>Your data is yours; you can take all of it at any time. If we ever have to close, we give 90 days' notice, hand everything over, and delete our copies with a written record.</p><p>1) Your data is your property; Kahyon is only the custodian; this will be part of our contract.</p><p>2) Without waiting for a closure, at any time you can take everything with “Give me all my data”: the original documents, PDF summaries, Excel/CSV tables. They open without Kahyon.</p><p>3) If we have to stop the service, we give at least 90 days' written notice; the service continues during that time and all your data is handed over.</p><p>4) After handover, the live record is deleted; it drops out of backups within 30 days at the latest. A signed destruction record is provided.</p><p>5) You already hold your original documents; we work with copies. The periods are finalised in the contract in the lawyer's wording.</p></details>
-      <details class="sss gor"><summary><span>How do you process personal data?</span><i class="ok" aria-hidden="true"></i></summary><p>Only as much as the work requires, in line with KVKK. With the trial we sign a written KVKK agreement; we do not take the content of a health report; we only track whether it exists and its date. Details are in the <a href="https://kahyon.com.tr/en/kvkk.html">Data protection (KVKK) notice</a> (draft).</p></details>
+      <details class="sss gor"><summary><span>How do you process personal data?</span><i class="ok" aria-hidden="true"></i></summary><p>Only as much as the work requires, in line with KVKK. With the trial we sign a written KVKK agreement; we do not take the content of a health report; we only track whether it exists and its date. Details are in the <a href="https://kahyon.com.tr/en/kvkk.html">Data protection (KVKK)</a> (draft).</p></details>
     </div>
   </div>
 </section>
@@ -240,26 +241,11 @@
       <h2>Pricing.</h2>
     </div>
     <div class="sssliste">
-      <details class="sss gor"><summary><span>What are the packages and prices?</span><i class="ok" aria-hidden="true"></i></summary><p>The package is called Kahyon Ofis; it comes in three sizes. Monthly, excl. VAT: Small Office up to 150 files a month <data data-f="ofis_kucuk">15,000 TRY</data>, Medium Office up to 400 files <data data-f="ofis_orta">30,000 TRY</data>, Large Office up to 1,000 files <data data-f="ofis_buyuk">50,000 TRY</data>. For more, Enterprise starts from <data data-f="kurumsal">80,000 TRY</data>, by quotation. Unlimited users, support and setup are included (for Enterprise, setup is charged separately as one month's fee); there is no per-user fee. The exact price is given in a written quotation.</p></details>
+      <details class="sss gor"><summary><span>What are the packages and prices?</span><i class="ok" aria-hidden="true"></i></summary><p>The package is called Kahyon Ofis; it comes in three sizes. Monthly, excl. VAT: Small Office up to 150 files a month <data data-f="ofis_kucuk">15,000 TRY</data>, Medium Office up to 400 files <data data-f="ofis_orta">30,000 TRY</data>, Large Office up to 1,000 files <data data-f="ofis_buyuk">50,000 TRY</data>. For more, Enterprise starts from <data data-f="kurumsal">80,000 TRY</data>, by quotation. Unlimited users, support and setup are included (for Enterprise, setup is charged separately as one month's fee); there is no per-user fee. The exact price is given in a written quotation. Going over the file limit, extra services and annual payment: <a href="ucretlendirme.html">Pricing</a>.</p></details>
       <details class="sss gor"><summary><span>What does “file” mean?</span><i class="ok" aria-hidden="true"></i></summary><p>A standard file is the single unit of work we agree at the start and covers up to 15 documents. A monthly attendance sheet counts as one file for up to 30 employees. Larger jobs count as several files; we tell you this in writing before the work starts. We do not charge per employee or user; the 30-employee limit in attendance only sets how large one file can be.</p></details>
-      <details class="sss gor"><summary><span>What happens if we exceed the file count?</span><i class="ok" aria-hidden="true"></i></summary><p>Work does not stop. If you exceed it in one month, we charge nothing extra. If you exceed it two months in a row, we tell you in advance and move you to the next package. For Large Office, the next package is Enterprise; we agree its terms with you in a written quotation beforehand (details: Pricing page).</p></details>
-      <details class="sss gor"><summary><span>Are additional services included in the package?</span><i class="ok" aria-hidden="true"></i></summary><p>No; they stay off unless you ask for them. They are turned on with your written application, a meeting, Kahyon's approval and a contract annex, and you can turn them off at any time. Their fees vary by package and are listed openly on the <a href="ucretlendirme.html#ucret">Pricing</a> page.</p></details>
       <details class="sss gor"><summary><span>How does the contract work?</span><i class="ok" aria-hidden="true"></i></summary><p>If you want to continue, we sign a written contract. The first two months are a starting period and the first month is discounted by <data data-f="deneme_indirim">50%</data>; you can leave at the end of the second month without giving a reason. Prices are in Turkish lira (TRY); every January and July they are updated by TurkStat's last six-month CPI rate and rounded to the nearest 500 TRY. We give 30 days' written notice; if you do not accept, you may leave without penalty.</p></details>
-      <details class="sss gor"><summary><span>Is it cheaper to take everything together?</span><i class="ok" aria-hidden="true"></i></summary><p>Yes. The package and all five additional services, with one contract and one invoice, cost <data data-f="toplubes_kucuk" data-fb="sayi">32,000</data> / <data data-f="toplubes_orta" data-fb="sayi">55,000</data> / <data data-f="toplubes_buyuk">90,000 TRY</data> a month (excl. VAT). If you do not need U-ETDS (trip notification for licensed transport), the package and four additional services cost <data data-f="topludort_kucuk" data-fb="sayi">28,000</data> / <data data-f="topludort_orta" data-fb="sayi">50,000</data> / <data data-f="topludort_buyuk">80,000 TRY</data> a month (excl. VAT). Details are on the <a href="ucretlendirme.html">Pricing</a> page.</p></details>
-      <details class="sss gor"><summary><span>Is there an annual payment option?</span><i class="ok" aria-hidden="true"></i></summary><p>Yes, it is optional: if you pay for the year in advance the first month is discounted by <data data-f="deneme_indirim">50%</data> and the price stays fixed for 12 months; there is no other discount. If you leave early, the months you used are calculated at the list price and the remaining amount is refunded within 60 days; if the reason for leaving is a fault of ours, a pro rata refund is made within 30 days.</p></details>
     </div>
     <p class="not gor"><svg class="ik" aria-hidden="true"><use href="#s-bilgi"/></svg><span>Curious how many hours a month your paperwork takes? <a href="olcum.html">Measure your own workload</a>; your figures are calculated only in your browser.</span></p>
-  </div>
-</section>
-
-<!-- Öğrenciler -->
-<section id="ogrenciler">
-  <div class="kap">
-    <div class="baslik gor">
-      <div class="ustyazi">MASADAYIM</div>
-      <h2>Students.</h2>
-    </div>
-    <p><span lang="tr">Masadayım</span> is our free, ad-free study desk for students. Answers to questions about it are on its own site, in Turkish: <a href="https://kahyonmasa.com.tr/" hreflang="tr">kahyonmasa.com.tr</a></p>
   </div>
 </section>
 
@@ -281,10 +267,14 @@
       <a href="yol.html">Roadmap</a>
       <a href="guven.html">Trust centre</a>
       <a href="musavir.html">For accountants</a>
-      <a href="https://kahyon.com.tr/en/kvkk.html">Data protection (KVKK) notice<span class="taslaket">draft</span></a>
-      <a href="https://kahyon.com.tr/en/gizlilik.html">Privacy<span class="taslaket">draft</span></a>
-      <a href="https://kahyon.com.tr/en/cerez.html">Cookies<span class="taslaket">draft</span></a>
-      <a href="https://kahyon.com.tr/en/kullanim.html">Terms of use<span class="taslaket">draft</span></a>
+      <a href="https://kahyon.com.tr/en/kunye.html">Legal notice</a>
+      <div class="althukuk">
+      <span class="altsoz">Legal texts (draft):</span>
+      <a href="https://kahyon.com.tr/en/kvkk.html">Data protection (KVKK)</a>
+      <a href="https://kahyon.com.tr/en/gizlilik.html">Privacy</a>
+      <a href="https://kahyon.com.tr/en/cerez.html">Cookies</a>
+      <a href="https://kahyon.com.tr/en/kullanim.html">Terms of use</a>
+      </div>
       <span class="telif">© 2026 Kahyon</span>
     </div>
     <div class="sosyalkap"><span class="sosyalyazi">Follow us</span>
