@@ -1790,3 +1790,7 @@ main>section:has(.sssliste){padding-bottom:44px}main>section:has(.sssliste)+sect
   .rp-sayfa .mm-t em{margin:0!important;padding:0!important;border:0!important}
   .rp-sayfa .rp-bos{padding:2pt 8pt!important;border-radius:6pt!important}
 }
+/* dar telefon, Ingilizce ornek dosya: uzun sozcukler uc sutuna sigmiyor, iki sutun */
+@media (max-width:340px){:lang(en) .masaic{aspect-ratio:10/15}:lang(en) .masaic .kagit{width:46%;height:26%}
+  :lang(en) .masaic .kagit:nth-child(odd){--tx:3!important}:lang(en) .masaic .kagit:nth-child(even){--tx:51!important}
+  :lang(en) .masaic .kagit:nth-child(-n+2){--ty:8!important}:lang(en) .masaic .kagit:nth-child(n+3):nth-child(-n+4){--ty:35!important}:lang(en) .masaic .kagit:nth-child(n+5):nth-child(-n+6){--ty:62!important}}

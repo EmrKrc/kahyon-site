@@ -51,7 +51,7 @@
   /* ----- sayfa iskeleti ----- */
   var h='<form class="ol-form" novalidate aria-label="'+t('Aylık belge sayıları','Monthly document counts')+'">';
   TUR.forEach(function(r){
-    h+='<div class="ol-satir" data-tur="'+r.id+'"><h3>'+kac(r.ad)+'</h3>'+
+    h+='<div class="ol-satir" data-tur="'+r.id+'"><h3 aria-level="2">'+kac(r.ad)+'</h3>'+
       '<div class="ol-alan"><label for="ol-a-'+r.id+'">'+t('Ayda kaç adet?','How many per month?')+'</label>'+
       '<input id="ol-a-'+r.id+'" data-a="'+r.id+'" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="ol-ah-'+r.id+'"><p class="ol-hata" id="ol-ah-'+r.id+'"></p></div>'+
       '<div class="ol-alan"><label for="ol-d-'+r.id+'">'+t('Belge başına dakika','Minutes per document')+'</label>'+
