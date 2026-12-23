@@ -35,6 +35,8 @@
 /* "Bu sayfada": kahyon-okuma.js uzun metinde ekler */
 .icindekiler{margin-bottom:2em;font-size:1rem}
 .icindekiler summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font:500 1.1rem/1.3 var(--serif);color:var(--vurgu)}
+.icindekiler summary::after{content:"";flex:none;width:.5em;height:.5em;margin:-.22em 0 0 .7em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.icindekiler details[open] summary::after{margin-top:.22em;transform:rotate(225deg)}
 .okuma .icindekiler ol{list-style:none;padding:0;margin:.4em 0 0;gap:0}
 .okuma .icindekiler li{padding:0}
 .okuma .icindekiler a{display:flex;align-items:center;min-height:44px;color:var(--yazi);text-decoration:none;line-height:1.35}
@@ -44,6 +46,7 @@
   .icindekiler details{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow:auto}
   .icindekiler summary{pointer-events:none;list-style:none}
   .icindekiler summary::-webkit-details-marker{display:none}
+  .icindekiler summary::after{display:none}
   .okuma .icindekiler a{min-height:36px;font-size:.9375rem;color:var(--yumusak)}
 }
 
@@ -51,7 +54,7 @@
 .tanitim .giris{font:500 clamp(1.25rem,1.1rem + .7vw,1.6rem)/1.45 var(--serif);letter-spacing:-.006em}
 .tanitim .rol{margin-bottom:1.3em}
 .tanitim .rol h3{margin:0}
-.tanitim .rol p{margin:0}
+.tanitim .rol p{margin:0;max-width:none;font-size:inherit}
 .okuma .kapi{color:inherit;text-decoration:none}
 .okuma .kapi span{font-size:.85em}
 .okuma .kapi:hover{text-decoration:underline;text-decoration-thickness:1px}
