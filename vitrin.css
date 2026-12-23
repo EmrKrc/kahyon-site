@@ -1743,7 +1743,8 @@ main>section:has(.sssliste){padding-bottom:44px}main>section:has(.sssliste)+sect
 @media (max-width:345px){.ust .marka{white-space:normal;flex:0 1 auto;line-height:1.15}.ustsag{gap:6px}.ust .kap{gap:6px}}
 /* çok dar telefonda e-posta kartı ekrandan taşmaz */
 .posta a{min-width:0}.posta a>span{min-width:0}.posta b{overflow-wrap:anywhere}
-@media (max-width:360px){.posta a{padding:18px 16px;gap:12px}.posta b{font-size:17px}}
+@media (max-width:480px){.posta a{padding:18px 16px;gap:12px}.posta b{font-size:17px}}
+@media (max-width:350px){.posta a{grid-template-columns:auto 1fr}.posta a>.ik:last-child{display:none}}
 /* 22.12 · 24 karar */
 /* giriş: "Bugün neredeyiz?" satırı iki düğmenin altında durur; "Tanışalım" ilk ekranda kalır */
 .eylem+.bugun{margin:24px 0 0}
