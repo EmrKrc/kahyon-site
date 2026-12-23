@@ -30,7 +30,7 @@ DEPARTMANLAR:[
  {ad:'Finance and Accounting',ik:'belge',
   sorun:'We do not know whose approval an invoice is waiting for; getting documents to the accountant at month-end is a job in itself.',
   biz:'We track the approval order of documents. We prepare the month-end package for your accountant on a regular basis.',
-  ornek:'If the same invoice number arrives a second time, an alert appears. Only your authorised person sees the amounts.',
+  ornek:'If the same invoice number arrives a second time, an alert appears. Only your authorised person and our founder can see the amounts.',
   siz:'Accounting entries, tax returns and payment.'},
  {ad:'Human Resources',ik:'kisi',
   sorun:'Gaps in the personnel file only come to light in an audit; job applications stay at the door, on paper.',

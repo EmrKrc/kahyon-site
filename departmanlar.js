@@ -28,7 +28,7 @@ var DEPARTMANLAR=[
  {ad:'Finans ve Muhasebe',ik:'belge',
   sorun:'Fatura hangi onayda bekliyor, bilmiyoruz; ay sonunda müşavire belge yetiştirmek ayrı mesai.',
   biz:'Belgelerin onay sırasını izleriz. Müşaviriniz için ay sonu paketini düzenli hazırlarız.',
-  ornek:'Aynı fatura numarası ikinci kez gelirse uyarı düşer. Tutarları yalnız sizin yetkiliniz görür.',
+  ornek:'Aynı fatura numarası ikinci kez gelirse uyarı düşer. Tutarları sizde yalnız yetkiliniz, bizde yalnız kurucu görür.',
   siz:'Muhasebe kaydı, beyanname ve ödeme.'},
  {ad:'İnsan Kaynakları',ik:'kisi',
   sorun:'Özlük dosyasındaki eksik denetimde çıkıyor; başvurular kapıda, kâğıtta kalıyor.',
