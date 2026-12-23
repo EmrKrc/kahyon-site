@@ -317,3 +317,13 @@ html.hareket .olay .ad.gor{opacity:1}
 }
 @media print{.inci,.zemin,.ustsag,.atla,.yollar,.kp-kutu,.yukari,.yukari-alt{display:none!important}.koliler i,.nokta,.kisaret,.muhur,.mlogo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (forced-colors:active){.inci b,.inci i,.nokta,.koliler i{forced-color-adjust:none}}
+
+/* ---------- Yönetim panelinden gelenler (icerik.js): duyuru şeridi, fotoğraf bandı ---------- */
+.duyuru{padding:10px var(--kenar);text-align:center;font-size:1rem;line-height:1.5;font-weight:500;background:var(--yuzey2);color:var(--yazi);border-bottom:1px solid var(--iz);overflow-wrap:anywhere;text-wrap:balance}
+.duyuru a{color:var(--vurgu);font-weight:600;text-underline-offset:3px;display:inline-block;padding-block:9px;margin:-9px 0 -9px .5em}
+.sahne.bant .oda{display:grid;gap:clamp(20px,3vw,36px);grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.bant figure{margin:0}
+.bant img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:var(--yuzey2)}
+.bant figcaption{margin-top:12px;color:var(--yumusak);font-size:1rem;line-height:1.5}
+@media (min-width:700px){.bant figure:only-child{max-width:880px}}
+@media print{.duyuru{border:0;background:none}}
