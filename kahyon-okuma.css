@@ -154,3 +154,4 @@
 .okuma .kc-urun>p:last-child{padding-top:1em}
 /* Künyedeki iletişim bağlantıları parmakla rahat basılsın */
 @media (max-width:900px){.kc-iletisim a{display:inline-flex;align-items:center;min-height:44px}}
+.teklink a{display:inline-flex;align-items:center;min-height:44px}
