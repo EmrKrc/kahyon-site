@@ -882,7 +882,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
    Koyu zemin kâğıda basılmaz: beyaz kâğıt, koyu yazı, menü / canlandırma / düğmeler gizli, kartlar açık,
    hiçbir kart ya da kutu sayfa sonunda ikiye bölünmez; soru ve departman kartları tek sütun. */
 /* ===== 15.12 · masadaki renk dili: yazı tipi, tema düğmesi, düğme ve kart hareketi (tek ortak kural) ===== */
-h1,h2,h3{font-family:var(--serif);font-weight:600;font-synthesis:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;font-synthesis:none;text-wrap:balance}      /* son sözcük tek başına alt satıra düşmesin */
 h1 em{font-weight:600}
 /* tema düğmesi (üst çubuk, 44 px) */
 .temadugme{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--cizgi2);background:transparent;color:var(--ink);cursor:pointer;padding:0}
