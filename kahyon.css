@@ -14,7 +14,7 @@
   color-scheme:light;
   --zemin:#FAF6F0;--yazi:#1F2C3E;--yumusak:#566273;--vurgu:#9C4725;
   --z-ofis:#E7F1EA;--y-ofis:#15302A;--s-ofis:#44605A;--v-ofis:#14664D;
-  --z-masa:#EDEAF8;--y-masa:#221E45;--s-masa:#565178;--v-masa:#43378C;
+  --z-oyun:#203150;--z-masa:#EDEAF8;--y-masa:#221E45;--s-masa:#565178;--v-masa:#43378C;
   --k:var(--logo-z2);--iz:rgb(31 44 62/.3);--inci-kenar:#CF7440;--inci-golge:rgb(120 60 25/.34);--isik-guc:.5;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -227,6 +227,74 @@ html.hareket .olay .ad.gor{opacity:1}
   .masa-son{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,6vw,120px);align-items:end}
 }
 
+/* ---------- 3b · Meğer Bendim! ----------
+   Kendi zemini var: sayfa akşama döner, göl suyu bölümün zeminine karışır. İki temada da gece olduğu için renkleri sabittir.
+   Görsel logodaki dünyanın aynısıdır (KAHYON_Belgeler/Interactive/site_2512/genis.py). */
+.oyun{--gece:#203150;--gece0:rgb(32 49 80/0);--yazi:#F3F6FC;--yumusak:#C3CFE4;--vurgu:#FFD9A0;--iz:rgb(243 246 252/.42);--ipr:#CDBB97;
+  position:relative;color:var(--yazi);padding-top:0;margin-top:var(--ust);padding-bottom:calc(var(--bosluk) + 130px);
+  --ust:clamp(64px,calc(9*var(--eh)),110px);--alaca:calc(var(--ust) + var(--bosluk));--safak:calc(var(--bosluk) + 120px);--a1:196 170 204;--a2:146 140 190;--a3:96 110 158;--b1:58 70 112;--b2:118 112 156;--b3:200 164 176;--b4:246 206 178;
+  --yx:53.125%;--yy:47.093%;--yg:25.694%;--fx:63.48%;--fy:58.6%;--fb:15%;--ix:53.655%;--iy:74.1%;--ib:max(1.24%,13px);
+  background:linear-gradient(var(--gece0) 14vw,var(--gece) 24vw,var(--gece) calc(100% - var(--safak)),rgb(var(--b1)/.97) calc(100% - .78*var(--safak)),rgb(var(--b2)/.86) calc(100% - .57*var(--safak)),rgb(var(--b3)/.58) calc(100% - .36*var(--safak)),rgb(var(--b4)/.26) calc(100% - .17*var(--safak)),rgb(var(--b4)/0))}
+/* gündüzden akşama: önceki bölümün rengi mor, sonra gök mavisine döner; göl resminin üst kenarı bu gökle aynı renktedir. Bölümün sonunda gün ağarır */
+.oyun::before{content:"";position:absolute;left:0;right:0;top:calc(-1*var(--alaca));height:calc(var(--alaca) + 9vw);pointer-events:none;
+  background:linear-gradient(rgb(var(--a1)/0),rgb(var(--a1)/.07) calc(.12*var(--alaca)),rgb(var(--a1)/.24) calc(.28*var(--alaca)),rgb(var(--a2)/.5) calc(.48*var(--alaca)),rgb(var(--a3)/.8) calc(.7*var(--alaca)),rgb(68 91 135/.96) calc(.9*var(--alaca)),#3E557F calc(var(--alaca) + 1vw))}
+html[data-tema="koyu"] .oyun{--a1:62 85 127;--a2:62 85 127;--a3:62 85 127;--b1:32 49 80;--b2:32 49 80;--b3:32 49 80;--b4:32 49 80}
+@media (prefers-color-scheme:dark){html:not([data-tema]) .oyun{--a1:62 85 127;--a2:62 85 127;--a3:62 85 127;--b1:32 49 80;--b2:32 49 80;--b3:32 49 80;--b4:32 49 80}}
+.gol{position:relative;aspect-ratio:2880/1359}
+.gol picture img{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(transparent 1%,#000 7%,#000 80%,transparent);mask-image:linear-gradient(transparent 1%,#000 7%,#000 80%,transparent)}
+/* fener: sönük göl resminin üstüne yalnız ışığın düştüğü parça konur. İnci ipin ucuna varınca .yandi gelir; hareket yoksa fener hep yanıktır */
+.yanik{position:absolute;left:var(--yx);top:var(--yy);width:var(--yg);height:auto;max-width:none}
+.fener{position:absolute;left:var(--fx);top:var(--fy);width:var(--fb);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;opacity:.6;background:radial-gradient(closest-side,rgb(255 200 120/.42),rgb(255 180 95/.14) 42%,rgb(255 180 95/0))}
+html.hareket .yanik,html.hareket .fener{opacity:.002;transition:opacity .45s ease;will-change:opacity}   /* tam sıfır değil: resim önceden hazır dursun, fener yanarken takılma olmasın */
+html.hareket .yandi .yanik{opacity:1;transition:none;animation:yan 1.2s linear}
+html.hareket .yandi .fener{opacity:.6;transition:opacity 1.1s ease .25s}
+html.hareket .yandi.ekranda .fener{animation:fener 5.2s ease-in-out 1.4s infinite}
+@keyframes yan{0%{opacity:.002}14%{opacity:.5}24%{opacity:.26}46%{opacity:.8}58%{opacity:.66}100%{opacity:1}}
+@keyframes fener{0%,100%{opacity:.6}30%{opacity:.9}48%{opacity:.7}72%{opacity:1}}
+/* incinin ipin ucundaki yeri; altındaki iz, incinin sudaki yansıması */
+.ipucu{position:absolute;left:var(--ix);top:var(--iy);width:var(--ib);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgb(255 255 255/.85),rgb(255 255 255/0) 38%) var(--inci)}
+.ipucu::after{content:"";position:absolute;left:2%;right:2%;top:70%;height:96%;border-radius:50%;background:linear-gradient(rgb(226 176 148/.95) 30%,rgb(176 146 146/.6) 62%,rgb(120 116 140/0) 98%)}
+html.hareket .ipucu{background:none;transition:opacity .25s ease}
+/* logonun noktası: inci gelene kadar yalnız su vardır, inci girince yüz belirir */
+.oyunlogo .su{display:none}
+html.hareket .oyunlogo .su{display:inline;transition:opacity .3s ease}
+html.hareket .oyunlogo .yuva.dolu + .su{opacity:0}
+.oyun .kimlik svg{border-radius:25%;box-shadow:0 0 0 1px rgb(243 246 252/.16)}
+.oyun h2{font-size:clamp(1.9rem,1.15rem + 2.3vw,3.2rem);line-height:1.12}
+.karisik{margin-top:clamp(48px,calc(9*var(--eh)),96px)}
+.karisik h3{font-size:clamp(1.6rem,1.1rem + 1.9vw,2.7rem);line-height:1.14;max-width:18ch}
+/* çözük ip: adımlar bir halatın düğümleri; son düğümden sonra ip boşta kalır */
+.ip{display:grid;max-width:29em;margin-top:clamp(24px,calc(4.5*var(--eh)),44px);font-size:1.08em}
+.ip li{position:relative;padding:0 0 1.5em 2.2em}
+.ip li::before{content:"";position:absolute;left:0;top:.42em;width:.86em;height:.86em;border-radius:50%;background:var(--ipr);box-shadow:inset -.12em -.14em .2em rgb(60 45 20/.45)}
+.ip li::after{content:"";position:absolute;left:calc(.43em - 2.5px);top:1.2em;bottom:-.5em;width:5px;border-radius:3px;background:repeating-linear-gradient(155deg,var(--ipr) 0 4px,#8F7F60 4px 6px)}
+.ip li:last-child::after{bottom:.15em;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.ben{--bb:clamp(2.3rem,1.5rem + 3.2vw,4.4rem);font-size:1.08em;padding-left:2.2em;color:var(--vurgu)}
+.ben b{display:block;font:500 var(--bb)/1.1 var(--serif);letter-spacing:-.015em}
+/* inci, boşta kalan ipin ucuna düğüm olur */
+.ben .nokta{width:1.3em;height:1.3em;left:calc(.43em - .65em);top:calc(var(--bb)*.54 - .65em)}
+.ben small{display:block;font:400 1.0625rem/1.5 var(--sans);color:var(--yumusak);margin-top:.5em}
+.oyun h2 span{display:block;text-wrap:balance}
+.oyun h2 .son{color:var(--vurgu)}
+.karisik .dipnot{margin-top:clamp(24px,calc(4.5*var(--eh)),44px)}
+.karisik .git{margin-top:8px}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  html.hareket .ip li,html.hareket .ben{animation:ip-gel linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  @keyframes ip-gel{from{opacity:.12;transform:translateY(14px)}to{opacity:1;transform:none}}}}
+@media (max-width:899px){.oyun-bas{margin-top:-6vw}}
+@media (max-width:899px) and (orientation:portrait){
+  .oyun{--yx:15.741%;--yy:46.774%;--yg:68.519%;--fx:43.34%;--fy:59.4%;--fb:40%;--ix:17.155%;--iy:76.4%;--ib:max(3.3%,13px);
+    background:linear-gradient(var(--gece0) 60vw,var(--gece) 90vw,var(--gece) calc(100% - var(--safak)),rgb(var(--b1)/.97) calc(100% - .78*var(--safak)),rgb(var(--b2)/.86) calc(100% - .57*var(--safak)),rgb(var(--b3)/.58) calc(100% - .36*var(--safak)),rgb(var(--b4)/.26) calc(100% - .17*var(--safak)),rgb(var(--b4)/0))}
+  .gol{aspect-ratio:1080/1240}
+}
+@media (min-width:900px){
+  .gol{position:absolute;inset:0 0 auto}
+  .oyun .oda{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:clamp(48px,6vw,120px);padding-top:15.5vw}
+  .oyun-bas{grid-area:1/1}
+  .oyun .ozet{grid-area:2/1;align-self:start}
+  .karisik{grid-area:1/2/3/3;margin-top:29vw}
+}
+
 /* ---------- Bugün ve sırada ---------- */
 .durum h2{max-width:20ch}
 .durum .giris{font:500 clamp(1.25rem,1.1rem + .7vw,1.6rem)/1.4 var(--serif);letter-spacing:-.006em;margin-top:.7em;max-width:30em}
@@ -315,7 +383,7 @@ html.hareket .olay .ad.gor{opacity:1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
-@media print{.inci,.zemin,.ustsag,.atla,.yollar,.kp-kutu,.yukari,.yukari-alt{display:none!important}.koliler i,.nokta,.kisaret,.muhur,.mlogo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.oyun::before{display:none}.oyun{background:none;color:#1F2C3E;--yazi:#1F2C3E;--yumusak:#566273;--vurgu:#9C4725}.fener{display:none}.inci,.zemin,.ustsag,.atla,.yollar,.kp-kutu,.yukari,.yukari-alt{display:none!important}.koliler i,.nokta,.kisaret,.muhur,.mlogo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (forced-colors:active){.inci b,.inci i,.nokta,.koliler i{forced-color-adjust:none}}
 
 /* ---------- Yönetim panelinden gelenler (icerik.js): duyuru şeridi, fotoğraf bandı ---------- */

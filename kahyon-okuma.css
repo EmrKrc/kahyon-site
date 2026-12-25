@@ -98,7 +98,7 @@
 .kc-yol strong{display:block;font:500 clamp(1.4rem,1.2rem + .7vw,1.7rem)/1.2 var(--serif);letter-spacing:-.01em;margin:.1em 0 .3em}
 .okuma .kc-yol p{margin:0;font-size:1rem;line-height:1.55;color:var(--yumusak)}
 @media (min-width:760px){
-  .okuma ol.kc-yol{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .okuma ol.kc-yol{grid-template-columns:repeat(4,minmax(0,1fr))}
   .okuma ol.kc-yol>li{padding:2.1em 1.8em 0 0}
   .okuma ol.kc-yol>li:last-child{padding-right:0}
   .kc-yol>li::before{top:0}
@@ -108,6 +108,7 @@
 /* İki marka yan yana */
 .kc-urunler{display:grid;gap:clamp(8px,calc(2*var(--eh)),20px) clamp(36px,5vw,72px);margin-top:clamp(20px,calc(4*var(--eh)),40px)}
 .kc-urun h2{margin-bottom:.35em}
+@media (min-width:900px){.kc-tam{grid-column:1/-1;max-width:44rem;margin-top:12px}}
 .okuma .kc-urun ul{margin-bottom:0}
 .okuma ul.kc-sira>li::before{background:none;box-shadow:inset 0 0 0 1.5px var(--yumusak)}
 .okuma .kc-urun>p:last-child{margin:1em 0 0}
