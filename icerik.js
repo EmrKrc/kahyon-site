@@ -12,7 +12,7 @@
   function metin(x, n) { return typeof x === 'string' && x.length <= n && !/[<>]/.test(x) ? x : ''; }
   function bag(x) { try { var u = new URL(x); return u.protocol === 'https:' && !u.username && !u.port && ALAN.test(u.hostname) ? u.href : ''; } catch (e) { return ''; } }
   function el(ad, sinif, yazi) { var e = D.createElement(ad); if (sinif) e.className = sinif; if (yazi) e.textContent = yazi; return e; }
-  /* sayfadaki özgün metnin özeti: boşluklar tek boşluk, FNV-1a 32 bit, UTF-16 birimleri (paneldeki katalog_uret.py ile birebir aynı) */
+  /* sayfadaki özgün metnin özeti: boşluklar tek boşluk, FNV-1a 32 bit, UTF-16 birimleri */
   function ozet(t) {
     t = t.replace(/[ \t\n\r\f\v\u00a0]+/g, ' ').replace(/^ | $/g, ''); var h = 0x811C9DC5, i;
     for (i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }

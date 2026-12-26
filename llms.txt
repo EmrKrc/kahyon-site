@@ -1,0 +1,23 @@
+# Kahyon
+
+> Kahyon, adını konağın işini hazırlayıp son sözü evin sahibine bırakan kâhyadan alır. Bu çatının altında firmalar için Kahyon Ofis ve sınava hazırlananlar için Masadayım vardır; Meğer Bendim! adlı yaşam oyunu planlanmaktadır.
+
+Kahyon Ofis geliştiriliyor, henüz firmalara açılmadı. Masadayım kullanıma açık; ücretsiz ve reklamsızdır. Şirket kuruluşu sürüyor. Sitede üyelik, form, çerez, ölçüm ya da reklam aracı yoktur.
+
+## Markalar
+- [Kahyon Ofis](https://kahyonofis.com.tr/): firmaların dijital ofisi; evrakı okur, kayıtla karşılaştırır, farkı önünüze koyar. Karar firmadadır.
+- [Masadayım](https://kahyonmasa.com.tr/): KPSS, YKS, LGS, ALES, DGS, YDS, AGS ve MSÜ için çalışma masası
+
+## Sayfalar
+- [Ana sayfa](https://kahyon.com.tr/)
+- [Yol haritası](https://kahyon.com.tr/yol-haritasi.html): bugün açık olan, geliştirilen, planlanan
+- [Güven](https://kahyon.com.tr/guven-sozu.html): bilgi nerede durur, kim görür, sorun olursa ne yapılır
+- [Kurucudan mektup](https://kahyon.com.tr/kurucu-mektubu.html)
+- [Öğrenciler için Masadayım](https://kahyon.com.tr/ogrenciler.html)
+- [Künye, iletişim ve sık sorulanlar](https://kahyon.com.tr/kunye.html)
+
+## English
+- [Home](https://kahyon.com.tr/en/)
+- [Roadmap](https://kahyon.com.tr/en/yol-haritasi.html)
+- [Trust](https://kahyon.com.tr/en/guven-sozu.html)
+- [Imprint, contact and common questions](https://kahyon.com.tr/en/kunye.html)
