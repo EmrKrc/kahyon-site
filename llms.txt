@@ -1,0 +1,24 @@
+# Kahyon Ofis
+
+> Kahyon Ofis, firmaların evrak, kontrol ve takip işlerini hazırlayan dijital ofis hizmetidir. İrsaliye, fatura, sipariş ve teslim belgelerini okur, kayıtla karşılaştırır, eksiği ve farkı bulur; karar firmada kalır.
+
+Portal geliştiriliyor, henüz firmaların kullanımına açılmadı; ilk 14 günlük ücretsiz denemelere hazırlanılıyor. Şirket kuruluşu sürüyor. Kahyon Ofis ödeme yapmaz, imza atmaz, resmî gönderim yapmaz ve şifre istemez. Bir Kahyon markasıdır.
+
+## Sayfalar
+- [Ana sayfa](https://kahyonofis.com.tr/)
+- [Çözümler](https://kahyonofis.com.tr/cozumler.html): dokuz sektörde sık görülen sorunlar ve yapılan iş
+- [Departmanlar](https://kahyonofis.com.tr/departmanlar.html): 21 departman, her birinde sorun, örnek ve kararın kimde kaldığı
+- [Ekip ve güven](https://kahyonofis.com.tr/ekip.html): kurucudan mektup, sekiz çalışma kuralı
+- [Güven merkezi](https://kahyonofis.com.tr/guven.html): verinin yeri, yedek, olay planı
+- [Ücretlendirme](https://kahyonofis.com.tr/ucretlendirme.html): 14 gün ücretsiz deneme ve liste fiyatları
+- [Örnek deneme raporu](https://kahyonofis.com.tr/deneme-raporu.html): temsili rakamlarla
+- [Kendi işinizi ölçün](https://kahyonofis.com.tr/olcum.html): evrak işinin ayda kaç saat tuttuğu
+- [Yol haritası](https://kahyonofis.com.tr/yol.html): yapılan, geliştirilen, planlanan
+- [Mali müşavirler için](https://kahyonofis.com.tr/musavir.html)
+- [Sık sorulan sorular](https://kahyonofis.com.tr/sorular.html)
+
+## English
+- [Home](https://kahyonofis.com.tr/en/)
+- [Pricing](https://kahyonofis.com.tr/en/ucretlendirme.html)
+- [Trust](https://kahyonofis.com.tr/en/guven.html)
+- [Questions](https://kahyonofis.com.tr/en/sorular.html)

@@ -1,6 +1,18 @@
 /* Kahyon vitrin · ortak stil. Dış kaynak yok: yazı tipi sistemden, görseller satır içi SVG.
    Kural: koyu zeminde koyu yazı yok (en koyu yazı --sus), 14 px altı yazı yok. */
 /* Yazı tipleri yerel (fonts/, OFL); dış sunucuya bağlanılmaz. font-display:swap → dosya gelmezse sistem yazısı hemen görünür. */
+/* Marka yazısı gelene kadar görünen yedek yazı aynı genişliktedir: yavaş internette satırlar kaymaz. */
+@font-face{font-family:"Inter Y1";font-weight:400 500;src:local("Segoe UI");size-adjust:108%;ascent-override:89.7%;descent-override:22.3%;line-gap-override:0%}
+@font-face{font-family:"Inter Y1";font-weight:600;src:local("Segoe UI Semibold"),local("Segoe UI Bold");size-adjust:107%;ascent-override:90.5%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Inter Y2";font-weight:400 500;src:local("Arial"),local("ArialMT");size-adjust:106%;ascent-override:91.4%;descent-override:22.8%;line-gap-override:0%}
+@font-face{font-family:"Inter Y2";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:100.9%;ascent-override:96%;descent-override:23.9%;line-gap-override:0%}
+@font-face{font-family:"Inter Y3";font-weight:400 600;src:local("Roboto");size-adjust:105%;ascent-override:92.3%;descent-override:23%;line-gap-override:0%}
+@font-face{font-family:"Serif Y2";font-weight:500;src:local("Times New Roman"),local("TimesNewRomanPSMT");size-adjust:107.7%;ascent-override:96.1%;descent-override:31.1%;line-gap-override:0%}
+@font-face{font-family:"Serif Y2";font-weight:600;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT");size-adjust:102.5%;ascent-override:101.0%;descent-override:32.6%;line-gap-override:0%}
+@font-face{font-family:"Serif Y3";font-weight:500;src:local("Times New Roman"),local("TimesNewRomanPSMT");size-adjust:104.9%;ascent-override:98.8%;descent-override:31.9%;line-gap-override:0%}
+@font-face{font-family:"Serif Y3";font-weight:600;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT");size-adjust:99.8%;ascent-override:103.8%;descent-override:33.5%;line-gap-override:0%}
+@font-face{font-family:"Serif Y1";font-weight:500;src:local("Times New Roman"),local("TimesNewRomanPSMT");size-adjust:99.3%;ascent-override:104.3%;descent-override:33.7%;line-gap-override:0%}
+@font-face{font-family:"Serif Y1";font-weight:600;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT");size-adjust:94.5%;ascent-override:109.6%;descent-override:35.4%;line-gap-override:0%}
 @font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/sourceserif4-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -24,8 +36,8 @@
   --acilis-izgara:rgba(var(--ink-rgb),.045); --acilis-maske:radial-gradient(ellipse 90% 80% at 60% 30%,#000 35%,transparent 80%);
   --rol-ilk:var(--kart); --kart-ustu:#F3F9F6;
   --btn-golge:0 1px 2px rgba(28,39,51,.10); --btn-golge-ust:0 6px 14px -4px rgba(28,39,51,.28); --kart-golge-ust:0 1px 2px rgba(28,39,51,.06),0 14px 28px -16px rgba(28,39,51,.38); --btn-koyu:brightness(.94);
-  --f:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f:"Inter","Inter Y1","Inter Y2","Inter Y3","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;
+  --serif:"Source Serif 4","Serif Y2",Georgia,"Times New Roman",serif;
   --f-etiket:var(--f);
   --en:1180px; --r:18px;
   color-scheme:light;
@@ -394,7 +406,7 @@ h1 em{font-style:normal;background:var(--h1em);-webkit-background-clip:text;back
 .fk h3{font-size:21px;font-weight:640}
 .fk .kapsam{color:var(--yumusak);font-size:16px}
 .fk .tutar{margin-top:18px;padding-top:18px;border-top:1px solid var(--cizgi)}
-.fk .tutar b{display:block;font-size:clamp(28px,2.5vw,36px);font-weight:680;letter-spacing:-.02em;line-height:1.1;color:var(--ink);white-space:nowrap}
+.fk .tutar b{display:block;font-size:clamp(28px,2.5vw,34px);font-weight:680;letter-spacing:-.02em;line-height:1.1;color:var(--ink);white-space:nowrap}
 .fk .tutar span{display:block;margin-top:6px;font:600 14px var(--f-etiket);color:var(--sus)}
 .ikili{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px;margin-top:16px}
 .kutu{border:1px solid var(--cizgi);border-radius:var(--r);padding:26px;background:var(--kart)}
@@ -883,6 +895,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
    hiçbir kart ya da kutu sayfa sonunda ikiye bölünmez; soru ve departman kartları tek sütun. */
 /* ===== 15.12 · masadaki renk dili: yazı tipi, tema düğmesi, düğme ve kart hareketi (tek ortak kural) ===== */
 h1,h2,h3{font-family:var(--serif);font-weight:600;font-synthesis:none;text-wrap:balance}      /* son sözcük tek başına alt satıra düşmesin */
+h1{font-family:"Source Serif 4","Serif Y1",Georgia,"Times New Roman",serif}@media (max-width:720px){h1{font-family:"Source Serif 4","Serif Y3",Georgia,"Times New Roman",serif}}
 h1 em{font-weight:600}
 /* tema düğmesi (üst çubuk, 44 px) */
 .temadugme{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--cizgi2);background:transparent;color:var(--ink);cursor:pointer;padding:0}
@@ -1170,7 +1183,7 @@ html.sekme-gizli *,html.sekme-gizli *::before,html.sekme-gizli *::after{animatio
 
 /* TR | EN dil düğmesi (1212i): üst menüde, her sayfada; karşı dildeki aynı sayfaya gider */
 .ustsag{display:flex;align-items:center;gap:12px;justify-self:end;grid-column:3}
-.dil{display:inline-flex;align-items:center;min-height:44px;padding:0 3px;border:1px solid var(--cizgi2);border-radius:999px;font:600 15px var(--f);color:var(--yumusak);white-space:nowrap}
+.dil{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;box-shadow:inset 0 0 0 1px var(--cizgi2);border-radius:999px;font:600 15px var(--f);color:var(--yumusak);white-space:nowrap}
 .dil a,.dil span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 5px;color:inherit;text-decoration:none;border-radius:999px}
 .dil a:hover{color:var(--ink)}
 .dil span[aria-current]{color:var(--vurgu)}
@@ -1486,6 +1499,33 @@ svg.lg-dur .lg-n,svg.lg-dur .lg-ak,svg.lg-dur .lg-hale{animation-play-state:paus
 @media (hover:hover){.sosyaldugme:hover{transform:translateY(-2px);box-shadow:var(--btn-golge-ust);border-color:var(--vurgu2);background:var(--vurgu-zemin);text-decoration:none}}
 
 /* Yer ayırma: betikle doldurulan alan dolmadan altındaki içerik kaymasın (CLS). Dolunca kural kendiliğinden biter. */
+/* Ayraç gelene kadar yeri ayrılır: başlık aşağı oynamaz. */
+.js main section:not(.acilis):not(:has(>.ayrac))::before{content:"";display:block;height:96px}
+.js main .binab:not(:has(>.ayrac))::before{height:54px}.js main #rol:not(:has(>.ayrac))::before{height:72px}
+@media (max-width:720px){.js main section:not(.acilis):not(.binab):not(#rol):not(:has(>.ayrac))::before{height:88px}}
+/* Dijital ofis bölümünde mühür ile başlık arası telefonda da nefes alır */
+@media (max-width:720px){.binab>.ayrac{margin-bottom:28px}.js main .binab:not(:has(>.ayrac))::before{height:72px}}
+/* Belge sahnesi telefonda: son not iki satırda durur, belgenin yazısını örtmez */
+@media (max-width:720px){.masaic>.yapiskan:nth-child(9){left:16%!important;bottom:1.5%!important;max-width:62%}}
+/* Alt satırda ayraç bağlantısıyla birlikte durur */
+.belgealt .bagtek{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+/* Dijital ofis paneli: bina panel uzayınca da görünür kalır; masa kartları üstten hizalı; senaryolar tek sıra */
+@media (min-width:1101px){.binaizg{align-items:start}.binaizg>.bn-stage{position:sticky;top:84px}}
+.bn-plan button{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:2px}.bn-plan button small{white-space:nowrap}
+.bn-scnc{grid-template-columns:repeat(5,auto)}.bn-scnc button{padding:0 2px}.bn-desk{scroll-margin:84px 0 16px}
+@media (min-width:1101px){.roller.sekmeli .rolp{min-height:212px}}
+/* Kat özeti, masa ayrıntısı açılınca kapanır */
+.bn-gc[hidden]{display:none}
+/* Betik kapalıyken işe yaramayan düğmeler görünmez */
+html:not(.js) :is(.sssdugme,#hepsi,.bul){display:none}
+/* Fiyatlar her boyda aynı çizgide; kısa satırlar tek sözcükle bitmez */
+@supports (grid-template-rows:subgrid){.fiyatlar .fk{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:6px}}
+main :is(p,li,small),footer p{text-wrap:pretty}
+.teksoz{white-space:nowrap}
+/* Tablette iki sütunlu dizide tek kalan son kart satırı doldurur */
+@media (min-width:721px) and (max-width:1080px){.izgara.i3>.kart:last-child:nth-child(odd){grid-column:1/-1}}
+/* Dar telefonda görünüm düğmeleri iki satırı geçmez */
+@media (max-width:380px){.bn-mod button{padding:0 3px}}
 .js .dep:empty,.js .ol-kok:not(:has(>:not(noscript))){min-height:100vh}
 
 /* Stil koruması (13.12): sayfa başındaki satır içi stil gövdeyi gizler; bu dosya yüklenince görünür olur (stilkoru.js) */

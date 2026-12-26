@@ -1,9 +1,8 @@
 /* Kahyon · bakım ekranı (23.12, 2. sürüm; yalnız elle açılır).
-   Yönetim panelinden açılıp kapatılır; panelin kararı ve yazısı sitenin kökündeki bakim.json'a düşer (kapi.sh). Panel yoksa aynı dosyada "acik" elle değiştirilip yayınlanır.
+   Yönetim panelinden açılıp kapatılır; panelin kararı ve yazısı sitenin kökündeki bakim.json'a düşer. Panel yoksa aynı dosyada "acik" elle değiştirilip yayınlanır.
    - acik true: sayfanın üstüne tam ekran kutu gelir; arkadaki sayfaya geçilemez, içeriği yerinde durur. 60 saniyede bir yeniden bakılır; false olunca sayfa bir kez yenilenir.
    - İstek başarısızsa, ağ yoksa, dosya yoksa (404) ya da JSON bozuksa HİÇBİR ŞEY yapılmaz; sayfa asla engellenmez.
    - Yasal sayfalar (gizlilik, KVKK, çerez, künye, kullanım) bakımda da açıktır.
-   - Bizim girişimiz: logoya beş kez dokunulur. Bu cihazda bakım kapanana kadar kutu çıkmaz, altta küçük bir hatırlatma durur.
    Kişisel veri yok; yalnız bu giriş için cihazda tek bir işaret tutulur, bakım kapanınca silinir. */
 (function () {
   'use strict';

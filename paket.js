@@ -16,8 +16,8 @@
     var cok=!li||!isFinite(n); if(cok) li=son;
     isaret(li);
     var ad=li.querySelector('b').textContent, esik=+son.getAttribute('data-min')-1;
-    if(EN) s.textContent=(cok?'More than '+esik+' files a day':'About '+n+(n===1?' file':' files')+' a day')+': '+ad+' looks like the right fit.';
-    else s.textContent=(cok?'Günde '+esik+'’den fazla dosya':'Günde yaklaşık '+n+' dosya')+' için uygun paket: '+ad+'.';
+    if(EN) s.textContent=(cok?'More than '+esik+' files a day':'About '+n.toLocaleString('en-US')+(n===1?' file':' files')+' a day')+': '+ad+' looks like the right fit.';
+    else s.textContent=(cok?'Günde '+esik+'’den fazla dosya':'Günde yaklaşık '+n.toLocaleString('tr-TR')+' dosya')+' için uygun paket: '+ad+'.';
   }
   i.addEventListener('input',sec);
 })();

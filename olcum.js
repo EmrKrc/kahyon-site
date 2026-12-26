@@ -56,7 +56,7 @@
       '<input id="ol-a-'+r.id+'" data-a="'+r.id+'" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="ol-ah-'+r.id+'"><p class="ol-hata" id="ol-ah-'+r.id+'"></p></div>'+
       '<div class="ol-alan"><label for="ol-d-'+r.id+'">'+t('Belge başına dakika','Minutes per document')+'</label>'+
       '<input id="ol-d-'+r.id+'" data-d="'+r.id+'" type="text" inputmode="decimal" autocomplete="off" value="'+r.dk+'" aria-describedby="ol-dv-'+r.id+' ol-dh-'+r.id+'"><p class="ol-hata" id="ol-dh-'+r.id+'"></p>'+
-      '<p class="ol-var" id="ol-dv-'+r.id+'">'+t('varsayım — kendi sürenizi yazın','assumption — type your own time')+'</p></div></div>';
+      '<p class="ol-var" id="ol-dv-'+r.id+'">'+t('varsayım, siz değiştirin','assumption, change it')+'</p></div></div>';
   });
   h+='<div class="ol-satir ol-kisi"><h3>'+t('Bu işle kaç kişi uğraşıyor?','How many people work on this?')+'</h3>'+
      '<div class="ol-alan"><label for="ol-kisi">'+t('Kişi sayısı','Number of people')+'</label>'+
@@ -82,6 +82,7 @@
     return fmt(v,h>=10?0:1)+(EN?(v===1?' hour':' hours'):' saat');
   }
 
+  function saatK(h){ /* kalemler bir ondalıkla: toplam elle de tutar */ return h<1?saat(h):fmt(Math.round(h*10)/10,1)+(EN?(h===1?' hour':' hours'):' saat'); }
   function yk(h){return h<1?saat(h):t('yaklaşık ','about ')+saat(h);}
   var zaman=null;
   /* telefonda sonuç formun altında kalır: sonuç görünmüyorken altta küçük bir şerit gösterilir */
@@ -133,7 +134,7 @@
     var mx=satirlar[0].dk;
     var b='<h3 class="ol-bas">'+t('Hangi belge türü en çok zaman alıyor?','Which type of document takes the most time?')+'</h3><ul class="ol-cubuklar">';
     satirlar.forEach(function(s,i){
-      b+='<li'+(i===0?' class="ol-ilk"':'')+'><div class="ol-cad"><span>'+kac(s.ad)+(i===0?' <strong>'+t('· en çok zaman alan','· takes the most time')+'</strong>':'')+'</span><span>'+kac(saat(s.dk/60))+'</span></div>'+
+      b+='<li'+(i===0?' class="ol-ilk"':'')+'><div class="ol-cad"><span>'+kac(s.ad)+(i===0?' <strong>'+t('· en çok zaman alan','· takes the most time')+'</strong>':'')+'</span><span>'+kac(saatK(s.dk/60))+'</span></div>'+
          '<div class="ol-cr" aria-hidden="true"><i style="width:'+Math.max(3,Math.round(s.dk/mx*100))+'%"></i></div></li>';
     });
     cubuk.innerHTML=b+'</ul>';

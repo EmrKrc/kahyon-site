@@ -14,7 +14,7 @@ var U={esit:'Eşit',firma:'FİRMA',denetim:'DENETİM',kat:'Kat ',denT:'Denetim',
  srT1a:'Dosya yolculuğu, beş senaryo; her biri firmadan başlar ve firmaya döner: ',srT1b:'. Temiz teslimde karar gerekmez; eksik koli, eksik belge ve okunamayan belgede firmaya tek ve net istek ya da karar gider; Bağımsız Denetim sonradan örnekleyerek kontrol eder. Rakamlar temsilidir.',
  srT2:'Pencere ışıkları gündüz ve gece görünümüne göre değişir. Gösterim temsilidir.',
  tur:'Ofisi gez',onc:'Önceki',son:'Sonraki',dur:'Durdur',durak:function(n,t){return 'Durak '+n+' / '+t},
- gir:'Ne girer',cik:'Ne çıkar',kar:'Sizde kalan karar',al:'Ne alır',bak:'Neye bakar',ur:'Ne üretir',kon:'Kim kontrol eder'};
+ gir:'Ne girer',cik:'Ne çıkar',kar:'Sizde kalan',al:'Ne alır',bak:'Neye bakar',ur:'Ne üretir',kon:'Kontrol eden'};
 if(X)for(var uk in X.U)U[uk]=X.U[uk];
 var S={c:['c','Çalışıyor'],b:['','Bekliyor'],k:['k','Kararınız gerekiyor']};
 var K=[
@@ -69,16 +69,16 @@ var KISA=[['Belge kabul','Okuma','Karşılaştırma','Kayıt'],['Bağımsız kon
 var LB={FIRMA:'Firma',KABUL:'Kat 1 · Belge kabul',OKUMA:'Kat 1 · Okuma',KARS:'Kat 1 · Karşılaştırma',KAYIT:'Kat 1 · Kayıt',KONTROL:'Kat 2 · Bağımsız kontrol',HAT:'Kat 3 · Hat koordinasyon',RISK:'Kat 4 · Genel takip ve risk',DEN0:'Denetim · Başdenetçi',DEN1:'Denetim · Üst denetçiler',DEN2:'Denetim · Denetim masaları'};
 var SCN=[
  {ad:'Temiz teslim',kis:'Temiz',ton:'g',steps:[
-  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızın yetkilisi irsaliye ve teslim fişini portala ekler; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 50 koli yazıyor',x:'İrsaliye: 50 koli'},
+  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızın yetkilisi irsaliye ve teslim fişini portala ekler; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 22 koli yazıyor',x:'İrsaliye: 22 koli'},
   {f:'KABUL',to:'OKUMA',t:'Belge okunur',d:'Okuma masası alanları okur ve her alanın hangi sayfadan alındığını not eder.',c:'alanlar ve sayfa kanıtı',x:'Sayfa kanıtıyla okundu'},
-  {f:'OKUMA',to:'KARS',t:'Üç kaynak aynı',d:'Sipariş 50, irsaliye 50, sayım 50 koli: fark yok.',c:'karşılaştırma tablosu · fark yok',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'},
+  {f:'OKUMA',to:'KARS',t:'Üç kaynak aynı',d:'Sipariş 22, irsaliye 22, sayım 22 koli: fark yok.',c:'karşılaştırma tablosu · fark yok',x:'22 / 22 / 22 koli',cmp:1,bd:'Eşit'},
   {f:'KARS',to:'KONTROL',t:'Bağımsız kontrol onaylar',d:'Hazırlayandan ayrı masa aynı belgeleri baştan sayar ve onaylar.',c:'bağımsız kontrol kaydı · onaylandı',x:'Onaylandı'},
   {f:'KONTROL',to:'HAT',t:'Kalite kapısı',d:'Dosya tamam, kanıtlar ekli: kapıdan geçer.',c:'kapıdan geçti · kanıtlar ekli',x:'Kanıtlar tam'},
   {f:'HAT',to:'FIRMA',t:'Dosya kapanır',d:'Dosya kapanır; firmanıza “teslim kayda geçti” bilgisi gider. Karar gerekmez.',c:'teslim kayda geçti · karar gerekmez',x:'Teslim kayda geçti',fm:'ok'}]},
  {ad:'Eksik koli',kis:'Koli',ton:'r',steps:[
-  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızın yetkilisi irsaliye ve teslim fişini portala ekler; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 50 koli yazıyor',x:'İrsaliye: 50 koli'},
+  {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızın yetkilisi irsaliye ve teslim fişini portala ekler; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye 22 koli yazıyor',x:'İrsaliye: 22 koli'},
   {f:'KABUL',to:'OKUMA',t:'Belge okunur',d:'Okuma masası alanları okur ve her alanın hangi sayfadan alındığını not eder.',c:'alanlar ve sayfa kanıtı',x:'Sayfa kanıtıyla okundu'},
-  {f:'OKUMA',to:'KARS',t:'Fark bulunur',d:'Sipariş 50, irsaliye 50, sayım 48 koli: fark kırmızıyla işaretlenir.',c:'karşılaştırma tablosu · 2 koli eksik',x:'50 / 50 / 48 koli',cmp:1,bd:'−2',st:'r'},
+  {f:'OKUMA',to:'KARS',t:'Fark bulunur',d:'Sipariş 22, irsaliye 22, sayım 20 koli: fark kırmızıyla işaretlenir.',c:'karşılaştırma tablosu · 2 koli eksik',x:'22 / 22 / 20 koli',cmp:1,bd:'−2',st:'r'},
   {f:'KARS',to:'KONTROL',t:'Ayrı gözle kontrol',d:'Hazırlayandan bağımsız masa aynı belgeleri baştan sayar ve farkı doğrular.',c:'bağımsız kontrol kaydı · fark doğrulandı',x:'Fark doğrulandı',st:'r'},
   {f:'KONTROL',to:'HAT',t:'Kalite kapısı',d:'Dosya tamam mı, kanıtlar ekli mi? Tamamsa kapıdan geçer, eksikse geri döner.',c:'kapıdan geçti · kanıtlar ekli',x:'Kanıtlar tam',st:'r'},
   {f:'HAT',to:'RISK',t:'Öneri hazırlanır',d:'“Tedarikçiden 2 koli için düzeltme faturası ya da eksik tutanağı istensin” önerisi ve tutanak taslağı hazırlanır.',c:'öneri + tutanak taslağı',x:'Öneri hazır',st:'r'},
@@ -88,7 +88,7 @@ var SCN=[
   {f:'KABUL',to:'KABUL',t:'Dosya beklemeye alınır',d:'Dosya “firmadan bekleniyor” durumuna geçer; eksik belge tahmin edilmez.',c:'durum: firmadan bekleniyor',x:'Firmadan bekleniyor',st:'y'},
   {f:'KABUL',to:'FIRMA',t:'Firmaya tek istek',d:'Firmanıza tek ve net istek gider: teslim fişi gerekli, çünkü teslim edilen koli sayısı onsuz doğrulanamaz.',c:'istek: teslim fişi (nedeniyle birlikte)',x:'Teslim fişi istendi',st:'y',fm:'ask'},
   {f:'FIRMA',to:'KABUL',t:'Belge gelir',d:'Firmanızın yetkilisi teslim fişini portala ekler; dosya kaldığı yerden sürer.',c:'dosya yeniden açıldı · eksik tamam',x:'Teslim fişi geldi'},
-  {f:'KABUL',to:'KARS',t:'Okunur ve karşılaştırılır',d:'Belgeler okunur; sipariş, irsaliye ve sayım yan yana konur: fark yok.',c:'karşılaştırma tablosu · fark yok',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'},
+  {f:'KABUL',to:'KARS',t:'Okunur ve karşılaştırılır',d:'Belgeler okunur; sipariş, irsaliye ve sayım yan yana konur: fark yok.',c:'karşılaştırma tablosu · fark yok',x:'22 / 22 / 22 koli',cmp:1,bd:'Eşit'},
   {f:'KARS',to:'KONTROL',t:'Akış sürer',d:'Bağımsız kontrol onaylar; dosya normal akışla kalite kapısına gider.',c:'bağımsız kontrol kaydı · onaylandı',x:'Onaylandı'}]},
  {ad:'Okunamayan belge',kis:'Okuma',ton:'r',steps:[
   {f:'FIRMA',to:'KABUL',t:'Teslim gelir',d:'Firmanızdan irsaliye fotoğrafı gelir; belge kabul masası dosyayı açar.',c:'açılan dosya · irsaliye fotoğrafı',x:'İrsaliye fotoğrafı'},
@@ -96,11 +96,11 @@ var SCN=[
   {f:'OKUMA',to:'OKUMA',t:'Dosya bekler',d:'Dosya “firmadan bekleniyor” durumuna geçer; kayıt ve karşılaştırma başlamaz.',c:'durum: firmadan bekleniyor',x:'Firmadan bekleniyor',st:'y'},
   {f:'OKUMA',to:'FIRMA',t:'Yeniden çekim istenir',d:'Firmanıza net istek gider: irsaliyenin iki sayfası da düz ve aydınlık yeniden çekilsin.',c:'istek: irsaliye yeniden çekim',x:'Yeniden çekim istendi',st:'y',fm:'ask'},
   {f:'FIRMA',to:'OKUMA',t:'Net fotoğraf gelir',d:'Yeni fotoğraf gelir; alanlar okunur ve her alan sayfa kanıtıyla işlenir.',c:'alanlar ve sayfa kanıtı',x:'Okundu'},
-  {f:'OKUMA',to:'KARS',t:'Akış sürer',d:'Karşılaştırma yapılır; fark yoksa dosya bağımsız kontrole ilerler.',c:'karşılaştırma tablosu · fark yok',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'}]},
+  {f:'OKUMA',to:'KARS',t:'Akış sürer',d:'Karşılaştırma yapılır; fark yoksa dosya bağımsız kontrole ilerler.',c:'karşılaştırma tablosu · fark yok',x:'22 / 22 / 22 koli',cmp:1,bd:'Eşit'}]},
  {ad:'Denetim örneklemi',kis:'Denetim',ton:'g',steps:[
   {f:'FIRMA',to:'KAYIT',t:'Kapanmış teslim',d:'Firmanızın daha önce temiz kapanmış bir teslimi kayıt masasında durur.',c:'kapalı dosya · karar gerekmemişti',x:'Kapalı dosya'},
   {f:'KAYIT',to:'DEN2',t:'Örnek seçilir',d:'Denetim masaları kapanmış dosyalar arasından örnek seçer; dosyaya dokunmaz, kopyasını okur.',c:'örneklem kaydı',x:'Örneğe alındı'},
-  {f:'DEN2',to:'DEN1',t:'Baştan kontrol',d:'Üst denetçiler sipariş, irsaliye ve sayımı hazırlayandan bağımsız yeniden karşılaştırır.',c:'denetim karşılaştırması',x:'50 / 50 / 50 koli',cmp:1,bd:'Eşit'},
+  {f:'DEN2',to:'DEN1',t:'Baştan kontrol',d:'Üst denetçiler sipariş, irsaliye ve sayımı hazırlayandan bağımsız yeniden karşılaştırır.',c:'denetim karşılaştırması',x:'22 / 22 / 22 koli',cmp:1,bd:'Eşit'},
   {f:'DEN1',to:'DEN0',t:'Tutarlı çıkar',d:'Üç kaynak tutarlı; bulgu yok. Başdenetçi sonucu onaylar.',c:'bulgu yok',x:'Tutarlı'},
   {f:'DEN0',to:'DEN0',t:'Kayda geçer',d:'Sonuç denetim kaydına yazılır; kuruculara görünür.',c:'denetim kaydı · tutarlı',x:'Kayda geçti'},
   {f:'DEN0',to:'FIRMA',t:'Firmaya bilgi',d:'Firmanıza “teslim bağımsız kontrolden de geçti” bilgisi gider; sizden bir şey beklenmez.',c:'bilgi · işlem gerekmez',x:'Denetimden de geçti',fm:'ok'}]}
@@ -745,10 +745,10 @@ function turGit(i,oto){
   if(turOto&&i<4)turZ=setTimeout(function(){if(tur>=0&&turOto)turGit(tur+1,true)},7000);else turOto=false;
 }
 turCiz();
-var tabB=[];tabs.style.gridTemplateColumns='repeat(auto-fit,minmax(88px,1fr))';
+var tabB=[];tabs.style.gridTemplateColumns='repeat(5,auto)';
 [3,2,1,0,4].forEach(function(i){
   var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
-  b.textContent=i===4?U.denT:U.kat+(i+1);b.style.padding='0 10px';b.style.whiteSpace='nowrap';b.onclick=function(){pick(i)};tabs.appendChild(b);tabB[i]=b;
+  b.textContent=i===4?U.denT:U.kat+(i+1);b.style.padding='0 2px';b.style.whiteSpace='nowrap';b.onclick=function(){pick(i)};tabs.appendChild(b);tabB[i]=b;
 });
 function marks(){tabB.forEach(function(b,i){b.setAttribute('aria-pressed',i===sel)});$('bn-star').setAttribute('aria-pressed',sel===-2)}
 function pick(i){
@@ -763,11 +763,11 @@ function pick(i){
   k.m.forEach(function(m,j){
     var b=document.createElement('button');b.type='button';b.className=S[m[1]][0];b.setAttribute('aria-pressed','false');
     b.innerHTML='<b></b><small><i class="bn-dot '+S[m[1]][0]+'"></i>'+S[m[1]][1]+'</small>';b.firstChild.textContent=m[0];
-    b.onclick=function(){desk(j)};plan.appendChild(b);
+    b.onclick=function(){desk(j);if(dk.getBoundingClientRect().bottom>innerHeight)dk.scrollIntoView({block:'nearest'})};plan.appendChild(b);
   });
 }
 function desk(j){
-  var m=K[sel].m[j];selDesk=j;
+  var m=K[sel].m[j];selDesk=j;gc.hidden=true;gc.hidden=true;gc.hidden=true;gc.hidden=true;
   [].forEach.call(plan.children,function(b,x){b.setAttribute('aria-pressed',x===j)});
   dk.hidden=false;dk.className='bn-desk '+S[m[1]][0];dk.innerHTML='<b></b><span></span>';
   dk.firstChild.textContent=m[0];dk.lastChild.textContent=m[2];
@@ -793,11 +793,11 @@ var D={mod:'Firma olarak deneyin',tel:'Firmanın telefonu: örnek ekran',dosya:'
  sip:'SİPARİŞ',irs:'İRSALİYE',depo:'DEPO',koli:'koli',fark:'Fark: 2 koli.',farkK:'Kırmızı: sorun var.',ikinci:'İkinci kontrol de aynı farkı gördü.',
  siparis:'Sipariş: ',irsaliye:'İrsaliye: ',depoK:'Depo kaydı: ',bildirim:'BİLDİRİM',
  soru:'2 koli eksik görünüyor. Ne yapılsın?',secAria:'İki seçenekten birini seçin',
- sec:[{id:'ek',ad:'Tedarikçiden ek sevk/iade istensin',kisa:'Tedarikçiden ek sevk/iade istenmesi'},{id:'dz',ad:'Depo kaydı düzeltilsin',kisa:'Depo kaydının düzeltilmesi'}],
+ sec:[{id:'ek',ad:'Tedarikçiden ek sevk istensin',kisa:'Tedarikçiden ek sevk istenmesi'},{id:'dz',ad:'Depo kaydı düzeltilsin',kisa:'Depo kaydının düzeltilmesi'}],
  logAria:'Denetim kaydı',logSon:'Kararınız kaydedildi; denetim kaydı:',logKarar:'Karar: ',
  log:[['Belge geldi','Firma'],['Okundu, kayda hazırlandı','Dijital ekip'],['Karşılaştırıldı: 2 koli fark','Dijital ekip'],['Bağımsız kontrol: fark doğrulandı','Kontrol'],['Firmaya tek soru soruldu','Kahyon']],siz:'Siz',
- x:['İrsaliye: 24 koli','Sayfa kanıtıyla okundu','24 / 24 / 22 koli','Fark doğrulandı','Karar sizde'],
- srT3:'Firma olarak deneyin: telefonda irsaliyeyi yüklersiniz; bina aynı anda dosyayı okuma, karşılaştırma ve bağımsız kontrol masalarından gezdirir. Sipariş 24, irsaliye 24, depo kaydı 22 koli çıkar; firmaya iki seçenekli tek soru gelir, seçiminizden sonra dosya hemen kapanmaz: tedarikçi cevabı ve eksik ürünün teslimi beklenir, kontrol masası düzeltmeyi doğrular; dosya ancak ondan sonra kapanır ve denetim kaydı görünür. Rakamlar temsilidir.',
+ x:['İrsaliye: 22 koli','Sayfa kanıtıyla okundu','22 / 22 / 20 koli','Fark doğrulandı','Karar sizde'],
+ srT3:'Firma olarak deneyin: telefonda irsaliyeyi yüklersiniz; bina aynı anda dosyayı okuma, karşılaştırma ve bağımsız kontrol masalarından gezdirir. Sipariş 22, irsaliye 22, depo kaydı 20 koli çıkar; firmaya iki seçenekli tek soru gelir, seçiminizden sonra dosya hemen kapanmaz: tedarikçi cevabı ve eksik ürünün teslimi beklenir, kontrol masası düzeltmeyi doğrular; dosya ancak ondan sonra kapanır ve denetim kaydı görünür. Rakamlar temsilidir.',
  p:[
   {t:'Yeni irsaliye',kim:'Firma',r:'y',rm:'Bekliyor',m:'Depodan gelen irsaliyenin fotoğrafını yükleyin. Gerisini dijital ekip hazırlar.',a:'Yan bina firmadır: belge buradan çıkacak. Telefondan başlatın.'},
   {t:'Belge alındı',kim:'Dijital ekip',r:'y',rm:'Hazırlanıyor',m:'İrsaliye dosyaya bağlandı; dijital ekip hazırlıyor.',a:'Belge firmadan çıkıp ana binanın birinci katına, belge kabul masasına geldi.'},
@@ -809,18 +809,18 @@ var D={mod:'Firma olarak deneyin',tel:'Firmanın telefonu: örnek ekran',dosya:'
  /* seçime göre devam eden adımlar: dosya, kontrol masası düzeltmeyi doğrulamadan kapanmaz (s: üstteki 8 parçalı çubukta hangi parça) */
  tail:{
   ek:[
-   {t:'Tedarikçiden ek sevk istendi',kim:'Kahyon',r:'y',rm:'Tedarikçi cevabı bekleniyor',m:'Seçiminiz tedarikçiye iletildi: eksik 2 koli için ek sevk istendi. Dosya açık kalır ve cevabı bekler.',a:'Kayıt masası ek sevk isteğini tedarikçiye iletti. Dosya kapanmadı; tedarikçinin cevabını bekliyor.',x:'Tedarikçi cevabı bekleniyor',s:5},
+   {t:'Tedarikçiden ek sevk istendi',kim:'Siz',r:'y',rm:'Tedarikçi cevabı bekleniyor',m:'Seçiminize göre ek sevk yazısı hazırlandı; yetkiliniz tedarikçiye gönderdi. Dosya açık kalır ve cevabı bekler.',a:'Kayıt masası ek sevk yazısını hazırladı; gönderen firmanın yetkilisidir. Dosya kapanmadı; tedarikçinin cevabını bekliyor.',x:'Tedarikçi cevabı bekleniyor',s:5},
    {t:'Tedarikçi cevap verdi',kim:'Tedarikçi',r:'y',rm:'Ürün bekleniyor',m:'Tedarikçi, eksik 2 kolinin gönderileceğini bildirdi. Cevap tek başına dosyayı kapatmaz; ürün gelip doğrulanmalı.',a:'Tedarikçinin cevabı dosyaya işlendi. Eksik ürün henüz gelmediği için dosya açık duruyor.',x:'Cevap geldi, ürün bekleniyor',s:5},
-   {t:'Eksik ürün teslim alındı',kim:'Depo',r:'y',rm:'Doğrulama bekliyor',m:'Eksik 2 koli depoya ulaştı ve sayıldı. Düzeltmeyi hazırlayan değil, kontrol masası doğrular.',a:'Gelen 2 koli belge kabul masasında sayıldı ve dosyaya bağlandı; doğrulama için kontrol masasına gidiyor.',x:'2 koli teslim alındı',s:5},
-   {t:'Düzeltme doğrulandı',kim:'Kontrol',r:'g',rm:'Doğrulandı',m:'Kontrol masası, hazırlayandan bağımsız olarak üç kaydı yeniden saydı: sipariş, irsaliye ve depo 24 / 24 / 24.',a:'Hazırlayandan farklı bir masa teslim alınan kolileri ve belgeleri baştan saydı; düzeltmeyi doğruladı.',x:'24 / 24 / 24 doğrulandı',s:6,k:'uc'},
+   {t:'Eksik ürün teslim alındı',kim:'Depo',r:'y',rm:'Doğrulama bekliyor',m:'Eksik 2 koli depoya ulaştı ve sayıldı. Düzeltmeyi hazırlayan değil, kontrol masası doğrular.',a:'Depo 2 koliyi saydı; sayım kaydı belge kabul masasında dosyaya bağlandı, doğrulama için kontrol masasına gidiyor.',x:'2 koli teslim alındı',s:5},
+   {t:'Düzeltme doğrulandı',kim:'Kontrol',r:'g',rm:'Doğrulandı',m:'Kontrol masası, hazırlayandan bağımsız olarak üç kaydı yeniden saydı: sipariş, irsaliye ve depo 22 / 22 / 22.',a:'Hazırlayandan farklı bir masa teslim alınan kolileri ve belgeleri baştan saydı; düzeltmeyi doğruladı.',x:'22 / 22 / 22 doğrulandı',s:6,k:'uc'},
    {t:'Dosya kapandı',kim:'Kahyon',r:'g',rm:'Tamam',m:'',a:'Doğrulama tamamlandıktan sonra dosya kapandı ve firmaya döndü; her adım denetim kaydında. Karar sizde kaldı.',x:'Dosya kapandı',s:7,k:'log'}],
   dz:[
-   {t:'Depo kaydı düzeltiliyor',kim:'Kahyon',r:'y',rm:'Doğrulama bekliyor',m:'Seçiminiz dosyaya işlendi: düzeltme belgesi eklendi, depo kaydı 22 yerine 24 yazıldı. Hazırlayan masa kendi düzeltmesini onaylamaz; dosya doğrulamaya kadar açık kalır.',a:'Kayıt masası düzeltmeyi yazdı. Dosya kapanmadı; kontrol masasının doğrulaması bekleniyor.',x:'Düzeltme yazıldı',s:5},
-   {t:'Düzeltme doğrulandı',kim:'Kontrol',r:'g',rm:'Doğrulandı',m:'Kontrol masası düzeltme belgesini ve kayıtları bağımsız olarak yeniden kontrol etti: sipariş, irsaliye ve depo 24 / 24 / 24.',a:'Hazırlayandan farklı bir masa düzeltilen kaydı belgelerle karşılaştırdı ve doğruladı.',x:'24 / 24 / 24 doğrulandı',s:6,k:'uc'},
+   {t:'Depo kaydı düzeltildi',kim:'Depo',r:'y',rm:'Doğrulama bekliyor',m:'Seçiminiz dosyaya işlendi. Depo sorumlunuz kaydı 20 yerine 22 olarak düzeltti; düzeltme belgesi eklendi. Düzelten kendi işini onaylamaz; dosya doğrulamaya kadar açık kalır.',a:'Depo sorumlunuz kaydı düzeltti, düzeltme belgesi dosyaya eklendi. Dosya kapanmadı; kontrol masasının doğrulaması bekleniyor.',x:'Düzeltme yazıldı',s:5},
+   {t:'Düzeltme doğrulandı',kim:'Kontrol',r:'g',rm:'Doğrulandı',m:'Kontrol masası düzeltme belgesini ve kayıtları bağımsız olarak yeniden kontrol etti: sipariş, irsaliye ve depo 22 / 22 / 22.',a:'Hazırlayandan farklı bir masa düzeltilen kaydı belgelerle karşılaştırdı ve doğruladı.',x:'22 / 22 / 22 doğrulandı',s:6,k:'uc'},
    {t:'Dosya kapandı',kim:'Kahyon',r:'g',rm:'Tamam',m:'',a:'Doğrulama tamamlandıktan sonra dosya kapandı ve firmaya döndü; her adım denetim kaydında. Karar sizde kaldı.',x:'Dosya kapandı',s:7,k:'log'}]},
  logT:{
-  ek:[['Ek sevk isteği tedarikçiye iletildi','Kahyon'],['Tedarikçi cevap verdi','Tedarikçi'],['Eksik 2 koli teslim alındı','Depo'],['Düzeltme doğrulandı: 24 / 24 / 24','Kontrol'],['Dosya kapandı','Kahyon']],
-  dz:[['Düzeltme yazıldı, doğrulama bekleniyor','Kahyon'],['Düzeltme doğrulandı: 24 / 24 / 24','Kontrol'],['Dosya kapandı','Kahyon']]}};
+  ek:[['Ek sevk yazısı tedarikçiye gönderildi','Siz'],['Tedarikçi cevap verdi','Tedarikçi'],['Eksik 2 koli teslim alındı','Depo'],['Düzeltme doğrulandı: 22 / 22 / 22','Kontrol'],['Dosya kapandı','Kahyon']],
+  dz:[['Depo kaydı düzeltildi, doğrulama bekleniyor','Depo'],['Düzeltme doğrulandı: 22 / 22 / 22','Kontrol'],['Dosya kapandı','Kahyon']]}};
 if(X&&X.D)D=X.D;
 /* firma olarak deneme: ilk beş adım ortak; karardan sonrası seçime göre iki dal (ek sevk / depo kaydı düzeltme). İki dal da kontrol masasının doğrulamasıyla biter. */
 var DS={steps:[
@@ -854,12 +854,12 @@ function dSon(){return dp>=6&&dp===5+D.tail[dsecim].length}
 function dSeg(p){return p<6?SEGN[p]:D.tail[dsecim][p-6].s}
 function dBody(p){
   var P=dPh(p),m=P.m,h='<p>'+m+'</p>';
-  if(p===0||p===1)h+='<div class="dn-belge"><small>'+D.irsB+'</small><b>'+D.ted+'</b><span>'+dKoli(24)+'</span></div>';
-  else if(p===2)h+='<dl class="dn-alanlar"><div class="dn-alan"><dt>'+D.tarih+'</dt><dd>03.11.2026</dd></div><div class="dn-alan"><dt>'+D.miktar+'</dt><dd>'+dKoli(24)+'</dd></div><div class="dn-alan"><dt>'+D.ted2+'</dt><dd>'+D.ted+'</dd></div><div class="dn-alan"><dt>'+D.urun+'</dt><dd>'+D.urunD+'</dd></div></dl>';
-  else if(p===3)h+='<div class="dn-uc">'+dKutu(D.sip,24,'g')+dKutu(D.irs,24,'g')+dKutu(D.depo,22,'r')+'</div>'+dFark('<b>'+D.fark+'</b> '+D.farkK);
-  else if(p===4)h+='<ul class="dn-liste"><li>'+dIc('g')+D.siparis+dKoli(24)+'</li><li>'+dIc('g')+D.irsaliye+dKoli(24)+'</li><li>'+dIc('r')+D.depoK+dKoli(22)+'</li></ul>'+dFark('<b>'+D.ikinci+'</b>');
+  if(p===0||p===1)h+='<div class="dn-belge"><small>'+D.irsB+'</small><b>'+D.ted+'</b><span>'+dKoli(22)+'</span></div>';
+  else if(p===2)h+='<dl class="dn-alanlar"><div class="dn-alan"><dt>'+D.tarih+'</dt><dd>03.11.2026</dd></div><div class="dn-alan"><dt>'+D.miktar+'</dt><dd>'+dKoli(22)+'</dd></div><div class="dn-alan"><dt>'+D.ted2+'</dt><dd>'+D.ted+'</dd></div><div class="dn-alan"><dt>'+D.urun+'</dt><dd>'+D.urunD+'</dd></div></dl>';
+  else if(p===3)h+='<div class="dn-uc">'+dKutu(D.sip,22,'g')+dKutu(D.irs,22,'g')+dKutu(D.depo,20,'r')+'</div>'+dFark('<b>'+D.fark+'</b> '+D.farkK);
+  else if(p===4)h+='<ul class="dn-liste"><li>'+dIc('g')+D.siparis+dKoli(22)+'</li><li>'+dIc('g')+D.irsaliye+dKoli(22)+'</li><li>'+dIc('r')+D.depoK+dKoli(20)+'</li></ul>'+dFark('<b>'+D.ikinci+'</b>');
   else if(p===5)h='<blockquote class="dn-soru"><small>'+D.bildirim+'</small>'+D.soru+'</blockquote>';
-  else if(P.k==='uc')h+='<div class="dn-uc">'+dKutu(D.sip,24,'g')+dKutu(D.irs,24,'g')+dKutu(D.depo,24,'g')+'</div>';
+  else if(P.k==='uc')h+='<div class="dn-uc">'+dKutu(D.sip,22,'g')+dKutu(D.irs,22,'g')+dKutu(D.depo,22,'g')+'</div>';
   else if(P.k==='log'){var ses=D.sec.filter(function(s){return s.id===dsecim})[0],lg=D.log.concat([[D.logKarar+(ses?ses.kisa:''),D.siz]],D.logT[dsecim]);
     h='<p>'+D.logSon+'</p><ol class="dn-log" aria-label="'+D.logAria+'">'+lg.map(function(l,i){return '<li><span class="dn-logno" aria-hidden="true">'+(i+1)+'</span><span class="dn-logmetin">'+l[0]+'<em>'+l[1]+'</em></span></li>'}).join('')+'</ol>'}
   return h;
