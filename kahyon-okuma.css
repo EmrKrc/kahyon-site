@@ -43,6 +43,7 @@
 .okuma .icindekiler a:hover{color:var(--vurgu);text-decoration:underline;text-decoration-thickness:1px}
 @media (min-width:1500px){
   .icindekiler{position:absolute;right:calc(100% + 3.2rem);top:0;height:100%;width:15rem;margin:0}
+  .kc-genis .icindekiler{width:min(15rem,calc(50vw - 464px - 3.2rem - 92px))}   /* sol kenarı logoyla hizalı */
   .icindekiler details{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow:auto}
   .icindekiler summary{pointer-events:none;list-style:none}
   .icindekiler summary::-webkit-details-marker{display:none}
