@@ -1,5 +1,5 @@
 /* Kahyon · yönetim panelinden yayınlanan kısa yazılar (23.12, 2. sürüm): duyuru şeridi, ana başlığın altındaki cümle, fotoğraf bandı, sayfa metinleri.
-   Sayfanın kendi metni VARSAYILANDIR: sunucu kapalıysa, geç kalırsa (1,5 sn), yanıt bozuksa ya da içerik boşsa sayfa aynen kalır.
+   Sayfanın kendi metni VARSAYILANDIR: sunucu kapalıysa, geç kalırsa (4 sn), yanıt bozuksa ya da içerik boşsa sayfa aynen kalır.
    Sayfa açılırken önce SON KOPYA (localStorage) uygulanır, aynı anda sunucuya sorulur; yanıt kopyadan farklıysa AYNI AÇILIŞTA uygulanır (2 Ocak 2027).
    Yalnız düz metin, https ve izinli alan adına bağlantı, kendi sunucumuzdaki görsel. HTML ya da betik asla çalışmaz.
    Sayfa metinleri (data-m): kayıtlı özgün metnin özeti sayfadakiyle AYNIYSA uygulanır; sayfanın kendi metni sonradan değiştiyse eski özel metin basılmaz.
@@ -34,17 +34,21 @@
       DEGISEN.push([d, v]); d.nodeValue = v.match(/^\s*/)[0] + r.t + v.match(/\s*$/)[0];
     });
   }
-  function temizle() {
+  /* kişi dokunduysa ya da aşağı indiyse sayfa kaymaz: yalnız yazılar yerinde değişir, şerit ve bant sonraki açılışa kalır */
+  var dokundu = false;
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (a) { window.addEventListener(a, function () { dokundu = true; }, { once: true, passive: true }); });
+  function temizle(sade) {
     DEGISEN.forEach(function (x) { x[0].nodeValue = x[1]; }); DEGISEN = [];
-    EKLER.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); EKLER = [];
+    if (!sade) { EKLER.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); EKLER = []; }
     if (ALT) { ALT.e.textContent = ''; ALT.n.forEach(function (n) { ALT.e.appendChild(n); }); ALT = null; }
   }
-  function uygula(ic) {
-    temizle();
+  function uygula(ic, sade) {
+    temizle(sade);
     var d = ic && typeof ic === 'object' ? ic[dil] : null; if (!d || typeof d !== 'object') return;
     metinler(d.m);
     var p = D.querySelector('[data-yuva="alt_cumle"]'), c = metin(d.alt_cumle, 320);
     if (p && c) { ALT = { e: p, n: [].slice.call(p.childNodes) }; p.textContent = c; }
+    if (sade) return;
     var ust = D.querySelector('header.ust'), s = d.serit && typeof d.serit === 'object' ? d.serit : null, sm = s ? metin(s.metin, 140) : '';
     if (ust && sm) {
       var serit = el('div', 'duyuru'), b = bag(s.baglanti); serit.setAttribute('role', 'note'); serit.appendChild(el('span', '', sm));
@@ -73,12 +77,13 @@
       clearTimeout(zm);
       var j = JSON.parse(t), ic = j && j.icerik; if (!ic || typeof ic !== 'object' || t.length > 120000) return;
       var yeni = Object.keys(ic).length ? JSON.stringify(ic) : null;
-      if (yeni !== kayit) { uygula(ic); kayit = yeni; }            /* panelde yeni yayın ya da geri alma: bu açılışta görünür; aynıysa sayfaya dokunulmaz */
+      if (yeni !== kayit) { uygula(ic, dokundu || (window.pageYOffset || 0) > 40); kayit = yeni; }            /* panelde yeni yayın ya da geri alma: bu açılışta görünür; aynıysa sayfaya dokunulmaz */
       try {
-        localStorage.setItem(AD + '_s', String(j.surum));
+        localStorage.removeItem(AD + '_s');                 /* eski sürümün anahtarı, artık okunmuyor */
         if (yeni) localStorage.setItem(AD, yeni); else localStorage.removeItem(AD);
       } catch (e) { /* depo kapalı */ }
     }).catch(function () { clearTimeout(zm); });
   }
   sor();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) sor(); });      /* Geri ile bellekten dönen sayfa */
 })();
