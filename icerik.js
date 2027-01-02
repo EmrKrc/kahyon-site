@@ -1,6 +1,6 @@
 /* Kahyon · yönetim panelinden yayınlanan kısa yazılar (23.12, 2. sürüm): duyuru şeridi, ana başlığın altındaki cümle, fotoğraf bandı, sayfa metinleri.
    Sayfanın kendi metni VARSAYILANDIR: sunucu kapalıysa, geç kalırsa (1,5 sn), yanıt bozuksa ya da içerik boşsa sayfa aynen kalır.
-   Zıplama olmasın diye içerik yalnız SON KOPYADAN (localStorage) ve sayfa açılırken uygulanır; yeni yanıt bir sonraki açılışta görünür. Tek ayrık durum: geri alınan (düzeltilen) yayın aynı açılışta düzelir.
+   Sayfa açılırken önce SON KOPYA (localStorage) uygulanır, aynı anda sunucuya sorulur; yanıt kopyadan farklıysa AYNI AÇILIŞTA uygulanır (2 Ocak 2027).
    Yalnız düz metin, https ve izinli alan adına bağlantı, kendi sunucumuzdaki görsel. HTML ya da betik asla çalışmaz.
    Sayfa metinleri (data-m): kayıtlı özgün metnin özeti sayfadakiyle AYNIYSA uygulanır; sayfanın kendi metni sonradan değiştiyse eski özel metin basılmaz.
    Giden istekte çerez, kimlik ya da sayfa adresi yoktur. İçerik kodu "cati"dir (kahyon.com.tr); Kahyon Ofis ve Masadayım kendi kopyalarını taşır. Hukuk metinleri ve hata sayfası bu dosyayı yüklemez. */
@@ -30,7 +30,7 @@
     [].forEach.call(D.querySelectorAll('[data-m]'), function (e) {
       var r = m[e.getAttribute('data-m')], d = metinDugumu(e), v;
       if (!d || !r || typeof r !== 'object' || typeof r.o !== 'string' || !r.t || !metin(r.t, 600)) return;
-      v = d.nodeValue; if (r.o !== ozet(v)) return;
+      v = d.nodeValue; if (r.o !== ozet(v) && r.o !== e.getAttribute('data-mo')) return;      /* data-mo: sayfa metni bilerek düzeltildi, panelin bildiği önceki özet de geçerlidir */
       DEGISEN.push([d, v]); d.nodeValue = v.match(/^\s*/)[0] + r.t + v.match(/\s*$/)[0];
     });
   }
@@ -63,21 +63,22 @@
       if (kap.firstChild) { var bolum = el('section', 'sahne bant'); bolum.setAttribute('aria-label', EN ? 'Photos' : 'Fotoğraflar'); bolum.appendChild(kap); once.parentNode.insertBefore(bolum, once); EKLER.push(bolum); }
     }
   }
-  try { var kayit = localStorage.getItem(AD); if (kayit) uygula(JSON.parse(kayit)); } catch (e) { /* kopya yok ya da bozuk: sayfa aynen kalır */ }
+  var kayit = null;                                       /* şu an sayfada uygulanmış içerik (ham yazı) */
+  try { kayit = localStorage.getItem(AD); if (kayit) uygula(JSON.parse(kayit)); } catch (e) { kayit = null; /* kopya yok ya da bozuk: sayfa aynen kalır */ }
+  /* 'no-cache': tarayıcının sakladığı eski yanıt kullanılmaz, sunucuya 'değişti mi' diye sorulur */
   function sor() {
     if (!window.fetch || navigator.onLine === false) return;
-    var d = window.AbortController ? new AbortController() : null, zm = d ? setTimeout(function () { d.abort(); }, 1500) : 0;
-    fetch(API + '/v1/icerik/' + SITE, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: d ? d.signal : undefined }).then(function (y) { if (!y.ok) throw 0; return y.text(); }).then(function (t) {
+    var d = window.AbortController ? new AbortController() : null, zm = d ? setTimeout(function () { d.abort(); }, 4000) : 0;
+    fetch(API + '/v1/icerik/' + SITE, { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer', signal: d ? d.signal : undefined }).then(function (y) { if (!y.ok) throw 0; return y.text(); }).then(function (t) {
       clearTimeout(zm);
       var j = JSON.parse(t), ic = j && j.icerik; if (!ic || typeof ic !== 'object' || t.length > 120000) return;
+      var yeni = Object.keys(ic).length ? JSON.stringify(ic) : null;
+      if (yeni !== kayit) { uygula(ic); kayit = yeni; }            /* panelde yeni yayın ya da geri alma: bu açılışta görünür; aynıysa sayfaya dokunulmaz */
       try {
-        var onceki = localStorage.getItem(AD + '_s');
-        if (typeof j.geri === 'number' && j.geri > 0 && onceki !== null && Number(onceki) < j.geri) uygula(ic);      /* geri alınan yayın: bu açılışta düzelir */
         localStorage.setItem(AD + '_s', String(j.surum));
-        if (Object.keys(ic).length) localStorage.setItem(AD, JSON.stringify(ic)); else localStorage.removeItem(AD);
+        if (yeni) localStorage.setItem(AD, yeni); else localStorage.removeItem(AD);
       } catch (e) { /* depo kapalı */ }
     }).catch(function () { clearTimeout(zm); });
   }
-  function bosAnda() { if (window.requestIdleCallback) requestIdleCallback(sor, { timeout: 4000 }); else setTimeout(sor, 1200); }
-  if (D.readyState === 'complete') bosAnda(); else window.addEventListener('load', bosAnda);
+  sor();
 })();
