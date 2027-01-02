@@ -326,3 +326,132 @@
   function basla() { kur(); okKur(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', basla); else basla();
 })();
+
+/* ---------- Göl ışıkları ve şaşkın adam (02.01.2027) ----------
+   Kıyı: göl resmi (ışıklar yanık) yerinde durur; üstüne ışıksız çizimden kesilmiş parçalar konur (saydamsız duvar + altında dar şeritler).
+   Parçalar resmi hazır olunca ve göl ekranda değilken devreye girer; resim geç gelirse ya da hiç gelmezse kıyı yanık kalır, gözün önünde kararma olmaz.
+   Adam: ışıklar yanıkken ve logo görünürken, her yanışta bir kez şaşırır. */
+(function (w, d) {
+  'use strict';
+  function basla() {
+    var h = d.documentElement, oy = d.querySelector('.oyun'), gol = oy && oy.querySelector('.gol'), yn = gol && gol.querySelector('.yanik'), logo = oy && oy.querySelector('.oyunlogo');
+    if (!yn || !w.IntersectionObserver || !w.MutationObserver || !w.matchMedia || !w.Promise) return;
+    var kok = yn.getAttribute('src').replace(/[^\/]*$/, '');   /* img/ (İngilizce sayfada ../img/) */
+    var dikMq = w.matchMedia('(max-width:899px) and (orientation:portrait)');
+    var golde = null, logoda = false, yakin = false, yandi = oy.classList.contains('yandi'), kaplar = {}, sKur = false, kareler = null, oynadi = false;
+    /* dosya, resmin eni, boyu, çerçevenin geniş resimdeki yeri (sol, üst, en, boy), şeritler: [yer, en, resimdeki x, resimdeki y, gecikme sn] yakından uzağa, duvar: [yer, en, resimdeki x, resimdeki y] */
+    var KIYI = {
+      yat: ['oyun-kiyi.webp',2888,1010,0,0,2880,1359,[[1720,296,0,338,.25],[1539,245,300,338,.309],[1387,216,549,338,.359],[1952,266,769,338,.36],[2154,193,1039,338,.405],[1175,276,1236,338,.461],[2283,190,1516,338,.468],[971,268,1710,338,.535],[2409,323,1982,338,.558],[725,310,2309,338,.64],[2668,216,2623,338,.68],[468,321,0,676,.757],[236,296,325,676,.876],[-4,304,625,676,1]],[-4,2888,0,0]],
+      dik: ['oyun-kiyi-dik.webp',1088,1010,1360,60,1080,1240,[[1720,296,0,338,.25],[1539,245,300,338,.414],[1387,216,549,338,.553],[1952,266,769,338,.554],[2154,193,0,676,.68],[1356,95,197,676,.798],[2283,161,296,676,.855],[2409,35,461,676,1]],[1356,1088,0,0]]
+    }, UST = 236, BOY = 334;
+    /* dosya, resmin eni, boyu, logodaki yer (x, y, en, boy; 1024 ölçüsünde), kare eni, boyu, kareler: [resimdeki x, y, başlangıç sn, süre sn] */
+    var SASKIN = ['meger-bendim-saskin.webp', 816, 390, 362, 0, 272, 390, 136, 195, [[0,0,0,.05],[136,0,.05,.05],[272,0,.1,.05],[408,0,.15,.06],[544,0,.21,.08],[680,0,.29,.06],[0,195,.35,.05],[136,195,.4,.05],[272,195,.45,.06],[408,195,.51,1.04],[544,195,1.55,.06],[680,195,1.61,.06]]];
+
+    function hazirla(im) { return im.decode ? im.decode() : new Promise(function (tamam, olmadi) { im.onload = tamam; im.onerror = olmadi; }); }
+    function yuzde(a, b) { return (b ? a / b * 100 : 0).toFixed(4) + '%'; }
+    function hareketli() { return h.classList.contains('hareket'); }
+
+    function kiyiKur(ad) {   /* şeritlerin resmi gelip açılınca şeritler sayfaya konur */
+      if (kaplar[ad]) return;
+      var k = KIYI[ad], im = new Image(), kap = kaplar[ad] = d.createElement('div');
+      kap.className = 'kiyi ' + ad; kap.setAttribute('aria-hidden', 'true'); im.src = kok + k[0];
+      hazirla(im).then(function () {
+        k[7].concat([k[8]]).forEach(function (p, n) {   /* önce şeritler (yakından uzağa), en üste duvar */
+          var i = d.createElement('i'), s = i.style;
+          s.left = yuzde(p[0] - k[3], k[5]); s.top = yuzde(UST - k[4], k[6]); s.width = yuzde(p[1], k[5]); s.height = yuzde(BOY, k[6]);
+          s.backgroundImage = 'url("' + im.src + '")'; s.backgroundSize = yuzde(k[1], p[1]) + ' ' + yuzde(k[2], BOY);
+          s.backgroundPosition = yuzde(p[2], k[1] - p[1]) + ' ' + yuzde(p[3], k[2] - BOY);
+          if (n < k[7].length) s.setProperty('--t', p[4] + 's'); else i.className = 'duvar';
+          kap.appendChild(i);
+        });
+        gol.insertBefore(kap, yn); kap.hazir = true; dene();
+      }).catch(function () { /* resim gelmedi: kıyı yanık kalır */ });
+    }
+    function dene() {   /* hazır parçalar yalnız göl ekranda değilken (ya da ışıklar zaten yanıkken) devreye girer; telefon çevrilince öbür düzen hemen girer */
+      var ad, biri = false;
+      for (ad in kaplar) if (kaplar[ad].acik) biri = true;
+      for (ad in kaplar) if (kaplar[ad].hazir && !kaplar[ad].acik && (golde === false || yandi || biri)) { kaplar[ad].acik = true; kaplar[ad].classList.add('acik'); }
+    }
+
+    function saskinKur() {
+      if (!logo || sKur || !logo.animate) return;
+      sKur = true; var im = new Image(); im.src = kok + SASKIN[0];
+      hazirla(im).then(function () {
+        var NS = 'http://www.w3.org/2000/svg', g = d.createElementNS(NS, 'g');
+        g.setAttribute('class', 'saskin'); g.setAttribute('aria-hidden', 'true');
+        SASKIN[9].forEach(function (k) {
+          var s = d.createElementNS(NS, 'svg'), r = d.createElementNS(NS, 'image');
+          s.setAttribute('x', SASKIN[3]); s.setAttribute('y', SASKIN[4]); s.setAttribute('width', SASKIN[5]); s.setAttribute('height', SASKIN[6]);
+          s.setAttribute('viewBox', k[0] + ' ' + k[1] + ' ' + SASKIN[7] + ' ' + SASKIN[8]);
+          r.setAttribute('href', im.src); r.setAttribute('width', SASKIN[1]); r.setAttribute('height', SASKIN[2]);
+          s.appendChild(r); g.appendChild(s);
+        });
+        (logo.querySelector('g') || logo).appendChild(g);
+        kareler = SASKIN[9].map(function (k, n) {   /* her kare kendi sırasında, kendi süresi kadar görünür; hareketler şimdiden kurulur ki başlatmak sayfaya yük olmasın */
+          var a = g.childNodes[n].animate([{ opacity: 1 }, { opacity: 1 }], { delay: 260 + k[2] * 1000, duration: k[3] * 1000 });
+          a.cancel(); return a;
+        });
+        sasir(0);
+      }).catch(function () { /* resim gelmedi: adam şaşırmaz, logo aynen kalır */ });
+    }
+    function sasir(yeniYandi) {   /* ışıklar yanıkken ve logo görünürken, her yanışta bir kez */
+      if (!kareler || oynadi || !yandi || !logoda || !hareketli()) return;
+      oynadi = true; kareler.forEach(function (a) { a.play(); if (!yeniYandi) a.currentTime = 110; });   /* logo sonradan göründüyse 0,15 sn'de başlar */
+    }
+    function sus() { oynadi = false; if (kareler) kareler.forEach(function (a) { a.cancel(); }); }
+
+    function yukle() { if (yakin && hareketli()) { kiyiKur(dikMq.matches ? 'dik' : 'yat'); saskinKur(); } }
+    new IntersectionObserver(function (l) { if (l[l.length - 1].isIntersecting) { yakin = true; yukle(); } }, { rootMargin: '300% 0px' }).observe(gol);   /* göle üç ekran kala resimler istenir */
+    new IntersectionObserver(function (l) { golde = l[l.length - 1].isIntersecting; dene(); }).observe(gol);
+    if (logo) new IntersectionObserver(function (l) { logoda = l[l.length - 1].intersectionRatio >= 0.59; sasir(0); }, { threshold: 0.6 }).observe(logo);   /* logonun en az beşte üçü görünürken */
+    new MutationObserver(function () {   /* .yandi'yi kahyon.js koyar ve kaldırır; burada yalnız izlenir */
+      var y = oy.classList.contains('yandi');
+      if (y === yandi) return;
+      yandi = y;
+      if (y) { dene(); w.setTimeout(function () { sasir(1); }, 140); }   /* fenerin yandığı kareye iş eklenmez: adam 0,14 + 0,26 = 0,4 sn sonra irkilir */
+      else sus();
+    }).observe(oy, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(function () { if (hareketli()) yukle(); else sus(); }).observe(h, { attributes: true, attributeFilter: ['class'] });   /* hareket sonradan açılırsa ya da kapanırsa */
+    if (dikMq.addEventListener) dikMq.addEventListener('change', yukle);
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', basla); else basla();
+})(window, document);
+
+/* ---------- Geri gelince kaldığı yer (02.01.2027) ----------
+   Başka sayfaya gidip geri dönen kişi sayfayı bıraktığı yerde, açtığı bölümleri açık bulur. Çoğu tarayıcı bunu kendisi yapar; sayfa bellekten atıldıysa burası yapar.
+   Yalnız bu sekmenin geçmiş kaydına iki küçük bilgi yazılır: kaydırma yeri ve açık bölümlerin sırası. Sunucuya bir şey gitmez. */
+(function (w, d) {
+  'use strict';
+  var H = w.history, P = w.performance, tur = (P && P.getEntriesByType && P.getEntriesByType('navigation')[0] || {}).type;
+  if (!H || !H.replaceState) return;
+  function kartlar() { return [].slice.call(d.querySelectorAll('main .sk, main details')); }
+  function acik(x) { return x.tagName === 'DETAILS' ? x.open : x.classList.contains('acik'); }
+  function yaz() {
+    try { H.replaceState(Object.assign({}, H.state, { kaldi: { y: Math.round(w.scrollY), a: kartlar().map(function (x) { return acik(x) ? 1 : 0; }).join('') } }), ''); } catch (e) { /* yok say */ }
+  }
+  w.addEventListener('pagehide', yaz);
+  d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden') yaz(); });
+  /* Yenilemede tarayıcı yalnız daha önce yazılmış kaydı geri verir; bu yüzden kaydırma ve dokunma durunca da yazılır. */
+  var bekleyen = 0, surer = false;
+  function sonraYaz() { if (surer) return; w.clearTimeout(bekleyen); bekleyen = w.setTimeout(yaz, 400); }
+  w.addEventListener('scroll', sonraYaz, { passive: true });
+  d.addEventListener('click', sonraYaz, { passive: true });
+  var k = (tur === 'back_forward' || tur === 'reload') && H.state && H.state.kaldi;      // telefon arka plandaki sekmeyi bellekten atınca dönüşte sayfayı yeniler
+  if (!k || typeof k.y !== 'number') return;
+  surer = true; w.setTimeout(function () { surer = false; }, 4700);
+  var bas = Date.now(), dur = false, acildi = !/1/.test(k.a || '');
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (o) { w.addEventListener(o, function () { dur = true; surer = false; }, { passive: true, once: true }); });
+  function koy() {
+    if (dur) return;
+    var L = kartlar();
+    if (!acildi && L.length === k.a.length && d.readyState !== 'loading') {
+      acildi = true;
+      L.forEach(function (x, i) { if (k.a.charAt(i) !== '1' || acik(x)) return; if (x.tagName === 'DETAILS') x.open = true; else { var b = x.querySelector('button[aria-expanded]'); if (b) b.click(); } });
+    }
+    var en = d.documentElement.scrollHeight - w.innerHeight, y = Math.min(k.y, en);
+    if (Math.abs(w.scrollY - y) > 1) w.scrollTo({ top: y, behavior: 'instant' });
+    if (Date.now() - bas < (d.readyState === 'complete' ? 700 : 4000)) w.setTimeout(koy, 60); else surer = false;      // geç gelen yazı ve resim sayfayı uzatabilir
+  }
+  /* defer betik 'interactive' anında koşar: soruları karta çeviren betik daha çalışmamıştır, o yüzden beklenir */
+  if (d.readyState === 'complete') koy(); else d.addEventListener('DOMContentLoaded', koy);
+})(window, document);

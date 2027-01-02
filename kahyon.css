@@ -305,6 +305,23 @@ html.hareket .oyunlogo .yuva.dolu + .su{opacity:0}
   .karisik{grid-area:1/2/3/3;margin-top:29vw}
 }
 
+/* Göl ışıkları ve şaşkın adam (02.01.2027)
+   Göl resmi (kıyı ışıkları yanık) yerinde durur. Betik, üstüne ışıksız çizimden kesilmiş parçalar koyar (.kiyi i): parça görünürken
+   o kıyı karanlıktır. Beklerken yalnız .duvar görünür (kıyı bandının tamamı, tek parça, saydamsız); altında dar şeritler durur.
+   İnci ipe değince (.yandi) duvar fenerden 0,25 sn sonra bir anda kalkar, şeritler sandaldan dışa doğru sırayla silinir, 1,24 sn'de biter.
+   Hareket kapalıysa, betik çalışmazsa ya da resim gelmezse parça görünmez: her şey bugünkü gibi yanık durur. Yalnız opacity değişir. */
+.kiyi{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.kiyi i{position:absolute;opacity:0;background-repeat:no-repeat}
+.kiyi.dik{display:none}
+@media (max-width:899px) and (orientation:portrait){.kiyi.dik{display:block}.kiyi.yat{display:none}}
+html.hareket .kiyi.acik i{opacity:1;transition:opacity .4s ease;will-change:opacity}   /* geri çıkınca hepsi birlikte söner */
+html.hareket .yandi .kiyi.acik i{opacity:0;transition:opacity .24s ease-out var(--t);transition-timing-function:linear(0,.62 26%,.4 44%,1)}   /* ışık bir kırpışıp yanar; linear() bilmeyen tarayıcıda düz yanar */
+html.hareket .kiyi.acik .duvar{transition:opacity 0s .4s}   /* şeritler sönünce duvar geri gelir */
+html.hareket .yandi .kiyi.acik .duvar{transition:opacity 0s .25s}
+/* şaşkın adam: logonun üstünde yalnız şaşkınlık sürerken görünen kareler (gözler büyür, kasket havalanıp iner); kareleri betik sırayla gösterir, bitince logo kendi çizimiyle kalır */
+.oyunlogo .saskin svg{opacity:0}
+@media print{.kiyi,.oyunlogo .saskin{display:none}}
+
 /* ---------- Bugün ve sırada ---------- */
 .durum h2{max-width:20ch}
 .durum .giris{font:500 clamp(1.25rem,1.1rem + .7vw,1.6rem)/1.4 var(--serif);letter-spacing:-.006em;margin-top:.7em;max-width:30em}
