@@ -122,7 +122,7 @@
      sonra adresteki #bölüm silinir ki yenileme oraya atlamasın. Menü tıklaması adrese #bölüm bırakmaz. */
   if('scrollRestoration' in history) history.scrollRestoration='manual';
   var gezinme=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
-  function adresiTemizle(){ if(location.hash&&history.replaceState) history.replaceState(null,'',location.pathname+location.search); }
+  function adresiTemizle(){ if(location.hash&&history.replaceState) history.replaceState(history.state,'',location.pathname+location.search); }
   function bolumeGit(kimlik,yumusak){
     var h=document.getElementById(kimlik); if(!h) return false;
     /* hedef bölümün kendisi değil başlığıdır: ayraç ve üst boşluk ekranın üstünde kalır, başlık menünün hemen altına gelir */
@@ -153,7 +153,7 @@
   }
   bd.addEventListener('click',function(){ kay(0,true); });
   if(gezinme==='navigate'&&!location.hash){ window.scrollTo(0,0); }
-  if(gezinme==='reload'){ adresiTemizle(); window.scrollTo({top:0,behavior:'instant'}); }
+  if(gezinme==='reload'){ adresiTemizle(); if(!(history.state&&history.state.kaldi)) window.scrollTo({top:0,behavior:'instant'}); } /* yeri geri.js koyar */
   else if(location.hash.length>1 && gezinme!=='back_forward'){
     var ilk=location.hash.slice(1);
     setTimeout(function(){ bolumeGit(ilk,false); adresiTemizle(); },80);

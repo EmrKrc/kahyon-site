@@ -31,7 +31,8 @@ var K=[
   ['Hat koordinasyon masası','c','Hattaki dosyaların sıradaki masaya gidip gitmediğini izler; sahipsiz kalan işi işaretler ve ilgili masaya taşır.'],
   ['Hat yönetim masası','b','Hattın sorumlusudur; kapasite ve kaynak kararlarını verir.']]},
  {ad:'Üst yönetim',ne:'İstisna konuların değerlendirildiği kat. Bu masalar öneri hazırlar; son karar sizde kalır.',m:[
-  ['Günlük koordinasyon masası','c','Günlük koordinasyonu yürütür; hat sorumlularının işini birbirine bağlar.'],
+  ['Hatlar arası koordinasyon masası','c','İki hat arasında kalan işi alır ve ilgili hatta ulaştırır.'],
+  ['Günlük koordinasyon masası','c','Ofisin günlük koordinasyonunu yürütür.'],
   ['Planlama ve kapasite masası','c','Takımlar arasındaki iş yükünü dengeler ve istisna dosyaları üste taşır.'],
   ['Genel takip ve risk masası','k','Riskli ve istisna konuları değerlendirir, size öneri olarak sunar; kararı kendisi vermez.']]},
  {ad:'Bağımsız Denetim',ne:'Ana binanın en üst katı, altın tonlu camla ayrıca işaretli. Kuruculara bağlıdır, Genel takip ve risk masası dahil herkesi denetler; bulgularını doğrudan kuruculara bildirir.',m:[
@@ -58,13 +59,14 @@ var IS=[
  [['Masanın ve ekip yönetim masasının çözemediği dosya','Takılan dosya','','Bağımsız Denetim'],
   ['Hattaki dosyalar','Sıradaki masaya gidip gitmediği','Sahipsiz işin işareti ve ilgili masaya taşınması','Bağımsız Denetim'],
   ['','Hattın kapasitesi ve kaynağı','Kapasite ve kaynak kararı','Bağımsız Denetim']],
- [['Hat sorumlularının işi','Günlük koordinasyon','','Bağımsız Denetim'],
+ [['İki hat arasında kalan iş','İşin hangi hatta ait olduğu','İlgili hatta ulaşan iş','Bağımsız Denetim'],
+  ['Hat sorumlularının işi','Günlük koordinasyon','','Bağımsız Denetim'],
   ['Takımların iş yükü','Takımlar arasındaki denge','Üste taşınan istisna dosya','Bağımsız Denetim'],
   ['Riskli ve istisna konular','Konunun değerlendirmesi','Size sunulan öneri; kararı kendisi vermez','Bağımsız Denetim']],
  [['Denetim bulguları','Önemli bulgu','Kuruculara doğrudan bildirim','Kurucular'],
   ['','Para, belge ve yetki konuları','Bağımsız kontrol','Kurucular'],
   ['Gecikme, akış ve kalite kayıtları','Kayıtların taranması','Toplanan bulgular','Kurucular']]];
-var KISA=[['Belge kabul','Okuma','Karşılaştırma','Kayıt'],['Bağımsız kontrol','Ekip yönetimi'],['Birim yönetimi','Hat koordinasyon','Hat yönetimi'],['Günlük koordinasyon','Planlama','Genel takip ve risk'],['Başdenetçi','Üst denetçiler','Denetim masaları'],[]];
+var KISA=[['Belge kabul','Okuma','Karşılaştırma','Kayıt'],['Bağımsız kontrol','Ekip yönetimi'],['Birim yönetimi','Hat koordinasyon','Hat yönetimi'],['Hatlar arası','Günlük koordinasyon','Planlama','Genel takip ve risk'],['Başdenetçi','Üst denetçiler','Denetim masaları'],[]];
 /* senaryolar: her adım f (çıkış) → to (varış); st: g yeşil (yolunda) · y sarı (bekliyor) · r kırmızı (sorun var); fm firma penceresi işareti */
 var LB={FIRMA:'Firma',KABUL:'Kat 1 · Belge kabul',OKUMA:'Kat 1 · Okuma',KARS:'Kat 1 · Karşılaştırma',KAYIT:'Kat 1 · Kayıt',KONTROL:'Kat 2 · Bağımsız kontrol',HAT:'Kat 3 · Hat koordinasyon',RISK:'Kat 4 · Genel takip ve risk',DEN0:'Denetim · Başdenetçi',DEN1:'Denetim · Üst denetçiler',DEN2:'Denetim · Denetim masaları'};
 var SCN=[
@@ -427,7 +429,7 @@ function drawCut(b,gi,kk,y0){
 var cutLabels=[];
 /* ---------- yolculuk ---------- */
 var J=[]; /* geçerli senaryonun adımları: yol noktaları (dünya), kat, masa */
-var STN={KABUL:[0,0],OKUMA:[0,1],KARS:[0,2],KAYIT:[0,3],KONTROL:[1,0],HAT:[2,1],RISK:[3,2],DEN0:[4,0],DEN1:[4,1],DEN2:[4,2]};
+var STN={KABUL:[0,0],OKUMA:[0,1],KARS:[0,2],KAYIT:[0,3],KONTROL:[1,0],HAT:[2,1],RISK:[3,3],DEN0:[4,0],DEN1:[4,1],DEN2:[4,2]};
 function spos(n){var s=STN[n],p=dpos(s[0],s[1],s[0]===4?AB:MB,ly0(s[0]));return [p[0],p[1]+40,p[2]]}
 function FDp(){return [FB.x0-2,ly0(0)+22,DOORZ]}
 function FWp(){return [FB.x0-1,ly0(1)+LH*.5,DOORZ]}

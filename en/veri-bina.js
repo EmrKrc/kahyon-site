@@ -16,7 +16,8 @@ var K=[
   ['Line coordination desk','c','Watches whether files on the line move on to the next desk; flags work left without an owner and moves it to the right desk.'],
   ['Line management desk','b','Is responsible for the line; makes capacity and resource decisions.']]},
  {ad:'Senior management',ne:'The floor where exceptional matters are assessed. These desks prepare recommendations; the final decision stays with you.',m:[
-  ['Daily coordination desk','c','Runs daily coordination; connects the work of the line managers.'],
+  ['Cross-line coordination desk','c','Takes work that falls between two lines and gets it to the right line.'],
+  ['Daily coordination desk','c','Runs the office\'s daily coordination.'],
   ['Planning and capacity desk','c','Balances the workload between teams and takes exceptional files up.'],
   ['General oversight and risk desk','k','Assesses risky and exceptional matters and presents them to you as recommendations; it does not make the decision itself.']]},
  {ad:'Independent Audit',ne:'The top floor of the main building, marked separately with gold-tinted glass. It reports to the founders and audits everyone, the General oversight and risk desk included; it reports its findings directly to the founders.',m:[
@@ -41,13 +42,14 @@ var IS=[
  [['A file the desk and the team management desk could not resolve','The stuck file','','Independent Audit'],
   ['Files on the line','Whether they move on to the next desk','A flag on ownerless work and its move to the right desk','Independent Audit'],
   ['','The line\'s capacity and resources','Capacity and resource decisions','Independent Audit']],
- [['The work of the line managers','Daily coordination','','Independent Audit'],
+ [['Work that falls between two lines','Which line the work belongs to','Work that has reached the right line','Independent Audit'],
+  ['The work of the line managers','Daily coordination','','Independent Audit'],
   ['The teams\' workload','The balance between teams','Exceptional files taken up','Independent Audit'],
   ['Risky and exceptional matters','An assessment of the matter','A recommendation presented to you; it does not decide itself','Independent Audit']],
  [['Audit findings','The important finding','A direct report to the founders','The founders'],
   ['','Money, documents and authority','An independent check','The founders'],
   ['Delay, flow and quality records','A scan of the records','Collected findings','The founders']]];
-var KISA=[['Intake','Reading','Comparison','Record'],['Independent review','Team mgmt'],['Unit mgmt','Line coord.','Line mgmt'],['Daily coord.','Planning','Oversight, risk'],['Chief auditor','Senior auditors','Audit desks'],[]];
+var KISA=[['Intake','Reading','Comparison','Record'],['Independent review','Team mgmt'],['Unit mgmt','Line coord.','Line mgmt'],['Cross-line','Daily coord.','Planning','Oversight, risk'],['Chief auditor','Senior auditors','Audit desks'],[]];
 var LB={FIRMA:'Company',KABUL:'Floor 1 · Intake',OKUMA:'Floor 1 · Reading',KARS:'Floor 1 · Comparison',KAYIT:'Floor 1 · Record',KONTROL:'Floor 2 · Independent review',HAT:'Floor 3 · Line coordination',RISK:'Floor 4 · Oversight and risk',DEN0:'Audit · Chief auditor',DEN1:'Audit · Senior auditors',DEN2:'Audit · Audit desks'};
 var SCN=[
  {ad:'Clean delivery',kis:'Clean',ton:'g',steps:[

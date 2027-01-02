@@ -2,7 +2,7 @@
 
 > Kahyon Ofis, firmaların evrak, kontrol ve takip işlerini hazırlayan dijital ofis hizmetidir. İrsaliye, fatura, sipariş ve teslim belgelerini okur, kayıtla karşılaştırır, eksiği ve farkı bulur; karar firmada kalır.
 
-Portal geliştiriliyor, henüz firmaların kullanımına açılmadı; ilk 14 günlük ücretsiz denemelere hazırlanılıyor. Şirket kuruluşu sürüyor. Kahyon Ofis ödeme yapmaz, imza atmaz, resmî gönderim yapmaz ve şifre istemez. Bir Kahyon markasıdır.
+Portal geliştiriliyor, henüz firmaların kullanımına açılmadı; ilk 14 günlük ücretsiz denemelere hazırlanılıyor. Şirket ilk anlaşmayla birlikte kuruluyor. Kahyon Ofis ödeme yapmaz, imza atmaz, resmî gönderim yapmaz ve şifre istemez. Bir Kahyon markasıdır.
 
 ## Sayfalar
 - [Ana sayfa](https://kahyonofis.com.tr/)

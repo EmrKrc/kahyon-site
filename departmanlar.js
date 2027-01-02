@@ -131,7 +131,7 @@ if(window.KV&&KV.en&&KV.L.departmanlar){DEPARTMANLAR=KV.L.departmanlar.DEPARTMAN
       '</div></div>';
     k.querySelector('button').addEventListener('click',function(){
       var durum=!K.acikMi(k); K.ac(k,durum); hepsiYazi();
-      if(durum) setTimeout(function(){ /* açılan kart ekranda kalsın; sayfa zıplamasın */
+      if(durum&&!window.geriDonus) setTimeout(function(){ /* açılan kart ekranda kalsın; sayfa zıplamasın */
         var r=k.getBoundingClientRect();
         if(r.bottom>window.innerHeight-12) window.scrollBy({top:Math.min(r.bottom-window.innerHeight+24,r.top-96),behavior:azHareket?'auto':'smooth'});
       },400);

@@ -471,8 +471,8 @@ h1 em{font-style:normal;background:var(--h1em);-webkit-background-clip:text;back
 .yapinot{color:var(--yumusak);margin-top:14px;border-left:3px solid var(--vurgu);padding-left:16px}
 /* basamaklar aşağıdan yukarı tek tek kurulur */
 .js .merdiven.gor .bas{opacity:0;transform:translateX(-18px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1),border-color .2s,background .2s}
-.js .merdiven.gor.acik .bas{opacity:1;transform:none;transition-delay:calc((8 - var(--i))*.08s + .1s),calc((8 - var(--i))*.08s + .1s),0s,0s}
-.bas{display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:12px;border:1px solid var(--cizgi);background:rgba(var(--ton),.05);font-size:16px;width:calc(52% + var(--i)*6%);transition:border-color .2s,background .2s}
+.js .merdiven.gor.acik .bas{opacity:1;transform:none;transition-delay:calc((9 - var(--i))*.08s + .1s),calc((9 - var(--i))*.08s + .1s),0s,0s}
+.bas{display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:12px;border:1px solid var(--cizgi);background:rgba(var(--ton),.05);font-size:16px;width:calc(52% + var(--i)*5.3333%);transition:border-color .2s,background .2s}
 .bas:hover{border-color:var(--cizgi2);background:rgba(var(--ton),.1)}
 .bas i{font:600 14px var(--f-etiket);font-style:normal;color:var(--vurgu);width:22px}
 .bas small{margin-left:auto;color:var(--sus);font-size:14px;text-align:right}
@@ -598,10 +598,6 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .altust{display:flex;justify-content:space-between;gap:24px;align-items:flex-end}
 .altsol p{color:var(--sus);font-size:15px;max-width:44ch;margin-top:12px}
 .altsol{flex:1 1 auto;min-width:0}
-.altmasa{flex:none;display:block;width:44px;height:44px;border-radius:12px;transition:transform .2s ease-out}
-.altmasa img{width:44px;height:44px;display:block}
-.altmasa:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.altmasa:hover{transform:translateY(-2px)}}
 .altlink{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;padding-top:22px;border-top:1px solid var(--cizgi);font-size:15px;align-items:center}
 .altlink a{color:var(--yumusak);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 .altlink a:hover{color:var(--ink);text-decoration:underline}
@@ -655,7 +651,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
   .kademe{grid-template-columns:1fr;gap:16px}
   .denetimkol{margin-top:0}
   .bas.kurucu::after,.bas.kurucu::before{display:none}
-  .bas{width:calc(64% + var(--i)*4.5%)}
+  .bas{width:calc(64% + var(--i)*4%)}
   /* ek hizmet tablosu telefonda karta döner */
   .ekt,.ekt tbody,.ekt tr,.ekt th,.ekt td{display:block}
   .ekt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -773,7 +769,7 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 .bn-tabs button[aria-pressed=true]{border-color:var(--vurgu);color:var(--vurgu);background:rgba(var(--ton),.1)}
 .bn-panel h3{font-size:22px;line-height:1.3;margin:0 0 4px;font-weight:650}
 #bn-fd{color:var(--yumusak);font-size:16px;margin-bottom:12px}
-.bn-plan{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bn-plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .bn-plan button{min-height:56px;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--cizgi2);background:var(--kart);font-size:16px}
 .bn-plan button b{display:block;font-weight:650}
 .bn-plan button small{font-size:14px;color:var(--yumusak)}
@@ -787,17 +783,17 @@ footer{border-top:1px solid var(--cizgi);padding:48px 0 40px;background:var(--ko
 @media (max-width:1100px){
  .binaizg{grid-template-columns:minmax(0,1fr)}
  .bn-stage{height:clamp(340px,48vh,440px);--s:1.1}
- .bn-plan{grid-template-columns:repeat(3,1fr)}
+ .bn-plan{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:620px){
  .binab{padding:40px 0 48px}
  .bn-stage{height:360px;--s:.88}
- .bn-plan{grid-template-columns:1fr 1fr}
+ .bn-plan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .bn-tabs{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-height:520px) and (orientation:landscape){
  .binab{padding:32px 0}
- .bn-plan{grid-template-columns:repeat(3,1fr)}
+ .bn-plan{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
  .bn-stage{cursor:default}
@@ -1130,7 +1126,7 @@ html.sekme-gizli *,html.sekme-gizli *::before,html.sekme-gizli *::after{animatio
  .binaizg{grid-template-columns:minmax(0,1fr);align-items:stretch}
  .bn-stage{height:clamp(360px,46vh,420px)}
  .bn-tabs{grid-template-columns:repeat(5,1fr)}
- .bn-plan{grid-template-columns:1fr 1fr}
+ .bn-plan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media (max-width:620px){
  .binab{padding:24px 0 28px}
@@ -1511,7 +1507,7 @@ svg.lg-dur .lg-n,svg.lg-dur .lg-ak,svg.lg-dur .lg-hale{animation-play-state:paus
 .belgealt .bagtek{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
 /* Dijital ofis paneli: bina panel uzayınca da görünür kalır; masa kartları üstten hizalı; senaryolar tek sıra */
 @media (min-width:1101px){.binaizg{align-items:start}.binaizg>.bn-stage{position:sticky;top:84px}}
-.bn-plan button{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:2px}.bn-plan button small{white-space:nowrap}
+.bn-plan button{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:2px}.bn-plan button small{display:grid;grid-template-columns:auto minmax(0,1fr);line-height:1.4}.bn-plan button small .bn-dot{margin-top:.35em}
 .bn-scnc{grid-template-columns:repeat(5,auto)}.bn-scnc button{padding:0 2px}.bn-desk{scroll-margin:84px 0 16px}
 @media (min-width:1101px){.roller.sekmeli .rolp{min-height:212px}}
 /* Kat özeti, masa ayrıntısı açılınca kapanır */
@@ -1835,3 +1831,8 @@ main>section:has(.sssliste){padding-bottom:44px}main>section:has(.sssliste)+sect
   :lang(en) .masaic .kagit:nth-child(3){--x:48!important}
   :lang(en) .masaic .kagit:nth-child(odd){--tx:3!important}:lang(en) .masaic .kagit:nth-child(even){--tx:51!important}
   :lang(en) .masaic .kagit:nth-child(-n+2){--ty:8!important}:lang(en) .masaic .kagit:nth-child(n+3):nth-child(-n+4){--ty:35!important}:lang(en) .masaic .kagit:nth-child(n+5):nth-child(-n+6){--ty:62!important}}
+/* Geri dönüşte yer bulunana kadar sayfa başı görünmez; zemin yerinde durur (geri.js, en çok 2,5 sn) */
+html[data-geri]{scroll-behavior:auto;overflow-anchor:none}
+html[data-geri="bekle"] body>*{visibility:hidden}
+/* Dokunmatikte bina düğmeleri de en az 44 px (iPad) */
+@media (pointer:coarse),(max-width:1200px){.bn-panel .bn-adim button,.bn-scnc button,.bn-mod button,.rs-dg{min-height:44px}}
