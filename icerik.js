@@ -1,6 +1,6 @@
 /* Kahyon · panelden yayınlanan kısa içerik (duyuru şeridi, ana başlığın altındaki cümle, fotoğraf bandı, ek sorular, sayfa metinleri, fiyatlar).
    Sayfanın kendi metni VARSAYILANDIR: sunucu kapalıysa, geç kalırsa (1,5 sn), yanıt bozuksa ya da içerik boşsa sayfa aynen kalır.
-   Zıplama olmasın diye içerik yalnız SON KOPYADAN (localStorage) ve sayfa açılırken uygulanır; yeni yanıt bir sonraki açılışta görünür.
+   Sayfa açılırken önce SON KOPYA (localStorage) uygulanır, aynı anda sunucuya sorulur; yanıt kopyadan farklıysa AYNI AÇILIŞTA uygulanır (2 Ocak 2027).
    Yalnız düz metin (textContent), https ve izinli alan adına bağlantı, kendi sunucumuzdaki görsel. HTML ya da betik asla çalışmaz.
    Sayfa metinleri (data-m): kayıtlı özgün metin özeti sayfadakiyle AYNIYSA uygulanır; sayfanın kendi metni sonradan değiştiyse eski özel metin sessizce basılmaz.
    Fiyatlar (data-f): YALNIZ canlı yanıttan uygulanır, yerel kopyaya yazılmaz; yanıt yoksa sayfadaki fiyat kalır (eski kopyayla yanlış fiyat gösterilemez).
@@ -27,7 +27,7 @@
     return n === 1 ? d : null;
   }
   var ORJ = typeof WeakMap === 'function' ? new WeakMap() : null;      /* değiştirilen düğümün sayfadaki özgün metni */
-  /* yenile=true (yalnız düzeltme yayınında): önce hepsi özgününe döner, sonra yeni kayıt uygulanır; böylece geri alınan/yanlış metin aynı açılışta düzelir */
+  /* yenile=true (yeni yanıt son kopyadan farklıysa): önce hepsi özgününe döner, sonra yeni kayıt uygulanır; böylece geri alınan/yanlış metin aynı açılışta düzelir */
   function metinler(m, yenile) {
     if (!yenile && (!m || typeof m !== 'object')) return;
     var L = document.querySelectorAll('[data-m]'), i, e, r, d, v, orj;
@@ -36,7 +36,7 @@
       if (ORJ && ORJ.has(d)) { orj = ORJ.get(d); if (yenile) d.nodeValue = orj; } else orj = d.nodeValue;
       r = m && typeof m === 'object' ? m[e.getAttribute('data-m')] : null;
       if (!r || typeof r !== 'object' || typeof r.t !== 'string' || typeof r.o !== 'string' || !r.t || r.t.length > 600 || /[<>]/.test(r.t)) continue;
-      if (r.o !== ozet(orj)) continue;          /* sayfanın kendi metni değişmiş: özel metin basılmaz */
+      if (r.o !== ozet(orj) && r.o !== e.getAttribute('data-mo')) continue;          /* sayfanın kendi metni değişmiş: özel metin basılmaz. data-mo: sayfa metni bilerek düzeltildi, panelin bildiği önceki özet de geçerlidir */
       if (ORJ && !ORJ.has(d)) ORJ.set(d, orj);
       v = orj; d.nodeValue = v.match(/^\s*/)[0] + r.t + v.match(/\s*$/)[0];
     }
@@ -54,7 +54,7 @@
       e.textContent = s;
     }
   }
-  /* düzeltme yayınında (yenile=true) uygula yeniden çalışır: önce önceki eklemeler kaldırılır, alt cümle özgününe döner */
+  /* yenile=true iken uygula yeniden çalışır: önce önceki eklemeler kaldırılır, alt cümle özgününe döner */
   var EKLER = [], ALT = null;
   function temizle() {
     EKLER.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); EKLER = [];
@@ -103,27 +103,24 @@
       if (m) { var sb = stil(el('section', 'yuva-sss'), { padding: '8px 0 56px' }); sk.appendChild(liste); sb.appendChild(sk); son.appendChild(sb); EKLER.push(sb); }
     }
   }
-  try { var kayit = localStorage.getItem(AD); if (kayit) uygula(JSON.parse(kayit)); } catch (e) { /* kopya yok ya da bozuk: sayfa aynen kalır */ }
-  /* yeni içerik sayfa yüklendikten sonra, boş anda sorulur; yalnız bir sonraki açılış için saklanır */
+  var kayit = null;                                       /* şu an sayfada uygulanmış içerik (ham yazı) */
+  try { kayit = localStorage.getItem(AD); if (kayit) uygula(JSON.parse(kayit)); } catch (e) { kayit = null; /* kopya yok ya da bozuk: sayfa aynen kalır */ }
+  /* yeni içerik hemen sorulur; 'no-cache': tarayıcının sakladığı eski yanıt kullanılmaz, sunucuya 'değişti mi' diye sorulur */
   function sor() {
     if (!window.fetch || navigator.onLine === false) return;
-    var d = window.AbortController ? new AbortController() : null, zm = d ? setTimeout(function () { d.abort(); }, 1500) : 0;
-    fetch(API + '/v1/icerik/kahyon', { credentials: 'omit', referrerPolicy: 'no-referrer', signal: d ? d.signal : undefined }).then(function (y) { if (!y.ok) throw 0; return y.text(); }).then(function (t) {
+    var d = window.AbortController ? new AbortController() : null, zm = d ? setTimeout(function () { d.abort(); }, 4000) : 0;
+    fetch(API + '/v1/icerik/kahyon', { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer', signal: d ? d.signal : undefined }).then(function (y) { if (!y.ok) throw 0; return y.text(); }).then(function (t) {
       clearTimeout(zm);
       var j = JSON.parse(t), ic = j && j.icerik;
       if (!ic || typeof ic !== 'object' || t.length > 120000) return;
       fiyatlar(j.fiyat);                                  /* yalnız bu canlı yanıttan, kopyaya yazılmaz */
+      var yeni = Object.keys(ic).length ? JSON.stringify(ic) : null;
+      if (yeni !== kayit) { uygula(ic, true); kayit = yeni; }      /* panelde yeni yayın ya da geri alma: bu açılışta görünür; aynıysa sayfaya dokunulmaz */
       try {
-        var onceki = localStorage.getItem(AD + '_s'), simdi = String(j.surum);
-        /* düzeltme (geri alma) yayını: sunucu son geri almanın sürüm numarasını verir; ondan ESKİ sürümü görmüş sayfa (arada normal yayınlar olsa da) yeni içeriği bu açılışta uygular */
-        if (typeof j.geri === 'number' && j.geri > 0 && onceki !== null && Number(onceki) < j.geri) uygula(ic, true);
-        localStorage.setItem(AD + '_s', simdi);
-        if (Object.keys(ic).length) localStorage.setItem(AD, JSON.stringify(ic)); else localStorage.removeItem(AD);
+        localStorage.setItem(AD + '_s', String(j.surum));
+        if (yeni) localStorage.setItem(AD, yeni); else localStorage.removeItem(AD);
       } catch (e) { /* depo kapalı */ }
     }).catch(function () { clearTimeout(zm); });
   }
-  function bosAnda() { if (window.requestIdleCallback) requestIdleCallback(sor, { timeout: 4000 }); else setTimeout(sor, 1200); }
-  /* fiyat yeri olan sayfada yanıt hemen sorulur (en çok 1,5 sn beklenir); olmayan sayfada boş anda */
-  if (document.querySelector('[data-f]')) sor();
-  else if (document.readyState === 'complete') bosAnda(); else window.addEventListener('load', bosAnda);
+  sor();
 })();
