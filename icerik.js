@@ -1,5 +1,5 @@
 /* Kahyon · panelden yayınlanan kısa içerik (duyuru şeridi, ana başlığın altındaki cümle, fotoğraf bandı, ek sorular, sayfa metinleri, fiyatlar).
-   Sayfanın kendi metni VARSAYILANDIR: sunucu kapalıysa, geç kalırsa (1,5 sn), yanıt bozuksa ya da içerik boşsa sayfa aynen kalır.
+   Sayfanın kendi metni VARSAYILANDIR: sunucu kapalıysa, geç kalırsa (4 sn), yanıt bozuksa ya da içerik boşsa sayfa aynen kalır.
    Sayfa açılırken önce SON KOPYA (localStorage) uygulanır, aynı anda sunucuya sorulur; yanıt kopyadan farklıysa AYNI AÇILIŞTA uygulanır (2 Ocak 2027).
    Yalnız düz metin (textContent), https ve izinli alan adına bağlantı, kendi sunucumuzdaki görsel. HTML ya da betik asla çalışmaz.
    Sayfa metinleri (data-m): kayıtlı özgün metin özeti sayfadakiyle AYNIYSA uygulanır; sayfanın kendi metni sonradan değiştiyse eski özel metin sessizce basılmaz.
@@ -60,8 +60,12 @@
     EKLER.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); EKLER = [];
     if (ALT) { ALT.e.textContent = ALT.t; ALT = null; }
   }
-  function uygula(ic, yenile) {
-    if (yenile) temizle();
+  /* kişi dokunduysa ya da aşağı indiyse sayfa kaymaz: yalnız yazılar yerinde değişir, şerit ve bant sonraki açılışa kalır */
+  var dokundu = false;
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (a) { window.addEventListener(a, function () { dokundu = true; }, { once: true, passive: true }); });
+  function uygula(ic, yenile, sade) {
+    if (yenile && !sade) temizle();
+    if (sade && ALT) { ALT.e.textContent = ALT.t; ALT = null; }
     var d = ic && typeof ic === 'object' ? ic[dil] : null;
     if (!d || typeof d !== 'object') { if (yenile) metinler(null, true); return; }
     var ust = document.querySelector('header.ust'), acilis = document.getElementById('ust-bolum'), i, x;
@@ -69,6 +73,7 @@
     /* ana başlığın altındaki cümle */
     var p = document.querySelector('[data-yuva="alt_cumle"]'), c = metin(d.alt_cumle, 320);
     if (p && c) { if (!ALT) ALT = { e: p, t: p.textContent }; p.textContent = c; }
+    if (sade) return;
     /* duyuru şeridi */
     var s = d.serit && typeof d.serit === 'object' ? d.serit : null, sm = s ? metin(s.metin, 140) : '';
     if (ust && sm) {
@@ -115,12 +120,13 @@
       if (!ic || typeof ic !== 'object' || t.length > 120000) return;
       fiyatlar(j.fiyat);                                  /* yalnız bu canlı yanıttan, kopyaya yazılmaz */
       var yeni = Object.keys(ic).length ? JSON.stringify(ic) : null;
-      if (yeni !== kayit) { uygula(ic, true); kayit = yeni; }      /* panelde yeni yayın ya da geri alma: bu açılışta görünür; aynıysa sayfaya dokunulmaz */
+      if (yeni !== kayit) { uygula(ic, true, dokundu || (window.pageYOffset || 0) > 40); kayit = yeni; }      /* panelde yeni yayın ya da geri alma: bu açılışta görünür; aynıysa sayfaya dokunulmaz */
       try {
-        localStorage.setItem(AD + '_s', String(j.surum));
+        localStorage.removeItem(AD + '_s');                 /* eski sürümün anahtarı, artık okunmuyor */
         if (yeni) localStorage.setItem(AD, yeni); else localStorage.removeItem(AD);
       } catch (e) { /* depo kapalı */ }
     }).catch(function () { clearTimeout(zm); });
   }
   sor();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) sor(); });      /* Geri ile bellekten dönen sayfa */
 })();
